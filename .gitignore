@@ -1,0 +1,117 @@
+# 1. Dữ liệu
+data/
+data/raw/
+data/processed/
+datasets/
+
+# Các định dạng file dữ liệu single-cell & dữ liệu lớn
+*.h5ad
+*.h5
+*.h5ad.*
+*.loom
+*.rds
+*.csv.gz
+*.tsv.gz
+*.tar.gz
+*.zip
+*.parquet
+
+# Tệp dữ liệu gốc cụ thể của bài toán
+*GSE194122*
+
+# 2. Checkpoints và trọng số mô hình
+checkpoints/
+model_checkpoints/
+scvi_models/
+totalvi_models/
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.onnx
+
+# 3. Python & Jupiter Notebook
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Môi trường ảo
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Kết quả & Logs nặng
+results/logs/*.log
+*.log
+scratch/
+temp/
+tmp/
+.cache/
+.pytest_cache/
+
+# 5. Biên dịch báo cáo
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# 6. IDE và hệ điều hành
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
