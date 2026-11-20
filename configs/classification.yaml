@@ -1,0 +1,60 @@
+# Classification Configuration
+target_column: cell_type    # Column in adata.obs to predict
+
+# Feature representation
+features:
+  use_pca: true
+  use_totalvi: true
+  pca_key: X_pca
+  totalvi_key: X_totalvi
+
+# Models to train
+models:
+  logistic_regression:
+    enabled: true
+    C: 1.0
+    max_iter: 1000
+    solver: lbfgs
+    multi_class: auto
+    random_state: 42
+
+  random_forest:
+    enabled: true
+    n_estimators: 200
+    max_depth: null
+    min_samples_split: 2
+    random_state: 42
+    n_jobs: -1
+
+  svm:
+    enabled: false
+    C: 1.0
+    kernel: rbf
+    probability: true
+    random_state: 42
+
+  xgboost:
+    enabled: false
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+
+# Cross-validation
+cv:
+  n_splits: 5
+  stratified: true
+  random_state: 42
+
+# Metrics
+metrics:
+  - accuracy
+  - f1_macro
+  - f1_weighted
+  - roc_auc_ovr
+
+# Output
+output:
+  figures_dir: results/figures/classification
+  tables_dir: results/tables/classification
+  logs_dir: results/logs

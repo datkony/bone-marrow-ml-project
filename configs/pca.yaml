@@ -1,0 +1,16 @@
+# PCA Configuration
+pca:
+  n_components: 50
+  svd_solver: auto       # 'auto', 'full', 'arpack', 'randomized'
+  random_state: 42
+  whiten: false
+
+# Variance explained threshold
+variance_threshold: 0.95
+
+# Output
+output:
+  save_embeddings: true
+  save_loadings: true
+  figures_dir: results/figures/pca
+  tables_dir: results/tables/pca
