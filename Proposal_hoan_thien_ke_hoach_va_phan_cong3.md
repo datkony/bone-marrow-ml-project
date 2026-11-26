@@ -17,7 +17,7 @@ Hiệu quả dự đoán phụ thuộc cả thuật toán, biểu diễn đặc 
 
 # 3  Mục tiêu nghiên cứu
 
-Mục tiêu tổng quát là xây dựng quy trình tái lập để so sánh các mô hình phân loại thuộc ba nhóm: (1) K-NN, cây quyết định, Naïve Bayes; (2) hồi quy Softmax–Logistic, Multi-Layer Perceptron (MLP); và (3) SVM trong dự đoán loại tế bào từ RNA, protein và dữ liệu kết hợp. Ba mô hình chính được chốt là GaussianNB, multinomial Logistic Regression và RBF SVM; EDA hỗ trợ giải thích lựa chọn và tiền xử lý. Mỗi mô hình đã chọn phải được huấn luyện và đánh giá trên cả dữ liệu đầu vào chưa giảm chiều và dữ liệu sau giảm chiều bằng PCA, totalVI. Các mục tiêu cụ thể gồm mô tả dữ liệu theo từng trường và tổng thể; chuẩn hóa và đánh giá thống kê dữ liệu/biểu diễn; so sánh PCA và totalVI về thành phần quan trọng, lượng thông tin bảo tồn và khả năng hỗ trợ phân loại; phân cụm bằng K-Means; đánh giá hai chiến lược chia dữ liệu và hiện tượng quá khớp; đồng thời chuyển đầu ra quyết định của một bộ phân loại thành biến mục tiêu liên tục để thực hiện hồi quy.
+Mục tiêu tổng quát là xây dựng quy trình tái lập để so sánh các mô hình phân loại thuộc ba nhóm: (1) K-NN, cây quyết định, Naïve Bayes; (2) hồi quy Softmax–Logistic, Multi-Layer Perceptron (MLP); và (3) SVM trong dự đoán loại tế bào từ RNA, protein và dữ liệu kết hợp. Phương án cơ sở là GaussianNB, multinomial Logistic Regression và RBF SVM; có thể chọn lại từ danh sách Mục 5.3 trước khi khóa thực nghiệm, bảo đảm đủ ba nhóm và các tiếp cận bắt buộc. Mỗi mô hình đã chọn phải được huấn luyện và đánh giá trên cả dữ liệu đầu vào chưa giảm chiều và dữ liệu sau giảm chiều bằng PCA, totalVI. Các mục tiêu cụ thể gồm mô tả dữ liệu theo từng trường và tổng thể; chuẩn hóa và đánh giá thống kê dữ liệu/biểu diễn; so sánh PCA và totalVI về thành phần quan trọng, lượng thông tin bảo tồn và khả năng hỗ trợ phân loại; phân cụm bằng K-Means; đánh giá hai chiến lược chia dữ liệu và hiện tượng quá khớp; đồng thời chuyển đầu ra quyết định của một bộ phân loại thành biến mục tiêu liên tục để thực hiện hồi quy.
 
 RQ1: PCA và totalVI giữ lại, biểu diễn và làm nổi bật thông tin của dữ liệu RNA–protein khác nhau như thế nào? RQ2: Các mô hình được chọn từ ba nhóm khác nhau ra sao về hiệu quả, chi phí và độ nhạy giữa dữ liệu nguyên bản với dữ liệu giảm chiều? RQ3: Kết quả thay đổi thế nào giữa chia ngẫu nhiên theo các tỷ lệ 4:1, 7:3, 6:4 và chia theo Donor; chiến lược nào có dấu hiệu quá khớp và vì sao? RQ4: Các cụm K-Means có phản ánh mức tương đồng đầu vào và sự nhất quán của nhãn hay không? RQ5: Các mô hình hồi quy có thể tái tạo giá trị hàm quyết định của một phân lớp đến mức nào trên dữ liệu nguyên bản và dữ liệu giảm chiều?
 
@@ -83,7 +83,22 @@ Sau khi lựa chọn sáu thành phần quan trọng nhất của mỗi phương
 
 Trực quan hóa các cặp hai chiều của biểu diễn đã chọn: màu sắc biểu thị cluster_id, hình dạng marker biểu thị cell_type; dùng ánh xạ màu/hình dạng cố định và chú giải rõ ràng. Do có nhiều lớp, nếu đồ thị tổng thể khó đọc, chia thành các panel theo nhóm lớp hoặc cụm nhưng giữ nguyên quy tắc ánh xạ để vẫn phân biệt được cả cụm và nhãn. Tạo thêm đồ thị đối chiếu màu theo cell_type và hình dạng theo cluster_id khi cần kiểm tra độ nhất quán.
 
-**Mô hình phân loại đã chốt.** EDA dùng để giải thích dữ liệu và xác định tiền xử lý, không thay thế ba mô hình bắt buộc dưới đây. Bộ mô hình bảo đảm đủ ba nhóm, tiếp cận sinh/phân biệt và tuyến tính/phi tuyến.
+**Danh sách mô hình hợp lệ để lựa chọn theo Mục 2.4(a) của PDF.**
+
+| Nhóm | Họ mô hình | Biến thể và lưu ý |
+| --- | --- | --- |
+| 1 | K-Nearest Neighbors (K-NN) | Dựa trên khoảng cách, thường phi tuyến; cần chuẩn hóa, chọn k và kiểm soát chi phí dự đoán. |
+| 1 | Decision Tree | Phân biệt, phi tuyến; điều chuẩn bằng độ sâu, số mẫu tối thiểu ở lá và pruning. |
+| 1 | Naive Bayes | Tiếp cận sinh. GaussianNB phù hợp đầu vào liên tục có thể âm sau scaling/PCA. MultinomialNB/ComplementNB yêu cầu không âm, không dùng trực tiếp với PCA/z-score. BernoulliNB cần quy tắc nhị phân hóa phù hợp. Các biến thể vẫn thuộc cùng một họ. |
+| 2 | Softmax / Logistic Regression | Phân biệt, tuyến tính; dùng softmax cho đa lớp, điều chuẩn L2 và chọn C. |
+| 2 | Multi-Layer Perceptron (MLP) | Phân biệt, phi tuyến khi có hidden layers với activation phi tuyến; chọn kiến trúc, alpha và early stopping. |
+| 3 | Support Vector Machine (SVM) | Linear SVM là tuyến tính; RBF/polynomial SVM là phi tuyến. Chọn kernel, C và gamma khi áp dụng; kiểm soát chi phí. |
+
+**Quy tắc lựa chọn:** ít nhất ba mô hình, ít nhất một từ mỗi nhóm, có tiếp cận sinh/phân biệt và tuyến tính/phi tuyến. Để bảo đảm phần sinh theo danh sách, giữ Naive Bayes. Hai phương án rõ ràng: GaussianNB + Logistic Regression + RBF SVM; hoặc GaussianNB + MLP + Linear SVM. K-NN/Decision Tree có thể bổ sung. Không coi các biến thể SVM là các nhóm khác nhau. Random Forest/XGBoost không được liệt kê trong ba nhóm của PDF nên không thay thế mô hình bắt buộc nếu chưa được giảng viên chấp nhận.
+
+Các bảng và phân công phía sau dùng GaussianNB + Logistic Regression + RBF SVM làm phương án cơ sở để ước lượng công việc. Nhóm được chọn phương án khác trong danh sách trước khi khóa thực nghiệm; phải cập nhật phân công, tham số, số lượt chạy và giữ đủ các yêu cầu trên. Nếu thay RBF SVM bằng Linear SVM, cần mô hình phi tuyến khác, chẳng hạn MLP. Mọi lựa chọn dựa trên EDA/validation nội bộ, không dựa trên test.
+
+**Phương án cơ sở hiện tại (có thể điều chỉnh trước khi khóa thực nghiệm).** EDA dùng để giải thích dữ liệu và xác định tiền xử lý, không thay thế ba mô hình bắt buộc dưới đây. Bộ mô hình bảo đảm đủ ba nhóm, tiếp cận sinh/phân biệt và tuyến tính/phi tuyến.
 
 | Nhóm | Mô hình | Vai trò và tham số |
 | --- | --- | --- |
