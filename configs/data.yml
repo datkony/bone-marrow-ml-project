@@ -1,0 +1,6 @@
+# Cấu hình đường dẫn dữ liệu cho dự án Bone Marrow CITE-seq
+data:
+  raw_path: "data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  logs_dir: "results/logs"

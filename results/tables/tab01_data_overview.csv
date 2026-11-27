@@ -1,0 +1,15 @@
+﻿Thuoc_tinh,Gia_tri
+Tong so te bao (N),"90,261"
+Tong so dac trung (P),"14,087"
+So luong Gene (RNA/GEX),"13,953"
+So luong Khang the (Protein/ADT),134
+So luong loai te bao (cell_type),45
+So luong nguoi hien (DonorID),9
+So luong dia diem thu thap (Site),4
+Gia tri thieu cell_type,0
+Gia tri thieu DonorID,0
+Gia tri thieu Site,0
+So dac trung trung ten (duplicate var_names),36
+Tap chinh (lop co mat >= 7 donor),"33 lop (85,787 te bao; 95.04%)"
+Tap doi chung 1 (toan bo 45 lop),"45 lop (90,261 te bao; 100.00%)"
+Tap doi chung 2 (lop co mat ca 9 donor),"21 lop (72,966 te bao; 80.84%)"
