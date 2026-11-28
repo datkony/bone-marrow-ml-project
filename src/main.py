@@ -49,7 +49,7 @@ def save_run(started: datetime, path: Path, adata, results: dict) -> Path:
     from src.eda.base import REGISTRY
 
     git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout)
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "src", "configs", "docs"], cwd=ROOT, capture_output=True, text=True).stdout)
     configs = {p.name: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "configs").glob("*.y*ml"))
                if p.stat().st_size}
     eda_steps = configs["eda.yaml"]["eda"]["steps"]
