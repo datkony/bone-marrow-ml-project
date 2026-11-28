@@ -1,7 +1,9 @@
 # 1. Dữ liệu
-data/raw/
-data/processed/
+data/
 datasets/
+
+# File phụ do agent tạo (bản xem, mẫu trích, file tạm)
+agents-stuff/
 
 # Các định dạng file dữ liệu single-cell & dữ liệu lớn
 *.h5ad
