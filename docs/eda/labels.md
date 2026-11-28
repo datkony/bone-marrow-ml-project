@@ -31,6 +31,11 @@ Mỗi phạm vi báo cáo số lớp, số tế bào $\sum_{c}n_c$ và % trên t
 | `fig_counts_donor_site` | cột | số tế bào và % theo DonorID, Site |
 | `fig_heatmap_*` | bản đồ nhiệt | màu log, ô xám = 0 |
 
+### Cách đọc kết quả
+
+Tỷ số mất cân bằng IR = số tế bào lớp lớn nhất / lớp nhỏ nhất trong phạm vi chính; IR > 9 là mất cân bằng cao
+(Fernández, García, del Jesus & Herrera, 2008, *Fuzzy Sets and Systems* 159(18)).
+
 ### Hạn chế
 
 - Phạm vi lớp dùng nhãn của toàn bộ dữ liệu (§4: benchmark khám phá trên tập lớp được tuyển chọn).

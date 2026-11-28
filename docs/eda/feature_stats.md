@@ -49,6 +49,11 @@ Q1/trung vị/Q3 của các giá trị khác 0 (`nz_q1`, `nz_median`, `nz_q3`).
 
 Boxplot chỉ vẽ ADT: 13.953 hộp GEX không đọc được; tứ phân vị và ngoại lệ GEX có trong `per_feature_stats`.
 
+### Cách đọc kết quả
+
+Mức tham chiếu ngoại lệ: với phân phối chuẩn, $Q_3+1{,}5\,IQR = 4z_{0,75}\sigma \approx 2{,}698\sigma$ nên ≈0,70% giá trị nằm
+ngoài hàng rào Tukey (Hoaglin, Iglewicz & Tukey, 1986, *JASA* 81(396)); tỷ lệ vượt xa mức này cho biết đuôi dài.
+
 ### Hạn chế
 
 - `counts` chưa chuẩn hóa độ sâu; `X` là ma trận nhà cung cấp, dạng biến đổi xác minh ở `integrity` (GĐ1).

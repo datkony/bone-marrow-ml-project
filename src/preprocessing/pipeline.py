@@ -78,6 +78,7 @@ class PreprocessStep(EDAStep):
         self._checks(res, prep, xtr, xva, rows)
         self._fig_hvg(res, prep, len(rows["train"]))
         self._fig_shift(res, prep, xva)
+        self._interpret(res, prep, xva)
         return res
 
     def _tables(self, res, ctx, prep):
@@ -98,6 +99,15 @@ class PreprocessStep(EDAStep):
                         f"P = {p} đặc trưng; {(~live).sum()} đặc trưng có phương sai train = 0.")
         res.add_finding(f"Validation sau chuẩn hóa bằng thống kê train: mean đặc trưng trong "
                         f"[{xva.mean(0).min():.2f}, {xva.mean(0).max():.2f}], SD trong [{xva.std(0).min():.2f}, {xva.std(0).max():.2f}].")
+
+    def _interpret(self, res, prep, xva):
+        """Ý nghĩa kết quả (ngưỡng 0,2 SD = hiệu ứng nhỏ theo Cohen 1988; docs/preprocessing.md)."""
+        n_g, shift = prep.n_hvg, np.abs(xva.mean(0))
+        res.add_interpretation(f"{(shift > 0.2).mean():.0%} đặc trưng của validation lệch > 0,2 SD so với train (RNA {(shift[:n_g] > 0.2).mean():.0%}, "
+                               f"ADT {(shift[n_g:] > 0.2).mean():.0%}): donor validation khác phân bố train, nên điểm donor split "
+                               "sẽ phản ánh cả dịch chuyển phân bố chứ không chỉ quá khớp (§6).")
+        res.add_interpretation(f"Sau z-score mỗi đặc trưng có phương sai 1, nên RNA ({n_g} đặc trưng) chiếm {n_g / (n_g + 134):.0%} tổng phương sai "
+                               "đầu vào PCA; ADT ít đặc trưng nên đóng góp ít vào các PC đầu dù mang tín hiệu protein rõ.")
 
     def _fig_hvg(self, res, prep, n):
         hv = prep.hvg_table

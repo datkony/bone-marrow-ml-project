@@ -9,10 +9,11 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import LogNorm
 
-from .base import EDAContext, EDAResult, EDAStep, register
+from .base import TEST_DONOR, TRAIN_DONORS, VAL_DONOR, EDAContext, EDAResult, EDAStep, register
 from .plots import BLUE, GREY, heatmap_text, tag
 
 FIELDS = ["cell_type", "DonorID", "Site"]
+IR_HIGH = 9  # tỷ số mất cân bằng > 9 = "cao" (Fernández et al., 2008); xem docs/eda/labels.md
 
 
 def distribution(s: pd.Series) -> pd.DataFrame:
@@ -51,6 +52,7 @@ class LabelsStep(EDAStep):
         per, summ = class_scope(ct["cell_type_DonorID"], self.params["min_donors"])
         self._tables(res, dists, ct, per, summ)
         self._findings(res, dists, summ)
+        self._interpret(res, per, summ, ct)
         self._fig_class(res, per, n)
         self._fig_donor_site_counts(res, dists, n)
         for key, t in ct.items():
@@ -71,6 +73,39 @@ class LabelsStep(EDAStep):
         res.add_finding("Số giá trị phân biệt: " + ", ".join(f"{f} = {len(d)}" for f, d in dists.items()) + ".")
         res.add_finding("Phạm vi lớp: " + "; ".join(f"{r.phạm_vi}: {r.n_classes} lớp, {r.n_cells:,} tế bào "
                                                     f"({r.pct_cells:.1f}%)" for r in summ.itertuples()) + ".")
+
+    def _interpret(self, res, per, summ, ct) -> None:
+        """Ý nghĩa cho phạm vi lớp (§4), chỉ số (§6) và chia donor (§5.1, §6), sinh từ bảng đã tính."""
+        k = self.params["min_donors"]
+        sc = summ.iloc[1]  # dòng "có mặt ở ≥k donor"
+        res.add_interpretation(f"Quy tắc ≥{k} donor (§4) giữ {sc.n_classes}/{summ.n_classes.iloc[0]} lớp với {sc.pct_cells:.1f}% tế bào ⇒ "
+                               + ("giữ phần lớn quan sát như §4 kỳ vọng" if sc.pct_cells > 50 else "KHÔNG còn giữ phần lớn quan sát như §4 giả định")
+                               + "; các lớp bị loại phải được công bố (§4).")
+        kept = per[per[f"ge_{k}_donors"]].set_index("cell_type").n_cells
+        ir = kept.max() / kept.min()
+        res.add_interpretation(f"Trong {len(kept)} lớp, lớn nhất/nhỏ nhất = {ir:,.0f} lần (lớp nhỏ nhất `{kept.idxmin()}`: "
+                               f"{kept.min():,} tế bào) ⇒ " + (f"mất cân bằng cao (IR > {IR_HIGH}), Macro-F1 (trọng số lớp bằng nhau) "
+                               "làm chỉ số chính là hợp lý, Accuracy sẽ bị lớp lớn chi phối (§6)." if ir > IR_HIGH else f"mất cân bằng thấp (IR ≤ {IR_HIGH}); Macro-F1 vẫn là chỉ số chính (§6)."))
+        cd = ct["cell_type_DonorID"].reindex(index=kept.index)
+        for role, d in (("validation", VAL_DONOR), ("test", TEST_DONOR)):
+            if d in cd:
+                c = cd[d]
+                res.add_interpretation(f"Ở donor {role} {d}, lớp ít nhất `{c.idxmin()}` chỉ có {c.min():,} tế bào"
+                                       + (f" ({int((c == 0).sum())} lớp vắng)" if (c == 0).any() else "")
+                                       + " ⇒ F1 lớp hiếm dựa trên rất ít mẫu, Macro-F1 trên donor này dễ biến động (§6).")
+        ds = ct["DonorID_Site"]
+        n_site = (ds > 0).sum(1)
+        multi = n_site[n_site > 1]
+        res.add_interpretation(f"{int((n_site == 1).sum())}/{len(ds)} donor chỉ ở một site"
+                               + (f" (nhiều site: {', '.join(f'{d} ({v})' for d, v in multi.items())})" if len(multi) else "")
+                               + (" ⇒ hiệu ứng donor và site trộn lẫn; điểm chia theo donor phản ánh cả hai (§6)."
+                                  if (n_site == 1).sum() > len(ds) / 2 else " ⇒ donor và site tách được phần lớn (§6)."))
+        tr_sites = set(ds.columns[ds.reindex([d for d in TRAIN_DONORS if d in ds.index]).sum() > 0])
+        held = {d: set(ds.columns[ds.loc[d] > 0]) for d in (VAL_DONOR, TEST_DONOR) if d in ds.index}
+        miss = {d: s - tr_sites for d, s in held.items() if s - tr_sites}
+        res.add_interpretation("Site của donor validation/test đều có trong train ⇒ Site đủ điều kiện làm biến batch cho totalVI (§5.1)."
+                               if not miss else "Site " + "; ".join(f"{sorted(s)} của donor {d}" for d, s in miss.items())
+                               + " không có trong train ⇒ không dùng Site làm biến batch totalVI cho donor đó (§5.1).")
 
     # ---------------------------------------------------------------- figures
     def _fig_class(self, res, per, n) -> None:

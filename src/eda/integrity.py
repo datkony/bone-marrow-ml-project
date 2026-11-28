@@ -80,7 +80,41 @@ class IntegrityStep(EDAStep):
         self._fig_adt(res, *adt, rng, len(idx))
         self._fig_sf(res, *sf, len(idx))
         self._fig_missing(res, obs_tab, ctx.adata.n_obs)
+        self._interpret(res, obs_tab)
         return res
+
+    # ---------------- Diễn giải ----------------
+    @staticmethod
+    def _interpret(res, obs_tab) -> None:
+        """Ý nghĩa cho tiền xử lý (§4, §5.1), sinh từ các kiểm chứng/bảng đã tính."""
+        def ok(*keys):  # mọi kiểm chứng có tên chứa một trong các khóa đều đạt
+            return all(c.passed for c in res.checks if any(k in c.name for k in keys))
+
+        res.add_interpretation(
+            "Ba trường cell_type/DonorID/Site đủ ở mọi tế bào ⇒ không phải loại tế bào nào trước khi lọc lớp (§4) và chia donor (§6)."
+            if ok("không thiếu") else "Có tế bào thiếu cell_type/DonorID/Site ⇒ phải xử lý trước khi lọc lớp (§4) và chia donor (§6).")
+        res.add_interpretation(
+            "Counts RNA và ADT là số nguyên không âm, hữu hạn ⇒ dùng trực tiếp làm đầu vào số đếm cho totalVI và điểm xuất phát nhánh PCA (§5.1)."
+            if ok("hữu hạn, không âm, nguyên") else
+            "layers['counts'] có giá trị không nguyên/âm/không hữu hạn ⇒ chưa thể dùng làm đầu vào số đếm cho totalVI (§5.1).")
+        res.add_interpretation(
+            "X_GEX chỉ là counts/size factor, chưa log ⇒ không dùng X; nhánh PCA phải bắt đầu từ layers['counts'] "
+            "(normalize_total 10.000 + log1p, §5.1)." if ok("X_GEX") else
+            "Chưa xác định được phép biến đổi của X_GEX ⇒ không dùng X, chỉ dùng layers['counts'] (§5.1, §9).")
+        adt = res.tables["adt_x_so_voi_ung_vien"].iloc[0]  # dòng 0 = CLR theo tế bào của proposal
+        res.add_interpretation(
+            (f"X_ADT có chuẩn hóa riêng của nhà cung cấp, lệch CLR của proposal tới {adt.max_sai_so_tuyet_doi:.2g} "
+             if ok("X_ADT", "isotype") else f"X_ADT lệch CLR của proposal tới {adt.max_sai_so_tuyet_doi:.2g} ")
+            + "⇒ CLR phải tính lại từ counts ADT (§5.1)." if adt.max_sai_so_tuyet_doi > 1e-6 else
+            "X_ADT trùng CLR của proposal ⇒ có thể đối chiếu, nhưng vẫn tính lại từ counts trong từng split (§5.1).")
+        dup = res.tables["ten_feature_trung"]
+        if len(dup):
+            res.add_interpretation(f"{len(dup)} tên trùng giữa GEX và ADT là hai phép đo khác nhau ⇒ khi ghép 2.000 HVG + 134 ADT "
+                                   "phải giữ khóa `modality:tên`, không cộng cột (§5.1).")
+        nan_cols = obs_tab.cot[(obs_tab.n_thieu > 0) & ~obs_tab.cot.isin(KEY_COLS)].tolist()
+        if nan_cols:
+            res.add_interpretation(f"NaN chỉ nằm ở {', '.join(f'`{c}`' for c in nan_cols)} — không thuộc nhãn hay "
+                                   "2.134 đặc trưng đầu vào (§5.1) ⇒ không cần xử lý thiếu cho mô hình.")
 
     # ---------------- 1. Schema ----------------
     def _schema(self, ctx, res) -> pd.DataFrame:

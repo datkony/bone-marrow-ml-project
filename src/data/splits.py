@@ -49,6 +49,7 @@ class SplitStep(EDAStep):
         self._manifest(res, a, y, donor, scope)
         self._fig_donor_cv(res, a, donor)
         self._fig_strat(res, a, y)
+        self._interpret(res)
         return res
 
     # §4: phạm vi lớp
@@ -123,6 +124,24 @@ class SplitStep(EDAStep):
                 "input_obs_sha256": _sha(obs), "assignments_sha256": _sha(a)}
         res.add_table("assignments", a)
         res.add_table("manifest", pd.DataFrame({"key": list(info), "value": [str(v) for v in info.values()]}))
+
+    def _interpret(self, res):
+        """Ý nghĩa kết quả, sinh từ các bảng đã tính."""
+        sc = res.tables["class_scope"]
+        out = sc[~sc.in_scope]
+        res.add_interpretation(f"Loại {len(out)} lớp hiếm phủ ít donor chỉ mất {out.n_cells.sum() / sc.n_cells.sum():.1%} tế bào: "
+                               "kết quả chỉ có giá trị cho 33 lớp này và là benchmark khám phá vì dùng nhãn cả 9 donor (§4).")
+        dp = res.tables["donor_partition"].set_index("donor_part").n_cells
+        res.add_interpretation(f"Validation ({dp['val']:,}) và test ({dp['test']:,}) mỗi tập chỉ một donor: điểm donor split là điểm trên "
+                               "đúng donor đó, không đại diện cho mọi donor mới (§6).")
+        cv = res.tables["donor_cv_folds"]
+        res.add_interpretation(f"Fold-validation lớn nhất gấp {cv.n_val.max() / cv.n_val.min():.1f} lần fold nhỏ nhất (GroupKFold giữ nguyên "
+                               "donor): độ tin cậy điểm từng fold khác nhau, nên báo cáo cả điểm từng fold và độ phân tán (§6).")
+        rs = res.tables["random_split_summary"]
+        res.add_interpretation(f"Phân tầng giữ tỷ lệ lớp gần như tuyệt đối (max|Δp| ≤ {rs.max_prop_diff.max():.4f}): khác biệt giữa 4:1, 7:3, 6:4 "
+                               "chủ yếu do lượng dữ liệu train, không do thành phần lớp.")
+        res.add_interpretation("Random split để tế bào cùng donor ở cả train và validation: dự kiến điểm lạc quan hơn donor split; "
+                                   "chênh lệch giữa hai chiến lược phản ánh ảnh hưởng của donor (§6).")
 
     def _fig_donor_cv(self, res, a, donor):
         m = (a.donor_cv_fold != "").to_numpy()

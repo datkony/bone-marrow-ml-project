@@ -110,6 +110,7 @@ class FeatureStats(EDAStep):
         res.add_table("matrix_stats", mat)
         for r in mat.itertuples():
             self._finding(res, r)
+        self._interpret(res, mat)
         for src in SOURCES:
             self._fig_feature_hist(res, feat[feat.source == src], src, n)
         return res
@@ -140,6 +141,31 @@ class FeatureStats(EDAStep):
                f"{r.n_features_all_zero:,} đặc trưng toàn 0; IQR > 0 ở {r.n_features_iqr_pos:,} đặc trưng "
                f"(trung vị {r.median_feature_pct_tukey_out:.2f}% ngoài hàng rào Tukey), IQR = 0 ở {r.n_features_iqr_zero:,}.")
         res.add_finding(txt)
+
+    @staticmethod
+    def _interpret(res, mat) -> None:
+        """Ý nghĩa cho tiền xử lý §5.1, sinh từ `matrix_stats`. Ngưỡng Tukey chuẩn: xem docs/eda/feature_stats.md."""
+        m = mat.set_index(["source", "modality"])
+        g, a, xg, xa = (m.loc[k] for k in (("counts", "GEX"), ("counts", "ADT"), ("X", "GEX"), ("X", "ADT")))
+        ratio = a["mean"] / g["mean"]
+        res.add_interpretation(f"RNA có {g.zero_rate:.0%} số 0, ADT {a.zero_rate:.0%}; trung bình counts mỗi phần tử ADT gấp {ratio:.0f} lần RNA"
+                               + (" (hơn một bậc độ lớn)" if max(ratio, 1 / ratio) >= 10 else "")
+                               + " ⇒ hai khối phải chuẩn hóa riêng (log1p cho RNA, CLR cho ADT) rồi mới ghép (§5.1).")
+        if g.n_features_iqr_zero:
+            res.add_interpretation(f"{int(g.n_features_iqr_zero):,}/{int(g.n_features):,} gene ({g.n_features_iqr_zero / g.n_features:.0%}) có IQR = 0 "
+                                   "⇒ hàng rào Tukey vô nghĩa với các gene này, nên chỉ mô tả bằng phân vị giá trị khác 0 (`nz_*`).")
+        q = stats.norm.ppf(0.75)
+        p_norm = 100 * 2 * stats.norm.sf(4 * q)  # % ngoài hàng rào Tukey nếu dữ liệu chuẩn (Q3 + 1,5·IQR = 4·z_0.75·σ)
+        res.add_interpretation(f"Mỗi protein ADT có trung vị {a.median_feature_pct_tukey_out:.1f}% counts ngoài hàng rào Tukey, "
+                               + (f"vượt xa {p_norm:.1f}% của phân phối chuẩn ⇒ đuôi phải dài tự nhiên của counts, không phải lỗi"
+                                  if a.median_feature_pct_tukey_out > p_norm else f"không vượt {p_norm:.1f}% của phân phối chuẩn")
+                               + (f"; trên X_ADT (dạng log) còn {xa.median_feature_pct_tukey_out:.1f}% ⇒ biến đổi log/CLR (§5.1) nén đuôi này."
+                                  if xa.median_feature_pct_tukey_out < a.median_feature_pct_tukey_out else "."))
+        if xg["max"] > g["max"]:
+            res.add_interpretation(f"Max X_GEX = {xg['max']:.3g}, gấp {xg['max'] / g['max']:,.0f} lần max counts ⇒ chia cho size factor nhỏ "
+                                   "khuếch đại giá trị cực trị; không dùng X làm đầu vào (§5.1).")
+        if g.n_features_all_zero:
+            res.add_interpretation(f"{int(g.n_features_all_zero):,} gene toàn 0 trong phạm vi này ⇒ không mang thông tin, chọn HVG (§5.1) sẽ không giữ chúng.")
 
     # ------------------------------------------------------------------ figures
     def _fig_feature_hist(self, res, feat, src, n) -> None:

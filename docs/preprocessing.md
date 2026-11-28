@@ -26,6 +26,10 @@ Tạo ma trận 2.134 đặc trưng (2.000 HVG + 134 ADT) cho nhánh PCA và cá
 - `tables/hvg.csv` (mean, độ phân tán, độ phân tán chuẩn hóa, cờ HVG), `tables/scaler.csv` (mean/SD train từng đặc trưng).
 - Hình: trung bình vs độ phân tán chuẩn hóa (HVG tô màu); phân bố mean/SD đặc trưng của validation.
 
+### Cách đọc kết quả
+
+- Lệch mean của validation > 0,2 SD (đơn vị z-score của train) được coi là khác biệt đáng kể (hiệu ứng nhỏ theo Cohen, 1988).
+
 ### Hạn chế
 
 - HVG và thống kê chuẩn hóa được học lại trong từng split/fold khi chạy mô hình (§5); bảng ở đây chỉ cho donor split.

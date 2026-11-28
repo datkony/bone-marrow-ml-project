@@ -132,6 +132,7 @@ class EDAResult:
     captions: dict[str, str] = field(default_factory=dict)
     checks: list[Check] = field(default_factory=list)
     findings: list[str] = field(default_factory=list)
+    interpretations: list[str] = field(default_factory=list)
 
     def add_table(self, name: str, df: pd.DataFrame) -> None:
         self.tables[name] = df
@@ -144,6 +145,10 @@ class EDAResult:
     def add_check(self, name: str, passed: bool, detail: str) -> None:
         """Kiểm chứng tự động: điều kiện PHẢI đúng nếu dữ liệu/phép tính hợp lệ."""
         self.checks.append(Check(name, bool(passed), detail))
+
+    def add_interpretation(self, text: str) -> None:
+        """Ý nghĩa của kết quả, sinh từ số liệu đã tính theo ngưỡng chuẩn (không viết cứng kết luận)."""
+        self.interpretations.append(text)
 
     def add_finding(self, text: str) -> None:
         """Nhận xét có số liệu cụ thể, sinh tự động từ kết quả (không viết cứng con số)."""
@@ -229,6 +234,10 @@ def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext, docs_dir: Pat
         "## Phát hiện",
         "",
         *[f"- {f}" for f in result.findings],
+        "",
+        "## Diễn giải kết quả",
+        "",
+        *([f"- {t}" for t in result.interpretations] or ["- (chưa có)"]),
         "",
         "## Hình",
         "",

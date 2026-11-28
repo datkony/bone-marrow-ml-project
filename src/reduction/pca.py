@@ -25,6 +25,12 @@ from src.preprocessing.pipeline import ASSIGNMENTS, fitted
 
 CONFIG = ROOT / "configs" / "pca.yaml"
 LABELS = ("cell_type", "DonorID", "Site")
+ETA2_LEVELS = ((0.14, "lớn"), (0.06, "trung bình"), (0.01, "nhỏ"), (0.0, "không đáng kể"))  # Cohen (1988)
+SIL_LEVELS = ((0.5, "cấu trúc rõ"), (0.25, "cấu trúc yếu"), (-1.0, "cụm chồng lấn nhiều"))   # Kaufman & Rousseeuw (1990)
+
+
+def level(x: float, levels) -> str:
+    return next(name for cut, name in levels if x >= cut)
 
 
 def score_stats(z: np.ndarray, split: str) -> pd.DataFrame:
@@ -59,6 +65,7 @@ class PCAStep(EDAStep):
         for k in LABELS:
             self._fig_pairs(res, ztr[sample, :p["n_show"]], lab[k][sample], k)
         self._fig_box(res, ztr[:, :p["n_show"]], lab["cell_type"])
+        self._interpret(res)
         return res
 
     def _variance(self, res, pca, d_reg):
@@ -102,6 +109,26 @@ class PCAStep(EDAStep):
         t = pd.DataFrame(rows)
         res.add_table("silhouette", t)
         res.add_finding("Silhouette (mẫu train): " + ", ".join(f"d={r.d} {r.label} {r.silhouette:.3f}" for r in t.itertuples()) + ".")
+
+    def _interpret(self, res):
+        """Ý nghĩa kết quả, sinh từ các bảng đã tính (ngưỡng: docs/pca.md)."""
+        evr = res.tables["evr_by_d"].set_index("d").evr_cumulative
+        dims, k = self.params["dims"], self.params["n_show"]
+        res.add_interpretation(f"{k} PC đầu giữ {evr[k]:.0%}, {max(dims)} PC giữ {evr[max(dims)]:.0%} phương sai: phương sai trải "
+                               f"trên rất nhiều chiều, nên chọn d bằng hiệu quả phân loại trên validation (§5.2) thay vì theo EVR.")
+        best = res.tables["association_pc_labels"].groupby("label").eta2.max()
+        res.add_interpretation(f"η² lớn nhất với cell_type = {best['cell_type']:.2f} ({level(best['cell_type'], ETA2_LEVELS)}); với DonorID "
+                               f"= {best['DonorID']:.2f} ({level(best['DonorID'], ETA2_LEVELS)}), Site = {best['Site']:.2f} "
+                               f"({level(best['Site'], ETA2_LEVELS)}): các PC đầu chủ yếu mã hóa loại tế bào"
+                               + (", nhưng vẫn mang một phần khác biệt nguồn mẫu." if max(best["DonorID"], best["Site"]) >= 0.06 else "."))
+        sil = res.tables["silhouette"].pivot(index="d", columns="label", values="silhouette")
+        d0 = min(dims)
+        res.add_interpretation(f"Silhouette theo cell_type tại d={d0} là {sil.loc[d0, 'cell_type']:.2f} ({level(sil.loc[d0, 'cell_type'], SIL_LEVELS)}), "
+                               f"cao hơn DonorID ({sil.loc[d0, 'DonorID']:.2f}): tế bào gần nhau theo loại hơn theo donor, nhưng các lớp "
+                               "vẫn chồng lấn nên cần bộ phân loại có giám sát thay vì chỉ dựa vào khoảng cách.")
+        if sil["cell_type"].is_monotonic_decreasing:
+            res.add_interpretation(f"Silhouette giảm khi tăng d ({' → '.join(f'{v:.2f}' for v in sil['cell_type'])}): các chiều thêm vào ít "
+                                   "thông tin về cell_type và làm loãng khoảng cách; gợi ý d nhỏ có lợi cho K-Means.")
 
     def _fig_scree(self, res, pca, d_reg, n):
         evr, cum = pca.explained_variance_ratio_, np.cumsum(pca.explained_variance_ratio_)

@@ -33,6 +33,11 @@ Giảm chiều ma trận 2.134 đặc trưng bằng PCA, báo cáo lượng phư
 
 `tables/components.csv`, `evr_by_d.csv`, `score_stats.csv`, `association_pc_labels.csv`, `silhouette.csv`, `plot_sample_cells.csv`; hình scree + EVR tích lũy, 15 cặp × 3 nhãn, boxplot theo `cell_type`, heatmap η²/MI.
 
+### Cách đọc kết quả
+
+- η²: 0,01 nhỏ, 0,06 trung bình, 0,14 lớn (Cohen, 1988).
+- Silhouette: > 0,5 cấu trúc rõ, 0,25–0,5 cấu trúc yếu, < 0,25 cụm chồng lấn nhiều (Kaufman & Rousseeuw, 1990).
+
 ### Hạn chế
 
 - PCA tối đa hóa phương sai, không tối đa hóa khả năng phân lớp; PC có EVR lớn chưa chắc phân biệt `cell_type` tốt.
