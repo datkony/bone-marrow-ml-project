@@ -2,5 +2,5 @@
 eda:
   out_dir: "results/eda"
   seed: 30
-  steps: [integrity, labels, qc, feature_stats, modality]
+  steps: [integrity, labels, feature_stats]
   params: {}

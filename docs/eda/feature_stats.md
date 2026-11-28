@@ -1,73 +1,55 @@
 ### Mục đích
 
-Mô tả phân phối của **từng** gene (GEX) và **từng** protein (ADT), tách riêng hai modality:
-(i) thống kê theo proposal §5.1 (trung bình, trung vị, phương sai, SD, min, max, tứ phân vị, IQR, skewness, kurtosis,
-tỷ lệ 0) và ngoại lai theo hàng rào Tukey (§5.1 (vi)); (ii) feature không bao giờ phát hiện hoặc gần hằng;
-(iii) quan hệ trung bình–phương sai của counts, cơ sở cho HVG `seurat_v3` trên counts. Mặc định `scope="train"`
-(protocol §8.3).
+Thống kê mô tả theo **từng đặc trưng** (gene/protein) và trên **toàn ma trận**, báo cáo riêng RNA (GEX) và ADT, riêng hai nguồn
+`layers["counts"]` và `X` (proposal §5.1; Bảng 3 TN1; GĐ1 “thống kê từng đặc trưng và tổng thể theo RNA/ADT”).
+Mặc định `scope="all"` (§5.1: toàn bộ ma trận); `scope` nhận `all | train | val | test`.
 
-### Lý thuyết và công thức
+### Thống kê (§5.1)
 
-$x_{ij}$ = giá trị feature $j$ ở tế bào $i$; $n$ = số tế bào trong `scope`; $k_j$ = số tế bào $x_{ij}\neq0$ (`n_detected`).
+$x_{ij}$ = giá trị đặc trưng $j$ ở tế bào $i$, $n$ tế bào. Theo đặc trưng: trên cột $j$. Toàn ma trận: trên mọi $N=n\cdot F$
+phần tử của một khối (nguồn × modality).
 
 | Thống kê | Công thức |
 |---|---|
-| Trung bình | $\mu_j=\frac1n\sum_i x_{ij}$ |
-| Phương sai, SD, CV | $s_j^2=\frac1{n-1}\sum_i(x_{ij}-\mu_j)^2$, $s_j$, $s_j/\mu_j$ |
-| Skewness | $g_1=m_3/m_2^{3/2}$, $m_r=\frac1n\sum_i(x_{ij}-\mu_j)^r$ |
-| Excess kurtosis | $g_2=m_4/m_2^2-3$ (chuẩn: $g_1=g_2=0$) |
-| Tỷ lệ 0 | $\pi_{0,j}=1-k_j/n$ |
-| Quantile (Hyndman–Fan 7) | $h=(n-1)p$, $\ell=\lfloor h\rfloor$: $Q(p)=x_{(\ell+1)}+(h-\ell)(x_{(\ell+2)}-x_{(\ell+1)})$; $IQR=Q_3-Q_1$ |
+| Trung bình | $\mu=\frac1N\sum x$ |
+| Phương sai, SD | $s^2=\frac1{N-1}\sum(x-\mu)^2$, $s$ |
+| CV | $s/\mu$ |
+| Min, max, Q1, trung vị, Q3 | phân vị loại 7: $h=(N-1)p$, $Q(p)=x_{(\lfloor h\rfloor)}+(h-\lfloor h\rfloor)(x_{(\lfloor h\rfloor+1)}-x_{(\lfloor h\rfloor)})$ |
+| IQR | $Q_3-Q_1$ |
+| Skewness | $g_1=m_3/m_2^{3/2}$, $m_k=\frac1N\sum(x-\mu)^k$ |
+| Excess kurtosis | $g_2=m_4/m_2^2-3$ |
+| Tỷ lệ 0 | $\#\{x=0\}/N$ |
 
-**Hàng rào Tukey.** Với feature có $IQR>0$: số và % giá trị ngoài $[Q_1-1{,}5\,IQR,\;Q_3+1{,}5\,IQR]$ (`n_tukey_out`,
-`pct_tukey_out`).
-
-**Vì sao IQR = 0 cần xử lý riêng.** Khi $\pi_0\ge0{,}75$ thì $Q_1=Q_3=0$, hàng rào trên bằng 0 ⇒ **mọi** giá trị dương
-(mọi lần feature được đo thấy) bị coi là ngoại lai — quy tắc chỉ lặp lại "có/không phát hiện". Với các feature này báo cáo
-phân vị 25/50/75 của **các giá trị khác 0** (`nz_q1`, `nz_median`, `nz_q3`) cùng tỷ lệ 0.
-
-**Quan hệ trung bình–phương sai.** Poisson: $\mathrm{Var}=\mu$, $P(0)=e^{-\mu}$. Nhị thức âm (NB):
-$\mathrm{Var}=\mu+\mu^2/\theta$, $P(0)=(1+\mu/\theta)^{-\theta}$. θ chung của modality:
-$\hat\theta=\arg\min_\theta\sum_{j:\mu_j>0}[\log_{10}s_j^2-\log_{10}(\mu_j+\mu_j^2/\theta)]^2$, $\log_{10}\theta\in[-4,6]$.
-θ riêng theo moment: $\theta_j=\mu_j^2/(s_j^2-\mu_j)$ nếu $s_j^2>\mu_j$ (ngược lại Poisson); zero dư
-$=\pi_{0,j}-(1+\mu_j/\theta_j)^{-\theta_j}$.
-
-**Vì sao HVG `seurat_v3` trên counts.** Phương sai counts tăng theo trung bình; `seurat_v3` khớp xu hướng
-$\log\mathrm{Var}\sim\log\mu$ trên counts và chọn gene biến thiên **vượt** mức kỳ vọng. Sau `log1p` quan hệ này bị bóp méo,
-nên không trộn workflow dispersion trên log với `seurat_v3`.
-
-**Nguồn `lognorm`.** GEX $\log(1+10^4x_{ij}/\sum_{g}x_{ig})$; ADT CLR $\log(1+x_{ij})-\frac1P\sum_k\log(1+x_{ik})$.
+**Ngoại lệ (§5.1 “kiểm tra … ngoại lệ”).** Hàng rào Tukey $[Q_1-1{,}5\,IQR,\;Q_3+1{,}5\,IQR]$; đếm số và % giá trị nằm ngoài
+(`n_tukey_out`, `pct_tukey_out`) khi $IQR>0$.
+**$IQR=0$** (tỷ lệ 0 ≥ 75% ⇒ $Q_1=Q_3=0$): hàng rào suy biến, mọi giá trị khác 0 đều “ngoại lệ”, nên không đếm; thay bằng
+Q1/trung vị/Q3 của các giá trị khác 0 (`nz_q1`, `nz_median`, `nz_q3`).
 
 ### Cách thực hiện
 
-1. Counts của `scope`, tách GEX/ADT; `source="lognorm"` dùng `base.lognorm` / `base.clr`.
-2. Duyệt khối `chunk` cột (500), làm dày float64 ($\approx n\times500\times8$ byte); mỗi khối:
-   `scipy.stats.describe(axis=0)` (mean, variance ddof=1, min/max, skewness/kurtosis bias=True, Fisher),
-   `np.percentile([25,50,75])` (loại 7), đếm ngoài hàng rào Tukey, `np.nanpercentile` của giá trị khác 0 cho cột IQR = 0.
-3. Tóm tắt mức ma trận mỗi modality: tỷ lệ ô 0, số feature IQR > 0 / = 0, trung vị % ngoài Tukey, không phát hiện, gần hằng
-   (SD ≤ $10^{-8}$), tỷ lệ Var > μ, $\hat\theta$.
-4. $\hat\theta$ bằng `scipy.optimize.minimize_scalar` (bounded); $P(0)$ bằng `scipy.stats.poisson.pmf` và
-   `scipy.stats.nbinom.pmf` (chỉ `source="counts"`).
+- Theo đặc trưng: duyệt khối `chunk` cột (500), làm dày float64; `scipy.stats.describe` (variance ddof=1, skewness/kurtosis
+  bias=True, Fisher), `np.percentile`, `np.nanpercentile` cho giá trị khác 0.
+- Toàn ma trận (`matrix_stats`): không làm dày; phần tử không lưu = 0. Mô men $\sum_{\text{nnz}}(x-\mu)^k+n_0(-\mu)^k$;
+  phân vị lấy thống kê thứ tự từ nnz đã sắp và khối $n_0$ số 0. Tự kiểm `features.selfcheck()` so với numpy/scipy trên ma trận dày.
+- Không cộng cột trùng tên (§5.1): mỗi đặc trưng giữ một dòng, nhận diện bằng (`modality`, `feature`).
 
-### Cách kiểm chứng
+### Bảng
 
-- Không có kiểm chứng tự động: thống kê do numpy/scipy tính; tính hợp lệ của counts đã kiểm ở `integrity`.
-- Kiểm bằng mắt: đường NB với $\hat\theta$ đi qua giữa đám điểm; feature rất thưa bám đường Poisson.
+- `per_feature_stats`: một dòng / (nguồn, modality, đặc trưng); thêm `n_nonzero`.
+- `matrix_stats`: một dòng / (nguồn, modality): thống kê toàn ma trận + số đặc trưng toàn 0, số đặc trưng $IQR>0$ / $=0$,
+  trung vị `pct_tukey_out` theo đặc trưng.
 
-### Cách đọc hình
+### Hình (mỗi nguồn `counts`, `X` một bộ; loại theo §5.1)
 
-| Hình | Đọc |
-|---|---|
-| `mean_variance` | đứt cam đỏ = Poisson, xanh lá = NB; điểm trên Poisson = quá phân tán |
-| `zero_rate_vs_mean` | điểm trên đường = nhiều số 0 hơn mô hình; so sánh định lượng dùng θ_j (`excess_zero_nb_gene`) |
-| `feature_stat_histograms` | trung bình, SD (log, bỏ 0), tỷ lệ 0; GEX dồn về tỷ lệ 0 gần 1, ADT thấp |
-| `skewness_distribution` | symlog; feature càng thưa càng lệch phải (tối đa $\approx\sqrt n$) |
-| `top_features` | top trung bình và top Var/μ (Poisson: Var/μ = 1) |
+| Hình | Loại | Đọc |
+|---|---|---|
+| `<nguồn>_feature_stat_histograms` | histogram | mean, SD, CV (log, bỏ 0), tỷ lệ 0, skewness theo đặc trưng; hàng trên GEX, dưới ADT |
+| `<nguồn>_matrix_value_density` | mật độ | histogram chuẩn hóa của $\log_{10}$ giá trị > 0 trên toàn ma trận; tỷ lệ 0 ở tiêu đề |
+| `<nguồn>_adt_boxplot` | boxplot | 134 protein, râu = 1,5·IQR (cùng hàng rào Tukey ở bảng); trục symlog khi giá trị > 50 |
+
+Boxplot chỉ vẽ ADT: 13.953 hộp GEX không đọc được; tứ phân vị và ngoại lệ GEX có trong `per_feature_stats`.
 
 ### Hạn chế
 
-- θ chung là tóm tắt thô; quá phân tán một phần do dị biệt giữa loại tế bào/donor/độ sâu.
-- Nguồn `counts` chưa chuẩn hóa độ sâu.
-- ADT có nền kháng thể ⇒ ít số 0; Poisson/NB chỉ là tham chiếu.
-- Skewness/kurtosis và % ngoài Tukey của feature thưa bị chi phối bởi vài giá trị khác 0.
-- Thống kê trên train không nói gì về validation/test.
+- `counts` chưa chuẩn hóa độ sâu; `X` là ma trận nhà cung cấp, dạng biến đổi xác minh ở `integrity` (GĐ1).
+- Với đặc trưng thưa, skewness/kurtosis do vài giá trị khác 0 chi phối.

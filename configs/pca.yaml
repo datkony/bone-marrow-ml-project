@@ -1,0 +1,7 @@
+# PCA theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.2 và Bảng 3 (TN2).
+pca:
+  dims: [30, 50, 100]    # §5.2: d cho phân loại/phân cụm (chọn bằng validation ở bước phân loại)
+  n_show: 6              # §5.2: PC1–PC6, 15 cặp scatter
+  n_plot_cells: 5000     # số tế bào train lấy mẫu để vẽ/silhouette (lựa chọn của nhóm); dùng lại cho totalVI
+  seed: 30
+# d hồi quy = floor(P/3) = 711 (§5.2) được tính từ số đặc trưng P trong code.

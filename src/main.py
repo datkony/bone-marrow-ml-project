@@ -1,5 +1,6 @@
 """
-Chạy toàn bộ luồng: nạp dữ liệu (configs/data.yml) → chia dữ liệu (configs/splits.yaml) → EDA (configs/eda.yaml).
+Chạy toàn bộ luồng: EDA (configs/eda.yaml) → chia dữ liệu (configs/splits.yaml) → tiền xử lý + PCA
+(configs/preprocessing.yaml, configs/pca.yaml). Dữ liệu: configs/data.yml.
 
     .venv/bin/python -m src.main        # chạy toàn bộ luồng
     .venv/bin/python -m src.main -v     # thêm: in đường dẫn mọi hình .png đã tạo
@@ -23,11 +24,19 @@ sys.path.insert(0, str(ROOT))
 
 import yaml  # noqa: E402
 
-from src.data.splits import SplitStep, run_splits  # noqa: E402
+from src.data.splits import SplitStep  # noqa: E402
 from src.eda.base import file_sha256  # noqa: E402
-from src.eda.runner import run_eda  # noqa: E402
+from src.eda.runner import run_eda, run_steps  # noqa: E402
+from src.preprocessing.pipeline import PreprocessStep  # noqa: E402
+from src.reduction.pca import PCAStep  # noqa: E402
 
-STAGES = [("splits", run_splits), ("eda", run_eda)]
+DOCS = ROOT / "docs"
+STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền xử lý + PCA
+    ("eda", run_eda),
+    ("splits", lambda load, key: run_steps("splits", [SplitStep()], ROOT / "results", load, key, DOCS)),
+    ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep()], ROOT / "results" / "reduction",
+                                              load, key, DOCS)),
+]
 PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "scanpy", "anndata", "matplotlib"]
 
 
@@ -64,8 +73,8 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
         "packages": {p: version(p) for p in PACKAGES},
         "data": {"path": rel(DATA_PATH), "sha256": data_key},
         "stages": [s for s, _ in STAGES],
-        "methods": {"splits": f"{SplitStep.__module__}:{SplitStep.__name__}",
-                    "eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps}},
+        "methods": {"eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps},
+                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep)}},
         "results": results,
         "configs": configs,
     }

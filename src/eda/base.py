@@ -10,9 +10,8 @@ Một bước EDA = một lớp con của `EDAStep`, đăng ký bằng `@registe
 Lý thuyết KHÔNG nằm trong code: mỗi bước có `docs/eda/<name>.md` (mục đích, lý thuyết/công thức,
 cách thực hiện, cách kiểm chứng, cách đọc hình, hạn chế); `save_result` nhúng file đó vào report.md.
 
-Phép tính chuẩn dùng thư viện (scanpy, scipy.stats, sklearn, numpy), không tự viết lại.
-Biến đổi dùng chung (lognorm, clr) đặt ở đây để mọi bước dùng cùng một cài đặt.
-Dữ liệu dùng chung (split theo donor, chỉ số QC) cache trên `EDAContext`; thành phần vẽ dùng chung ở `plots.py`.
+Phép tính chuẩn dùng thư viện (scanpy, scipy.stats, numpy, pandas), không tự viết lại; biến đổi dùng chung (lognorm, clr) ở đây.
+Dữ liệu dùng chung (ma trận con, donor) cache trên `EDAContext`; thành phần vẽ dùng chung ở `plots.py`.
 
 Đổi phương pháp = đổi danh sách bước/tham số trong configs/eda.yaml: runner chỉ gọi `REGISTRY[name](**params).run(ctx)`
 rồi `save_result(...)`, nên mọi bước (cũ hay mới) đều đi qua cùng một đường ống.
@@ -24,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import inspect
 import json
+import shutil
 from dataclasses import asdict, dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -37,7 +37,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = ROOT / "docs" / "eda"
 
-# Donor split đã khóa trong project_protocol.md §2 — nguồn duy nhất: configs/splits.yaml.
+# Chiến lược Donor (proposal §6): 7 donor train, validation 13272, test 28045 — nguồn duy nhất: configs/splits.yaml.
 _DONORS = yaml.safe_load((ROOT / "configs" / "splits.yaml").read_text(encoding="utf-8"))["splits"]["donors"]
 TRAIN_DONORS = tuple(map(str, _DONORS["train"]))
 VAL_DONOR = str(_DONORS["val"])
@@ -66,26 +66,8 @@ class EDAContext:
 
     @cached_property
     def split(self) -> pd.Series:
-        """Vai trò của từng tế bào theo donor: 'train' | 'val' | 'test' ('none' nếu donor ngoài protocol)."""
+        """Vai trò của từng tế bào theo donor: 'train' | 'val' | 'test' ('none' nếu donor ngoài configs/splits.yaml)."""
         return self.donor.map(DONOR_SPLIT).fillna("none")
-
-    @cached_property
-    def qc_metrics(self) -> pd.DataFrame:
-        """Chỉ số QC mỗi tế bào từ counts bằng `scanpy.pp.calculate_qc_metrics`, chạy riêng GEX và ADT.
-
-        Cột: rna_total, rna_n_genes, rna_mt_total, rna_pct_mt (gene tiền tố `MT-`), adt_total, adt_n (134 ADT).
-        """
-        import anndata as ad
-        import scanpy as sc
-
-        kw = dict(percent_top=None, log1p=False, inplace=False)
-        mt = pd.DataFrame({"mt": self.gex_names.str.upper().str.startswith("MT-")}, index=self.gex_names)
-        g = sc.pp.calculate_qc_metrics(ad.AnnData(self.counts_gex, var=mt), qc_vars=["mt"], **kw)[0]
-        a = sc.pp.calculate_qc_metrics(ad.AnnData(self.counts_adt, var=pd.DataFrame(index=self.adt_names)), **kw)[0]
-        return pd.DataFrame({
-            "rna_total": g["total_counts"].to_numpy(float), "rna_n_genes": g["n_genes_by_counts"].to_numpy(),
-            "rna_mt_total": g["total_counts_mt"].to_numpy(float), "rna_pct_mt": g["pct_counts_mt"].to_numpy(float),
-            "adt_total": a["total_counts"].to_numpy(float), "adt_n": a["n_genes_by_counts"].to_numpy()})
 
     @cached_property
     def gex_mask(self) -> np.ndarray:
@@ -126,11 +108,7 @@ class EDAContext:
         return self.adata.var_names[self.adt_mask]
 
     def scope_mask(self, scope: str) -> np.ndarray:
-        """Mặt nạ tế bào theo phạm vi: 'all' | 'train' (7 donor train) | 'val' | 'test'.
-
-        Thống kê nào có thể ảnh hưởng quyết định tiền xử lý (HVG, ngưỡng, lớp) phải dùng 'train'
-        để donor 13272/28045 không tham gia quyết định (protocol §3.2, §8.3).
-        """
+        """Mặt nạ tế bào theo phạm vi: 'all' | 'train' (7 donor train) | 'val' | 'test'."""
         if scope == "all":
             return np.ones(self.adata.n_obs, dtype=bool)
         if scope not in SPLIT_VI:
@@ -273,15 +251,16 @@ def file_sha256(path: Path) -> str:
 def run_step(step: EDAStep, get_ctx, out_dir: Path, data_key: str, docs_dir: Path = DOCS_DIR):
     """Chạy một bước có checkpoint; trả (checks, [png], cached).
 
-    Khóa = sha256(dữ liệu, tên bước, tham số, mã nguồn bước + base.py + plots.py, docs). Trùng khóa với
+    Khóa = sha256(dữ liệu, tên bước, tham số, mã nguồn bước + base.py + plots.py, docs, các file trong
+    `step.depends` — vd đầu ra của giai đoạn trước). Trùng khóa với
     <out_dir>/<step>/checkpoint.json và đủ file hình thì bỏ qua, dùng lại kết quả đã lưu; `get_ctx()` chỉ
     được gọi khi phải chạy (nạp dữ liệu lười).
     """
     d = out_dir / step.name
     ck = d / "checkpoint.json"
     sources = [Path(inspect.getsourcefile(type(step))), Path(__file__), Path(__file__).with_name("plots.py"),
-               docs_dir / f"{step.name}.md"]
-    payload = [data_key, step.name, step.params, [p.read_text(encoding="utf-8") if p.exists() else "" for p in sources]]
+               docs_dir / f"{step.name}.md", *map(Path, getattr(step, "depends", []))]
+    payload = [data_key, step.name, step.params, [file_sha256(p) if p.exists() else "" for p in sources]]
     key = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
     if ck.exists():
         saved = json.loads(ck.read_text(encoding="utf-8"))
@@ -291,6 +270,7 @@ def run_step(step: EDAStep, get_ctx, out_dir: Path, data_key: str, docs_dir: Pat
 
     ctx = get_ctx()
     res = step.run(ctx)
+    shutil.rmtree(d, ignore_errors=True)  # bỏ bảng/hình cũ của bước trước khi ghi mới
     save_result(step, res, ctx, docs_dir)
     figs = sorted(d.glob("figures/*.png"))
     ck.write_text(json.dumps({"key": key, "checks": [asdict(c) for c in res.checks],

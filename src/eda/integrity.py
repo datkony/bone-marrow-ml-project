@@ -58,7 +58,7 @@ class IntegrityStep(EDAStep):
     name = "integrity"
     title = "Kiểm tra toàn vẹn và nguồn gốc dữ liệu"
     default_params = {
-        "scope": "train",  # phạm vi tế bào cho phần nguồn gốc X (mục 5); mục 1–4 luôn kiểm toàn bộ
+        "scope": "all",  # phạm vi tế bào cho phần nguồn gốc X (mục 5); mục 1–4 luôn kiểm toàn bộ
         "rtol": 1e-5,  # sai số tương đối cho phép khi so X với counts/size_factor (float32 ~1.2e-7)
         "n_plot_points": 20000,  # số điểm lấy mẫu cho hình scatter
         "chunk_rows": 10000,  # số hàng mỗi khối khi duyệt ma trận thưa
@@ -113,9 +113,9 @@ class IntegrityStep(EDAStep):
         t = obs_tab.set_index("cot")
         key_miss = {c: int(t.loc[c, "n_thieu"] + t.loc[c, "n_gia_thieu"]) for c in KEY_COLS}
         res.add_check("cell_type, DonorID, Site không thiếu (NaN hoặc giả-thiếu)", sum(key_miss.values()) == 0,
-                      ", ".join(f"{c}={v}" for c, v in key_miss.items()) + "; nếu >0 áp dụng quy tắc (iii)")
+                      ", ".join(f"{c}={v}" for c, v in key_miss.items()))
         donors, expected = set(ctx.donor.unique()), set(DONOR_ORDER)
-        res.add_check("Tập DonorID khớp 9 donor của protocol (7 train + 1 val + 1 test)", donors == expected,
+        res.add_check("Tập DonorID khớp 9 donor (configs/splits.yaml)", donors == expected,
                       f"thiếu {sorted(expected - donors) or 'không'}; thừa {sorted(donors - expected) or 'không'}")
         miss = obs_tab[obs_tab.n_thieu > 0]
         res.add_finding("Cột obs có NaN: " + ("; ".join(f"`{r.cot}` {r.pct_thieu:.1f}%" for r in miss.itertuples())
@@ -136,13 +136,13 @@ class IntegrityStep(EDAStep):
         vtab = pd.DataFrame(rows)
         res.add_table("tinh_hop_le_counts", vtab)
         for r in vtab[vtab.ma_tran == "counts"].itertuples():
-            res.add_check(f"Counts {r.modality}: hữu hạn, không âm, nguyên (quy tắc i)",
+            res.add_check(f"Counts {r.modality}: hữu hạn, không âm, nguyên",
                           r.n_khong_huu_han == r.n_am == r.n_khong_nguyen == 0,
                           f"{r.nnz:,} nnz; không hữu hạn={r.n_khong_huu_han}, âm={r.n_am}, không nguyên={r.n_khong_nguyen}")
             res.add_check(f"Counts {r.modality}: không lưu số 0 tường minh", r.n_so_0_tuong_minh == 0,
                           f"{r.n_so_0_tuong_minh:,} số 0 tường minh; nếu >0 thì số feature phát hiện đếm từ nnz bị sai")
             res.add_finding(f"Counts {r.modality}: mật độ khác 0 {r.mat_do_khac_0_pct:.2f}%, giá trị trong "
-                            f"[{r.min:g}, {r.max:g}]; số 0 còn lại là quan sát hợp lệ (quy tắc ii).")
+                            f"[{r.min:g}, {r.max:g}]; số 0 còn lại là quan sát hợp lệ.")
         xr = vtab[vtab.ma_tran == "X"]
         res.add_check("X hữu hạn ở cả hai modality", (xr.n_khong_huu_han == 0).all(),
                       ", ".join(f"{r.modality}: {r.n_khong_huu_han}" for r in xr.itertuples()))
@@ -164,7 +164,7 @@ class IntegrityStep(EDAStep):
         }).reset_index()
         res.add_table("ten_feature_trung", dtab)
         n_within = int((dtab.phan_loai == "trong cùng modality").sum())
-        res.add_check("Khóa (feature_types, tên) duy nhất (quy tắc iv)", not var.duplicated(["feature_types", "ten"]).any(),
+        res.add_check("Khóa (feature_types, tên) duy nhất", not var.duplicated(["feature_types", "ten"]).any(),
                       f"{len(dtab)} tên trùng: {len(dtab) - n_within} khác modality, {n_within} trong cùng modality")
         gid = var.gene_id[var.feature_types == "GEX"]
         res.add_check("gene_id GEX đầy đủ và duy nhất", gid.notna().all() and gid.is_unique,
@@ -198,7 +198,7 @@ class IntegrityStep(EDAStep):
                       f"{n_chk:,} nnz; max sai số tương đối = {max_rel:.2e} (rtol {p['rtol']:g}); vượt rtol: {n_bad:,}")
         res.add_check("X_GEX KHÔNG phải log1p-normalized", not_log,
                       f"max X_GEX = {x_max:.4g} (> 20?); max |X − log1p(C/s)| = {max_log_err:.4g}")
-        res.add_finding("⇒ X_GEX = C/s (chưa log, chưa z-score); pipeline phải bắt đầu từ layers['counts'] (quy tắc vii)."
+        res.add_finding("⇒ X_GEX = C/s (chưa log, chưa z-score); pipeline phải bắt đầu từ layers['counts']."
                         if is_cs and not_log else
                         f"X_GEX KHÔNG khớp giả thuyết C/s chưa log ({n_bad:,} nnz vượt rtol, max X {x_max:.3g}); xem bảng kiểm chứng.")
         return np.concatenate([a for a, _ in pts]), np.concatenate([b for _, b in pts]), n_chk, max_rel
@@ -208,7 +208,7 @@ class IntegrityStep(EDAStep):
         sf_all = ctx.obs["GEX_size_factors"].to_numpy(np.float64)
         res.add_check("GEX_size_factors hữu hạn và > 0 (mọi tế bào)", bool(np.isfinite(sf_all).all() and (sf_all > 0).all()),
                       f"min={np.nanmin(sf_all):.4g}, max={np.nanmax(sf_all):.4g}, NaN={int(np.isnan(sf_all).sum())}")
-        sf, lib = sf_all[idx], ctx.qc_metrics["rna_total"].to_numpy()[idx]
+        sf, lib = sf_all[idx], np.asarray(ctx.counts_gex.sum(axis=1)).ravel()[idx]
         ok = lib > 0
         sf, lib = sf[ok], lib[ok]
         r_ll = float(stats.pearsonr(np.log(sf), np.log(lib))[0])
