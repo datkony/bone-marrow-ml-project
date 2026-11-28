@@ -1,5 +1,5 @@
 {
- "key": "c7e6dcd8aec8f312615fe6a5a4e8d38991c8b66d0f94e8d17ac6b4c01f43bfe0",
+ "key": "067d94f25413890804a5445eb27bef6f820b2e1eeb772a77d7a931f6c8fe3488",
  "checks": [
   {
    "name": "Donor không lặp giữa train/val/test",
@@ -7,109 +7,69 @@
    "detail": "{'test': ['28045'], 'train': ['10886', '11466', '12710', '15078', '16710', '18303', '19593'], 'val': ['13272']}"
   },
   {
-   "name": "Mọi tế bào thuộc đúng một phần donor",
+   "name": "Tập test có đủ 33 lớp (§6 Bảng 2)",
    "passed": true,
-   "detail": "0 tế bào ngoài protocol"
+   "detail": "33 lớp, 10,481 tế bào"
   },
   {
-   "name": "Mỗi donor train nằm trong fold-validation của đúng một fold",
+   "name": "Tập train có đủ 33 lớp (§6 Bảng 2)",
    "passed": true,
-   "detail": "nhóm theo DonorID"
+   "detail": "33 lớp, 68,539 tế bào"
   },
   {
-   "name": "RATIO_4_1_s30: không có tế bào donor val/test",
+   "name": "Tập val có đủ 33 lớp (§6 Bảng 2)",
    "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "33 lớp, 6,767 tế bào"
+  },
+  {
+   "name": "Mỗi donor train nằm ở fold-validation của đúng một fold",
+   "passed": true,
+   "detail": "GroupKFold theo DonorID"
   },
   {
    "name": "RATIO_4_1_s30: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0001; lớp train/val = 27/27; lớp nhỏ nhất train = 180"
-  },
-  {
-   "name": "RATIO_4_1_s42: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_4_1_s42: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0001; lớp train/val = 27/27; lớp nhỏ nhất train = 180"
-  },
-  {
-   "name": "RATIO_4_1_s52: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_4_1_s52: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0001; lớp train/val = 27/27; lớp nhỏ nhất train = 180"
-  },
-  {
-   "name": "RATIO_7_3_s30: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_7_3_s30: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 27/27; lớp nhỏ nhất train = 157"
-  },
-  {
-   "name": "RATIO_7_3_s42: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_7_3_s42: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 27/27; lớp nhỏ nhất train = 157"
-  },
-  {
-   "name": "RATIO_7_3_s52: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_7_3_s52: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 27/27; lớp nhỏ nhất train = 157"
-  },
-  {
-   "name": "RATIO_6_4_s30: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_6_4_s30: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 27/27; lớp nhỏ nhất train = 135"
-  },
-  {
-   "name": "RATIO_6_4_s42: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_6_4_s42: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 27/27; lớp nhỏ nhất train = 135"
-  },
-  {
-   "name": "RATIO_6_4_s52: không có tế bào donor val/test",
-   "passed": true,
-   "detail": "pool = 7 donor train"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   },
   {
    "name": "RATIO_6_4_s52: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 27/27; lớp nhỏ nhất train = 135"
-  },
-  {
-   "name": "Tái lập: trùng hash manifest đã lưu",
-   "passed": true,
-   "detail": "243ba699e1601e6e"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
   }
  ],
  "figures": [

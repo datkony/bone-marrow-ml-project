@@ -1,5 +1,5 @@
 {
- "key": "33ecb3fdfeaf0cf2d49e3e8256a7b07352d62aa326d2a3fd3b511aef6a322fea",
+ "key": "1522619c326b37b7a21b4d901a1709daadc86939cc084a953f45e8b405a7fa47",
  "checks": [
   {
    "name": "Shape X khớp layers['counts']",
@@ -24,15 +24,15 @@
   {
    "name": "cell_type, DonorID, Site không thiếu (NaN hoặc giả-thiếu)",
    "passed": true,
-   "detail": "cell_type=0, DonorID=0, Site=0; nếu >0 áp dụng quy tắc (iii)"
+   "detail": "cell_type=0, DonorID=0, Site=0"
   },
   {
-   "name": "Tập DonorID khớp 9 donor của protocol (7 train + 1 val + 1 test)",
+   "name": "Tập DonorID khớp 9 donor (configs/splits.yaml)",
    "passed": true,
    "detail": "thiếu không; thừa không"
   },
   {
-   "name": "Counts GEX: hữu hạn, không âm, nguyên (quy tắc i)",
+   "name": "Counts GEX: hữu hạn, không âm, nguyên",
    "passed": true,
    "detail": "131,353,640 nnz; không hữu hạn=0, âm=0, không nguyên=0"
   },
@@ -42,7 +42,7 @@
    "detail": "0 số 0 tường minh; nếu >0 thì số feature phát hiện đếm từ nnz bị sai"
   },
   {
-   "name": "Counts ADT: hữu hạn, không âm, nguyên (quy tắc i)",
+   "name": "Counts ADT: hữu hạn, không âm, nguyên",
    "passed": true,
    "detail": "10,141,612 nnz; không hữu hạn=0, âm=0, không nguyên=0"
   },
@@ -62,7 +62,7 @@
    "detail": "nnz X=141,495,252, nnz counts=141,495,252"
   },
   {
-   "name": "Khóa (feature_types, tên) duy nhất (quy tắc iv)",
+   "name": "Khóa (feature_types, tên) duy nhất",
    "passed": true,
    "detail": "36 tên trùng: 36 khác modality, 0 trong cùng modality"
   },
@@ -72,9 +72,9 @@
    "detail": "13,953 gene; thiếu 0, trùng 0"
   },
   {
-   "name": "X_GEX = counts / GEX_size_factors trên mọi nnz (train)",
+   "name": "X_GEX = counts / GEX_size_factors trên mọi nnz (all)",
    "passed": true,
-   "detail": "102,759,953 nnz; max sai số tương đối = 5.95e-08 (rtol 1e-05); vượt rtol: 0"
+   "detail": "131,353,640 nnz; max sai số tương đối = 5.95e-08 (rtol 1e-05); vượt rtol: 0"
   },
   {
    "name": "X_GEX KHÔNG phải log1p-normalized",
@@ -89,7 +89,7 @@
   {
    "name": "X_ADT có dạng log1p(C/g_i): ĝ_ij hằng trong mỗi tế bào",
    "passed": true,
-   "detail": "max CV_i của ĝ = 6.2e-08 trên 71,861 tế bào (train)"
+   "detail": "max CV_i của ĝ = 6.2e-08 trên 90,261 tế bào (all)"
   },
   {
    "name": "Count isotype khôi phục từ obsm là số nguyên và tổng = ADT_iso_count",

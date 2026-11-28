@@ -1,0 +1,24 @@
+{
+ "key": "9feadba1b957fe4a0e8c82dde8f5ce5912770d5b6fc69caff461d945803d7789",
+ "checks": [
+  {
+   "name": "Số đặc trưng = n_hvg + 134 ADT (§5)",
+   "passed": true,
+   "detail": "P = 2134"
+  },
+  {
+   "name": "Ma trận sau tiền xử lý hữu hạn",
+   "passed": true,
+   "detail": "train và val"
+  },
+  {
+   "name": "Train sau z-score: mean ≈ 0, SD ≈ 1",
+   "passed": true,
+   "detail": "max|mean| = 9.5e-05; max|SD−1| = 6.1e-04"
+  }
+ ],
+ "figures": [
+  "results/reduction/preprocessing/figures/hvg_dispersion.png",
+  "results/reduction/preprocessing/figures/validation_shift.png"
+ ]
+}

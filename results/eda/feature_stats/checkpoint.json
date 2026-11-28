@@ -1,11 +1,12 @@
 {
- "key": "5815fabf1b4b68c4cc539b3aa2e99af0a283006c729c0e4f2208e6db5440f642",
+ "key": "6193607f8ebd05766bac82371773232d09e20a83d17448f5504ec6c169bcc0f6",
  "checks": [],
  "figures": [
-  "results/eda/feature_stats/figures/feature_stat_histograms.png",
-  "results/eda/feature_stats/figures/mean_variance.png",
-  "results/eda/feature_stats/figures/skewness_distribution.png",
-  "results/eda/feature_stats/figures/top_features.png",
-  "results/eda/feature_stats/figures/zero_rate_vs_mean.png"
+  "results/eda/feature_stats/figures/X_adt_boxplot.png",
+  "results/eda/feature_stats/figures/X_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/X_matrix_value_density.png",
+  "results/eda/feature_stats/figures/counts_adt_boxplot.png",
+  "results/eda/feature_stats/figures/counts_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/counts_matrix_value_density.png"
  ]
 }

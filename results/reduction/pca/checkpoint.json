@@ -1,0 +1,23 @@
+{
+ "key": "e2c10982aeca06a5cb27b98357661d6ede621b48860764a96f3c34b0d88f5654",
+ "checks": [
+  {
+   "name": "EVR giảm dần, tổng ≤ 1",
+   "passed": true,
+   "detail": "EVR tích lũy tại 711 thành phần = 0.569"
+  },
+  {
+   "name": "Điểm chiếu train có mean ≈ 0 (§5.2)",
+   "passed": true,
+   "detail": "max|mean|/SD = 2.5e-05"
+  }
+ ],
+ "figures": [
+  "results/reduction/pca/figures/pca_association.png",
+  "results/reduction/pca/figures/pca_box_by_celltype.png",
+  "results/reduction/pca/figures/pca_pairs_DonorID.png",
+  "results/reduction/pca/figures/pca_pairs_Site.png",
+  "results/reduction/pca/figures/pca_pairs_cell_type.png",
+  "results/reduction/pca/figures/pca_scree_cumulative.png"
+ ]
+}

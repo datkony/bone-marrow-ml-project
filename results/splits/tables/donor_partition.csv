@@ -1,4 +1,4 @@
-﻿donor_part,n_cells,n_donors,n_classes
-test,11035,1,36
-train,71861,7,45
-val,7365,1,36
+﻿donor_part,n_cells,n_classes
+test,10481,33
+train,68539,33
+val,6767,33

@@ -1,18 +1,11 @@
 {
- "key": "3567adc143c689c085d91d9c6df38923e90753e2ad45103c9f4c49128726980c",
- "checks": [
-  {
-   "name": "Số §3.1 của protocol được giải thích bởi một quy tắc lọc đã biết",
-   "passed": true,
-   "detail": "quy tắc khớp: ['có mặt ở ≥ 7/9 donor']; trước lọc: {'train': 71861, 'val': 7365, 'test': 11035}"
-  }
- ],
+ "key": "d4b0f91d4f8defe898694ed2af4779d84ad27534579f067d83acee67b35d451e",
+ "checks": [],
  "figures": [
   "results/eda/labels/figures/fig_class_distribution.png",
-  "results/eda/labels/figures/fig_composition_by_donor.png",
-  "results/eda/labels/figures/fig_cramers_v.png",
-  "results/eda/labels/figures/fig_heatmap_celltype_donor.png",
-  "results/eda/labels/figures/fig_heatmap_donor_site.png",
-  "results/eda/labels/figures/fig_hist_N_dc_train.png"
+  "results/eda/labels/figures/fig_counts_donor_site.png",
+  "results/eda/labels/figures/fig_heatmap_DonorID_Site.png",
+  "results/eda/labels/figures/fig_heatmap_cell_type_DonorID.png",
+  "results/eda/labels/figures/fig_heatmap_cell_type_Site.png"
  ]
 }

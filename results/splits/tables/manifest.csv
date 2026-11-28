@@ -1,10 +1,7 @@
 ﻿key,value
-protocol_version,1.0
-donor_cv_splitter,StratifiedGroupKFold
-random_splitter,train_test_split(stratify=cell_type) + StratifiedKFold
-q_max,4
-m,6
-n_C_train,27
+donor_cv_splitter,GroupKFold
+random_splitter,train_test_split(stratify) + StratifiedKFold
+n_classes_scope,33
 sklearn,1.7.2
 input_obs_sha256,7837d6e168b9f7c2a18f6940c001395588be3f0b4af56b88e941ae7f42f254b4
-assignments_sha256,243ba699e1601e6e41ab1481beff296f0cd5bf49891d15c6228d50efafd55c81
+assignments_sha256,ed1695ae09c16475d0ec2645055fb0adab339b1c8bae5df76181e7604eeb3288
