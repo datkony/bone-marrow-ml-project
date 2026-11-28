@@ -21,7 +21,10 @@ Thêm phương pháp mới = thêm một file trong `src/eda/` có lớp `@regis
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import hashlib
+import inspect
+import json
+from dataclasses import asdict, dataclass, field
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -257,3 +260,40 @@ def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext, docs_dir: Pat
     lines += ["## Bảng", "", *[f"- [`{n}.csv`](tables/{n}.csv)" for n in result.tables], ""]
     (d / "report.md").write_text("\n".join(lines), encoding="utf-8")
     return d
+
+
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 23), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def run_step(step: EDAStep, get_ctx, out_dir: Path, data_key: str, docs_dir: Path = DOCS_DIR):
+    """Chạy một bước có checkpoint; trả (checks, [png], cached).
+
+    Khóa = sha256(dữ liệu, tên bước, tham số, mã nguồn bước + base.py + plots.py, docs). Trùng khóa với
+    <out_dir>/<step>/checkpoint.json và đủ file hình thì bỏ qua, dùng lại kết quả đã lưu; `get_ctx()` chỉ
+    được gọi khi phải chạy (nạp dữ liệu lười).
+    """
+    d = out_dir / step.name
+    ck = d / "checkpoint.json"
+    sources = [Path(inspect.getsourcefile(type(step))), Path(__file__), Path(__file__).with_name("plots.py"),
+               docs_dir / f"{step.name}.md"]
+    payload = [data_key, step.name, step.params, [p.read_text(encoding="utf-8") if p.exists() else "" for p in sources]]
+    key = hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+    if ck.exists():
+        saved = json.loads(ck.read_text(encoding="utf-8"))
+        figs = [ROOT / f for f in saved["figures"]]
+        if saved["key"] == key and all(f.exists() for f in figs):
+            return [Check(**c) for c in saved["checks"]], figs, True
+
+    ctx = get_ctx()
+    res = step.run(ctx)
+    save_result(step, res, ctx, docs_dir)
+    figs = sorted(d.glob("figures/*.png"))
+    ck.write_text(json.dumps({"key": key, "checks": [asdict(c) for c in res.checks],
+                              "figures": [str(f.relative_to(ROOT)) for f in figs]}, ensure_ascii=False, indent=1),
+                  encoding="utf-8")
+    return res.checks, figs, False

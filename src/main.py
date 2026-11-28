@@ -7,14 +7,14 @@ Chạy toàn bộ luồng: nạp dữ liệu (configs/data.yml) → chia dữ li
 Mọi cấu hình nằm trong configs/; không có tham số dòng lệnh nào khác `-v`.
 Mỗi lần chạy ghi results/runs/<thời điểm>/run.yaml: config đã dùng, bước/phương pháp, phiên bản thư viện,
 git commit, kích thước dữ liệu, kết quả kiểm chứng. Mọi đường dẫn tương đối theo gốc repo.
-Thêm giai đoạn = thêm (tên, hàm(adata) -> (số lỗi, [png])) vào STAGES theo thứ tự chạy.
+Mỗi bước có checkpoint (results/<...>/<bước>/checkpoint.json): dữ liệu, tham số, code, docs không đổi thì bỏ qua.\nThêm giai đoạn = thêm (tên, hàm(load_data, data_key) -> {bước: kết quả}) vào STAGES theo thứ tự chạy.
 """
 
 import argparse
 import subprocess
 import sys
-import time
 from datetime import datetime
+from functools import cache
 from importlib.metadata import version
 from pathlib import Path
 
@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 import yaml  # noqa: E402
 
 from src.data.splits import SplitStep, run_splits  # noqa: E402
+from src.eda.base import file_sha256  # noqa: E402
 from src.eda.runner import run_eda  # noqa: E402
 
 STAGES = [("splits", run_splits), ("eda", run_eda)]
@@ -34,17 +35,21 @@ def rel(p: Path) -> str:
     return str(Path(p).resolve().relative_to(ROOT))
 
 
+DATA_PATH = ROOT / yaml.safe_load((ROOT / "configs" / "data.yml").read_text(encoding="utf-8"))["data"]["raw_path"]
+
+
+@cache
 def load_data():
+    """Nạp AnnData một lần, chỉ khi có bước phải chạy (bước có checkpoint hợp lệ không cần dữ liệu)."""
     import anndata as ad
 
-    path = ROOT / yaml.safe_load((ROOT / "configs" / "data.yml").read_text(encoding="utf-8"))["data"]["raw_path"]
-    print(f"Đọc {rel(path)} ...")
-    adata = ad.read_h5ad(path)
+    print(f"Đọc {rel(DATA_PATH)} ...")
+    adata = ad.read_h5ad(DATA_PATH)
     print(f"  {adata.n_obs:,} tế bào × {adata.n_vars:,} đặc trưng")
-    return adata, path
+    return adata
 
 
-def save_run(started: datetime, path: Path, adata, results: dict) -> Path:
+def save_run(started: datetime, data_key: str, results: dict) -> Path:
     """Ghi lại đúng cấu hình + phương pháp đã chạy để tái lập (protocol §9, G5)."""
     from src.eda.base import REGISTRY
 
@@ -57,7 +62,7 @@ def save_run(started: datetime, path: Path, adata, results: dict) -> Path:
         "started": started.isoformat(timespec="seconds"),
         "git_commit": git, "git_dirty": dirty, "python": sys.version.split()[0],
         "packages": {p: version(p) for p in PACKAGES},
-        "data": {"path": rel(path), "n_cells": adata.n_obs, "n_features": adata.n_vars},
+        "data": {"path": rel(DATA_PATH), "sha256": data_key},
         "stages": [s for s, _ in STAGES],
         "methods": {"splits": f"{SplitStep.__module__}:{SplitStep.__name__}",
                     "eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps}},
@@ -76,21 +81,18 @@ def main() -> int:
     verbose = ap.parse_args().v
 
     started = datetime.now()
-    adata, path = load_data()
-    results, pngs = {}, []
+    data_key = file_sha256(DATA_PATH)
+    results = {}
     for name, fn in STAGES:
         print(f"===== Giai đoạn: {name} =====")
-        t0 = time.time()
-        n_fail, figs = fn(adata)
-        results[name] = {"checks_failed": n_fail, "seconds": round(time.time() - t0, 1),
-                         "figures": [rel(f) for f in figs]}
-        pngs += figs
+        results[name] = fn(load_data, data_key)
 
-    n_fail = sum(r["checks_failed"] for r in results.values())
-    print(f"Xong. Kiểm chứng KHÔNG ĐẠT: {n_fail}. Cấu hình lần chạy: {rel(save_run(started, path, adata, results))}")
+    steps = [r for stage in results.values() for r in stage.values()]
+    n_fail = sum(r["checks_failed"] for r in steps)
+    print(f"Xong. Kiểm chứng KHÔNG ĐẠT: {n_fail}. Cấu hình lần chạy: {rel(save_run(started, data_key, results))}")
     if verbose:
         print("Hình đã tạo:")
-        print("\n".join(f"  {rel(p)}" for p in pngs))
+        print("\n".join(f"  {f}" for r in steps for f in r["figures"]))
     return 1 if n_fail else 0
 
 

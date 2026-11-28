@@ -20,7 +20,7 @@ import pandas as pd
 import yaml
 from sklearn.model_selection import GroupKFold, StratifiedGroupKFold, StratifiedKFold, train_test_split
 
-from src.eda.base import ROOT, EDAContext, EDAResult, EDAStep, save_result
+from src.eda.base import ROOT, EDAContext, EDAResult, EDAStep, run_step
 from src.eda.plots import BLUE, LINE_C, OKABE, heatmap_text, suptitle
 
 CONFIG = ROOT / "configs" / "splits.yaml"
@@ -201,14 +201,17 @@ class SplitStep(EDAStep):
         res.add_figure("random_stratification", fig, f"Tỷ lệ từng lớp train vs validation, 3 tỷ lệ × 3 seed, pool n = {n:,}.")
 
 
-def run_splits(adata) -> tuple[int, list]:
-    """Giai đoạn chia dữ liệu: trả (số kiểm chứng KHÔNG ĐẠT, danh sách hình .png)."""
-    step = SplitStep()
-    ctx = EDAContext(adata=adata, out_dir=OUT_DIR, seed=step.params["donor_cv_seed"])
-    res = step.run(ctx)
-    d = save_result(step, res, ctx, docs_dir=ROOT / "docs")
-    fails = [c for c in res.checks if not c.passed]
-    print(f"[splits] {len(res.checks) - len(fails)}/{len(res.checks)} kiểm chứng đạt -> {d.relative_to(ROOT)}")
+def run_splits(get_adata, data_key: str) -> dict:
+    """Giai đoạn chia dữ liệu (có checkpoint); trả {"splits": {checks_failed, cached, seconds, figures}}."""
+    import time
+
+    step, t0 = SplitStep(), time.time()
+    get_ctx = lambda: EDAContext(adata=get_adata(), out_dir=OUT_DIR, seed=step.params["donor_cv_seed"])  # noqa: E731
+    checks, figs, cached = run_step(step, get_ctx, OUT_DIR, data_key, docs_dir=ROOT / "docs")
+    fails = [c for c in checks if not c.passed]
+    print(f"[splits] {len(checks) - len(fails)}/{len(checks)} kiểm chứng đạt"
+          f"{', checkpoint, bỏ qua' if cached else ''} -> {(OUT_DIR / step.name).relative_to(ROOT)}")
     for c in fails:
         print(f"   KHÔNG ĐẠT: {c.name}: {c.detail}")
-    return len(fails), sorted(d.glob("figures/*.png"))
+    return {"splits": {"checks_failed": len(fails), "cached": cached, "seconds": round(time.time() - t0, 1),
+                       "figures": [str(f.relative_to(ROOT)) for f in figs]}}
