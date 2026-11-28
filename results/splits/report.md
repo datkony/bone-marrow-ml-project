@@ -63,6 +63,14 @@ Lựa chọn của nhóm (đề cương không nêu số cụ thể): seed 30/42
 - Donor 7/1/1 trong phạm vi lớp: test 10,481, train 68,539, val 6,767.
 - Độ phủ lớp mỗi fold (§6): fold-val có 33–33/33 lớp.
 
+## Diễn giải kết quả
+
+- Loại 12 lớp hiếm phủ ít donor chỉ mất 5.0% tế bào: kết quả chỉ có giá trị cho 33 lớp này và là benchmark khám phá vì dùng nhãn cả 9 donor (§4).
+- Validation (6,767) và test (10,481) mỗi tập chỉ một donor: điểm donor split là điểm trên đúng donor đó, không đại diện cho mọi donor mới (§6).
+- Fold-validation lớn nhất gấp 1.6 lần fold nhỏ nhất (GroupKFold giữ nguyên donor): độ tin cậy điểm từng fold khác nhau, nên báo cáo cả điểm từng fold và độ phân tán (§6).
+- Phân tầng giữ tỷ lệ lớp gần như tuyệt đối (max|Δp| ≤ 0.0000): khác biệt giữa 4:1, 7:3, 6:4 chủ yếu do lượng dữ liệu train, không do thành phần lớp.
+- Random split để tế bào cùng donor ở cả train và validation: dự kiến điểm lạc quan hơn donor split; chênh lệch giữa hai chiến lược phản ánh ảnh hưởng của donor (§6).
+
 ## Hình
 
 ### donor_cv_folds

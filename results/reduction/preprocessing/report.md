@@ -33,6 +33,10 @@ Tạo ma trận 2.134 đặc trưng (2.000 HVG + 134 ADT) cho nhánh PCA và cá
 - `tables/hvg.csv` (mean, độ phân tán, độ phân tán chuẩn hóa, cờ HVG), `tables/scaler.csv` (mean/SD train từng đặc trưng).
 - Hình: trung bình vs độ phân tán chuẩn hóa (HVG tô màu); phân bố mean/SD đặc trưng của validation.
 
+### Cách đọc kết quả
+
+- Lệch mean của validation > 0,2 SD (đơn vị z-score của train) được coi là khác biệt đáng kể (hiệu ứng nhỏ theo Cohen, 1988).
+
 ### Hạn chế
 
 - HVG và thống kê chuẩn hóa được học lại trong từng split/fold khi chạy mô hình (§5); bảng ở đây chỉ cho donor split.
@@ -49,6 +53,11 @@ Tạo ma trận 2.134 đặc trưng (2.000 HVG + 134 ADT) cho nhánh PCA và cá
 
 - Fit trên 68,539 tế bào train, áp dụng cho 6,767 tế bào validation; P = 2134 đặc trưng; 0 đặc trưng có phương sai train = 0.
 - Validation sau chuẩn hóa bằng thống kê train: mean đặc trưng trong [-1.04, 1.55], SD trong [0.00, 3.44].
+
+## Diễn giải kết quả
+
+- 27% đặc trưng của validation lệch > 0,2 SD so với train (RNA 25%, ADT 67%): donor validation khác phân bố train, nên điểm donor split sẽ phản ánh cả dịch chuyển phân bố chứ không chỉ quá khớp (§6).
+- Sau z-score mỗi đặc trưng có phương sai 1, nên RNA (2000 đặc trưng) chiếm 94% tổng phương sai đầu vào PCA; ADT ít đặc trưng nên đóng góp ít vào các PC đầu dù mang tín hiệu protein rõ.
 
 ## Hình
 

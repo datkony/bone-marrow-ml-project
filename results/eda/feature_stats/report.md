@@ -56,6 +56,11 @@ Q1/trung vị/Q3 của các giá trị khác 0 (`nz_q1`, `nz_median`, `nz_q3`).
 
 Boxplot chỉ vẽ ADT: 13.953 hộp GEX không đọc được; tứ phân vị và ngoại lệ GEX có trong `per_feature_stats`.
 
+### Cách đọc kết quả
+
+Mức tham chiếu ngoại lệ: với phân phối chuẩn, $Q_3+1{,}5\,IQR = 4z_{0,75}\sigma \approx 2{,}698\sigma$ nên ≈0,70% giá trị nằm
+ngoài hàng rào Tukey (Hoaglin, Iglewicz & Tukey, 1986, *JASA* 81(396)); tỷ lệ vượt xa mức này cho biết đuôi dài.
+
 ### Hạn chế
 
 - `counts` chưa chuẩn hóa độ sâu; `X` là ma trận nhà cung cấp, dạng biến đổi xác minh ở `integrity` (GĐ1).
@@ -72,6 +77,13 @@ Boxplot chỉ vẽ ADT: 13.953 hộp GEX không đọc được; tứ phân vị
 - counts/ADT (90,261 × 134): tỷ lệ 0 = 16.15%; mean = 21.81, median = 4, SD = 171.2, max = 32452; 0 đặc trưng toàn 0; IQR > 0 ở 134 đặc trưng (trung vị 9.22% ngoài hàng rào Tukey), IQR = 0 ở 0.
 - X/GEX (90,261 × 13,953): tỷ lệ 0 = 89.57%; mean = 1.504, median = 0, SD = 798, max = 2.10789e+07; 0 đặc trưng toàn 0; IQR > 0 ở 1,385 đặc trưng (trung vị 6.67% ngoài hàng rào Tukey), IQR = 0 ở 12,568.
 - X/ADT (90,261 × 134): tỷ lệ 0 = 16.15%; mean = 0.7414, median = 0.5481, SD = 0.7391, max = 7.91091; 0 đặc trưng toàn 0; IQR > 0 ở 134 đặc trưng (trung vị 2.92% ngoài hàng rào Tukey), IQR = 0 ở 0.
+
+## Diễn giải kết quả
+
+- RNA có 90% số 0, ADT 16%; trung bình counts mỗi phần tử ADT gấp 54 lần RNA (hơn một bậc độ lớn) ⇒ hai khối phải chuẩn hóa riêng (log1p cho RNA, CLR cho ADT) rồi mới ghép (§5.1).
+- 12,568/13,953 gene (90%) có IQR = 0 ⇒ hàng rào Tukey vô nghĩa với các gene này, nên chỉ mô tả bằng phân vị giá trị khác 0 (`nz_*`).
+- Mỗi protein ADT có trung vị 9.2% counts ngoài hàng rào Tukey, vượt xa 0.7% của phân phối chuẩn ⇒ đuôi phải dài tự nhiên của counts, không phải lỗi; trên X_ADT (dạng log) còn 2.9% ⇒ biến đổi log/CLR (§5.1) nén đuôi này.
+- Max X_GEX = 2.11e+07, gấp 595 lần max counts ⇒ chia cho size factor nhỏ khuếch đại giá trị cực trị; không dùng X làm đầu vào (§5.1).
 
 ## Hình
 

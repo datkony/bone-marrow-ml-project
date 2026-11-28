@@ -38,6 +38,11 @@ Mỗi phạm vi báo cáo số lớp, số tế bào $\sum_{c}n_c$ và % trên t
 | `fig_counts_donor_site` | cột | số tế bào và % theo DonorID, Site |
 | `fig_heatmap_*` | bản đồ nhiệt | màu log, ô xám = 0 |
 
+### Cách đọc kết quả
+
+Tỷ số mất cân bằng IR = số tế bào lớp lớn nhất / lớp nhỏ nhất trong phạm vi chính; IR > 9 là mất cân bằng cao
+(Fernández, García, del Jesus & Herrera, 2008, *Fuzzy Sets and Systems* 159(18)).
+
 ### Hạn chế
 
 - Phạm vi lớp dùng nhãn của toàn bộ dữ liệu (§4: benchmark khám phá trên tập lớp được tuyển chọn).
@@ -52,6 +57,15 @@ Mỗi phạm vi báo cáo số lớp, số tế bào $\sum_{c}n_c$ và % trên t
 
 - Số giá trị phân biệt: cell_type = 45, DonorID = 9, Site = 4.
 - Phạm vi lớp: tất cả lớp: 45 lớp, 90,261 tế bào (100.0%); có mặt ở ≥7 donor: 33 lớp, 85,787 tế bào (95.0%); có mặt ở cả 9 donor: 21 lớp, 72,966 tế bào (80.8%).
+
+## Diễn giải kết quả
+
+- Quy tắc ≥7 donor (§4) giữ 33/45 lớp với 95.0% tế bào ⇒ giữ phần lớn quan sát như §4 kỳ vọng; các lớp bị loại phải được công bố (§4).
+- Trong 33 lớp, lớn nhất/nhỏ nhất = 91 lần (lớp nhỏ nhất `Plasma cell IGKC-`: 239 tế bào) ⇒ mất cân bằng cao (IR > 9), Macro-F1 (trọng số lớp bằng nhau) làm chỉ số chính là hợp lý, Accuracy sẽ bị lớp lớn chi phối (§6).
+- Ở donor validation 13272, lớp ít nhất `Plasma cell IGKC-` chỉ có 5 tế bào ⇒ F1 lớp hiếm dựa trên rất ít mẫu, Macro-F1 trên donor này dễ biến động (§6).
+- Ở donor test 28045, lớp ít nhất `Plasma cell IGKC-` chỉ có 29 tế bào ⇒ F1 lớp hiếm dựa trên rất ít mẫu, Macro-F1 trên donor này dễ biến động (§6).
+- 8/9 donor chỉ ở một site (nhiều site: 15078 (4)) ⇒ hiệu ứng donor và site trộn lẫn; điểm chia theo donor phản ánh cả hai (§6).
+- Site của donor validation/test đều có trong train ⇒ Site đủ điều kiện làm biến batch cho totalVI (§5.1).
 
 ## Hình
 

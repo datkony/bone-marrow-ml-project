@@ -40,6 +40,11 @@ Giảm chiều ma trận 2.134 đặc trưng bằng PCA, báo cáo lượng phư
 
 `tables/components.csv`, `evr_by_d.csv`, `score_stats.csv`, `association_pc_labels.csv`, `silhouette.csv`, `plot_sample_cells.csv`; hình scree + EVR tích lũy, 15 cặp × 3 nhãn, boxplot theo `cell_type`, heatmap η²/MI.
 
+### Cách đọc kết quả
+
+- η²: 0,01 nhỏ, 0,06 trung bình, 0,14 lớn (Cohen, 1988).
+- Silhouette: > 0,5 cấu trúc rõ, 0,25–0,5 cấu trúc yếu, < 0,25 cụm chồng lấn nhiều (Kaufman & Rousseeuw, 1990).
+
 ### Hạn chế
 
 - PCA tối đa hóa phương sai, không tối đa hóa khả năng phân lớp; PC có EVR lớn chưa chắc phân biệt `cell_type` tốt.
@@ -58,6 +63,13 @@ Giảm chiều ma trận 2.134 đặc trưng bằng PCA, báo cáo lượng phư
 - EVR tích lũy: d=30: 21.3%, d=50: 23.0%, d=100: 26.1%, d=6: 14.4%, d=711: 56.9%.
 - η² lớn nhất: DonorID PC2 = 0.11, Site PC5 = 0.10, cell_type PC1 = 0.93.
 - Silhouette (mẫu train): d=30 cell_type 0.193, d=30 DonorID -0.024, d=30 Site 0.015, d=50 cell_type 0.173, d=50 DonorID -0.022, d=50 Site 0.011, d=100 cell_type 0.135, d=100 DonorID -0.023, d=100 Site 0.006.
+
+## Diễn giải kết quả
+
+- 6 PC đầu giữ 14%, 100 PC giữ 26% phương sai: phương sai trải trên rất nhiều chiều, nên chọn d bằng hiệu quả phân loại trên validation (§5.2) thay vì theo EVR.
+- η² lớn nhất với cell_type = 0.93 (lớn); với DonorID = 0.11 (trung bình), Site = 0.10 (trung bình): các PC đầu chủ yếu mã hóa loại tế bào, nhưng vẫn mang một phần khác biệt nguồn mẫu.
+- Silhouette theo cell_type tại d=30 là 0.19 (cụm chồng lấn nhiều), cao hơn DonorID (-0.02): tế bào gần nhau theo loại hơn theo donor, nhưng các lớp vẫn chồng lấn nên cần bộ phân loại có giám sát thay vì chỉ dựa vào khoảng cách.
+- Silhouette giảm khi tăng d (0.19 → 0.17 → 0.13): các chiều thêm vào ít thông tin về cell_type và làm loãng khoảng cách; gợi ý d nhỏ có lợi cho K-Means.
 
 ## Hình
 

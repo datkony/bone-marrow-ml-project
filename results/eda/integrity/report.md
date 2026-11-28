@@ -124,6 +124,15 @@ Kết luận trong "Phát hiện" chỉ in khi các kiểm chứng tương ứng
 - X_ADT khớp tốt nhất 'log1p(x/g), g = TB nhân 134 ADT + 6 isotype' (max sai số 2.4e-07); CLR của proposal: r = 0.952, max sai số 4.3; min X_ADT = 0.
 - ⇒ X_ADT = log1p(C/g_i), g_i = trung bình nhân trên 134 ADT + isotype — khác CLR của proposal, nên phải tính lại từ counts.
 
+## Diễn giải kết quả
+
+- Ba trường cell_type/DonorID/Site đủ ở mọi tế bào ⇒ không phải loại tế bào nào trước khi lọc lớp (§4) và chia donor (§6).
+- Counts RNA và ADT là số nguyên không âm, hữu hạn ⇒ dùng trực tiếp làm đầu vào số đếm cho totalVI và điểm xuất phát nhánh PCA (§5.1).
+- X_GEX chỉ là counts/size factor, chưa log ⇒ không dùng X; nhánh PCA phải bắt đầu từ layers['counts'] (normalize_total 10.000 + log1p, §5.1).
+- X_ADT có chuẩn hóa riêng của nhà cung cấp, lệch CLR của proposal tới 4.3 ⇒ CLR phải tính lại từ counts ADT (§5.1).
+- 36 tên trùng giữa GEX và ADT là hai phép đo khác nhau ⇒ khi ghép 2.000 HVG + 134 ADT phải giữ khóa `modality:tên`, không cộng cột (§5.1).
+- NaN chỉ nằm ở `ADT_pseudotime_order`, `GEX_pseudotime_order` — không thuộc nhãn hay 2.134 đặc trưng đầu vào (§5.1) ⇒ không cần xử lý thiếu cho mô hình.
+
 ## Hình
 
 ### a_bang_tong_hop_kiem_chung
