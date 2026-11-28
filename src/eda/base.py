@@ -4,10 +4,14 @@ Interface chung cho mọi bước EDA.
 Một bước EDA = một lớp con của `EDAStep`, đăng ký bằng `@register`, có:
   - `name`    : khóa duy nhất, cũng là cờ chọn bước (`--steps name`) và tên thư mục đầu ra;
   - `title`   : tiêu đề tiếng Việt cho báo cáo;
-  - `theory`  : markdown tiếng Việt — mục đích, lý thuyết/công thức, cách thực hiện,
-                cách kiểm chứng, cách đọc hình, hạn chế (dùng thẳng cho báo cáo);
   - `default_params` : tham số mặc định; ghi đè bằng `configs/eda.yaml` (eda.params.<name>);
   - `run(ctx) -> EDAResult` : chỉ tính toán và trả kết quả, KHÔNG tự ghi file.
+
+Lý thuyết KHÔNG nằm trong code: mỗi bước có `docs/eda/<name>.md` (mục đích, lý thuyết/công thức,
+cách thực hiện, cách kiểm chứng, cách đọc hình, hạn chế); `save_result` nhúng file đó vào report.md.
+
+Phép tính chuẩn dùng thư viện (scanpy, scipy.stats, sklearn, numpy), không tự viết lại.
+Biến đổi dùng chung (lognorm, clr) đặt ở đây để mọi bước dùng cùng một cài đặt.
 
 Đổi phương pháp = đổi cờ/tham số: runner chỉ gọi `REGISTRY[name](**params).run(ctx)`
 rồi `save_result(...)`, nên mọi bước (cũ hay mới) đều đi qua cùng một đường ống.
@@ -24,6 +28,9 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+
+ROOT = Path(__file__).resolve().parents[2]
+DOCS_DIR = ROOT / "docs" / "eda"
 
 # Donor split đã khóa trong project_protocol.md §2.
 TRAIN_DONORS = ("10886", "11466", "12710", "15078", "16710", "18303", "19593")
@@ -144,7 +151,6 @@ class EDAResult:
 class EDAStep:
     name: str = ""
     title: str = ""
-    theory: str = ""
     default_params: dict = {}
 
     def __init__(self, **params):
@@ -155,6 +161,24 @@ class EDAStep:
 
     def run(self, ctx: EDAContext) -> EDAResult:  # pragma: no cover - interface
         raise NotImplementedError
+
+
+def lognorm(counts, target_sum: float = 1e4):
+    """RNA: normalize_total (tổng mỗi tế bào = target_sum, tính trên mọi gene được truyền vào) rồi log1p.
+
+    Dùng scanpy; trả CSR mới, không sửa đầu vào. Proposal §5.1.
+    """
+    import anndata as ad
+    import scanpy as sc
+
+    x = sc.pp.normalize_total(ad.AnnData(sp.csr_matrix(counts, dtype=np.float32)), target_sum=target_sum, inplace=False)["X"]
+    return sc.pp.log1p(sp.csr_matrix(x))
+
+
+def clr(adt_counts) -> np.ndarray:
+    """ADT CLR theo proposal §5.1: log(x+1) trừ trung bình log(x+1) của tế bào đó trên mọi protein. Trả dense."""
+    x = np.log1p(np.asarray(adt_counts.toarray() if sp.issparse(adt_counts) else adt_counts, dtype=np.float64))
+    return x - x.mean(axis=1, keepdims=True)
 
 
 REGISTRY: dict[str, type[EDAStep]] = {}
@@ -181,6 +205,8 @@ def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext) -> Path:
         fig.savefig(d / "figures" / f"{name}.png", dpi=150, bbox_inches="tight")
         plt.close(fig)
 
+    doc = DOCS_DIR / f"{step.name}.md"
+    theory = doc.read_text(encoding="utf-8").strip() if doc.exists() else f"> THIẾU `docs/eda/{step.name}.md`."
     n_pass = sum(c.passed for c in result.checks)
     lines = [
         f"# {step.title}",
@@ -190,7 +216,7 @@ def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext) -> Path:
         "",
         "## Lý thuyết và phương pháp",
         "",
-        step.theory.strip(),
+        theory,
         "",
         f"## Kiểm chứng tự động ({n_pass}/{len(result.checks)} đạt)",
         "",
