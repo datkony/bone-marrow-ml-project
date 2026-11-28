@@ -1,0 +1,13 @@
+# Chia dữ liệu theo project_protocol.md v1.0 (§2–6, §9.2). Đổi giá trị = phiên bản protocol mới + decision register.
+splits:
+  protocol_version: "1.0"
+  donors:
+    train: ["10886", "11466", "12710", "15078", "16710", "18303", "19593"]
+    val: "13272"
+    test: "28045"
+  cv_folds: 3
+  donor_cv_seed: 30
+  m_f: [2, 3]                 # ngưỡng số donor/lớp trong fold-train: 2 chính, 3 độ nhạy
+  random_ratios: {RATIO_4_1: 0.20, RATIO_7_3: 0.30, RATIO_6_4: 0.40}   # test_size của random split
+  random_seeds: [30, 42, 52]  # 30 chính, 42/52 độ nhạy
+  max_prop_diff: 0.005        # kiểm tra phân tầng: max_c |p_train(c) − p_val(c)|

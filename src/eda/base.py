@@ -2,7 +2,7 @@
 Interface chung cho mọi bước EDA.
 
 Một bước EDA = một lớp con của `EDAStep`, đăng ký bằng `@register`, có:
-  - `name`    : khóa duy nhất, cũng là cờ chọn bước (`--steps name`) và tên thư mục đầu ra;
+  - `name`    : khóa duy nhất, cũng là tên bước trong `configs/eda.yaml` (eda.steps) và thư mục đầu ra;
   - `title`   : tiêu đề tiếng Việt cho báo cáo;
   - `default_params` : tham số mặc định; ghi đè bằng `configs/eda.yaml` (eda.params.<name>);
   - `run(ctx) -> EDAResult` : chỉ tính toán và trả kết quả, KHÔNG tự ghi file.
@@ -14,7 +14,7 @@ Phép tính chuẩn dùng thư viện (scanpy, scipy.stats, sklearn, numpy), kh�
 Biến đổi dùng chung (lognorm, clr) đặt ở đây để mọi bước dùng cùng một cài đặt.
 Dữ liệu dùng chung (split theo donor, chỉ số QC) cache trên `EDAContext`; thành phần vẽ dùng chung ở `plots.py`.
 
-Đổi phương pháp = đổi cờ/tham số: runner chỉ gọi `REGISTRY[name](**params).run(ctx)`
+Đổi phương pháp = đổi danh sách bước/tham số trong configs/eda.yaml: runner chỉ gọi `REGISTRY[name](**params).run(ctx)`
 rồi `save_result(...)`, nên mọi bước (cũ hay mới) đều đi qua cùng một đường ống.
 Thêm phương pháp mới = thêm một file trong `src/eda/` có lớp `@register`; không sửa runner.
 """
@@ -29,14 +29,16 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = ROOT / "docs" / "eda"
 
-# Donor split đã khóa trong project_protocol.md §2.
-TRAIN_DONORS = ("10886", "11466", "12710", "15078", "16710", "18303", "19593")
-VAL_DONOR = "13272"
-TEST_DONOR = "28045"
+# Donor split đã khóa trong project_protocol.md §2 — nguồn duy nhất: configs/splits.yaml.
+_DONORS = yaml.safe_load((ROOT / "configs" / "splits.yaml").read_text(encoding="utf-8"))["splits"]["donors"]
+TRAIN_DONORS = tuple(map(str, _DONORS["train"]))
+VAL_DONOR = str(_DONORS["val"])
+TEST_DONOR = str(_DONORS["test"])
 DONOR_ORDER = (*TRAIN_DONORS, VAL_DONOR, TEST_DONOR)  # thứ tự hiển thị: train | validation | test
 DONOR_SPLIT = {**dict.fromkeys(TRAIN_DONORS, "train"), VAL_DONOR: "val", TEST_DONOR: "test"}
 SPLIT_VI = {"train": "train", "val": "validation", "test": "test"}  # nhãn vai trò trong báo cáo
@@ -210,7 +212,7 @@ def register(cls: type[EDAStep]) -> type[EDAStep]:
     return cls
 
 
-def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext) -> Path:
+def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext, docs_dir: Path = DOCS_DIR) -> Path:
     """Ghi tables/*.csv, figures/*.png và report.md vào <out_dir>/<step.name>/."""
     import matplotlib.pyplot as plt
 
@@ -224,8 +226,8 @@ def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext) -> Path:
         fig.savefig(d / "figures" / f"{name}.png", dpi=150, bbox_inches="tight")
         plt.close(fig)
 
-    doc = DOCS_DIR / f"{step.name}.md"
-    theory = doc.read_text(encoding="utf-8").strip() if doc.exists() else f"> THIẾU `docs/eda/{step.name}.md`."
+    doc = docs_dir / f"{step.name}.md"
+    theory = doc.read_text(encoding="utf-8").strip() if doc.exists() else f"> THIẾU `{doc.relative_to(ROOT)}`."
     n_pass = sum(c.passed for c in result.checks)
     lines = [
         f"# {step.title}",

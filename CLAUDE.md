@@ -34,10 +34,10 @@ Course ML project (docs and team communication in Vietnamese). Multi-class, sing
 # local env (uv; .venv is gitignored). requirements.txt mirrors environment.yml — keep both in sync
 uv venv --python 3.10 .venv && uv pip install -r requirements.txt
 # or conda: conda env create -f environment.yml && conda activate bone-marrow-ml
-.venv/bin/python -m src.main                       # full pipeline (stages registered in src/main.py STAGES)
-.venv/bin/python scripts/run_eda.py --list         # EDA steps registered in src/eda
-.venv/bin/python scripts/run_eda.py --steps labels,qc --data agents-stuff/eda_dev_sample.h5ad --out agents-stuff/eda_dev
-# EDA output: results/eda/<step>/{report.md,tables/,figures/} + results/eda/SUMMARY.md; exit 1 if any check fails
+.venv/bin/python -m src.main       # full pipeline: load data -> splits -> eda (all settings in configs/, no CLI args)
+.venv/bin/python -m src.main -v    # same, then print paths of every generated .png (the only CLI flag)
+# outputs: results/splits/, results/eda/<step>/{report.md,tables/,figures/}, results/runs/<timestamp>/run.yaml (configs, methods,
+# package versions, git commit); exit 1 if any check fails. All paths are relative to the repo root.
 ```
 
 No test suite, linter, or build exists. `report/report.tex` and `presentation/presentation.tex` are LaTeX (compiled PDFs are committed).
@@ -46,8 +46,9 @@ No test suite, linter, or build exists. `report/report.tex` and `presentation/pr
 
 - `src/<stage>/` holds reusable functions; `scripts/run_*.py` are entry points that add the repo root to `sys.path` and import `src.*`; `notebooks/NN_*.ipynb` mirror the pipeline stages in order (00 smoke test → 07 regression; `notebook_template.ipynb` is the template).
 - Outputs go to `results/tables/tabNN_*.csv` and `results/figures/figNN_*.png` (numbered, CSVs written with `utf-8-sig`). Logs go to `results/logs/` (`*.log` ignored).
-- EDA uses a plugin interface in `src/eda/base.py`: each step is an `EDAStep` subclass with `@register` in its own `src/eda/<module>.py` (auto-imported by `src/eda/__init__.py`), with a Vietnamese `theory` (report-ready) and `run(ctx) -> EDAResult` (tables, figures + captions, pass/fail checks, numeric findings). `save_result` writes `report.md`. Selecting a method = flag `--steps`/`configs/eda.yaml`; params per step under `eda.params.<name>`. Stats that could drive preprocessing decisions use `ctx.scope_mask("train")`.
-- `src/main.py` orchestrates stages via the `STAGES` dict; add later stages there in run order.
+- EDA uses a plugin interface in `src/eda/base.py`: each step is an `EDAStep` subclass with `@register` in its own `src/eda/<module>.py` (auto-imported by `src/eda/__init__.py`) and `run(ctx) -> EDAResult` (tables, figures + captions, pass/fail checks, numeric findings). Theory lives in `docs/eda/<step>.md` (never in code); `save_result` embeds it into `report.md`. Shared plotting helpers in `src/eda/plots.py`. Selecting methods = `eda.steps` in `configs/eda.yaml`; params per step under `eda.params.<name>`. Stats that could drive preprocessing decisions use `ctx.scope_mask("train")`.
+- `src/main.py` loads the AnnData once and runs `STAGES` in order (`splits` then `eda`); each stage is `fn(adata) -> (n_failed_checks, [png paths])`.
+- `src/data/splits.py` builds every protocol split (donor 7/1/1, donor CV, `C_train` with `m = q_max + 2` from the real folds, random 3 ratios × 3 seeds) into `results/splits/tables/assignments.csv`. The manifest is immutable: a rerun producing a different `assignments_sha256` aborts. Donor lists come only from `configs/splits.yaml` (also used by `src/eda/base.py`).
 - Legacy stage-1 code (`src/data/eda_tools.py`, `src/visualization/eda_plots.py`, `results/tables/tab0*`, `results/figures/fig0*`, notebook 01) predates the interface and contains known errors: it labels provider `X` as log-normalized (GEX `X` is actually `counts / GEX_size_factors`), treats the 36 GEX↔ADT name collisions as duplicate genes, and "locks" 33 classes using all 9 donors (protocol violation). The `run_classification/clustering/regression.py` scripts, configs other than `data.yml`, and notebooks 02–07 are empty placeholders.
 - Per protocol, hyperparameter grids and convergence settings belong in the matching `configs/*.yaml`.
 - `agents-stuff/` is git-ignored scratch space for agent-generated temporary files.

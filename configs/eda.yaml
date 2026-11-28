@@ -1,6 +1,5 @@
-# Cấu hình EDA. Chọn bước bằng `steps` (hoặc cờ --steps); tham số từng bước ở `params.<tên bước>`.
+# Cấu hình EDA. Chọn bước bằng `steps`; tham số từng bước ở `params.<tên bước>`. Đường dẫn tương đối theo gốc repo.
 eda:
-  data_path: "data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad"
   out_dir: "results/eda"
   seed: 30
   steps: [integrity, labels, qc, feature_stats, modality]
