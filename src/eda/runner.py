@@ -5,9 +5,8 @@ from pathlib import Path
 
 import yaml
 
-from .base import REGISTRY, EDAContext, save_result
+from .base import REGISTRY, ROOT, EDAContext, save_result
 
-ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs" / "eda.yaml"
 
 

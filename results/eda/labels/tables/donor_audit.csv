@@ -1,0 +1,10 @@
+﻿DonorID,split,Site,n_cells,n_classes,top1,top2,top3,DonorAge,DonorGender,DonorBMI,DonorBloodType,DonorRace,Ethnicity,DonorSmoker,QCMeds,VendorLot,Samplename,batch
+10886,train,site1,4978,41,CD4+ T activated (17.0%),CD14+ Mono (14.6%),NK (9.2%),35,Female,28.6,B+,Asian,NOT HISPANIC OR LATINO,Nonsmoker,True,3054129,site1_donor2_cite,s1d2
+11466,train,site3,11473,34,CD14+ Mono (52.8%),NK (10.8%),CD4+ T activated (3.3%),22,Female,31.5,A+,Asian,NOT HISPANIC OR LATINO,Nonsmoker,True,3054734,site3_donor7_cite,s3d7
+12710,train,site2,5584,30,CD14+ Mono (23.2%),Naive CD20+ B IGKC+ (11.3%),Reticulocyte (10.4%),27,Male,32.1,O+,White,NOT HISPANIC OR LATINO,Nonsmoker,False,3051683,site2_donor4_cite,s2d4
+15078,train,site1; site2; site3; site4,30669,40,CD14+ Mono (23.6%),CD4+ T naive (8.9%),CD4+ T activated (8.0%),34,Male,24.8,B-,White,HISPANIC OR LATINO,Nonsmoker,False,3054455,site1_donor1_cite; site2_donor1_cite; site3_donor1_cite; site4_donor1_cite,s1d1; s2d1; s3d1; s4d1
+16710,train,site2,9122,34,CD14+ Mono (28.1%),NK (12.4%),CD4+ T activated (11.1%),40,Female,27.8,O+,White,HISPANIC OR LATINO,Smoker,False,3054457,site2_donor5_cite,s2d5
+18303,train,site1,6106,36,Reticulocyte (15.2%),CD8+ T naive (14.4%),CD4+ T naive (13.6%),33,Male,24.0,O+,Asian,NOT HISPANIC OR LATINO,Smoker,False,3054716,site1_donor3_cite,s1d3
+19593,train,site4,3929,33,CD8+ T CD57+ CD45RO+ (18.9%),CD14+ Mono (11.9%),NK (6.8%),31,Male,32.6,A+,Black or African American,NOT HISPANIC OR LATINO,Nonsmoker,False,3051675,site4_donor8_cite,s4d8
+13272,validation,site4,7365,36,Naive CD20+ B IGKC+ (9.7%),CD4+ T activated (9.2%),NK (8.2%),35,Male,31.0,O+,Other Race,HISPANIC OR LATINO,Nonsmoker,False,3061608,site4_donor9_cite,s4d9
+28045,test,site3,11035,36,CD14+ Mono (26.5%),CD4+ T activated (4.9%),Erythroblast (4.7%),36,Female,23.8,A+,Other Race,HISPANIC OR LATINO,Nonsmoker,False,3059371,site3_donor6_cite,s3d6

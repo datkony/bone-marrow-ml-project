@@ -1,0 +1,3 @@
+﻿split,n_classes_present,n_classes_N_dc_lt_2,n_cells_in_those_classes,classes
+validation,36,0,0,
+test,36,0,0,

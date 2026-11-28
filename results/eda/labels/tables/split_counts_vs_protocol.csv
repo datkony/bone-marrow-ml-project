@@ -1,0 +1,18 @@
+﻿quy_tắc,nguồn_nhãn,n_classes,train,val,test,khớp_protocol_3_1
+không lọc (mọi lớp),-,45,71861,7365,11035,False
+N_dc_train ≥ 1,7 donor train,45,71861,7365,11035,False
+N_dc_train ≥ 2,7 donor train,42,71777,7365,11035,False
+N_dc_train ≥ 3,7 donor train,41,71684,7365,11035,False
+N_dc_train ≥ 4,7 donor train,38,71294,7365,11001,False
+N_dc_train ≥ 5,7 donor train,34,69088,6827,10481,False
+N_dc_train ≥ 6,7 donor train,27,65072,6323,9021,False
+N_dc_train ≥ 7,7 donor train,21,59561,5123,8282,False
+có mặt ở ≥ 1/9 donor,cả 9 donor (rò rỉ),45,71861,7365,11035,False
+có mặt ở ≥ 2/9 donor,cả 9 donor (rò rỉ),42,71777,7365,11035,False
+có mặt ở ≥ 3/9 donor,cả 9 donor (rò rỉ),41,71684,7365,11035,False
+có mặt ở ≥ 4/9 donor,cả 9 donor (rò rỉ),39,71390,7365,11035,False
+có mặt ở ≥ 5/9 donor,cả 9 donor (rò rỉ),37,71103,7365,11001,False
+có mặt ở ≥ 6/9 donor,cả 9 donor (rò rỉ),35,70660,6970,10933,False
+có mặt ở ≥ 7/9 donor,cả 9 donor (rò rỉ),33,68539,6767,10481,True
+có mặt ở ≥ 8/9 donor,cả 9 donor (rò rỉ),27,65072,6323,9021,False
+có mặt ở ≥ 9/9 donor,cả 9 donor (rò rỉ),21,59561,5123,8282,False

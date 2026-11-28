@@ -1,0 +1,3 @@
+﻿modality,n_features,n_cells,sparsity,total_median,total_q1,total_q3,detected_median,detected_frac_median,cells_zero_total
+GEX,13953,71861,0.8975143532156447,3969.0,2265.0,6532.0,1315.0,0.09424496524045008,0
+ADT,134,71861,0.16208935284889758,1477.0,673.0,4491.0,115.0,0.8582089552238806,0

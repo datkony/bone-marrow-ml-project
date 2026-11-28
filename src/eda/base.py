@@ -12,6 +12,7 @@ cách thực hiện, cách kiểm chứng, cách đọc hình, hạn chế); `sa
 
 Phép tính chuẩn dùng thư viện (scanpy, scipy.stats, sklearn, numpy), không tự viết lại.
 Biến đổi dùng chung (lognorm, clr) đặt ở đây để mọi bước dùng cùng một cài đặt.
+Dữ liệu dùng chung (split theo donor, chỉ số QC) cache trên `EDAContext`; thành phần vẽ dùng chung ở `plots.py`.
 
 Đổi phương pháp = đổi cờ/tham số: runner chỉ gọi `REGISTRY[name](**params).run(ctx)`
 rồi `save_result(...)`, nên mọi bước (cũ hay mới) đều đi qua cùng một đường ống.
@@ -36,6 +37,9 @@ DOCS_DIR = ROOT / "docs" / "eda"
 TRAIN_DONORS = ("10886", "11466", "12710", "15078", "16710", "18303", "19593")
 VAL_DONOR = "13272"
 TEST_DONOR = "28045"
+DONOR_ORDER = (*TRAIN_DONORS, VAL_DONOR, TEST_DONOR)  # thứ tự hiển thị: train | validation | test
+DONOR_SPLIT = {**dict.fromkeys(TRAIN_DONORS, "train"), VAL_DONOR: "val", TEST_DONOR: "test"}
+SPLIT_VI = {"train": "train", "val": "validation", "test": "test"}  # nhãn vai trò trong báo cáo
 
 
 @dataclass
@@ -54,6 +58,29 @@ class EDAContext:
     def donor(self) -> pd.Series:
         """DonorID dạng chuỗi (để so khớp với TRAIN_DONORS)."""
         return self.adata.obs["DonorID"].astype(str)
+
+    @cached_property
+    def split(self) -> pd.Series:
+        """Vai trò của từng tế bào theo donor: 'train' | 'val' | 'test' ('none' nếu donor ngoài protocol)."""
+        return self.donor.map(DONOR_SPLIT).fillna("none")
+
+    @cached_property
+    def qc_metrics(self) -> pd.DataFrame:
+        """Chỉ số QC mỗi tế bào từ counts bằng `scanpy.pp.calculate_qc_metrics`, chạy riêng GEX và ADT.
+
+        Cột: rna_total, rna_n_genes, rna_mt_total, rna_pct_mt (gene tiền tố `MT-`), adt_total, adt_n (134 ADT).
+        """
+        import anndata as ad
+        import scanpy as sc
+
+        kw = dict(percent_top=None, log1p=False, inplace=False)
+        mt = pd.DataFrame({"mt": self.gex_names.str.upper().str.startswith("MT-")}, index=self.gex_names)
+        g = sc.pp.calculate_qc_metrics(ad.AnnData(self.counts_gex, var=mt), qc_vars=["mt"], **kw)[0]
+        a = sc.pp.calculate_qc_metrics(ad.AnnData(self.counts_adt, var=pd.DataFrame(index=self.adt_names)), **kw)[0]
+        return pd.DataFrame({
+            "rna_total": g["total_counts"].to_numpy(float), "rna_n_genes": g["n_genes_by_counts"].to_numpy(),
+            "rna_mt_total": g["total_counts_mt"].to_numpy(float), "rna_pct_mt": g["pct_counts_mt"].to_numpy(float),
+            "adt_total": a["total_counts"].to_numpy(float), "adt_n": a["n_genes_by_counts"].to_numpy()})
 
     @cached_property
     def gex_mask(self) -> np.ndarray:
@@ -82,10 +109,6 @@ class EDAContext:
         return self.counts[:, self.adt_mask]
 
     @cached_property
-    def X_gex(self) -> sp.csr_matrix:
-        return self.X[:, self.gex_mask]
-
-    @cached_property
     def X_adt(self) -> sp.csr_matrix:
         return self.X[:, self.adt_mask]
 
@@ -105,13 +128,9 @@ class EDAContext:
         """
         if scope == "all":
             return np.ones(self.adata.n_obs, dtype=bool)
-        if scope == "train":
-            return self.donor.isin(TRAIN_DONORS).to_numpy()
-        if scope == "val":
-            return (self.donor == VAL_DONOR).to_numpy()
-        if scope == "test":
-            return (self.donor == TEST_DONOR).to_numpy()
-        raise ValueError(f"scope không hợp lệ: {scope!r}")
+        if scope not in SPLIT_VI:
+            raise ValueError(f"scope không hợp lệ: {scope!r}")
+        return (self.split == scope).to_numpy()
 
 
 @dataclass

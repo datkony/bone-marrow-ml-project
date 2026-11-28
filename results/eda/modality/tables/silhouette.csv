@@ -1,0 +1,27 @@
+﻿embedding,mode,batch,label,n_cells,silhouette
+GEX_X_pca,gộp,ALL,cell_type,3000,-0.0655173510313034
+GEX_X_pca,gộp,ALL,DonorID,3000,-0.10822369158267975
+GEX_X_pca,gộp,ALL,Site,3000,-0.06857983767986298
+GEX_X_pca,trong batch,s1d1,cell_type,1000,0.1559220552444458
+GEX_X_pca,trong batch,s1d2,cell_type,1000,0.11007136106491089
+GEX_X_pca,trong batch,s1d3,cell_type,1000,0.1216762363910675
+GEX_X_pca,trong batch,s2d1,cell_type,1000,0.17473962903022766
+GEX_X_pca,trong batch,s2d4,cell_type,1000,0.23563037812709808
+GEX_X_pca,trong batch,s2d5,cell_type,1000,0.10568594187498093
+GEX_X_pca,trong batch,s3d1,cell_type,1000,0.1345132738351822
+GEX_X_pca,trong batch,s3d7,cell_type,1000,0.1957477480173111
+GEX_X_pca,trong batch,s4d1,cell_type,1000,0.10719194263219833
+GEX_X_pca,trong batch,s4d8,cell_type,1000,0.14243511855602264
+ADT_X_pca,gộp,ALL,cell_type,3000,-0.10018361359834671
+ADT_X_pca,gộp,ALL,DonorID,3000,-0.08980800211429596
+ADT_X_pca,gộp,ALL,Site,3000,-0.05778120458126068
+ADT_X_pca,trong batch,s1d1,cell_type,1000,0.1429443657398224
+ADT_X_pca,trong batch,s1d2,cell_type,1000,0.1684921532869339
+ADT_X_pca,trong batch,s1d3,cell_type,1000,0.1924959123134613
+ADT_X_pca,trong batch,s2d1,cell_type,1000,0.11924216151237488
+ADT_X_pca,trong batch,s2d4,cell_type,1000,0.11010366678237915
+ADT_X_pca,trong batch,s2d5,cell_type,1000,0.1771879941225052
+ADT_X_pca,trong batch,s3d1,cell_type,1000,0.1195027157664299
+ADT_X_pca,trong batch,s3d7,cell_type,1000,0.16482281684875488
+ADT_X_pca,trong batch,s4d1,cell_type,1000,0.1280662566423416
+ADT_X_pca,trong batch,s4d8,cell_type,1000,0.186778724193573

@@ -1,0 +1,9 @@
+﻿doi_tuong,shape,dtype,kieu,nnz
+X,"(90261, 14087)",float32,csr_matrix,141495252
+layers['counts'],"(90261, 14087)",float32,csr_matrix,141495252
+obsm['ADT_X_pca'],"(90261, 50)",float32,ndarray,-1
+obsm['ADT_X_umap'],"(90261, 2)",float32,ndarray,-1
+obsm['ADT_isotype_controls'],"(90261, 6)",bảng,DataFrame,-1
+obsm['GEX_X_pca'],"(90261, 50)",float32,ndarray,-1
+obsm['GEX_X_umap'],"(90261, 2)",float32,ndarray,-1
+uns,"dataset_id, genome, organism",,dict,-1

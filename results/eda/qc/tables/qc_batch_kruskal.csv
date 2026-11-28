@@ -1,0 +1,13 @@
+﻿nhom,chi_so,mo_ta,k,n,H,p_value,eta2_H,muc_hieu_ung
+DonorID,rna_total,Tổng UMI RNA,7,71861,14058.54764667884,0.0,0.19557084708824618,lớn
+DonorID,rna_n_genes,Số gene RNA phát hiện,7,71861,9161.581095299398,0.0,0.12741922642162437,trung bình
+DonorID,rna_pct_mt,% UMI gene ty thể (MT-),7,71861,1468.717311528626,0.0,0.020356797276820025,nhỏ
+DonorID,adt_total,Tổng count ADT (134 protein),7,71861,36237.331986145866,0.0,0.5042354216347853,lớn
+DonorID,adt_n,Số protein ADT phát hiện,7,71861,20458.873677637264,0.0,0.28464488654267356,lớn
+DonorID,iso_total,Tổng count isotype control,7,71861,19910.851103271034,0.0,0.2770179962600695,lớn
+Site,rna_total,Tổng UMI RNA,4,71861,24049.991659298274,0.0,0.3346506486396353,lớn
+Site,rna_n_genes,Số gene RNA phát hiện,4,71861,13882.312737418702,0.0,0.19315185350652966,lớn
+Site,rna_pct_mt,% UMI gene ty thể (MT-),4,71861,610.1412684617533,6.380758037912304e-132,0.008449298863878999,không đáng kể
+Site,adt_total,Tổng count ADT (134 protein),4,71861,48591.34282375076,0.0,0.6761810655016318,lớn
+Site,adt_n,Số protein ADT phát hiện,4,71861,36935.446045208744,0.0,0.5139714439123362,lớn
+Site,iso_total,Tổng count isotype control,4,71861,34134.2110028949,0.0,0.4749879761595238,lớn
