@@ -1,0 +1,107 @@
+{
+ "key": "33ecb3fdfeaf0cf2d49e3e8256a7b07352d62aa326d2a3fd3b511aef6a322fea",
+ "checks": [
+  {
+   "name": "Shape X khớp layers['counts']",
+   "passed": true,
+   "detail": "X (90261, 14087), counts (90261, 14087)"
+  },
+  {
+   "name": "Mọi obsm có đúng n_obs hàng",
+   "passed": true,
+   "detail": "5 khóa obsm; lệch: không"
+  },
+  {
+   "name": "feature_types chỉ gồm GEX/ADT và phủ mọi feature",
+   "passed": true,
+   "detail": "GEX=13,953, ADT=134, tổng=14,087"
+  },
+  {
+   "name": "obs_names duy nhất",
+   "passed": true,
+   "detail": "0 tên trùng"
+  },
+  {
+   "name": "cell_type, DonorID, Site không thiếu (NaN hoặc giả-thiếu)",
+   "passed": true,
+   "detail": "cell_type=0, DonorID=0, Site=0; nếu >0 áp dụng quy tắc (iii)"
+  },
+  {
+   "name": "Tập DonorID khớp 9 donor của protocol (7 train + 1 val + 1 test)",
+   "passed": true,
+   "detail": "thiếu không; thừa không"
+  },
+  {
+   "name": "Counts GEX: hữu hạn, không âm, nguyên (quy tắc i)",
+   "passed": true,
+   "detail": "131,353,640 nnz; không hữu hạn=0, âm=0, không nguyên=0"
+  },
+  {
+   "name": "Counts GEX: không lưu số 0 tường minh",
+   "passed": true,
+   "detail": "0 số 0 tường minh; nếu >0 thì số feature phát hiện đếm từ nnz bị sai"
+  },
+  {
+   "name": "Counts ADT: hữu hạn, không âm, nguyên (quy tắc i)",
+   "passed": true,
+   "detail": "10,141,612 nnz; không hữu hạn=0, âm=0, không nguyên=0"
+  },
+  {
+   "name": "Counts ADT: không lưu số 0 tường minh",
+   "passed": true,
+   "detail": "0 số 0 tường minh; nếu >0 thì số feature phát hiện đếm từ nnz bị sai"
+  },
+  {
+   "name": "X hữu hạn ở cả hai modality",
+   "passed": true,
+   "detail": "GEX: 0, ADT: 0"
+  },
+  {
+   "name": "X và counts có cùng mẫu thưa (cùng vị trí nnz)",
+   "passed": true,
+   "detail": "nnz X=141,495,252, nnz counts=141,495,252"
+  },
+  {
+   "name": "Khóa (feature_types, tên) duy nhất (quy tắc iv)",
+   "passed": true,
+   "detail": "36 tên trùng: 36 khác modality, 0 trong cùng modality"
+  },
+  {
+   "name": "gene_id GEX đầy đủ và duy nhất",
+   "passed": true,
+   "detail": "13,953 gene; thiếu 0, trùng 0"
+  },
+  {
+   "name": "X_GEX = counts / GEX_size_factors trên mọi nnz (train)",
+   "passed": true,
+   "detail": "102,759,953 nnz; max sai số tương đối = 5.95e-08 (rtol 1e-05); vượt rtol: 0"
+  },
+  {
+   "name": "X_GEX KHÔNG phải log1p-normalized",
+   "passed": true,
+   "detail": "max X_GEX = 2.108e+07 (> 20?); max |X − log1p(C/s)| = 2.108e+07"
+  },
+  {
+   "name": "GEX_size_factors hữu hạn và > 0 (mọi tế bào)",
+   "passed": true,
+   "detail": "min=0.0001965, max=9.589, NaN=0"
+  },
+  {
+   "name": "X_ADT có dạng log1p(C/g_i): ĝ_ij hằng trong mỗi tế bào",
+   "passed": true,
+   "detail": "max CV_i của ĝ = 6.2e-08 trên 71,861 tế bào (train)"
+  },
+  {
+   "name": "Count isotype khôi phục từ obsm là số nguyên và tổng = ADT_iso_count",
+   "passed": true,
+   "detail": "max |ĉ − round(ĉ)| = 5.6e-06; max |Σĉ − ADT_iso_count| = 0"
+  }
+ ],
+ "figures": [
+  "results/eda/integrity/figures/a_bang_tong_hop_kiem_chung.png",
+  "results/eda/integrity/figures/b_x_gex_vs_counts_chia_size_factor.png",
+  "results/eda/integrity/figures/c_x_adt_vs_ung_vien.png",
+  "results/eda/integrity/figures/d_size_factor_vs_tong_counts_rna.png",
+  "results/eda/integrity/figures/e_gia_tri_thieu_theo_cot_obs.png"
+ ]
+}

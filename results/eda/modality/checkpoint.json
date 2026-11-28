@@ -1,0 +1,170 @@
+{
+ "key": "91846f4576bc7471d608ccc44adf2d69bb840cf0ef9a8fe0d7d2abc18f803bf8",
+ "checks": [
+  {
+   "name": "ADT ít thưa hơn GEX",
+   "passed": true,
+   "detail": "sparsity GEX=0.898, ADT=0.162"
+  },
+  {
+   "name": "Trung vị ρ RNA–protein > 0",
+   "passed": true,
+   "detail": "trung vị ρ=0.302 trên 36 cặp"
+  },
+  {
+   "name": "Marker ADT CD14 cao nhất ở Mono CD14+",
+   "passed": true,
+   "detail": "lớp cao nhất: CD14+ Mono (z=4.46); tiếp theo: CD16+ Mono, T prog cycling"
+  },
+  {
+   "name": "Marker ADT CD16 cao nhất ở Mono CD16+ / NK",
+   "passed": true,
+   "detail": "lớp cao nhất: NK CD158e1+ (z=3.88); tiếp theo: NK, ILC"
+  },
+  {
+   "name": "Marker ADT CD19 cao nhất ở B",
+   "passed": true,
+   "detail": "lớp cao nhất: Transitional B (z=2.52); tiếp theo: B1 B IGKC-, Naive CD20+ B IGKC-"
+  },
+  {
+   "name": "Marker ADT CD20 cao nhất ở B",
+   "passed": true,
+   "detail": "lớp cao nhất: B1 B IGKC- (z=2.92); tiếp theo: Naive CD20+ B IGKC-, B1 B IGKC+"
+  },
+  {
+   "name": "Marker ADT IgD cao nhất ở B naive/B1",
+   "passed": true,
+   "detail": "lớp cao nhất: Naive CD20+ B IGKC- (z=4.45); tiếp theo: Naive CD20+ B IGKC+, B1 B IGKC-"
+  },
+  {
+   "name": "Marker ADT CD38 cao nhất ở Plasma / B chuyển tiếp",
+   "passed": true,
+   "detail": "lớp cao nhất: Transitional B (z=2.44); tiếp theo: Plasma cell IGKC+, Plasma cell IGKC-"
+  },
+  {
+   "name": "Marker ADT CD3 cao nhất ở T",
+   "passed": true,
+   "detail": "lớp cao nhất: CD4+ T CD314+ CD45RA+ (z=1.78); tiếp theo: gdT TCRVD2+, CD8+ T CD57+ CD45RA+"
+  },
+  {
+   "name": "Marker ADT CD4 cao nhất ở T CD4",
+   "passed": true,
+   "detail": "lớp cao nhất: CD4+ T CD314+ CD45RA+ (z=3.02); tiếp theo: CD4+ T activated integrinB7+, CD4+ T naive"
+  },
+  {
+   "name": "Marker ADT CD8 cao nhất ở T CD8",
+   "passed": true,
+   "detail": "lớp cao nhất: CD8+ T CD57+ CD45RA+ (z=2.28); tiếp theo: CD8+ T CD57+ CD45RO+, CD8+ T naive"
+  },
+  {
+   "name": "Marker ADT TCRVa7.2 cao nhất ở MAIT",
+   "passed": true,
+   "detail": "lớp cao nhất: MAIT (z=4.31); tiếp theo: CD8+ T CD57+ CD45RO+, T prog cycling"
+  },
+  {
+   "name": "Marker ADT TCRVd2 cao nhất ở gdT",
+   "passed": true,
+   "detail": "lớp cao nhất: gdT TCRVD2+ (z=5.87); tiếp theo: T prog cycling, MK/E prog"
+  },
+  {
+   "name": "Marker ADT CD56 cao nhất ở NK/ILC",
+   "passed": true,
+   "detail": "lớp cao nhất: NK CD158e1+ (z=2.75); tiếp theo: NK, gdT CD158b+"
+  },
+  {
+   "name": "Marker ADT CD123 cao nhất ở pDC",
+   "passed": true,
+   "detail": "lớp cao nhất: pDC (z=5.06); tiếp theo: G/M prog, HSC"
+  },
+  {
+   "name": "Marker ADT CD1c cao nhất ở cDC2",
+   "passed": true,
+   "detail": "lớp cao nhất: cDC2 (z=3.00); tiếp theo: Naive CD20+ B IGKC-, Naive CD20+ B IGKC+"
+  },
+  {
+   "name": "Marker ADT CD71 cao nhất ở Hồng cầu sớm",
+   "passed": true,
+   "detail": "lớp cao nhất: Erythroblast (z=2.77); tiếp theo: Normoblast, Reticulocyte"
+  },
+  {
+   "name": "Marker GEX CD34 cao nhất ở Tiền thân",
+   "passed": true,
+   "detail": "lớp cao nhất: HSC (z=5.31); tiếp theo: MK/E prog, Lymph prog"
+  },
+  {
+   "name": "Marker GEX MPO cao nhất ở G/M prog",
+   "passed": true,
+   "detail": "lớp cao nhất: G/M prog (z=6.50); tiếp theo: HSC, MK/E prog"
+  },
+  {
+   "name": "Marker GEX HBB cao nhất ở Hồng cầu",
+   "passed": true,
+   "detail": "lớp cao nhất: Reticulocyte (z=3.53); tiếp theo: Normoblast, Erythroblast"
+  },
+  {
+   "name": "Marker GEX LYZ cao nhất ở Mono/cDC2/G-M",
+   "passed": true,
+   "detail": "lớp cao nhất: CD14+ Mono (z=3.90); tiếp theo: cDC2, G/M prog"
+  },
+  {
+   "name": "Marker GEX CD14 cao nhất ở Mono CD14+",
+   "passed": true,
+   "detail": "lớp cao nhất: CD14+ Mono (z=6.36); tiếp theo: cDC2, CD16+ Mono"
+  },
+  {
+   "name": "Marker GEX FCGR3A cao nhất ở Mono CD16+ / NK",
+   "passed": true,
+   "detail": "lớp cao nhất: CD16+ Mono (z=4.75); tiếp theo: NK CD158e1+, NK"
+  },
+  {
+   "name": "Marker GEX MS4A1 cao nhất ở B",
+   "passed": true,
+   "detail": "lớp cao nhất: B1 B IGKC- (z=3.30); tiếp theo: Naive CD20+ B IGKC+, B1 B IGKC+"
+  },
+  {
+   "name": "Marker GEX CD79A cao nhất ở B/Plasma",
+   "passed": true,
+   "detail": "lớp cao nhất: Naive CD20+ B IGKC- (z=2.60); tiếp theo: Naive CD20+ B IGKC+, B1 B IGKC+"
+  },
+  {
+   "name": "Marker GEX IGKC cao nhất ở B/Plasma IGKC+",
+   "passed": true,
+   "detail": "lớp cao nhất: Plasmablast IGKC+ (z=3.67); tiếp theo: Plasma cell IGKC+, B1 B IGKC+"
+  },
+  {
+   "name": "Marker GEX CD3E cao nhất ở T",
+   "passed": true,
+   "detail": "lớp cao nhất: CD4+ T CD314+ CD45RA+ (z=1.55); tiếp theo: CD8+ T naive CD127+ CD26- CD101-, CD8+ T CD69+ CD45RA+"
+  },
+  {
+   "name": "Marker GEX CD8A cao nhất ở T CD8",
+   "passed": true,
+   "detail": "lớp cao nhất: CD8+ T CD57+ CD45RA+ (z=2.83); tiếp theo: CD8+ T CD57+ CD45RO+, CD8+ T CD69+ CD45RO+"
+  },
+  {
+   "name": "Marker GEX NKG7 cao nhất ở NK/T độc tế bào",
+   "passed": true,
+   "detail": "lớp cao nhất: NK CD158e1+ (z=2.05); tiếp theo: NK, gdT CD158b+"
+  },
+  {
+   "name": "GEX_X_pca: silhouette cell_type trong từng batch > 0",
+   "passed": true,
+   "detail": "min=0.106, trung bình=0.148, max=0.236 trên 10 batch"
+  },
+  {
+   "name": "ADT_X_pca: silhouette cell_type trong từng batch > 0",
+   "passed": true,
+   "detail": "min=0.110, trung bình=0.151, max=0.192 trên 10 batch"
+  }
+ ],
+ "figures": [
+  "results/eda/modality/figures/marker_heatmap.png",
+  "results/eda/modality/figures/matched_pairs_rho.png",
+  "results/eda/modality/figures/matched_pairs_scatter.png",
+  "results/eda/modality/figures/modality_overview.png",
+  "results/eda/modality/figures/silhouette.png",
+  "results/eda/modality/figures/umap_by_batch.png",
+  "results/eda/modality/figures/umap_cell_type.png",
+  "results/eda/modality/figures/umap_donor_site.png"
+ ]
+}

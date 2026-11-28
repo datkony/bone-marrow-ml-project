@@ -1,9 +1,9 @@
 # Tóm tắt EDA
 
-| Bước | Kiểm chứng đạt | Thời gian (s) | Báo cáo |
+| Bước | Kiểm chứng đạt | Checkpoint | Báo cáo |
 |---|---|---|---|
-| `integrity` | 19/19 | 11.0 | [integrity/report.md](integrity/report.md) |
-| `labels` | 1/1 | 1.3 | [labels/report.md](labels/report.md) |
-| `qc` | 5/5 | 5.8 | [qc/report.md](qc/report.md) |
-| `feature_stats` | 0/0 | 35.7 | [feature_stats/report.md](feature_stats/report.md) |
-| `modality` | 31/31 | 6.3 | [modality/report.md](modality/report.md) |
+| `integrity` | 19/19 | có | [integrity/report.md](integrity/report.md) |
+| `labels` | 1/1 | có | [labels/report.md](labels/report.md) |
+| `qc` | 5/5 | có | [qc/report.md](qc/report.md) |
+| `feature_stats` | 0/0 | có | [feature_stats/report.md](feature_stats/report.md) |
+| `modality` | 31/31 | có | [modality/report.md](modality/report.md) |
