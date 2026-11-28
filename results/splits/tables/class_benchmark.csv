@@ -1,0 +1,46 @@
+﻿cell_type,N_dc_train,in_C_train,test,train,val
+CD14+ Mono,7,True,2927,18656,110
+CD16+ Mono,7,True,248,2240,147
+CD4+ T activated,7,True,544,5746,676
+CD4+ T naive,7,True,349,5078,470
+CD8+ T CD49f+,7,True,226,599,87
+CD8+ T naive,7,True,157,2547,403
+Erythroblast,7,True,524,3361,154
+G/M prog,7,True,452,1264,165
+HSC,7,True,400,1093,210
+ILC1,7,True,82,371,99
+Lymph prog,7,True,236,1090,355
+MAIT,7,True,60,539,157
+MK/E prog,7,True,168,384,138
+NK,7,True,415,4414,605
+Naive CD20+ B IGKC+,7,True,105,3167,718
+Normoblast,7,True,164,1210,61
+Plasma cell IGKC+,7,True,43,225,20
+Reticulocyte,7,True,244,3901,127
+Transitional B,7,True,205,1022,348
+cDC2,7,True,396,1265,41
+pDC,7,True,337,1389,32
+B1 B IGKC+,6,True,89,654,77
+B1 B IGKC-,6,True,67,484,62
+CD4+ T activated integrinB7+,6,True,128,837,91
+CD8+ T CD57+ CD45RO+,6,True,110,1103,257
+Naive CD20+ B IGKC-,6,True,86,1521,372
+Proerythroblast,6,True,259,912,341
+CD8+ T CD57+ CD45RA+,5,False,457,797,49
+CD8+ T CD69+ CD45RA+,5,False,240,462,38
+CD8+ T CD69+ CD45RO+,5,False,285,437,175
+CD8+ T TIGIT+ CD45RA+,5,False,244,698,90
+CD8+ T TIGIT+ CD45RO+,5,False,205,868,87
+Plasma cell IGKC-,5,False,29,205,5
+T reg,5,False,0,549,60
+NK CD158e1+,4,False,452,1572,143
+Plasmablast IGKC+,4,False,68,164,0
+gdT CD158b+,4,False,0,279,395
+gdT TCRVD2+,4,False,0,191,0
+ILC,3,False,0,238,0
+Plasmablast IGKC-,3,False,34,96,0
+dnT,3,False,0,56,0
+CD4+ T CD314+ CD45RA+,2,False,0,93,0
+CD8+ T naive CD127+ CD26- CD101-,1,False,0,42,0
+T prog cycling,1,False,0,24,0
+cDC1,1,False,0,18,0
