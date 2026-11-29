@@ -1,44 +1,48 @@
 ### Mục đích
 
-Kiểm tra embedding totalVI có mang thông tin hay không, trước khi đưa vào phân loại (§5.2 "Lượng thông tin được bảo tồn", "Quan hệ giữa thành phần và đầu ra"). Xuất tham số encoder ra file `.pkl`.
+Kiểm tra embedding totalVI có ý nghĩa hay không bằng metric chuẩn của thư viện, theo cách các paper đánh giá totalVI và embedding đơn bào. Dùng toàn bộ chiều latent làm embedding; không xếp hạng hay chọn chiều (quyết định của nhóm, lệch khỏi phần ΔNLL hoán vị, chọn 6 chiều, 15 cặp của §5.2). Xuất tham số encoder ra `.pkl`.
 
 ### Lý thuyết
 
-- totalVI không có explained variance như PCA. §5.2 thay bằng khả năng tái tạo trên validation chưa tham gia train.
-- NLL tái tạo của tế bào $i$ với latent $z_i$: $\mathrm{NLL}_i = -\log p_\theta(x_i \mid z_i, \ell_i) - \log p_\theta(y_i \mid z_i)$, với $x$ là RNA, $y$ là ADT, $\ell_i$ là library size quan sát.
-- Mô hình mốc "không dùng thông tin latent theo từng tế bào" (§5.2): cùng mô hình, nhưng hoán vị toàn bộ vector $z$ giữa các tế bào validation. Phân phối chung của $z$ giữ nguyên, chỉ mất liên kết $z$ ↔ tế bào; library size giữ nguyên.
-- Độ giảm NLL $= 1 - \overline{\mathrm{NLL}}_{\text{thật}} / \overline{\mathrm{NLL}}_{\text{hoán vị}}$. Đây không phải explained variance (§5.2), không so trực tiếp với EVR của PCA.
-- Tương quan tái tạo: với mỗi đặc trưng, Pearson giữa $\log(1+\text{số đếm quan sát})$ và $\log(1+\text{kỳ vọng})$ qua các tế bào; báo cáo trung vị.
-- Liên hệ latent–nhãn: MI, η², Kruskal–Wallis, silhouette như PCA (`docs/pca.md`).
+- **NLL tái tạo** (Gayoso et al. 2021; §5.2 "Lượng thông tin được bảo tồn"): lấy $z_n$ từ hậu nghiệm, tính trung bình $-\log p(x_n \mid z_n, \ell_n)$ (gene, nhị thức âm) và $-\log p(y_n \mid z_n)$ (protein, hỗn hợp nhị thức âm nền + tín hiệu). Càng thấp càng tốt. Tính trên donor validation (chưa tham gia train) và trên cùng số tế bào train; chênh lệch là phần mất khi sang donor mới.
+- **ELBO** $= \mathbb{E}_q[\log p(x, y \mid z)] - \mathrm{KL}(q(z \mid x, y)\,\|\,p(z))$: cận dưới của log-likelihood biên, càng cao càng tốt.
+- **MAE** giữa số đếm quan sát và trung bình của mẫu dự đoán hậu nghiệm; **calibration error** $= \big(1 - \frac{1}{NG}\sum_n\sum_g I_{ng}\big)^2$, $I_{ng}=1$ nếu giá trị quan sát nằm trong khoảng [min, max] của các mẫu dự đoán (Gayoso et al. 2021, Methods, công thức 31). Tách gene/protein.
+- **scIB** (Luecken et al. 2022; dùng cho nhiệm vụ joint embedding NeurIPS 2021 trên chính bộ dữ liệu này): nhóm bảo tồn sinh học (isolated labels, NMI/ARI theo k-means, silhouette label, cLISI) và nhóm loại batch (BRAS, iLISI, kBET, graph connectivity). Mỗi metric thang 0–1, cao hơn tốt hơn; tổng = 0,6 × sinh học + 0,4 × batch.
 
 ### Cách thực hiện
 
-| Nội dung (mục) | Thiết lập | Hàm |
+| Nội dung | Thiết lập | Hàm |
 |---|---|---|
-| NLL RNA/ADT (§5.2) | Donor validation; z = trung bình hậu nghiệm đã lưu; decode giữ library size | `TOTALVAE.inference`, `generative`, `get_reconstruction_loss` (scvi-tools) |
-| Mô hình mốc (§5.2) | Hoán vị z giữa tế bào, 3 seed (30, 42, 52); seed lấy mẫu nền protein cố định để so sánh cặp | `numpy.random.Generator.permutation` |
-| Tương quan (§5.2) | Kỳ vọng = trung bình của phân phối NB (RNA) / hỗn hợp NB (ADT) | `scvi.distributions`, `scipy.stats.pearsonr` |
-| Liên hệ nhãn (§5.2) | Mọi chiều latent, train; `cell_type`/`DonorID`/`Site` | `src.reduction.pca.association` |
-| Silhouette (§5.2) | Cùng 5.000 tế bào với PCA (`pca/tables/plot_sample_cells.csv`); so với PCA cùng d | `sklearn.metrics.silhouette_score` |
-| Tham số encoder | `state_dict` của encoder (numpy) + danh sách gene/protein + `init_params` | `pickle` |
+| NLL gene/protein | Donor validation; train lấy ngẫu nhiên cùng số tế bào (seed 30) | `TOTALVI.get_reconstruction_error` |
+| ELBO | Như trên | `TOTALVI.get_elbo` |
+| MAE, calibration error | 150 mẫu dự đoán hậu nghiệm mỗi tế bào (như paper), chia khối 500 tế bào | `TOTALVI.posterior_predictive_sample`, `sklearn.metrics.mean_absolute_error` |
+| scIB | Toàn bộ tế bào train; embedding PCA và totalVI tại d = 30/50/100; batch = `DonorID`, nhãn = `cell_type` | `scib_metrics.benchmark.Benchmarker` (mặc định, tắt PCR comparison) |
+| Thống kê từng chiều (§5.2) | mean, median, variance, SD, min, max, tứ phân vị | `src.reduction.pca.score_stats` |
+| Liên hệ nhãn (§5.2) | MI, η², Kruskal–Wallis cho mọi chiều | `src.reduction.pca.association` |
+| Tham số encoder | `state_dict` encoder (numpy) + danh sách gene/protein + `init_params` | `pickle` |
+
+- Tắt PCR comparison: metric này so với embedding chưa hiệu chỉnh batch; ở đây không embedding nào được hiệu chỉnh và mốc duy nhất là chính PCA (luôn 0 điểm).
+- `scvi.criticism.PosteriorPredictiveCheck` không hỗ trợ TOTALVI (scvi-tools 1.3.3), nên MAE/calibration tính trực tiếp từ `posterior_predictive_sample`.
+- `get_reconstruction_error` trả loss (NLL dương) dù docstring ghi "higher is better"; đã đối chiếu với phép tính trực tiếp từ decoder.
 
 ### Cách kiểm chứng
 
-- File `.pkl` đọc lại đúng từng tensor.
-- Embedding đã lưu khớp kết quả mã hóa lại; embedding train chỉ gồm tế bào train; mẫu silhouette trùng PCA.
-- NLL với z thật < NLL nhỏ nhất của mô hình mốc, cho RNA, ADT và tổng.
+- `.pkl` đọc lại đúng từng tensor.
+- Embedding đã lưu khớp kết quả mã hóa lại; cùng tế bào train/validation với embedding PCA.
+- Mọi metric scIB hữu hạn.
 
 ### Đầu ra
 
-`tables/reconstruction.csv`, `association_latent_labels.csv`, `silhouette.csv`; `encoder_params/d<n>.pkl` (không commit); hình độ giảm NLL, silhouette totalVI so với PCA.
+`tables/reconstruction.csv`, `scib.csv`, `latent_stats.csv`, `association_latent_labels.csv`; `encoder_params/d<n>.pkl` (không commit); hình tái tạo theo `n_latent`, heatmap scIB.
 
 ### Cách đọc kết quả
 
-- Độ giảm NLL > 0 rõ (vượt độ lệch giữa các seed hoán vị): latent mang thông tin riêng của từng tế bào và tổng quát hóa sang donor validation.
-- η² và silhouette: ngưỡng như `docs/pca.md`. Silhouette `cell_type` cao hơn `DonorID`: latent mã hóa loại tế bào nhiều hơn nguồn mẫu.
-- Thước đo quyết định cho phân loại là Macro-F1 validation của Logistic Regression (§6, "Chọn cấu hình chính"), làm ở bước phân loại.
+- NLL/MAE thấp hơn, calibration error gần 0: tái tạo tốt. NLL validation gần NLL train: tổng quát hóa tốt sang donor mới.
+- scIB bảo tồn sinh học của totalVI cao hơn PCA cùng d: embedding giữ cấu trúc loại tế bào tốt hơn.
+- Không dùng biến batch khi train, nên điểm loại batch chỉ đo hiệu ứng donor còn lại, không phải hiệu chỉnh.
+- Thước đo quyết định cho phân loại là Macro-F1 validation của Logistic Regression (§6), ở bước phân loại.
 
 ### Hạn chế
 
-- NLL dùng một mẫu nền protein trong decoder (seed cố định), không phải log-likelihood biên.
-- Hoán vị toàn bộ z là mốc thô; xếp hạng từng chiều bằng ΔNLL hoán vị từng chiều là bước tiếp theo (§5.2).
+- Calibration error dùng khoảng [min, max] của 150 mẫu nên khoảng rộng; RNA thưa thường cho giá trị gần 0.
+- Không có cell cycle conservation và trajectory conservation của NeurIPS 2021 (cần danh sách gene chu kỳ tế bào và chú giải quỹ đạo).

@@ -77,6 +77,10 @@ class PCAStep(EDAStep):
         self._association(res, ztr[:, :p["n_show"]], lab)
         self._silhouette(res, ztr, lab, sample)
         res.add_table("plot_sample_cells", pd.DataFrame({"cell_id": ctx.adata.obs_names[rows["train"][sample]]}))
+        k, f = max(p["dims"]), ctx.out_dir / self.name / "embeddings" / "pca.npz"  # cho đánh giá/phân loại; d nhỏ = tiền tố
+        f.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(f, z_train=ztr[:, :k].astype(np.float32), z_val=zva[:, :k].astype(np.float32),
+                 cell_id_train=ctx.adata.obs_names[rows["train"]].to_numpy(str), cell_id_val=ctx.adata.obs_names[rows["val"]].to_numpy(str))
         self._fig_scree(res, pca, d_reg, len(ztr))
         for k in LABELS:
             self._fig_pairs(res, ztr[sample, :p["n_show"]], lab[k][sample], k)

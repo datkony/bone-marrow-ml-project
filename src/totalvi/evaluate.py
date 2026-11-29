@@ -1,11 +1,13 @@
 """
-Đánh giá embedding totalVI theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.2 ("Lượng thông tin được bảo tồn",
-"Quan hệ giữa thành phần và đầu ra"); cấu hình configs/totalvi.yaml (totalvi_eval); lý thuyết docs/totalvi_eval.md.
+Đánh giá embedding totalVI bằng metric chuẩn của thư viện, theo cách các paper đánh giá; cấu hình configs/totalvi.yaml
+(totalvi_eval); lý thuyết docs/totalvi_eval.md. Dùng toàn bộ chiều latent (quyết định của nhóm, không xếp hạng chiều).
 
-1. Tái tạo trên donor validation: NLL RNA/ADT với z thật so với mô hình mốc z hoán vị giữa các tế bào (giữ library size),
-   tương quan số đếm quan sát với giá trị tái tạo.
-2. Liên hệ latent–nhãn trên train: MI, η², Kruskal–Wallis; silhouette trên cùng mẫu tế bào với PCA, so với PCA cùng d.
-Xuất tham số encoder của từng mô hình ra encoder_params/d<n>.pkl. Donor test không được dùng.
+1. Tái tạo trên donor validation (Gayoso et al. 2021; Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.2): NLL gene/protein
+   (`get_reconstruction_error`), ELBO (`get_elbo`), MAE và calibration error từ mẫu dự đoán hậu nghiệm.
+2. Chất lượng embedding trên train (scIB, Luecken et al. 2022; NeurIPS 2021 joint embedding): `scib_metrics.Benchmarker`,
+   PCA và totalVI cùng d trong một bảng.
+3. Thống kê từng chiều latent (§5.2) và MI/η²/Kruskal với nhãn (§5.2, dùng chung với PCA).
+Xuất tham số encoder ra encoder_params/d<n>.pkl. Donor test không được dùng.
 """
 
 from __future__ import annotations
@@ -15,63 +17,65 @@ import pickle
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy import stats
-from sklearn.metrics import silhouette_score
+from sklearn.metrics import mean_absolute_error
 
 from src.eda.base import ROOT, EDAContext, EDAResult, EDAStep
-from src.eda.plots import GEX_C, ADT_C, GREY, OKABE, suptitle
+from src.eda.plots import ADT_C, GEX_C, heatmap_text, suptitle
 from src.preprocessing.pipeline import ASSIGNMENTS, fitted
-from src.reduction.pca import ETA2_LEVELS, LABELS, SIL_LEVELS, association, level
+from src.reduction.pca import LABELS, association, score_stats
 from src.totalvi.encoder import emb_path, encode, load_embedding, load_model, model_dir
 from src.totalvi.step import CFG, CONFIG
-from src.totalvi.train import to_anndata
+from src.totalvi.train import PROTEIN_KEY, to_anndata
 
-PCA_TABLES = ROOT / "results" / "reduction" / "pca" / "tables"
+MODS = {"rna": "gene", "protein": "protein"}  # khóa posterior_predictive_sample → hậu tố get_reconstruction_error
 
 
-def reconstruct(model, adata, z: np.ndarray, seed: int, batch_size: int = 1024):
-    """Decode z cho trước (giữ library size quan sát của từng tế bào): (NLL RNA, NLL ADT) mỗi tế bào và số đếm kỳ vọng.
+def heldout(model, adata, n_samples: int, seed: int, chunk: int = 500) -> list[dict]:
+    """NLL/tế bào (scvi `get_reconstruction_error`, càng thấp càng tốt), ELBO (`get_elbo`, càng cao càng tốt),
+    MAE giữa quan sát và trung bình dự đoán hậu nghiệm, calibration error = (1 − tỷ lệ giá trị quan sát nằm trong khoảng
+    [min, max] của các mẫu dự đoán)² (Gayoso et al. 2021, Methods, công thức 31). Tách gene/protein."""
+    import scvi
 
-    Dùng module scvi-tools: inference → generative → get_reconstruction_loss; kỳ vọng = `.mean` của phân phối.
-    Nền protein được lấy mẫu trong decoder, nên cố định seed để so sánh cặp z thật / z hoán vị.
+    scvi.settings.seed = seed
+    nll = {k: float(v) for k, v in model.get_reconstruction_error(adata).items()}
+    elbo = float(model.get_elbo(adata))
+    obs = {"rna": adata.X, "protein": adata.obsm[PROTEIN_KEY].to_numpy()}
+    mae, cover = {m: 0.0 for m in MODS}, {m: 0.0 for m in MODS}
+    for i in range(0, adata.n_obs, chunk):  # chia khối: n_samples mẫu × mọi đặc trưng không vừa RAM một lần
+        idx = np.arange(i, min(i + chunk, adata.n_obs))
+        s = model.posterior_predictive_sample(adata, indices=idx, n_samples=n_samples)
+        for m in MODS:
+            o = obs[m][idx]
+            o = o.toarray() if hasattr(o, "toarray") else o
+            mae[m] += mean_absolute_error(o, s[m].mean(-1)) * len(idx)
+            cover[m] += ((s[m].min(-1) <= o) & (o <= s[m].max(-1))).mean() * len(idx)
+    return [{"modality": m, "nll": nll[f"reconst_loss_{suf}"], "mae": mae[m] / adata.n_obs,
+             "calibration_error": (1 - cover[m] / adata.n_obs) ** 2, "elbo": elbo} for m, suf in MODS.items()]
+
+
+def scib(z: dict[str, np.ndarray], obs: pd.DataFrame, pre: str) -> pd.DataFrame:
+    """scib-metrics Benchmarker, bộ metric mặc định trừ PCR comparison; batch = DonorID, nhãn = cell_type; không min–max.
+
+    PCR comparison đo độ giảm phương sai theo batch so với embedding "chưa hiệu chỉnh"; ở đây không embedding nào được hiệu
+    chỉnh batch và mốc sẵn có là chính PCA (luôn = 0), nên tắt. `pre` chỉ để Benchmarker không tự chạy PCA trên X.
     """
-    import torch
-    from scvi import REGISTRY_KEYS
-    from scvi.distributions import NegativeBinomial, NegativeBinomialMixture
+    import anndata as ad
+    from scib_metrics.benchmark import BatchCorrection, Benchmarker
 
-    torch.manual_seed(seed)
-    m = model.module.eval()
-    out, i = [], 0
-    with torch.no_grad():
-        for t in model._make_data_loader(adata=adata, batch_size=batch_size, shuffle=False):
-            gi = m._get_generative_input(t, m.inference(**m._get_inference_input(t)))
-            n = len(gi["z"])
-            gi["z"] = torch.as_tensor(z[i:i + n], device=gi["z"].device)
-            i += n
-            g = m.generative(**gi)
-            px, py, eff = g["px_"], g["py_"], g["per_batch_efficiency"]
-            nll_g, nll_p = m.get_reconstruction_loss(t[REGISTRY_KEYS.X_KEY], t[REGISTRY_KEYS.PROTEIN_EXP_KEY], px, py,
-                                                     None, eff)
-            mu_g = NegativeBinomial(mu=px["rate"], theta=px["r"]).mean
-            mu_p = NegativeBinomialMixture(mu1=eff * py["rate_back"], mu2=eff * py["rate_fore"], theta1=py["r"],
-                                           mixture_logits=py["mixing"]).mean
-            out.append([x.cpu().numpy() for x in (nll_g, nll_p, mu_g, mu_p)])
-    return [np.concatenate(c) for c in zip(*out)]
-
-
-def feature_corr(obs: np.ndarray, mu: np.ndarray) -> float:
-    """Trung vị theo đặc trưng của Pearson(log1p quan sát, log1p kỳ vọng) giữa các tế bào; bỏ đặc trưng hằng."""
-    with np.errstate(invalid="ignore", divide="ignore"):
-        r = stats.pearsonr(np.log1p(obs), np.log1p(mu), axis=0).statistic
-    return float(np.nanmedian(r))
+    a = ad.AnnData(np.zeros((len(obs), 1), np.float32), obs=obs, obsm=z)
+    bm = Benchmarker(a, batch_key="DonorID", label_key="cell_type", embedding_obsm_keys=list(z),
+                     pre_integrated_embedding_obsm_key=pre, progress_bar=False,
+                     batch_correction_metrics=BatchCorrection(pcr_comparison=False))
+    bm.benchmark()
+    return bm.get_results(min_max_scale=False)
 
 
 class TotalVIEvalStep(EDAStep):
     name = "totalvi_eval"
-    title = "totalVI: embedding có mang thông tin không (tái tạo validation, liên hệ nhãn)"
+    title = "totalVI: đánh giá embedding bằng metric chuẩn (tái tạo validation, scIB)"
     default_params = {**CFG["totalvi_eval"], "n_latent": CFG["totalvi"]["n_latent"], "seed": CFG["train"]["seed"],
                       "batch_key": CFG["train"]["batch_key"]}
-    depends = [ASSIGNMENTS, CONFIG, PCA_TABLES / "plot_sample_cells.csv", PCA_TABLES / "silhouette.csv",
+    depends = [ASSIGNMENTS, CONFIG, ROOT / "results" / "reduction" / "pca" / "embeddings" / "pca.npz",
                ROOT / "src" / "totalvi" / "train.py", ROOT / "src" / "totalvi" / "encoder.py", ROOT / "src" / "reduction" / "pca.py",
                *[f for d in CFG["totalvi"]["n_latent"] for f in (model_dir(d) / "model.pt", emb_path(d))]]
 
@@ -79,44 +83,43 @@ class TotalVIEvalStep(EDAStep):
         res, p = EDAResult(), self.params
         prep, _, _, rows = fitted(ctx)
         a_va = to_anndata(ctx, rows["val"], prep.hvg, p["batch_key"])
-        obs_g, obs_p = a_va.X.toarray(), a_va.obsm["protein_expression"].to_numpy()
         names = ctx.adata.obs_names.astype(str)
-        plot_ids = pd.read_csv(PCA_TABLES / "plot_sample_cells.csv", dtype=str).cell_id
+        pca = dict(np.load(ctx.out_dir / "pca" / "embeddings" / "pca.npz"))
+        tr = names.get_indexer(pca["cell_id_train"])
+        a_tr = to_anndata(ctx, np.sort(np.random.default_rng(p["seed"]).choice(tr, a_va.n_obs, replace=False)), prep.hvg, p["batch_key"])
+        lab = {k: ctx.obs[k].astype(str).to_numpy()[tr] for k in LABELS}
 
-        rec, assoc, sil = [], [], []
+        rec, stats_, assoc, z = [], [], [], {}
         for d in p["n_latent"]:
             model, emb = load_model(d, a_va), load_embedding(d)
-            tr = names.get_indexer(emb["cell_id_train"])
             self._export(res, model, d, a_va, ctx.out_dir / self.name / "encoder_params" / f"d{d}.pkl")
-            res.add_check(f"d={d}: embedding đã lưu khớp encoder (mã hóa lại validation)",
+            res.add_check(f"d={d}: embedding đã lưu khớp encoder và cùng tế bào với PCA",
                           np.allclose(emb["z_val"], encode(model, a_va), atol=1e-5)
-                          and np.array_equal(emb["cell_id_val"], a_va.obs_names.to_numpy(str)), f"{emb['z_val'].shape}")
-            res.add_check(f"d={d}: embedding train chỉ gồm tế bào train donor split", bool(np.isin(tr, rows["train"]).all()),
-                          f"{len(tr):,} tế bào")
-            lab = {k: ctx.obs[k].astype(str).to_numpy()[tr] for k in LABELS}
-            sample = pd.Index(emb["cell_id_train"]).get_indexer(plot_ids)
-            res.add_check(f"d={d}: mẫu silhouette trùng mẫu của PCA (§5.2)", bool((sample >= 0).all()), f"{(sample >= 0).sum():,}/{len(sample):,}")
-            sample = sample[sample >= 0]
-            rec += self._reconstruction(res, model, a_va, emb["z_val"], obs_g, obs_p, d)
+                          and np.array_equal(emb["cell_id_train"], pca["cell_id_train"])
+                          and np.array_equal(emb["cell_id_val"], pca["cell_id_val"]), f"train {emb['z_train'].shape}, val {emb['z_val'].shape}")
+            for split, a in (("val", a_va), ("train", a_tr)):
+                rec += [r | {"n_latent": d, "split": split} for r in heldout(model, a, p["n_ppc_samples"], p["seed"])]
+            stats_.append(pd.concat([score_stats(emb["z_train"], "train"), score_stats(emb["z_val"], "val")]).assign(n_latent=d))
             assoc.append(association(emb["z_train"], lab, p["seed"]).assign(n_latent=d))
-            sil += [{"n_latent": d, "label": k, "silhouette": silhouette_score(emb["z_train"][sample], lab[k][sample])}
-                    for k in LABELS]
-        rec, assoc = pd.DataFrame(rec), pd.concat(assoc)
-        sil = pd.DataFrame(sil).merge(pd.read_csv(PCA_TABLES / "silhouette.csv").rename(columns={"d": "n_latent", "silhouette": "silhouette_pca"}),
-                                      on=["n_latent", "label"], how="left")
+            z[f"totalVI_d{d}"], z[f"PCA_d{d}"] = emb["z_train"], pca["z_train"][:, :d]
+        rec = pd.DataFrame(rec)
         res.add_table("reconstruction", rec)
-        res.add_table("association_latent_labels", assoc)
-        res.add_table("silhouette", sil)
+        res.add_table("latent_stats", pd.concat(stats_))
+        res.add_table("association_latent_labels", pd.concat(assoc))
+        sb = scib(z, ctx.obs.iloc[tr][["cell_type", "DonorID"]].astype(str).astype("category"), f"PCA_d{max(p['n_latent'])}")
+        res.add_table("scib", sb.reset_index(names="embedding"))
+        res.add_check("Mọi metric scIB hữu hạn", bool(np.isfinite(sb.drop("Metric Type").astype(float).to_numpy()).all()),
+                      f"{sb.shape[1]} metric × {len(z)} embedding")
         self._fig_rec(res, rec, a_va.n_obs)
-        self._fig_sil(res, sil, len(sample))
-        self._interpret(res, rec, assoc, sil)
+        self._fig_scib(res, sb, len(tr))
+        self._interpret(res, rec, sb)
         return res
 
     def _export(self, res, model, d, a_va, f):
         """Tham số encoder (state_dict, numpy) + danh sách gene/protein đầu vào → encoder_params/d<n>.pkl."""
         import scvi
 
-        params = {"n_latent": d, "genes": a_va.var_names.tolist(), "proteins": a_va.obsm["protein_expression"].columns.tolist(),
+        params = {"n_latent": d, "genes": a_va.var_names.tolist(), "proteins": a_va.obsm[PROTEIN_KEY].columns.tolist(),
                   "scvi_tools": scvi.__version__, "init_params": model.init_params_,
                   "encoder": {k: v.cpu().numpy() for k, v in model.module.encoder.state_dict().items()}}
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -125,65 +128,41 @@ class TotalVIEvalStep(EDAStep):
         res.add_check(f"d={d}: encoder_params/d{d}.pkl đọc lại đúng tham số", all(np.array_equal(back[k], v) for k, v in params["encoder"].items()),
                       f"{len(back)} tensor, {sum(v.size for v in back.values()):,} tham số")
 
-    def _reconstruction(self, res, model, a_va, z, obs_g, obs_p, d) -> list[dict]:
-        nll_g, nll_p, mu_g, mu_p = reconstruct(model, a_va, z, self.params["seed"])
-        perm = [reconstruct(model, a_va, z[np.random.default_rng(s).permutation(len(z))], self.params["seed"])
-                for s in self.params["perm_seeds"]]
-        rows = []
-        for mod, real, base, o, mu, k in (("RNA", nll_g, [q[0] for q in perm], obs_g, mu_g, 2),
-                                         ("ADT", nll_p, [q[1] for q in perm], obs_p, mu_p, 3),
-                                         ("total", nll_g + nll_p, [q[0] + q[1] for q in perm], None, None, None)):
-            b = np.array([x.mean() for x in base])
-            row = {"n_latent": d, "modality": mod, "nll_real": real.mean(), "nll_perm_mean": b.mean(), "nll_perm_sd": b.std(ddof=1),
-                   "nll_reduction": 1 - real.mean() / b.mean()}
-            if o is not None:
-                row |= {"corr_real": feature_corr(o, mu), "corr_perm": np.mean([feature_corr(o, q[k]) for q in perm])}
-            rows.append(row)
-            res.add_check(f"d={d}: NLL {mod} với z thật < mô hình mốc z hoán vị", row["nll_real"] < b.min(),
-                          f"{row['nll_real']:.1f} vs {b.mean():.1f} ± {row['nll_perm_sd']:.1f}")
-        return rows
-
-    def _interpret(self, res, rec, assoc, sil):
-        """Ngưỡng η² (Cohen 1988), silhouette (Kaufman & Rousseeuw 1990): docs/pca.md, docs/totalvi_eval.md."""
-        for d, g in rec.groupby("n_latent"):
-            g = g.set_index("modality")
-            res.add_finding(f"d={d}: NLL/tế bào trên validation giảm {g.nll_reduction['RNA']:.1%} (RNA), {g.nll_reduction['ADT']:.1%} (ADT) "
-                            f"so với z hoán vị; tương quan theo đặc trưng RNA {g.corr_real['RNA']:.2f} (mốc {g.corr_perm['RNA']:.2f}), "
-                            f"ADT {g.corr_real['ADT']:.2f} (mốc {g.corr_perm['ADT']:.2f}).")
-        tot = rec[rec.modality == "total"]
-        res.add_interpretation(f"z của từng tế bào làm NLL tổng trên donor validation giảm {tot.nll_reduction.min():.1%}–{tot.nll_reduction.max():.1%} "
-                               "so với cùng mô hình nhưng z hoán vị: latent mang thông tin riêng của tế bào và tổng quát hóa sang donor "
-                               "chưa thấy. Đây là độ giảm NLL, không phải explained variance (§5.2).")
-        best = assoc.groupby(["n_latent", "label"]).eta2.max().unstack()
-        for d, r in best.iterrows():
-            frac = (assoc[(assoc.n_latent == d) & (assoc.label == "cell_type")].eta2 >= 0.14).mean()
-            res.add_interpretation(f"d={d}: η² lớn nhất với cell_type {r['cell_type']:.2f} ({level(r['cell_type'], ETA2_LEVELS)}), "
-                                   f"DonorID {r['DonorID']:.2f} ({level(r['DonorID'], ETA2_LEVELS)}), Site {r['Site']:.2f} "
-                                   f"({level(r['Site'], ETA2_LEVELS)}); {frac:.0%} chiều có η²(cell_type) ≥ 0,14.")
-        s = sil.set_index(["n_latent", "label"])
-        for d in sil.n_latent.unique():
-            ct, dn, pc = s.loc[(d, "cell_type"), "silhouette"], s.loc[(d, "DonorID"), "silhouette"], s.loc[(d, "cell_type"), "silhouette_pca"]
-            res.add_interpretation(f"d={d}: silhouette cell_type {ct:.2f} ({level(ct, SIL_LEVELS)}) so với DonorID {dn:.2f}; PCA cùng d: "
-                                   f"{pc:.2f}. " + ("totalVI gom tế bào cùng loại tốt hơn PCA." if ct > pc else "totalVI không gom tế bào cùng loại tốt hơn PCA."))
-        res.add_interpretation("Thước đo quyết định là Macro-F1 validation của Logistic Regression trên embedding, ở bước phân loại (§6, chọn cấu hình chính).")
+    def _interpret(self, res, rec, sb):
+        v = rec.pivot_table(index=["n_latent", "modality"], columns="split", values=["nll", "mae", "calibration_error"])
+        for (d, m), r in v.iterrows():
+            gap = r[("nll", "val")] / r[("nll", "train")] - 1
+            res.add_finding(f"d={d} {m}: NLL/tế bào validation {r[('nll', 'val')]:.1f} (train {r[('nll', 'train')]:.1f}, {gap:+.1%}); "
+                            f"MAE {r[('mae', 'val')]:.3f}; calibration error {r[('calibration_error', 'val')]:.4f}.")
+        best = rec[rec.split == "val"].groupby("modality").apply(lambda g: g.loc[g.nll.idxmin(), "n_latent"])
+        res.add_interpretation(f"NLL validation thấp nhất ở d = {best['rna']} (gene) và d = {best['protein']} (protein). Chênh NLL "
+                               "validation so với train (cùng số tế bào) đo phần mất khi chuyển sang donor chưa thấy.")
+        s = sb.drop("Metric Type").astype(float)
+        for d in sorted({int(k.split("_d")[1]) for k in s.index}):
+            t, q = s.loc[f"totalVI_d{d}"], s.loc[f"PCA_d{d}"]
+            res.add_interpretation(f"d={d}: scIB bảo tồn sinh học totalVI {t['Bio conservation']:.3f} vs PCA {q['Bio conservation']:.3f}; "
+                                   f"loại batch (DonorID) {t['Batch correction']:.3f} vs {q['Batch correction']:.3f}; tổng {t['Total']:.3f} vs {q['Total']:.3f}.")
+        res.add_interpretation("Không dùng biến batch khi train, nên điểm loại batch chỉ đo hiệu ứng donor còn lại trong embedding, không phải hiệu chỉnh.")
+        res.add_interpretation("Thước đo quyết định là Macro-F1 validation của Logistic Regression trên embedding, ở bước phân loại (§6).")
 
     def _fig_rec(self, res, rec, n):
-        t = rec[rec.modality != "total"].pivot(index="n_latent", columns="modality", values="nll_reduction")
-        fig, ax = plt.subplots(figsize=(5.5, 3.8))
-        t.plot.bar(ax=ax, color=[ADT_C, GEX_C], rot=0, width=0.7)
-        ax.set(xlabel="n_latent", ylabel="Độ giảm NLL so với z hoán vị")
-        ax.yaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1))
-        suptitle(fig, "Tái tạo trên donor validation", n, "validation")
-        res.add_figure("nll_reduction", fig, f"Độ giảm NLL/tế bào khi dùng z thật thay vì z hoán vị, n = {n:,}.")
+        fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
+        for ax, col, lab in zip(axes, ("nll", "mae", "calibration_error"), ("NLL / tế bào", "MAE", "Calibration error")):
+            for m, c in (("rna", GEX_C), ("protein", ADT_C)):
+                for split, ls in (("val", "-"), ("train", "--")):
+                    t = rec[(rec.modality == m) & (rec.split == split)]
+                    ax.plot(t.n_latent, t[col], ls, marker="o", color=c, label=f"{m} {split}")
+            ax.set(xlabel="n_latent", ylabel=lab, xticks=sorted(rec.n_latent.unique()))
+        axes[0].legend(fontsize=7)
+        suptitle(fig, "Tái tạo: donor validation và train", n, "validation; train cùng số tế bào")
+        res.add_figure("reconstruction", fig, f"NLL, MAE, calibration error theo n_latent, gene và protein, n = {n:,} mỗi tập.")
 
-    def _fig_sil(self, res, sil, n):
-        fig, axes = plt.subplots(1, len(LABELS), figsize=(11, 3.6), sharey=True)
-        for ax, k in zip(axes, LABELS):
-            t = sil[sil.label == k].set_index("n_latent")[["silhouette", "silhouette_pca"]]
-            t.columns = ["totalVI", "PCA"]
-            t.plot.bar(ax=ax, color=[OKABE[2], GREY], rot=0, width=0.7, legend=k == LABELS[0])
-            ax.axhline(0, color="0.3", lw=0.8)
-            ax.set(title=k, xlabel="d")
-        axes[0].set(ylabel="Silhouette")
-        suptitle(fig, "Silhouette theo nhãn: totalVI so với PCA", n, "mẫu train (cùng tập với PCA)")
-        res.add_figure("silhouette_vs_pca", fig, f"Silhouette theo cell_type/DonorID/Site tại từng d, n = {n:,}.")
+    def _fig_scib(self, res, sb, n):
+        s = sb.drop("Metric Type").astype(float)
+        fig, ax = plt.subplots(figsize=(1.0 * s.shape[1] + 2, 0.5 * len(s) + 1.5))
+        im = ax.imshow(s.to_numpy(), cmap="Greens", vmin=0, vmax=1, aspect="auto")
+        heatmap_text(ax, im, s.to_numpy(), fmt="{:.2f}", fontsize=7)
+        ax.set(xticks=range(s.shape[1]), yticks=range(len(s)), yticklabels=s.index)
+        ax.set_xticklabels(s.columns, rotation=45, ha="right", fontsize=8)
+        suptitle(fig, "scIB: PCA và totalVI", n, "train donor split")
+        res.add_figure("scib", fig, f"Metric scIB (0–1, cao hơn tốt hơn), batch = DonorID, nhãn = cell_type, n = {n:,}.")
