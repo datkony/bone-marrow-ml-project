@@ -1,0 +1,127 @@
+"""
+Bước pipeline totalVI (giai đoạn `reduction`): train trên train donor split, mã hóa train/validation bằng encoder cố định,
+lưu mô hình + embedding cho bước phân loại. Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.1, §5.2, giai đoạn 2 (pilot).
+Cấu hình configs/totalvi.yaml; lý thuyết docs/totalvi.md, docs/totalvi_pilot.md. Donor test không được dùng.
+"""
+
+from __future__ import annotations
+
+import time
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import yaml
+
+from src.eda.base import ROOT, TRAIN_DONORS, VAL_DONOR, EDAContext, EDAResult, EDAStep
+from src.eda.plots import GEX_C, LINE_C, suptitle
+from src.preprocessing import pipeline
+from src.preprocessing.pipeline import ASSIGNMENTS, fitted
+from src.system import accelerator, peak_rss_gb
+from src.totalvi.encoder import emb_path, encode, model_dir
+from src.totalvi.train import PROTEIN_KEY, to_anndata, train
+
+CONFIG = ROOT / "configs" / "totalvi.yaml"
+CFG = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+VAL_TOL = 0.01  # validation loss cuối ≤ (1 + VAL_TOL) × min: không tăng lại (lựa chọn của nhóm)
+
+
+class TotalVIStep(EDAStep):
+    name = "totalvi"
+    title = "totalVI: train trên train donor split, embedding bằng encoder cố định"
+    default_params = {**CFG["totalvi"], "train": CFG["train"]}
+    depends = [ASSIGNMENTS, pipeline.CONFIG, ROOT / "src" / "preprocessing" / "pipeline.py",
+               ROOT / "src" / "totalvi" / "train.py", ROOT / "src" / "totalvi" / "encoder.py"]
+
+    def run(self, ctx: EDAContext) -> EDAResult:
+        res, p = EDAResult(), self.params
+        t = {**p["train"], "accelerator": accelerator(p["train"]["accelerator"])}
+        prep, _, _, rows = fitted(ctx)
+        tr, va = rows["train"], rows["val"]
+        if p["max_train_cells"]:
+            tr = np.sort(np.random.default_rng(t["seed"]).choice(tr, min(p["max_train_cells"], len(tr)), replace=False))
+        a_tr, a_va = (to_anndata(ctx, r, prep.hvg, t["batch_key"]) for r in (tr, va))
+        self._check_input(res, ctx, a_tr, tr, va)
+
+        runs, hist = [], {}
+        for d in p["n_latent"]:
+            t0 = time.time()
+            model = train(a_tr, d, **t)
+            secs = time.time() - t0
+            model.save(str(model_dir(d, self.name)), overwrite=True)
+            ztr, zva = encode(model, a_tr), encode(model, a_va)
+            emb_path(d, self.name).parent.mkdir(parents=True, exist_ok=True)
+            np.savez(emb_path(d, self.name), z_train=ztr, z_val=zva,
+                     cell_id_train=a_tr.obs_names.to_numpy(str), cell_id_val=a_va.obs_names.to_numpy(str))
+            h = pd.concat([model.history["elbo_train"], model.history["elbo_validation"]], axis=1).astype(float)
+            hist[d] = h
+            runs.append({"n_latent": d, "n_train_cells": len(tr), "n_val_cells": len(va), "epochs": len(h),
+                         "max_epochs": model.trainer.max_epochs, "device": t["accelerator"], "seconds": round(secs, 1),
+                         "s_per_epoch": round(secs / len(h), 2), "elbo_train_last": h.elbo_train.iloc[-1],
+                         "elbo_validation_last": h.elbo_validation.iloc[-1], "elbo_validation_min": h.elbo_validation.min()})
+            self._check_run(res, d, h, model, a_va, zva, ztr, len(tr), len(va))
+        runs = pd.DataFrame(runs)
+        runs["peak_rss_gb"] = peak_rss_gb()  # RAM đỉnh của cả tiến trình
+        res.add_table("training", runs)
+        res.add_table("loss_history", pd.concat({d: h for d, h in hist.items()}, names=["n_latent", "epoch"]).reset_index())
+        self._fig_loss(res, hist, len(tr))
+        self._interpret(res, runs)
+        return res
+
+    def _check_input(self, res, ctx, a_tr, tr, va):
+        x, prot = a_tr.X, a_tr.obsm[PROTEIN_KEY].to_numpy()
+        res.add_check("Đầu vào là counts nguyên ≥ 0, chưa log/CLR/z-score (§5.1)",
+                      bool((x.data % 1 == 0).all() and x.data.min() >= 0 and (prot % 1 == 0).all() and prot.min() >= 0),
+                      f"RNA {x.shape[1]} HVG, ADT {prot.shape[1]} protein")
+        res.add_check("Đúng 2.000 HVG chọn trên train + 134 ADT (§5.1)", a_tr.n_vars == 2000 and prot.shape[1] == 134,
+                      f"{a_tr.n_vars} + {prot.shape[1]}")
+        don_tr, don_va = set(ctx.donor.iloc[tr]), set(ctx.donor.iloc[va])
+        res.add_check("Train chỉ gồm donor train, validation chỉ donor validation; không có donor test (§6)",
+                      don_tr <= set(TRAIN_DONORS) and don_va == {VAL_DONOR}, f"train {sorted(don_tr)}; val {sorted(don_va)}")
+        res.add_check("Không đưa cell_type vào totalVI (§5.1)", "cell_type" not in a_tr.obs, f"obs: {list(a_tr.obs.columns)}")
+
+    def _check_run(self, res, d, h, model, a_va, zva, ztr, n_tr, n_va):
+        v = h.elbo_validation
+        res.add_check(f"d={d}: loss hữu hạn", bool(np.isfinite(h.to_numpy()).all()), f"{len(h)} epoch")
+        res.add_check(f"d={d}: validation loss không tăng lại (cuối ≤ {1 + VAL_TOL:.2f} × min)",
+                      v.iloc[-1] <= (1 + VAL_TOL) * v.min(), f"cuối {v.iloc[-1]:.1f}, min {v.min():.1f} (epoch {v.idxmin()})")
+        res.add_check(f"d={d}: encoder cố định (mã hóa lại validation cho cùng z)", np.array_equal(zva, encode(model, a_va)),
+                      "give_mean=True")
+        res.add_check(f"d={d}: embedding hữu hạn, đúng kích thước",
+                      bool(np.isfinite(ztr).all() and np.isfinite(zva).all()) and ztr.shape == (n_tr, d) and zva.shape == (n_va, d),
+                      f"train {ztr.shape}, val {zva.shape}")
+
+    def _interpret(self, res, runs):
+        for r in runs.itertuples():
+            stop = "dừng sớm theo early stopping" if r.epochs < r.max_epochs else f"chạy hết {r.max_epochs} epoch"
+            gap = (r.elbo_validation_last - r.elbo_train_last) / r.elbo_train_last
+            ok = r.elbo_validation_last <= (1 + VAL_TOL) * r.elbo_validation_min
+            res.add_finding(f"d={r.n_latent}: {r.epochs} epoch ({stop}), {r.seconds / 60:.1f} phút ({r.s_per_epoch} s/epoch); "
+                            f"ELBO train {r.elbo_train_last:.1f}, validation nội bộ {r.elbo_validation_last:.1f}.")
+            if not ok:
+                verdict = "validation loss tăng lại sau điểm thấp nhất: dấu hiệu quá khớp, xem đường loss trước khi dùng."
+            elif r.epochs < r.max_epochs:
+                verdict = "early stopping dừng sớm vì validation loss hết cải thiện và không tăng lại: đã hội tụ, chưa thấy quá khớp."
+            else:
+                verdict = "chạy hết max_epochs, early stopping chưa kích hoạt: validation loss có thể còn giảm, chưa xác nhận hội tụ."
+            res.add_interpretation(f"d={r.n_latent}: validation nội bộ lệch train {gap:+.1%}; {verdict}")
+        total = runs.seconds.sum() / 3600
+        res.add_interpretation(f"Tổng {total:.2f} giờ cho {len(runs)} cấu hình trên {runs.n_train_cells.iloc[0]:,} tế bào: "
+                               "dùng để ước lượng chi phí train lại trong từng fold/split và pilot 711 chiều (§6, giai đoạn 6).")
+
+    def _fig_loss(self, res, hist, n):
+        fig, axes = plt.subplots(1, len(hist), figsize=(max(5.5, 4.2 * len(hist)), 4.2), squeeze=False)
+        for ax, (d, h) in zip(axes[0], hist.items()):
+            ax.plot(h.index, h.elbo_train, color=GEX_C, label="train")
+            ax.plot(h.index, h.elbo_validation, color=LINE_C, label="validation nội bộ")
+            ax.set(title=f"n_latent = {d}", xlabel="Epoch", yscale="log")
+        axes[0, 0].set(ylabel="ELBO âm / tế bào")
+        axes[0, 0].legend(fontsize=8)
+        suptitle(fig, "Đường loss totalVI", n, "train donor split")
+        res.add_figure("loss_curves", fig, f"ELBO âm theo epoch, train và 10% validation nội bộ, n = {n:,}.")
+
+
+class TotalVIPilotStep(TotalVIStep):
+    name = "totalvi_pilot"
+    title = "totalVI pilot: n_latent = 30 trên tập con train"
+    default_params = {**CFG["totalvi_pilot"], "train": CFG["train"]}

@@ -70,6 +70,7 @@ wheels/
 
 # Kết quả & Logs nặng
 results/logs/*.log
+results/**/embeddings/
 *.log
 scratch/
 temp/

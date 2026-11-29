@@ -1,0 +1,13 @@
+# totalVI theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.1 (đầu vào counts), §5.2 (latent), §6 + giai đoạn 2 (pilot trước).
+totalvi_pilot:             # giai đoạn 2: pilot n_latent = 30 trên tập con train, kiểm tra hội tụ + encoder cố định
+  n_latent: [30]
+  max_train_cells: 10000   # lựa chọn của nhóm
+totalvi:
+  n_latent: [30, 50, 100]  # §5.2; 711 chỉ cho hồi quy, pilot riêng ở giai đoạn 6
+  max_train_cells: null    # null = toàn bộ train donor split
+train:                     # dùng chung; phần còn lại để mặc định scvi-tools (train_size 0,9, early stopping theo validation loss)
+  seed: 30
+  accelerator:             # theo hệ điều hành (src/system.py); default = Windows và OS không liệt kê
+    default: auto          # Windows/Linux: CUDA nếu có, không thì CPU (PyTorch Lightning)
+    darwin: cpu            # macOS: đo trên M1 Max, 8.000 tế bào: CPU 1,4 s/epoch, MPS 2,7 s/epoch
+  batch_key: null          # không dùng biến batch (thống nhất với nhóm); §5.1 chỉ cho phép Site nếu cần

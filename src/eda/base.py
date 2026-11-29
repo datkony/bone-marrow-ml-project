@@ -213,7 +213,7 @@ def save_result(step: EDAStep, result: EDAResult, ctx: EDAContext, docs_dir: Pat
         plt.close(fig)
 
     doc = docs_dir / f"{step.name}.md"
-    theory = doc.read_text(encoding="utf-8").strip() if doc.exists() else f"> THIẾU `{doc.relative_to(ROOT)}`."
+    theory = doc.read_text(encoding="utf-8").strip() if doc.exists() else f"> THIẾU `{doc.relative_to(ROOT).as_posix()}`."
     n_pass = sum(c.passed for c in result.checks)
     lines = [
         f"# {step.title}",
@@ -274,15 +274,17 @@ def run_step(step: EDAStep, get_ctx, out_dir: Path, data_key: str, docs_dir: Pat
     if ck.exists():
         saved = json.loads(ck.read_text(encoding="utf-8"))
         figs = [ROOT / f for f in saved["figures"]]
-        if saved["key"] == key and all(f.exists() for f in figs):
+        if saved["key"] == key and all((ROOT / f).exists() for f in saved.get("files", saved["figures"])):
             return [Check(**c) for c in saved["checks"]], figs, True
 
     ctx = get_ctx()
+    shutil.rmtree(d, ignore_errors=True)  # bỏ đầu ra cũ; bước có thể ghi file riêng (mô hình, embedding) vào d khi chạy
     res = step.run(ctx)
-    shutil.rmtree(d, ignore_errors=True)  # bỏ bảng/hình cũ của bước trước khi ghi mới
     save_result(step, res, ctx, docs_dir)
     figs = sorted(d.glob("figures/*.png"))
+    files = sorted(f for f in d.rglob("*") if f.is_file())  # cả file không commit (embedding): thiếu thì chạy lại
     ck.write_text(json.dumps({"key": key, "checks": [asdict(c) for c in res.checks],
-                              "figures": [str(f.relative_to(ROOT)) for f in figs]}, ensure_ascii=False, indent=1),
+                              "figures": [f.relative_to(ROOT).as_posix() for f in figs],
+                              "files": [f.relative_to(ROOT).as_posix() for f in files]}, ensure_ascii=False, indent=1),
                   encoding="utf-8")
     return res.checks, figs, False

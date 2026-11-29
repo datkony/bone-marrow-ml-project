@@ -29,13 +29,13 @@ def run_steps(stage: str, steps: list[EDAStep], out_dir: Path, get_adata, data_k
         fails = [c for c in checks if not c.passed]
         n_ok = len(checks) - len(fails)
         print(f"[{step.name}] {n_ok}/{len(checks)} kiểm chứng đạt, "
-              f"{'checkpoint, bỏ qua' if cached else f'{time.time() - t0:.1f}s'} -> {(out_dir / step.name).relative_to(ROOT)}")
+              f"{'checkpoint, bỏ qua' if cached else f'{time.time() - t0:.1f}s'} -> {(out_dir / step.name).relative_to(ROOT).as_posix()}")
         for c in fails:
             print(f"   KHÔNG ĐẠT: {c.name}: {c.detail}")
         summary.append(f"| `{step.name}` | {n_ok}/{len(checks)} | {'có' if cached else 'mới chạy'} | "
                        f"[{step.name}/report.md]({step.name}/report.md) |")
         results[step.name] = {"checks_failed": len(fails), "cached": cached, "seconds": round(time.time() - t0, 1),
-                              "figures": [str(f.relative_to(ROOT)) for f in figs]}
+                              "figures": [f.relative_to(ROOT).as_posix() for f in figs]}
     (out_dir / f"SUMMARY_{stage}.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     return results
 

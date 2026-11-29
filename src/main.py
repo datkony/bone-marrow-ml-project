@@ -1,9 +1,12 @@
 """
 Chạy toàn bộ luồng: EDA (configs/eda.yaml) → chia dữ liệu (configs/splits.yaml) → tiền xử lý + PCA
-(configs/preprocessing.yaml, configs/pca.yaml). Dữ liệu: configs/data.yml.
++ totalVI
+(configs/preprocessing.yaml, configs/pca.yaml, configs/totalvi.yaml). Dữ liệu: configs/data.yml.
 
-    .venv/bin/python -m src.main        # chạy toàn bộ luồng
-    .venv/bin/python -m src.main -v     # thêm: in đường dẫn mọi hình .png đã tạo
+    python -m src.main        # chạy toàn bộ luồng (Windows: .venv\Scripts\python; macOS/Linux: .venv/bin/python)
+    python -m src.main -v     # thêm: in đường dẫn mọi hình .png đã tạo
+
+Phần phụ thuộc hệ điều hành (mặc định Windows): src/system.py.
 
 Mọi cấu hình nằm trong configs/; không có tham số dòng lệnh nào khác `-v`.
 Mỗi lần chạy ghi results/runs/<thời điểm>/run.yaml: config đã dùng, bước/phương pháp, phiên bản thư viện,
@@ -29,19 +32,21 @@ from src.eda.base import file_sha256  # noqa: E402
 from src.eda.runner import run_eda, run_steps  # noqa: E402
 from src.preprocessing.pipeline import PreprocessStep  # noqa: E402
 from src.reduction.pca import PCAStep  # noqa: E402
+from src.system import OS, utf8_stdout  # noqa: E402
+from src.totalvi.step import TotalVIPilotStep, TotalVIStep  # noqa: E402
 
 DOCS = ROOT / "docs"
-STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền xử lý + PCA
+STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền xử lý + PCA + totalVI
     ("eda", run_eda),
     ("splits", lambda load, key: run_steps("splits", [SplitStep()], ROOT / "results", load, key, DOCS)),
-    ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep()], ROOT / "results" / "reduction",
+    ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep(), TotalVIPilotStep(), TotalVIStep()], ROOT / "results" / "reduction",
                                               load, key, DOCS)),
 ]
-PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "scanpy", "anndata", "matplotlib"]
+PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "scanpy", "anndata", "matplotlib", "torch", "scvi-tools"]
 
 
 def rel(p: Path) -> str:
-    return str(Path(p).resolve().relative_to(ROOT))
+    return Path(p).resolve().relative_to(ROOT).as_posix()
 
 
 DATA_PATH = ROOT / yaml.safe_load((ROOT / "configs" / "data.yml").read_text(encoding="utf-8"))["data"]["raw_path"]
@@ -69,12 +74,12 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
     eda_steps = configs["eda.yaml"]["eda"]["steps"]
     run = {
         "started": started.isoformat(timespec="seconds"),
-        "git_commit": git, "git_dirty": dirty, "python": sys.version.split()[0],
+        "git_commit": git, "git_dirty": dirty, "python": sys.version.split()[0], "os": OS,
         "packages": {p: version(p) for p in PACKAGES},
         "data": {"path": rel(DATA_PATH), "sha256": data_key},
         "stages": [s for s, _ in STAGES],
         "methods": {"eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps},
-                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep)}},
+                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep, TotalVIPilotStep, TotalVIStep)}},
         "results": results,
         "configs": configs,
     }
@@ -85,6 +90,7 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
 
 
 def main() -> int:
+    utf8_stdout()
     ap = argparse.ArgumentParser(description="Chạy toàn bộ luồng; cấu hình trong configs/.")
     ap.add_argument("-v", action="store_true", help="in đường dẫn các hình .png đã tạo")
     verbose = ap.parse_args().v
