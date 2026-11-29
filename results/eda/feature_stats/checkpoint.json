@@ -1,5 +1,5 @@
 {
- "key": "a4f78654293ba221e9ecee274b9efddc6816851bbd1d80e90073c47a8b20439c",
+ "key": "7f5a4e2fcc18d19a29b054a056141244eef53d8e44e4c3e19a4c3857c6cea4f0",
  "checks": [],
  "figures": [
   "results/eda/feature_stats/figures/X_adt_boxplot.png",
@@ -8,5 +8,16 @@
   "results/eda/feature_stats/figures/counts_adt_boxplot.png",
   "results/eda/feature_stats/figures/counts_feature_stat_histograms.png",
   "results/eda/feature_stats/figures/counts_matrix_value_density.png"
+ ],
+ "files": [
+  "results/eda/feature_stats/figures/X_adt_boxplot.png",
+  "results/eda/feature_stats/figures/X_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/X_matrix_value_density.png",
+  "results/eda/feature_stats/figures/counts_adt_boxplot.png",
+  "results/eda/feature_stats/figures/counts_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/counts_matrix_value_density.png",
+  "results/eda/feature_stats/report.md",
+  "results/eda/feature_stats/tables/matrix_stats.csv",
+  "results/eda/feature_stats/tables/per_feature_stats.csv"
  ]
 }

@@ -1,5 +1,5 @@
 {
- "key": "10c875fca97f5effe1a285bdd1c71c7b5c11a7523694896e0a4a7376792a4698",
+ "key": "d32920c934b999f679f8e3998acc4fdf61c6aa432f47348db45d6fc8fa22d212",
  "checks": [],
  "figures": [
   "results/eda/labels/figures/fig_class_distribution.png",
@@ -7,5 +7,22 @@
   "results/eda/labels/figures/fig_heatmap_DonorID_Site.png",
   "results/eda/labels/figures/fig_heatmap_cell_type_DonorID.png",
   "results/eda/labels/figures/fig_heatmap_cell_type_Site.png"
+ ],
+ "files": [
+  "results/eda/labels/figures/fig_class_distribution.png",
+  "results/eda/labels/figures/fig_counts_donor_site.png",
+  "results/eda/labels/figures/fig_heatmap_DonorID_Site.png",
+  "results/eda/labels/figures/fig_heatmap_cell_type_DonorID.png",
+  "results/eda/labels/figures/fig_heatmap_cell_type_Site.png",
+  "results/eda/labels/report.md",
+  "results/eda/labels/tables/class_n_donors.csv",
+  "results/eda/labels/tables/class_scope_summary.csv",
+  "results/eda/labels/tables/counts_DonorID.csv",
+  "results/eda/labels/tables/counts_Site.csv",
+  "results/eda/labels/tables/counts_cell_type.csv",
+  "results/eda/labels/tables/crosstab_DonorID_Site.csv",
+  "results/eda/labels/tables/crosstab_cell_type_DonorID.csv",
+  "results/eda/labels/tables/crosstab_cell_type_Site.csv",
+  "results/eda/labels/tables/summary_categorical.csv"
  ]
 }

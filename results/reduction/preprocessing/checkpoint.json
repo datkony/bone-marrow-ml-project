@@ -1,5 +1,5 @@
 {
- "key": "8becab2f72ae6d04404c0028bcd4271273bb744af6f4c8e8ef5bfb3d5fbd8391",
+ "key": "1a732a5058258ac2761690f17a3dfc3b07abd4df5b98ea1b8d6475bbe1fd9d0f",
  "checks": [
   {
    "name": "Số đặc trưng = n_hvg + 134 ADT (§5)",
@@ -20,5 +20,12 @@
  "figures": [
   "results/reduction/preprocessing/figures/hvg_dispersion.png",
   "results/reduction/preprocessing/figures/validation_shift.png"
+ ],
+ "files": [
+  "results/reduction/preprocessing/figures/hvg_dispersion.png",
+  "results/reduction/preprocessing/figures/validation_shift.png",
+  "results/reduction/preprocessing/report.md",
+  "results/reduction/preprocessing/tables/hvg.csv",
+  "results/reduction/preprocessing/tables/scaler.csv"
  ]
 }

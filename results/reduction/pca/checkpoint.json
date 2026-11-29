@@ -1,5 +1,5 @@
 {
- "key": "c728f4ac30c7487fecb7c3ea73fce3a3caa422214811397a9fd9a0457cbcb5b6",
+ "key": "102380da4d6d37f72422bb20aff04c533375097d46bc4a460ba31ba07e5a6e45",
  "checks": [
   {
    "name": "EVR giảm dần, tổng ≤ 1",
@@ -19,5 +19,21 @@
   "results/reduction/pca/figures/pca_pairs_Site.png",
   "results/reduction/pca/figures/pca_pairs_cell_type.png",
   "results/reduction/pca/figures/pca_scree_cumulative.png"
+ ],
+ "files": [
+  "results/reduction/pca/embeddings/pca.npz",
+  "results/reduction/pca/figures/pca_association.png",
+  "results/reduction/pca/figures/pca_box_by_celltype.png",
+  "results/reduction/pca/figures/pca_pairs_DonorID.png",
+  "results/reduction/pca/figures/pca_pairs_Site.png",
+  "results/reduction/pca/figures/pca_pairs_cell_type.png",
+  "results/reduction/pca/figures/pca_scree_cumulative.png",
+  "results/reduction/pca/report.md",
+  "results/reduction/pca/tables/association_pc_labels.csv",
+  "results/reduction/pca/tables/components.csv",
+  "results/reduction/pca/tables/evr_by_d.csv",
+  "results/reduction/pca/tables/plot_sample_cells.csv",
+  "results/reduction/pca/tables/score_stats.csv",
+  "results/reduction/pca/tables/silhouette.csv"
  ]
 }

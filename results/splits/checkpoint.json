@@ -1,5 +1,5 @@
 {
- "key": "23a7441a3cc667912d27651831afd1495b5daf3a0e5bd8b77b79e2a30c05631d",
+ "key": "293113528a4e89d7a05ce5ecb32f91346209bed789778200c376003ae37f4f2b",
  "checks": [
   {
    "name": "Donor không lặp giữa train/val/test",
@@ -75,5 +75,16 @@
  "figures": [
   "results/splits/figures/donor_cv_folds.png",
   "results/splits/figures/random_stratification.png"
+ ],
+ "files": [
+  "results/splits/figures/donor_cv_folds.png",
+  "results/splits/figures/random_stratification.png",
+  "results/splits/report.md",
+  "results/splits/tables/assignments.csv",
+  "results/splits/tables/class_scope.csv",
+  "results/splits/tables/donor_cv_folds.csv",
+  "results/splits/tables/donor_partition.csv",
+  "results/splits/tables/manifest.csv",
+  "results/splits/tables/random_split_summary.csv"
  ]
 }

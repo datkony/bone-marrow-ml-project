@@ -1,0 +1,2 @@
+﻿n_latent,n_train_cells,n_val_cells,epochs,resumed_from_epoch,seconds,s_per_epoch,peak_rss_gb,max_epochs,best_epoch,device,n_jobs,elbo_train_last,elbo_validation_last,elbo_validation_min
+30,10000,6767,400,0,807.6,2.02,4.866119384765625,400,384,cpu,1,929.0397338867188,948.756103515625,947.3446655273438

@@ -1,5 +1,5 @@
 {
- "key": "11bc202d9201baa8aeb70327a7ca75e6b2cc2bebe3df3a942bff4fa53e15e22c",
+ "key": "678ff8e4bf0d1e54ad43deb1425d97bb93a2bf8c733b174d59c93dc918fc648d",
  "checks": [
   {
    "name": "Shape X khớp layers['counts']",
@@ -103,5 +103,21 @@
   "results/eda/integrity/figures/c_x_adt_vs_ung_vien.png",
   "results/eda/integrity/figures/d_size_factor_vs_tong_counts_rna.png",
   "results/eda/integrity/figures/e_gia_tri_thieu_theo_cot_obs.png"
+ ],
+ "files": [
+  "results/eda/integrity/figures/a_bang_tong_hop_kiem_chung.png",
+  "results/eda/integrity/figures/b_x_gex_vs_counts_chia_size_factor.png",
+  "results/eda/integrity/figures/c_x_adt_vs_ung_vien.png",
+  "results/eda/integrity/figures/d_size_factor_vs_tong_counts_rna.png",
+  "results/eda/integrity/figures/e_gia_tri_thieu_theo_cot_obs.png",
+  "results/eda/integrity/report.md",
+  "results/eda/integrity/tables/adt_x_so_voi_ung_vien.csv",
+  "results/eda/integrity/tables/anh_xa_ten_feature.csv",
+  "results/eda/integrity/tables/schema_obs.csv",
+  "results/eda/integrity/tables/schema_tong_quan.csv",
+  "results/eda/integrity/tables/schema_var.csv",
+  "results/eda/integrity/tables/so_feature_theo_modality.csv",
+  "results/eda/integrity/tables/ten_feature_trung.csv",
+  "results/eda/integrity/tables/tinh_hop_le_counts.csv"
  ]
 }
