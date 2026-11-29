@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
+
+import joblib
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,12 +23,32 @@ from src.eda.plots import GEX_C, LINE_C, suptitle
 from src.preprocessing import pipeline
 from src.preprocessing.pipeline import ASSIGNMENTS, fitted
 from src.system import peak_rss_gb
-from src.totalvi.encoder import emb_path, encode, model_dir
+from src.totalvi.encoder import emb_path, encode, load_model, model_dir
 from src.totalvi.train import PROTEIN_KEY, to_anndata, train
 
 CONFIG = ROOT / "configs" / "totalvi.yaml"
 CFG = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 VAL_TOL = 0.01  # validation loss cuối ≤ (1 + VAL_TOL) × min: không tăng lại (lựa chọn của nhóm)
+
+
+def _fit(a_tr, a_va, d: int, kw: dict, ckpt, mdir, epath, n_jobs: int) -> dict:
+    """Một cấu hình n_latent (chạy trong tiến trình con khi song song): train, lưu mô hình + embedding, trả lịch sử loss."""
+    import torch
+
+    torch.set_num_threads(max(1, (os.cpu_count() or 1) // n_jobs))  # chia nhân CPU, tránh các tiến trình tranh nhau
+    t0 = time.time()
+    model, done = train(a_tr, d, checkpoint_dir=ckpt, **kw, **({"enable_progress_bar": False} if n_jobs > 1 else {}))
+    secs = time.time() - t0
+    new = len(model.trainer.logger.history["elbo_train"]) if getattr(model, "trainer", None) else 0
+    model.save(str(mdir), overwrite=True)
+    epath.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(epath, z_train=encode(model, a_tr), z_val=encode(model, a_va),
+             cell_id_train=a_tr.obs_names.to_numpy(str), cell_id_val=a_va.obs_names.to_numpy(str))
+    h = pd.concat([model.history["elbo_train"], model.history["elbo_validation"]], axis=1).astype(float)
+    if len(h) < done + new:  # checkpoint giữa chừng không lưu lịch sử: đánh số tiếp từ epoch đã có
+        h.index = h.index + done
+    return {"n_latent": d, "history": h, "epochs": done + new, "resumed_from_epoch": done, "seconds": round(secs, 1),
+            "s_per_epoch": round(secs / max(new, 1), 2), "peak_rss_gb": peak_rss_gb()}
 
 
 class TotalVIStep(EDAStep):
@@ -44,30 +67,22 @@ class TotalVIStep(EDAStep):
         a_tr, a_va = (to_anndata(ctx, r, prep.hvg, t["batch_key"]) for r in (tr, va))
         self._check_input(res, ctx, a_tr, tr, va)
 
-        runs, hist = [], {}
         kw = {k: v for k, v in t.items() if k != "checkpoint_dir"}
-        for d in p["n_latent"]:
-            t0 = time.time()
-            model, done = train(a_tr, d, checkpoint_dir=self.ckpt_dir(d, tr), **kw)
-            secs = time.time() - t0
-            new = len(model.trainer.logger.history["elbo_train"]) if getattr(model, "trainer", None) else 0
-            model.save(str(model_dir(d, self.name)), overwrite=True)
-            ztr, zva = encode(model, a_tr), encode(model, a_va)
-            emb_path(d, self.name).parent.mkdir(parents=True, exist_ok=True)
-            np.savez(emb_path(d, self.name), z_train=ztr, z_val=zva,
-                     cell_id_train=a_tr.obs_names.to_numpy(str), cell_id_val=a_va.obs_names.to_numpy(str))
-            h = pd.concat([model.history["elbo_train"], model.history["elbo_validation"]], axis=1).astype(float)
-            if len(h) < done + new:  # checkpoint giữa chừng không lưu lịch sử: đánh số tiếp từ epoch đã có
-                h.index = h.index + done
+        n_jobs = min(p["n_jobs"], len(p["n_latent"]))
+        fits = joblib.Parallel(n_jobs=n_jobs)(  # mỗi n_latent một tiến trình (loky; chạy được cả Windows)
+            joblib.delayed(_fit)(a_tr, a_va, d, kw, self.ckpt_dir(d, tr), model_dir(d, self.name), emb_path(d, self.name), n_jobs)
+            for d in p["n_latent"])
+        runs, hist = [], {}
+        for f in fits:
+            d, h = f["n_latent"], f.pop("history")
+            emb = np.load(emb_path(d, self.name))
             hist[d] = h
-            runs.append({"n_latent": d, "n_train_cells": len(tr), "n_val_cells": len(va), "epochs": done + new,
-                         "resumed_from_epoch": done, "max_epochs": t["max_epochs"], "best_epoch": int(h.elbo_validation.idxmin()),
-                         "device": t["accelerator"], "seconds": round(secs, 1), "s_per_epoch": round(secs / max(new, 1), 2),
-                         "elbo_train_last": h.elbo_train.iloc[-1],
-                         "elbo_validation_last": h.elbo_validation.iloc[-1], "elbo_validation_min": h.elbo_validation.min()})
-            self._check_run(res, d, h, model, a_va, zva, ztr, len(tr), len(va))
+            runs.append({"n_latent": d, "n_train_cells": len(tr), "n_val_cells": len(va), **f, "max_epochs": t["max_epochs"],
+                         "best_epoch": int(h.elbo_validation.idxmin()), "device": t["accelerator"], "n_jobs": n_jobs,
+                         "elbo_train_last": h.elbo_train.iloc[-1], "elbo_validation_last": h.elbo_validation.iloc[-1],
+                         "elbo_validation_min": h.elbo_validation.min()})
+            self._check_run(res, d, h, load_model(d, a_va, self.name), a_va, emb["z_val"], emb["z_train"], len(tr), len(va))
         runs = pd.DataFrame(runs)
-        runs["peak_rss_gb"] = peak_rss_gb()  # RAM đỉnh của cả tiến trình
         res.add_table("training", runs)
         res.add_table("loss_history", pd.concat({d: h for d, h in hist.items()}, names=["n_latent", "epoch"]).reset_index())
         self._fig_loss(res, hist, len(tr))

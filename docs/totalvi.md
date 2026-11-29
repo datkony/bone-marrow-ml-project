@@ -22,7 +22,7 @@ Học biểu diễn tiềm ẩn chung RNA–protein bằng totalVI trên train d
 | Điều kiện dừng | `max_epochs = 400`; early stopping: dừng khi `elbo_validation` 45 epoch liền không giảm; kết thúc nạp trọng số epoch có `elbo_validation` thấp nhất | `TOTALVI.train(early_stopping_patience=45)`, `scvi.train.SaveCheckpoint(load_best_on_end=True)` |
 | Checkpoint | Lưu mô hình tốt nhất trong `checkpoints/totalvi/<bước>_d<n>_<khóa>/`; bị ngắt thì lần chạy sau train tiếp từ checkpoint mới nhất; xong thì xóa | `SaveCheckpoint`, `TOTALVI.load` |
 | Embedding (§5.2) | Trung bình hậu nghiệm z cho train và validation | `get_latent_representation(give_mean=True)` |
-| Thiết bị | CPU trên mọi hệ điều hành (`configs/totalvi.yaml`) | PyTorch Lightning `accelerator` |
+| Thiết bị | CPU trên mọi hệ điều hành; 3 cấu hình `n_latent` train song song, mỗi tiến trình `cpu_count // 3` luồng torch | PyTorch Lightning `accelerator`, `joblib.Parallel`, `torch.set_num_threads` |
 
 - Vì sao `max_epochs = 400`: mặc định scvi là $\min(20000/n \times 400, 400)$, chỉ 117 epoch với 68.539 tế bào. KL warmup mặc định tăng trọng số KL từ 0 lên 1 trong $0{,}75\,n$ bước (≈ 213 epoch), nên ở epoch 117 trọng số KL mới 0,55 và validation loss vẫn giảm.
 - Train tiếp: nạp trọng số từ checkpoint, tiếp tục đoạn còn lại của lịch KL warmup (`min_kl_weight` = trọng số đã đạt, số bước warmup còn lại); optimizer Adam và bộ đếm early stopping khởi tạo lại. Cùng seed nên cách chia train/validation nội bộ giữ nguyên. Lần chạy này train tiếp từ mô hình 117 epoch trước đó.
