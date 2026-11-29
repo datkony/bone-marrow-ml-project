@@ -18,10 +18,15 @@ Học biểu diễn tiềm ẩn chung RNA–protein bằng totalVI trên train d
 |---|---|---|
 | Đầu vào (§5.1) | Counts của đúng 2.000 HVG chọn trên train (dùng lại danh sách của bước `preprocessing`) + counts 134 ADT; không log1p/CLR/z-score | `anndata.AnnData`, `obsm["protein_expression"]` |
 | Biến batch (§5.1) | Không dùng (`batch_key: null`), lựa chọn của nhóm; §5.1 chỉ cho phép Site | `TOTALVI.setup_anndata` |
-| Train (§5.2) | Tế bào train donor split; mặc định scvi-tools: 90% train / 10% validation nội bộ, early stopping theo validation loss | `scvi.model.TOTALVI.train` |
+| Train (§5.2) | Tế bào train donor split; 90% train / 10% validation nội bộ (mặc định scvi-tools) | `scvi.model.TOTALVI.train` |
+| Điều kiện dừng | `max_epochs = 400`; early stopping: dừng khi `elbo_validation` 45 epoch liền không giảm; kết thúc nạp trọng số epoch có `elbo_validation` thấp nhất | `TOTALVI.train(early_stopping_patience=45)`, `scvi.train.SaveCheckpoint(load_best_on_end=True)` |
+| Checkpoint | Lưu mô hình tốt nhất trong `checkpoints/totalvi/<bước>_d<n>_<khóa>/`; bị ngắt thì lần chạy sau train tiếp từ checkpoint mới nhất; xong thì xóa | `SaveCheckpoint`, `TOTALVI.load` |
 | Embedding (§5.2) | Trung bình hậu nghiệm z cho train và validation | `get_latent_representation(give_mean=True)` |
 | Thiết bị | CPU trên mọi hệ điều hành (`configs/totalvi.yaml`) | PyTorch Lightning `accelerator` |
 
+- Vì sao `max_epochs = 400`: mặc định scvi là $\min(20000/n \times 400, 400)$, chỉ 117 epoch với 68.539 tế bào. KL warmup mặc định tăng trọng số KL từ 0 lên 1 trong $0{,}75\,n$ bước (≈ 213 epoch), nên ở epoch 117 trọng số KL mới 0,55 và validation loss vẫn giảm.
+- Train tiếp: nạp trọng số từ checkpoint, tiếp tục đoạn còn lại của lịch KL warmup (`min_kl_weight` = trọng số đã đạt, số bước warmup còn lại); optimizer Adam và bộ đếm early stopping khởi tạo lại. Cùng seed nên cách chia train/validation nội bộ giữ nguyên. Lần chạy này train tiếp từ mô hình 117 epoch trước đó.
+- Khóa checkpoint gồm bước, `n_latent`, seed, `batch_key` và danh sách tế bào train, để không train tiếp nhầm cấu hình khác.
 - Seed 30. Donor test 28045 không được dùng.
 - Mô hình lưu ở `models/d<n>/`, embedding ở `embeddings/d<n>.npz` (không commit; thiếu thì checkpoint chạy lại bước).
 - Bước phân loại đọc embedding bằng `src.totalvi.encoder.load_embedding(d)`.
@@ -39,7 +44,7 @@ Học biểu diễn tiềm ẩn chung RNA–protein bằng totalVI trên train d
 
 ### Cách đọc kết quả
 
-- Hai đường loss giảm rồi đi ngang: đã hội tụ.
+- Hai đường loss giảm rồi đi ngang, early stopping dừng trước `max_epochs`: đã hội tụ.
 - Đường validation tăng lại trong khi train vẫn giảm: quá khớp.
 
 ### Hạn chế

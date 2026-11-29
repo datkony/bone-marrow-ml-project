@@ -3,14 +3,22 @@ Huấn luyện totalVI theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.1 
 lý thuyết docs/totalvi.md.
 
 Đầu vào: counts của đúng 2.000 HVG chọn trên train + counts 134 ADT; không log1p/CLR/z-score; không dùng cell_type (§5.1).
+Checkpoint: `scvi.train.SaveCheckpoint` lưu mô hình tốt nhất theo validation loss trong `checkpoint_dir`; chạy lại thì train
+tiếp từ checkpoint mới nhất (trọng số + vị trí trong lịch KL warmup; optimizer Adam khởi tạo lại). Xong thì xóa checkpoint.
 """
 
 from __future__ import annotations
+
+import re
+import shutil
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 PROTEIN_KEY = "protein_expression"
+MONITOR = "elbo_validation"
+CKPT = re.compile(r"epoch=(\d+)-step=(\d+)")
 
 
 def to_anndata(ctx, rows: np.ndarray, hvg: np.ndarray, batch_key: str | None = None):
@@ -23,12 +31,59 @@ def to_anndata(ctx, rows: np.ndarray, hvg: np.ndarray, batch_key: str | None = N
     return a
 
 
-def train(adata, n_latent: int, seed: int, accelerator: str, batch_key: str | None = None, **train_kwargs):
-    """Fit TOTALVI; mặc định scvi-tools: 90/10 train/validation nội bộ của tập train, early stopping theo validation loss."""
+def _checkpoint_cb(**kw):
+    """scvi SaveCheckpoint; bỏ kiểm tra NaN trên loss của batch khi training plan không trả loss.
+
+    scvi-tools 1.3.3: TOTALVI dùng AdversarialTrainingPlan (manual optimization) nên `training_step` trả None và
+    `SaveCheckpoint.on_train_batch_end` lỗi `torch.isnan(None)`. Loss hữu hạn vẫn được kiểm ở bước pipeline.
+    """
+    from scvi.train import SaveCheckpoint
+
+    class Ckpt(SaveCheckpoint):
+        def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
+            loss = outputs.get("loss") if isinstance(outputs, dict) else outputs
+            if loss is not None:
+                super().on_train_batch_end(trainer, pl_module, outputs, batch, batch_idx)
+
+    return Ckpt(**kw)
+
+
+def latest_checkpoint(ckpt_dir: Path) -> tuple[Path, int, int] | None:
+    """(thư mục, tổng số epoch đã xong, global step) của checkpoint mới nhất.
+
+    Mỗi lần chạy ghi vào `from-epoch=E-step=S/` (E, S: tiến độ lúc bắt đầu); bên trong SaveCheckpoint đặt tên
+    `epoch=e-step=s-...` đếm lại từ 0, nên tổng = E + e + 1 epoch, S + s bước.
+    """
+    found = []
+    for p in ckpt_dir.glob("from-*/epoch=*"):
+        (oe, os_), (e, s) = (map(int, CKPT.search(x).groups()) for x in (p.parent.name, p.name))
+        found.append((p, oe + e + 1, os_ + s))
+    return max(found, key=lambda c: c[1]) if found else None
+
+
+def train(adata, n_latent: int, seed: int, accelerator: str, max_epochs: int, checkpoint_dir: Path,
+          batch_key: str | None = None, **train_kwargs):
+    """Fit TOTALVI (mặc định scvi-tools: 90/10 train/validation nội bộ, early stopping theo validation loss).
+
+    Trả (model, số epoch đã có trước khi chạy lần này). Kết thúc: trọng số của epoch có validation loss thấp nhất.
+    """
     import scvi
 
-    scvi.settings.seed = seed
+    scvi.settings.seed = seed  # cùng seed + cùng dữ liệu → DataSplitter chia train/validation nội bộ giống lần trước
     scvi.model.TOTALVI.setup_anndata(adata, protein_expression_obsm_key=PROTEIN_KEY, batch_key=batch_key)
-    model = scvi.model.TOTALVI(adata, n_latent=n_latent)
-    model.train(accelerator=accelerator, **train_kwargs)
-    return model
+    n_warm = int(0.75 * adata.n_obs)  # số bước KL warmup mặc định của TOTALVI.train
+    ck = latest_checkpoint(checkpoint_dir)
+    done, step, kw = 0, 0, {}
+    if ck:
+        path, done, step = ck
+        model = scvi.model.TOTALVI.load(str(path), adata=adata)
+        w0 = min(1.0, step / n_warm)  # tiếp tục đúng đoạn còn lại của lịch KL warmup tuyến tính
+        kw = {"plan_kwargs": {"min_kl_weight": w0}, "n_steps_kl_warmup": max(n_warm - step, 1) if w0 < 1 else 0}
+    else:
+        model = scvi.model.TOTALVI(adata, n_latent=n_latent)
+    if done < max_epochs:
+        cb = _checkpoint_cb(dirpath=str(checkpoint_dir / f"from-epoch={done}-step={step}"), monitor=MONITOR,
+                            load_best_on_end=True)
+        model.train(max_epochs=max_epochs - done, accelerator=accelerator, callbacks=[cb], **kw, **train_kwargs)
+    shutil.rmtree(checkpoint_dir, ignore_errors=True)
+    return model, done

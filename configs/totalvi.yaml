@@ -11,3 +11,6 @@ train:                     # dùng chung; phần còn lại để mặc định 
   seed: 30
   accelerator: cpu         # mặc định mọi hệ điều hành; M1 Max, 8.000 tế bào: CPU 1,4 s/epoch, MPS 2,7 s/epoch
   batch_key: null          # không dùng biến batch (thống nhất với nhóm); §5.1 chỉ cho phép Site nếu cần
+  max_epochs: 400          # mặc định scvi = min(20000/n × 400, 400) chỉ 117 với 68.539 tế bào: chưa hết KL warmup (~213 epoch)
+  early_stopping_patience: 45  # mặc định scvi: dừng khi validation loss 45 epoch liền không giảm
+  checkpoint_dir: checkpoints/totalvi  # SaveCheckpoint: mô hình tốt nhất theo validation loss; bị ngắt thì train tiếp

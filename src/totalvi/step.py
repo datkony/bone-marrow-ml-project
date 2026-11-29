@@ -6,6 +6,8 @@ Cấu hình configs/totalvi.yaml; lý thuyết docs/totalvi.md, docs/totalvi_pil
 
 from __future__ import annotations
 
+import hashlib
+import json
 import time
 
 import matplotlib.pyplot as plt
@@ -43,20 +45,25 @@ class TotalVIStep(EDAStep):
         self._check_input(res, ctx, a_tr, tr, va)
 
         runs, hist = [], {}
+        kw = {k: v for k, v in t.items() if k != "checkpoint_dir"}
         for d in p["n_latent"]:
             t0 = time.time()
-            model = train(a_tr, d, **t)
+            model, done = train(a_tr, d, checkpoint_dir=self.ckpt_dir(d, tr), **kw)
             secs = time.time() - t0
+            new = len(model.trainer.logger.history["elbo_train"]) if getattr(model, "trainer", None) else 0
             model.save(str(model_dir(d, self.name)), overwrite=True)
             ztr, zva = encode(model, a_tr), encode(model, a_va)
             emb_path(d, self.name).parent.mkdir(parents=True, exist_ok=True)
             np.savez(emb_path(d, self.name), z_train=ztr, z_val=zva,
                      cell_id_train=a_tr.obs_names.to_numpy(str), cell_id_val=a_va.obs_names.to_numpy(str))
             h = pd.concat([model.history["elbo_train"], model.history["elbo_validation"]], axis=1).astype(float)
+            if len(h) < done + new:  # checkpoint giữa chừng không lưu lịch sử: đánh số tiếp từ epoch đã có
+                h.index = h.index + done
             hist[d] = h
-            runs.append({"n_latent": d, "n_train_cells": len(tr), "n_val_cells": len(va), "epochs": len(h),
-                         "max_epochs": model.trainer.max_epochs, "device": t["accelerator"], "seconds": round(secs, 1),
-                         "s_per_epoch": round(secs / len(h), 2), "elbo_train_last": h.elbo_train.iloc[-1],
+            runs.append({"n_latent": d, "n_train_cells": len(tr), "n_val_cells": len(va), "epochs": done + new,
+                         "resumed_from_epoch": done, "max_epochs": t["max_epochs"], "best_epoch": int(h.elbo_validation.idxmin()),
+                         "device": t["accelerator"], "seconds": round(secs, 1), "s_per_epoch": round(secs / max(new, 1), 2),
+                         "elbo_train_last": h.elbo_train.iloc[-1],
                          "elbo_validation_last": h.elbo_validation.iloc[-1], "elbo_validation_min": h.elbo_validation.min()})
             self._check_run(res, d, h, model, a_va, zva, ztr, len(tr), len(va))
         runs = pd.DataFrame(runs)
@@ -66,6 +73,12 @@ class TotalVIStep(EDAStep):
         self._fig_loss(res, hist, len(tr))
         self._interpret(res, runs)
         return res
+
+    def ckpt_dir(self, d: int, tr: np.ndarray):
+        """Thư mục checkpoint riêng cho (bước, d, seed, batch_key, tập tế bào train): không train tiếp nhầm cấu hình khác."""
+        t = self.params["train"]
+        key = hashlib.sha256(json.dumps([self.name, d, t["seed"], t["batch_key"], tr.tolist()]).encode()).hexdigest()[:10]
+        return ROOT / t["checkpoint_dir"] / f"{self.name}_d{d}_{key}"
 
     def _check_input(self, res, ctx, a_tr, tr, va):
         x, prot = a_tr.X, a_tr.obsm[PROTEIN_KEY].to_numpy()
@@ -92,7 +105,8 @@ class TotalVIStep(EDAStep):
 
     def _interpret(self, res, runs):
         for r in runs.itertuples():
-            stop = "dừng sớm theo early stopping" if r.epochs < r.max_epochs else f"chạy hết {r.max_epochs} epoch"
+            stop = ("dừng sớm theo early stopping" if r.epochs < r.max_epochs else f"chạy hết {r.max_epochs} epoch") \
+                + f", dùng trọng số epoch tốt nhất {r.best_epoch}" + (f", train tiếp từ epoch {r.resumed_from_epoch}" if r.resumed_from_epoch else "")
             gap = (r.elbo_validation_last - r.elbo_train_last) / r.elbo_train_last
             ok = r.elbo_validation_last <= (1 + VAL_TOL) * r.elbo_validation_min
             res.add_finding(f"d={r.n_latent}: {r.epochs} epoch ({stop}), {r.seconds / 60:.1f} phút ({r.s_per_epoch} s/epoch); "
