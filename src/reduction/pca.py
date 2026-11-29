@@ -41,6 +41,22 @@ def score_stats(z: np.ndarray, split: str) -> pd.DataFrame:
                          "min": z.min(0), "q1": q[0], "q3": q[2], "max": z.max(0)})
 
 
+def association(z: np.ndarray, lab: dict[str, np.ndarray], seed: int) -> pd.DataFrame:
+    """§5.2: MI, η² (ANOVA một yếu tố), Kruskal–Wallis + η²_H của từng chiều với từng nhãn (dùng chung PCA/totalVI)."""
+    rows = []
+    for k, y in lab.items():
+        groups = [np.flatnonzero(y == g) for g in np.unique(y)]
+        mi = mutual_info_classif(z, y, random_state=seed)
+        for j in range(z.shape[1]):
+            f, pf = stats.f_oneway(*[z[g, j] for g in groups])
+            h, ph = stats.kruskal(*[z[g, j] for g in groups])
+            dfb, dfw = len(groups) - 1, len(y) - len(groups)
+            rows.append({"label": k, "component": j + 1, "mutual_info": mi[j], "anova_F": f, "anova_p": pf,
+                         "eta2": f * dfb / (f * dfb + dfw), "kruskal_H": h, "kruskal_p": ph,
+                         "eta2_H": (h - len(groups) + 1) / (len(y) - len(groups))})
+    return pd.DataFrame(rows)
+
+
 class PCAStep(EDAStep):
     name = "pca"
     title = "PCA trên 2.134 đặc trưng (fit trên train donor split)"
@@ -85,19 +101,7 @@ class PCAStep(EDAStep):
         res.add_check("Điểm chiếu train có mean ≈ 0 (§5.2)", m.max() < 1e-4, f"max|mean|/SD = {m.max():.1e}")
 
     def _association(self, res, z, lab):
-        """§5.2: MI, η² (ANOVA một yếu tố), Kruskal–Wallis + η²_H của PC1–PC6 với từng nhãn."""
-        rows = []
-        for k, y in lab.items():
-            groups = [np.flatnonzero(y == g) for g in np.unique(y)]
-            mi = mutual_info_classif(z, y, random_state=self.params["seed"])
-            for j in range(z.shape[1]):
-                f, pf = stats.f_oneway(*[z[g, j] for g in groups])
-                h, ph = stats.kruskal(*[z[g, j] for g in groups])
-                dfb, dfw = len(groups) - 1, len(y) - len(groups)
-                rows.append({"label": k, "component": j + 1, "mutual_info": mi[j], "anova_F": f, "anova_p": pf,
-                             "eta2": f * dfb / (f * dfb + dfw), "kruskal_H": h, "kruskal_p": ph,
-                             "eta2_H": (h - len(groups) + 1) / (len(y) - len(groups))})
-        t = pd.DataFrame(rows)
+        t = association(z, lab, self.params["seed"])
         res.add_table("association_pc_labels", t)
         self._fig_assoc(res, t, len(z))
         best = t.loc[t.groupby("label").eta2.idxmax()]

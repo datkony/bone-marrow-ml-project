@@ -33,13 +33,15 @@ from src.eda.runner import run_eda, run_steps  # noqa: E402
 from src.preprocessing.pipeline import PreprocessStep  # noqa: E402
 from src.reduction.pca import PCAStep  # noqa: E402
 from src.system import OS, utf8_stdout  # noqa: E402
+from src.totalvi.evaluate import TotalVIEvalStep  # noqa: E402
 from src.totalvi.step import TotalVIPilotStep, TotalVIStep  # noqa: E402
 
 DOCS = ROOT / "docs"
 STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền xử lý + PCA + totalVI
     ("eda", run_eda),
     ("splits", lambda load, key: run_steps("splits", [SplitStep()], ROOT / "results", load, key, DOCS)),
-    ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep(), TotalVIPilotStep(), TotalVIStep()], ROOT / "results" / "reduction",
+    ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep(), TotalVIPilotStep(), TotalVIStep(),
+                                                          TotalVIEvalStep()], ROOT / "results" / "reduction",
                                               load, key, DOCS)),
 ]
 PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "scanpy", "anndata", "matplotlib", "torch", "scvi-tools"]
@@ -79,7 +81,7 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
         "data": {"path": rel(DATA_PATH), "sha256": data_key},
         "stages": [s for s, _ in STAGES],
         "methods": {"eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps},
-                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep, TotalVIPilotStep, TotalVIStep)}},
+                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep, TotalVIPilotStep, TotalVIStep, TotalVIEvalStep)}},
         "results": results,
         "configs": configs,
     }

@@ -5,6 +5,8 @@ totalvi_pilot:             # giai đoạn 2: pilot n_latent = 30 trên tập con
 totalvi:
   n_latent: [30, 50, 100]  # §5.2; 711 chỉ cho hồi quy, pilot riêng ở giai đoạn 6
   max_train_cells: null    # null = toàn bộ train donor split
+totalvi_eval:              # §5.2: tái tạo trên donor validation + liên hệ latent–nhãn
+  perm_seeds: [30, 42, 52] # mô hình mốc: hoán vị toàn bộ z giữa các tế bào validation (giữ library size)
 train:                     # dùng chung; phần còn lại để mặc định scvi-tools (train_size 0,9, early stopping theo validation loss)
   seed: 30
   accelerator: cpu         # mặc định mọi hệ điều hành; M1 Max, 8.000 tế bào: CPU 1,4 s/epoch, MPS 2,7 s/epoch
