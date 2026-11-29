@@ -77,11 +77,14 @@ Kiểm tra embedding totalVI có ý nghĩa hay không bằng metric chuẩn củ
 
 ## Diễn giải kết quả
 
-- NLL validation thấp nhất ở d = 30 (gene) và d = 100 (protein). Chênh NLL validation so với train (cùng số tế bào) đo phần mất khi chuyển sang donor chưa thấy.
+- NLL validation gần như không đổi theo d (chênh giữa các d: gene 0.4%, protein 0.0%): tăng số chiều latent không cải thiện tái tạo; d nhỏ đủ giữ thông tin.
+- Donor validation khó tái tạo hơn train: NLL cao hơn 19% (gene), 48% (protein); MAE protein gấp 2.0 lần. Protein lệch mạnh hơn RNA, khớp với dịch chuyển ADT ở bước tiền xử lý.
+- Calibration error RNA ≈ 0 ở mọi d: khoảng [min, max] của các mẫu dự đoán phủ gần hết giá trị RNA thưa, nên metric này không phân biệt cấu hình với RNA; dựa vào NLL và MAE.
 - d=30: scIB bảo tồn sinh học totalVI 0.618 vs PCA 0.629; loại batch (DonorID) 0.378 vs 0.411; tổng 0.522 vs 0.542.
 - d=50: scIB bảo tồn sinh học totalVI 0.612 vs PCA 0.632; loại batch (DonorID) 0.382 vs 0.420; tổng 0.520 vs 0.547.
 - d=100: scIB bảo tồn sinh học totalVI 0.629 vs PCA 0.622; loại batch (DonorID) 0.380 vs 0.407; tổng 0.529 vs 0.536.
-- Không dùng biến batch khi train, nên điểm loại batch chỉ đo hiệu ứng donor còn lại trong embedding, không phải hiệu chỉnh.
+- Bảo tồn sinh học của totalVI và PCA tương đương (chênh -0.019 đến +0.007): totalVI không giữ cấu trúc loại tế bào tốt hơn PCA trên dữ liệu này.
+- iLISI totalVI 0.001 so với PCA 0.049, kBET 0.049 so với 0.102: láng giềng trong latent totalVI hầu như cùng donor, tức totalVI giữ hiệu ứng donor mạnh hơn PCA. Train không dùng biến batch (`batch_key: null`) nên mô hình tự do mã hóa khác biệt donor; §5.1 cho phép dùng Site làm biến batch.
 - Thước đo quyết định là Macro-F1 validation của Logistic Regression trên embedding, ở bước phân loại (§6).
 
 ## Hình

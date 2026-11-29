@@ -1,5 +1,5 @@
 {
- "key": "6818149c4c440a95e29675e1454d169746df453d12614af9eaea76324df1450a",
+ "key": "b18471dc3e40226cba871d64b2c2a50fb3817ea393845fc11c9c970dc582191d",
  "checks": [
   {
    "name": "Đầu vào là counts nguyên ≥ 0, chưa log/CLR/z-score (§5.1)",

@@ -39,7 +39,7 @@ Chạy thử totalVI `n_latent = 30` trên tập con train trước khi chạy c
 ## Diễn giải kết quả
 
 - d=30: validation nội bộ lệch train +2.1%; chạy hết max_epochs, early stopping chưa kích hoạt: validation loss có thể còn giảm, chưa xác nhận hội tụ.
-- Tổng 0.22 giờ cho 1 cấu hình trên 10,000 tế bào: dùng để ước lượng chi phí train lại trong từng fold/split và pilot 711 chiều (§6, giai đoạn 6).
+- Thời gian train 0.22 giờ cho 1 cấu hình trên 10,000 tế bào (1 tiến trình song song; tính cả lần train trước khi train tiếp, gồm cả lúc máy ngủ nếu có): dùng để ước lượng chi phí train lại trong từng fold/split và pilot 711 chiều (§6, giai đoạn 6).
 
 ## Hình
 
