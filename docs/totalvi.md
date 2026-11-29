@@ -20,7 +20,7 @@ Học biểu diễn tiềm ẩn chung RNA–protein bằng totalVI trên train d
 | Biến batch (§5.1) | Không dùng (`batch_key: null`), lựa chọn của nhóm; §5.1 chỉ cho phép Site | `TOTALVI.setup_anndata` |
 | Train (§5.2) | Tế bào train donor split; mặc định scvi-tools: 90% train / 10% validation nội bộ, early stopping theo validation loss | `scvi.model.TOTALVI.train` |
 | Embedding (§5.2) | Trung bình hậu nghiệm z cho train và validation | `get_latent_representation(give_mean=True)` |
-| Thiết bị | Theo hệ điều hành, `configs/totalvi.yaml`; mặc định Windows | `src/system.py` |
+| Thiết bị | CPU trên mọi hệ điều hành (`configs/totalvi.yaml`) | PyTorch Lightning `accelerator` |
 
 - Seed 30. Donor test 28045 không được dùng.
 - Mô hình lưu ở `models/d<n>/`, embedding ở `embeddings/d<n>.npz` (không commit; thiếu thì checkpoint chạy lại bước).

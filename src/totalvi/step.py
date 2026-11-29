@@ -17,7 +17,7 @@ from src.eda.base import ROOT, TRAIN_DONORS, VAL_DONOR, EDAContext, EDAResult, E
 from src.eda.plots import GEX_C, LINE_C, suptitle
 from src.preprocessing import pipeline
 from src.preprocessing.pipeline import ASSIGNMENTS, fitted
-from src.system import accelerator, peak_rss_gb
+from src.system import peak_rss_gb
 from src.totalvi.encoder import emb_path, encode, model_dir
 from src.totalvi.train import PROTEIN_KEY, to_anndata, train
 
@@ -34,8 +34,7 @@ class TotalVIStep(EDAStep):
                ROOT / "src" / "totalvi" / "train.py", ROOT / "src" / "totalvi" / "encoder.py"]
 
     def run(self, ctx: EDAContext) -> EDAResult:
-        res, p = EDAResult(), self.params
-        t = {**p["train"], "accelerator": accelerator(p["train"]["accelerator"])}
+        res, p, t = EDAResult(), self.params, self.params["train"]
         prep, _, _, rows = fitted(ctx)
         tr, va = rows["train"], rows["val"]
         if p["max_train_cells"]:
