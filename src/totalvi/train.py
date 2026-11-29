@@ -4,13 +4,16 @@ lý thuyết docs/totalvi.md.
 
 Đầu vào: counts của đúng 2.000 HVG chọn trên train + counts 134 ADT; không log1p/CLR/z-score; không dùng cell_type (§5.1).
 Checkpoint: `scvi.train.SaveCheckpoint` lưu mô hình tốt nhất theo validation loss trong `checkpoint_dir`; chạy lại thì train
-tiếp từ checkpoint mới nhất (trọng số + vị trí trong lịch KL warmup; optimizer Adam khởi tạo lại). Xong thì xóa checkpoint.
+tiếp từ checkpoint mới nhất (trọng số + vị trí trong lịch KL warmup; optimizer Adam khởi tạo lại). Xong thì giữ mô hình
+cuối ở `final/` để chạy lại bước (vd sửa báo cáo) chỉ cần nạp.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -65,25 +68,35 @@ def train(adata, n_latent: int, seed: int, accelerator: str, max_epochs: int, ch
           batch_key: str | None = None, **train_kwargs):
     """Fit TOTALVI (mặc định scvi-tools: 90/10 train/validation nội bộ, early stopping theo validation loss).
 
-    Trả (model, số epoch đã có trước khi chạy lần này). Kết thúc: trọng số của epoch có validation loss thấp nhất.
+    Trả (model, info). info = {epochs, resumed_from_epoch, step, seconds, early_stopped}. Kết thúc: trọng số của epoch
+    có validation loss thấp nhất, lưu ở `checkpoint_dir/final/` + `train_info.json`. Nếu mô hình cuối đã dừng sớm hoặc
+    đủ `max_epochs` thì chỉ nạp lại (sửa phần báo cáo không phải train lại).
     """
     import scvi
 
     scvi.settings.seed = seed  # cùng seed + cùng dữ liệu → DataSplitter chia train/validation nội bộ giống lần trước
     scvi.model.TOTALVI.setup_anndata(adata, protein_expression_obsm_key=PROTEIN_KEY, batch_key=batch_key)
-    n_warm = int(0.75 * adata.n_obs)  # số bước KL warmup mặc định của TOTALVI.train
-    ck = latest_checkpoint(checkpoint_dir)
+    final, info_f = checkpoint_dir / "final", checkpoint_dir / "final" / "train_info.json"
+    prev = json.loads(info_f.read_text()) if info_f.exists() else None
+    if prev and (prev["early_stopped"] or prev["epochs"] >= max_epochs):
+        return scvi.model.TOTALVI.load(str(final), adata=adata), prev
+    ck = (final, prev["epochs"], prev["step"]) if prev else latest_checkpoint(checkpoint_dir)
     done, step, kw = 0, 0, {}
     if ck:
         path, done, step = ck
         model = scvi.model.TOTALVI.load(str(path), adata=adata)
+        n_warm = int(0.75 * adata.n_obs)  # số bước KL warmup mặc định của TOTALVI.train
         w0 = min(1.0, step / n_warm)  # tiếp tục đúng đoạn còn lại của lịch KL warmup tuyến tính
         kw = {"plan_kwargs": {"min_kl_weight": w0}, "n_steps_kl_warmup": max(n_warm - step, 1) if w0 < 1 else 0}
     else:
         model = scvi.model.TOTALVI(adata, n_latent=n_latent)
-    if done < max_epochs:
-        cb = _checkpoint_cb(dirpath=str(checkpoint_dir / f"from-epoch={done}-step={step}"), monitor=MONITOR,
-                            load_best_on_end=True)
-        model.train(max_epochs=max_epochs - done, accelerator=accelerator, callbacks=[cb], **kw, **train_kwargs)
+    t0 = time.time()
+    cb = _checkpoint_cb(dirpath=str(checkpoint_dir / f"from-epoch={done}-step={step}"), monitor=MONITOR, load_best_on_end=True)
+    model.train(max_epochs=max_epochs - done, accelerator=accelerator, callbacks=[cb], **kw, **train_kwargs)
+    new = len(model.trainer.logger.history["elbo_train"])
+    info = {"epochs": done + new, "resumed_from_epoch": done, "step": step + model.trainer.global_step,
+            "seconds": round(time.time() - t0 + (prev["seconds"] if prev else 0), 1), "early_stopped": done + new < max_epochs}
     shutil.rmtree(checkpoint_dir, ignore_errors=True)
-    return model, done
+    model.save(str(final), overwrite=True)
+    info_f.write_text(json.dumps(info))
+    return model, info

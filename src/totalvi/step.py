@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import time
 
 import joblib
 
@@ -36,10 +35,8 @@ def _fit(a_tr, a_va, d: int, kw: dict, ckpt, mdir, epath, n_jobs: int) -> dict:
     import torch
 
     torch.set_num_threads(max(1, (os.cpu_count() or 1) // n_jobs))  # chia nhân CPU, tránh các tiến trình tranh nhau
-    t0 = time.time()
-    model, done = train(a_tr, d, checkpoint_dir=ckpt, **kw, **({"enable_progress_bar": False} if n_jobs > 1 else {}))
-    secs = time.time() - t0
-    new = len(model.trainer.logger.history["elbo_train"]) if getattr(model, "trainer", None) else 0
+    model, info = train(a_tr, d, checkpoint_dir=ckpt, **kw, **({"enable_progress_bar": False} if n_jobs > 1 else {}))
+    done, new = info["resumed_from_epoch"], info["epochs"] - info["resumed_from_epoch"]
     model.save(str(mdir), overwrite=True)
     epath.parent.mkdir(parents=True, exist_ok=True)
     np.savez(epath, z_train=encode(model, a_tr), z_val=encode(model, a_va),
@@ -47,8 +44,8 @@ def _fit(a_tr, a_va, d: int, kw: dict, ckpt, mdir, epath, n_jobs: int) -> dict:
     h = pd.concat([model.history["elbo_train"], model.history["elbo_validation"]], axis=1).astype(float)
     if len(h) < done + new:  # checkpoint giữa chừng không lưu lịch sử: đánh số tiếp từ epoch đã có
         h.index = h.index + done
-    return {"n_latent": d, "history": h, "epochs": done + new, "resumed_from_epoch": done, "seconds": round(secs, 1),
-            "s_per_epoch": round(secs / max(new, 1), 2), "peak_rss_gb": peak_rss_gb()}
+    return {"n_latent": d, "history": h, "epochs": info["epochs"], "resumed_from_epoch": done, "early_stopped": info["early_stopped"],
+            "seconds": info["seconds"], "s_per_epoch": round(info["seconds"] / max(info["epochs"], 1), 2), "peak_rss_gb": peak_rss_gb()}
 
 
 class TotalVIStep(EDAStep):
@@ -120,7 +117,7 @@ class TotalVIStep(EDAStep):
 
     def _interpret(self, res, runs):
         for r in runs.itertuples():
-            stop = ("dừng sớm theo early stopping" if r.epochs < r.max_epochs else f"chạy hết {r.max_epochs} epoch") \
+            stop = ("dừng sớm theo early stopping" if r.early_stopped else f"chạy hết {r.max_epochs} epoch") \
                 + f", dùng trọng số epoch tốt nhất {r.best_epoch}" + (f", train tiếp từ epoch {r.resumed_from_epoch}" if r.resumed_from_epoch else "")
             gap = (r.elbo_validation_last - r.elbo_train_last) / r.elbo_train_last
             ok = r.elbo_validation_last <= (1 + VAL_TOL) * r.elbo_validation_min
@@ -128,13 +125,14 @@ class TotalVIStep(EDAStep):
                             f"ELBO train {r.elbo_train_last:.1f}, validation nội bộ {r.elbo_validation_last:.1f}.")
             if not ok:
                 verdict = "validation loss tăng lại sau điểm thấp nhất: dấu hiệu quá khớp, xem đường loss trước khi dùng."
-            elif r.epochs < r.max_epochs:
+            elif r.early_stopped:
                 verdict = "early stopping dừng sớm vì validation loss hết cải thiện và không tăng lại: đã hội tụ, chưa thấy quá khớp."
             else:
                 verdict = "chạy hết max_epochs, early stopping chưa kích hoạt: validation loss có thể còn giảm, chưa xác nhận hội tụ."
             res.add_interpretation(f"d={r.n_latent}: validation nội bộ lệch train {gap:+.1%}; {verdict}")
-        total = runs.seconds.sum() / 3600
-        res.add_interpretation(f"Tổng {total:.2f} giờ cho {len(runs)} cấu hình trên {runs.n_train_cells.iloc[0]:,} tế bào: "
+        wall = runs.seconds.max() if runs.n_jobs.iloc[0] > 1 else runs.seconds.sum()  # song song: thời gian thực = cấu hình lâu nhất
+        res.add_interpretation(f"Thời gian train {wall / 3600:.2f} giờ cho {len(runs)} cấu hình trên {runs.n_train_cells.iloc[0]:,} tế bào "
+                               f"({runs.n_jobs.iloc[0]} tiến trình song song; tính cả lần train trước khi train tiếp, gồm cả lúc máy ngủ nếu có): "
                                "dùng để ước lượng chi phí train lại trong từng fold/split và pilot 711 chiều (§6, giai đoạn 6).")
 
     def _fig_loss(self, res, hist, n):

@@ -20,7 +20,7 @@ Học biểu diễn tiềm ẩn chung RNA–protein bằng totalVI trên train d
 | Biến batch (§5.1) | Không dùng (`batch_key: null`), lựa chọn của nhóm; §5.1 chỉ cho phép Site | `TOTALVI.setup_anndata` |
 | Train (§5.2) | Tế bào train donor split; 90% train / 10% validation nội bộ (mặc định scvi-tools) | `scvi.model.TOTALVI.train` |
 | Điều kiện dừng | `max_epochs = 400`; early stopping: dừng khi `elbo_validation` 45 epoch liền không giảm; kết thúc nạp trọng số epoch có `elbo_validation` thấp nhất | `TOTALVI.train(early_stopping_patience=45)`, `scvi.train.SaveCheckpoint(load_best_on_end=True)` |
-| Checkpoint | Lưu mô hình tốt nhất trong `checkpoints/totalvi/<bước>_d<n>_<khóa>/`; bị ngắt thì lần chạy sau train tiếp từ checkpoint mới nhất; xong thì xóa | `SaveCheckpoint`, `TOTALVI.load` |
+| Checkpoint | Lưu mô hình tốt nhất trong `checkpoints/totalvi/<bước>_d<n>_<khóa>/`; bị ngắt thì lần chạy sau train tiếp từ checkpoint mới nhất; xong thì giữ mô hình cuối ở `final/` + `train_info.json` (số epoch, thời gian, có dừng sớm không), chạy lại bước chỉ nạp nếu đã dừng sớm hoặc đủ `max_epochs` | `SaveCheckpoint`, `TOTALVI.load` |
 | Embedding (§5.2) | Trung bình hậu nghiệm z cho train và validation | `get_latent_representation(give_mean=True)` |
 | Thiết bị | CPU trên mọi hệ điều hành; 3 cấu hình `n_latent` train song song, mỗi tiến trình `cpu_count // 3` luồng torch | PyTorch Lightning `accelerator`, `joblib.Parallel`, `torch.set_num_threads` |
 

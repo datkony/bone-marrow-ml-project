@@ -134,15 +134,30 @@ class TotalVIEvalStep(EDAStep):
             gap = r[("nll", "val")] / r[("nll", "train")] - 1
             res.add_finding(f"d={d} {m}: NLL/tế bào validation {r[('nll', 'val')]:.1f} (train {r[('nll', 'train')]:.1f}, {gap:+.1%}); "
                             f"MAE {r[('mae', 'val')]:.3f}; calibration error {r[('calibration_error', 'val')]:.4f}.")
-        best = rec[rec.split == "val"].groupby("modality").apply(lambda g: g.loc[g.nll.idxmin(), "n_latent"])
-        res.add_interpretation(f"NLL validation thấp nhất ở d = {best['rna']} (gene) và d = {best['protein']} (protein). Chênh NLL "
-                               "validation so với train (cùng số tế bào) đo phần mất khi chuyển sang donor chưa thấy.")
+        val = rec[rec.split == "val"].pivot(index="n_latent", columns="modality", values="nll")
+        spread = (val.max() - val.min()) / val.min()
+        res.add_interpretation(f"NLL validation gần như không đổi theo d (chênh giữa các d: gene {spread['rna']:.1%}, protein {spread['protein']:.1%}): "
+                               "tăng số chiều latent không cải thiện tái tạo; d nhỏ đủ giữ thông tin.")
+        gap = (v[("nll", "val")] / v[("nll", "train")] - 1).groupby(level="modality").mean()
+        mae = (v[("mae", "val")] / v[("mae", "train")]).groupby(level="modality").mean()
+        res.add_interpretation(f"Donor validation khó tái tạo hơn train: NLL cao hơn {gap['rna']:.0%} (gene), {gap['protein']:.0%} (protein); MAE protein "
+                               f"gấp {mae['protein']:.1f} lần. Protein lệch mạnh hơn RNA, khớp với dịch chuyển ADT ở bước tiền xử lý.")
+        cal = rec[(rec.split == "val") & (rec.modality == "rna")].calibration_error.max()
+        if cal < 1e-3:
+            res.add_interpretation("Calibration error RNA ≈ 0 ở mọi d: khoảng [min, max] của các mẫu dự đoán phủ gần hết giá trị RNA thưa, "
+                                   "nên metric này không phân biệt cấu hình với RNA; dựa vào NLL và MAE.")
         s = sb.drop("Metric Type").astype(float)
         for d in sorted({int(k.split("_d")[1]) for k in s.index}):
             t, q = s.loc[f"totalVI_d{d}"], s.loc[f"PCA_d{d}"]
             res.add_interpretation(f"d={d}: scIB bảo tồn sinh học totalVI {t['Bio conservation']:.3f} vs PCA {q['Bio conservation']:.3f}; "
                                    f"loại batch (DonorID) {t['Batch correction']:.3f} vs {q['Batch correction']:.3f}; tổng {t['Total']:.3f} vs {q['Total']:.3f}.")
-        res.add_interpretation("Không dùng biến batch khi train, nên điểm loại batch chỉ đo hiệu ứng donor còn lại trong embedding, không phải hiệu chỉnh.")
+        tv, pc = s[s.index.str.startswith("totalVI")], s[s.index.str.startswith("PCA")]
+        bio = (tv["Bio conservation"].to_numpy() - pc["Bio conservation"].to_numpy())
+        res.add_interpretation(f"Bảo tồn sinh học của totalVI và PCA tương đương (chênh {bio.min():+.3f} đến {bio.max():+.3f}): totalVI không giữ cấu trúc "
+                               "loại tế bào tốt hơn PCA trên dữ liệu này.")
+        res.add_interpretation(f"iLISI totalVI {tv.iLISI.mean():.3f} so với PCA {pc.iLISI.mean():.3f}, kBET {tv.KBET.mean():.3f} so với {pc.KBET.mean():.3f}: "
+                               "láng giềng trong latent totalVI hầu như cùng donor, tức totalVI giữ hiệu ứng donor mạnh hơn PCA. Train không dùng "
+                               "biến batch (`batch_key: null`) nên mô hình tự do mã hóa khác biệt donor; §5.1 cho phép dùng Site làm biến batch.")
         res.add_interpretation("Thước đo quyết định là Macro-F1 validation của Logistic Regression trên embedding, ở bước phân loại (§6).")
 
     def _fig_rec(self, res, rec, n):
