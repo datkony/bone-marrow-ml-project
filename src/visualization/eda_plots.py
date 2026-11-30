@@ -1,7 +1,7 @@
 """
 Module eda_plots.py
-Cung cấp các hàm vẽ biểu đồ trực quan hóa chuyên nghiệp cho bước EDA dữ liệu Single-Cell CITE-seq.
-Mọi biểu đồ đều có tiêu đề, đơn vị, nhãn trục và chú giải số lượng mẫu (N, P) rõ ràng.
+Cung cấp toàn bộ các hàm vẽ biểu đồ trực quan hóa chuyên nghiệp đạt chuẩn xuất bản (fig01 đến fig15)
+cho cả hai giai đoạn EDA (Mục 2.1 đến 2.7) của dự án BMMC CITE-seq.
 """
 
 import os
@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import umap
 
 # Thiết lập phong cách đồ thị chuẩn
 sns.set_theme(style="whitegrid", font="sans-serif")
@@ -18,10 +19,14 @@ plt.rcParams.update({
     "axes.titlesize": 13,
     "xtick.labelsize": 10,
     "ytick.labelsize": 10,
-    "legend.fontsize": 11,
+    "legend.fontsize": 10,
     "figure.titlesize": 14
 })
 
+
+# ==============================================================================
+# GIAI ĐOẠN 1 (MỤC 2.1): BIỂU ĐỒ TRỰC QUAN HÓA TOÀN CỤC (FIG 01 - FIG 05)
+# ==============================================================================
 
 def plot_cell_type_distribution(ct_df, save_path=None):
     """
@@ -213,6 +218,335 @@ def plot_top_features(gex_feat_df, adt_feat_df, save_path=None):
     ax2.set_xlabel("Biểu hiện trung bình (Mean expression)", fontweight="bold")
     ax2.set_ylabel("Tên Kháng thể", fontweight="bold")
     
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+# ==============================================================================
+# GIAI ĐOẠN 2 (MỤC 2.2 - 2.7): BIỂU ĐỒ CHUYÊN SÂU (FIG 06 - FIG 15)
+# ==============================================================================
+
+def plot_celltype_proportions_by_donor_site(ct_donor_pct, ct_site_pct, save_path=None):
+    """
+    Hình 6: Heatmap tỷ lệ cell_type bên trong từng Donor và từng Site (cột chuẩn hóa về 100%).
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(18, 14), gridspec_kw={'width_ratios': [1.2, 1]})
+    
+    # Heatmap Donor
+    sns.heatmap(ct_donor_pct, cmap="YlGnBu", annot=False, cbar_kws={'label': 'Tỷ lệ trong Donor (%)'}, ax=ax1, linewidths=0.2)
+    ax1.set_title("Tỷ lệ phân bố từng Cell Type trong mỗi Donor (Cột = 100%)\n(Nhận diện các lớp đặc thù theo Donor)", fontweight="bold")
+    ax1.set_xlabel("Donor ID", fontweight="bold")
+    ax1.set_ylabel("Loại tế bào (Cell Type)", fontweight="bold")
+    
+    # Heatmap Site
+    sns.heatmap(ct_site_pct, cmap="YlOrRd", annot=False, cbar_kws={'label': 'Tỷ lệ trong Site (%)'}, ax=ax2, linewidths=0.2)
+    ax2.set_title("Tỷ lệ phân bố từng Cell Type trong mỗi Site (Cột = 100%)\n(Nhận diện nguy cơ batch effect)", fontweight="bold")
+    ax2.set_xlabel("Site", fontweight="bold")
+    ax2.set_ylabel("")
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_representative_feature_distributions(stats_df, save_path=None):
+    """
+    Hình 7: Biểu đồ so sánh độ lệch (skewness) và tỷ lệ zero rate giữa Raw counts và Log1p counts.
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(18, 7))
+    
+    # 1. So sánh Skewness
+    pivot_skew = stats_df.pivot(index="feature_label", columns="scale", values="skewness").reset_index()
+    x = np.arange(len(pivot_skew))
+    width = 0.35
+    
+    ax1.bar(x - width/2, pivot_skew["Raw Counts"], width, label="Raw Counts (Lệch cực mạnh)", color="#d95f02", edgecolor="black", linewidth=0.5)
+    ax1.bar(x + width/2, pivot_skew["Log1p Counts"], width, label="Log1p Counts (Giảm lệch)", color="#2b5c8f", edgecolor="black", linewidth=0.5)
+    ax1.set_title("Độ lệch (Skewness) trước và sau Log1p Transformation\n(Cho thấy Log1p kéo giảm đuôi dài phân phối)", fontweight="bold")
+    ax1.set_xlabel("Đặc trưng đại diện (Genes & ADTs)", fontweight="bold")
+    ax1.set_ylabel("Hệ số Skewness", fontweight="bold")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(pivot_skew["feature_label"], rotation=45, ha="right")
+    ax1.legend()
+    
+    # 2. Zero rate %
+    raw_sub = stats_df[stats_df["scale"] == "Raw Counts"].sort_values("zero_rate_pct", ascending=False)
+    colors = ["#1f77b4" if m == "RNA" else "#ff7f0e" for m in raw_sub["modality"]]
+    
+    ax2.bar(raw_sub["feature_label"], raw_sub["zero_rate_pct"], color=colors, edgecolor="black", linewidth=0.5)
+    ax2.set_title("Tỷ lệ giá trị 0 (Zero Rate %) của các đặc trưng đại diện\n(Xanh: RNA gene | Cam: ADT protein)", fontweight="bold")
+    ax2.set_xlabel("Đặc trưng đại diện", fontweight="bold")
+    ax2.set_ylabel("Tỷ lệ giá trị 0 (%)", fontweight="bold")
+    ax2.tick_params(axis="x", rotation=45)
+    ax2.set_ylim(0, 105)
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_feature_correlation_heatmap(corr_matrix, save_path=None):
+    """
+    Hình 8: Heatmap tương quan Pearson giữa các đặc trưng đại diện (Intra & Inter-modality).
+    """
+    fig, ax = plt.subplots(figsize=(12, 10))
+    
+    mask = np.triu(np.ones_like(corr_matrix, dtype=bool))
+    cmap = sns.diverging_palette(230, 20, as_cmap=True)
+    
+    sns.heatmap(
+        corr_matrix, mask=mask, cmap=cmap, vmin=-0.4, vmax=0.8, center=0,
+        annot=True, fmt=".2f", square=True, linewidths=0.5, cbar_kws={"shrink": 0.8}, ax=ax
+    )
+    ax.set_title("Ma trận tương quan Pearson giữa các đặc trưng đại diện\n(Khẳng định vi phạm giả định độc lập của GaussianNB & đa cộng tuyến ở Linear models)", fontweight="bold", pad=15)
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_pca_train_scatter_by_metadata(pca_df, evr, save_path=None):
+    """
+    Hình 9: Scatter plot PCA (PC1 vs PC2) tô màu theo cell_type, DonorID và Site trên tập train.
+    """
+    fig, axes = plt.subplots(1, 3, figsize=(22, 6))
+    
+    pc1_evr = evr[0] * 100.0
+    pc2_evr = evr[1] * 100.0
+    
+    # 1. Tô màu cell_type (lấy 10 lớp lớn nhất để legend không tràn)
+    ax1 = axes[0]
+    top_cts = pca_df["cell_type"].value_counts().head(10).index
+    df_plot1 = pca_df.copy()
+    df_plot1["cell_type_display"] = df_plot1["cell_type"].apply(lambda x: x if x in top_cts else "Others")
+    
+    sns.scatterplot(
+        data=df_plot1, x="PC1", y="PC2", hue="cell_type_display",
+        palette="tab10", alpha=0.6, s=15, ax=ax1
+    )
+    ax1.set_title(f"PCA Tô màu theo Loại tế bào (Top 10 cell types)\n(PC1: {pc1_evr:.2f}%, PC2: {pc2_evr:.2f}%)", fontweight="bold")
+    ax1.set_xlabel(f"PC1 ({pc1_evr:.2f}%)", fontweight="bold")
+    ax1.set_ylabel(f"PC2 ({pc2_evr:.2f}%)", fontweight="bold")
+    ax1.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Cell Type", markerscale=2)
+    
+    # 2. Tô màu DonorID
+    ax2 = axes[1]
+    sns.scatterplot(
+        data=pca_df, x="PC1", y="PC2", hue="DonorID",
+        palette="Set1", alpha=0.6, s=15, ax=ax2
+    )
+    ax2.set_title("PCA Tô màu theo Người hiến (DonorID)\n(Đánh giá mức độ hòa trộn donor trong train)", fontweight="bold")
+    ax2.set_xlabel(f"PC1 ({pc1_evr:.2f}%)", fontweight="bold")
+    ax2.set_ylabel(f"PC2 ({pc2_evr:.2f}%)", fontweight="bold")
+    ax2.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Donor", markerscale=2)
+    
+    # 3. Tô màu Site
+    ax3 = axes[2]
+    sns.scatterplot(
+        data=pca_df, x="PC1", y="PC2", hue="Site",
+        palette="Dark2", alpha=0.6, s=15, ax=ax3
+    )
+    ax3.set_title("PCA Tô màu theo Địa điểm thu thập (Site)\n(Đánh giá mức độ tách biệt kỹ thuật)", fontweight="bold")
+    ax3.set_xlabel(f"PC1 ({pc1_evr:.2f}%)", fontweight="bold")
+    ax3.set_ylabel(f"PC2 ({pc2_evr:.2f}%)", fontweight="bold")
+    ax3.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Site", markerscale=2)
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_umap_train_scatter(pca_df, seed=42, save_path=None):
+    """
+    Hình 10: UMAP bổ trợ trên không gian PCA (PC1-PC20) tô màu theo cell_type và DonorID.
+    Kèm ghi chú rõ về giới hạn diễn giải.
+    """
+    reducer = umap.UMAP(n_neighbors=15, min_dist=0.3, random_state=seed)
+    # Lấy mẫu 3000 tế bào để vẽ UMAP nhanh
+    sample_df = pca_df.sample(min(3000, len(pca_df)), random_state=seed).copy()
+    X_pca = sample_df[["PC1", "PC2", "PC3"]].values
+    
+    embedding = reducer.fit_transform(X_pca)
+    sample_df["UMAP1"] = embedding[:, 0]
+    sample_df["UMAP2"] = embedding[:, 1]
+    
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+    
+    top_cts = sample_df["cell_type"].value_counts().head(8).index
+    sample_df["ct_display"] = sample_df["cell_type"].apply(lambda x: x if x in top_cts else "Others")
+    
+    sns.scatterplot(data=sample_df, x="UMAP1", y="UMAP2", hue="ct_display", palette="tab10", alpha=0.7, s=20, ax=ax1)
+    ax1.set_title("UMAP Chiếu Cấu trúc Phi tuyến (Tô màu theo Cell Type)\n*Lưu ý: Chỉ dùng trực quan hóa bổ trợ, khoảng cách toàn cục không bảo tồn", fontweight="bold")
+    ax1.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Cell Type", markerscale=2)
+    
+    sns.scatterplot(data=sample_df, x="UMAP1", y="UMAP2", hue="DonorID", palette="Set1", alpha=0.7, s=20, ax=ax2)
+    ax2.set_title("UMAP Tô màu theo DonorID\n(Quan sát mức độ hòa lẫn các mẫu)", fontweight="bold")
+    ax2.legend(bbox_to_anchor=(1.02, 1), loc="upper left", title="Donor", markerscale=2)
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_pca_cumulative_evr(cum_evr, evr_thresholds, save_path=None):
+    """
+    Hình 11: Biểu đồ Cumulative Explained Variance Ratio (EVR) với các ngưỡng 50%, 70%, 80%, 90%, 95%.
+    """
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    pcs = np.arange(1, len(cum_evr) + 1)
+    ax.plot(pcs, cum_evr * 100.0, marker="o", markersize=3, color="#1f77b4", linewidth=2, label="Cumulative EVR (%)")
+    
+    # Vẽ các đường ngưỡng
+    colors = ["#2ca02c", "#bcbd22", "#ff7f0e", "#d62728"]
+    thresholds = [0.50, 0.70, 0.80, 0.90]
+    
+    for th, color in zip(thresholds, colors):
+        n_pc = evr_thresholds[f"EVR_{int(th*100)}%"]
+        if isinstance(n_pc, int):
+            ax.axhline(th * 100.0, color=color, linestyle="--", alpha=0.7, label=f"{int(th*100)}% EVR ({n_pc} PCs)")
+            ax.axvline(n_pc, color=color, linestyle=":", alpha=0.7)
+            
+    ax.set_title("Phương sai Giải thích Tích lũy (Cumulative EVR) theo Số Thành phần Chính (PCA)\n(Căn cứ toán học lựa chọn số chiều cho downstream models)", fontweight="bold", pad=12)
+    ax.set_xlabel("Số lượng Thành phần Chính (Number of PCs)", fontweight="bold")
+    ax.set_ylabel("Phương sai Giải thích Tích lũy (%)", fontweight="bold")
+    ax.set_ylim(0, 105)
+    ax.set_xlim(1, len(cum_evr))
+    ax.legend(loc="lower right")
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_distance_and_knn_purity(distances_sample, purity_df, save_path=None):
+    """
+    Hình 12: Phân phối khoảng cách tế bào và Neighborhood Label Purity theo k.
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+    
+    # 1. Phân phối khoảng cách tới láng giềng gần nhất (1-NN distance)
+    sns.histplot(distances_sample, bins=40, kde=True, color="#386cb0", ax=ax1)
+    ax1.set_title("Phân phối khoảng cách Euclidean tới 1-Nearest Neighbor\n(Đánh giá độ dày đặc và độ phân biệt khoảng cách)", fontweight="bold")
+    ax1.set_xlabel("Khoảng cách Euclidean (PCA space)", fontweight="bold")
+    ax1.set_ylabel("Số lượng tế bào", fontweight="bold")
+    
+    # 2. Neighborhood Purity theo k
+    bars = ax2.bar(
+        [f"k={k}" for k in purity_df["k_neighbors"]],
+        purity_df["mean_label_purity"] * 100.0,
+        yerr=purity_df["std_label_purity"] * 100.0,
+        color="#7fc97f", edgecolor="black", linewidth=0.6, capsize=5
+    )
+    ax2.set_title("Độ thuần nhãn láng giềng (Neighborhood Label Purity %) theo k\n(Tỷ lệ láng giềng thuộc cùng loại tế bào)", fontweight="bold")
+    ax2.set_xlabel("Số lượng láng giềng (k)", fontweight="bold")
+    ax2.set_ylabel("Độ thuần nhãn trung bình (%)", fontweight="bold")
+    ax2.set_ylim(0, 100)
+    for bar in bars:
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width()/2, h + 2, f"{h:.1f}%", ha="center", va="bottom", fontweight="bold")
+        
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_kmeans_evaluation(kmeans_df, save_path=None):
+    """
+    Hình 13: Đánh giá K-Means qua Elbow Inertia, Silhouette Score và ARI so với Cell Type.
+    """
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 5))
+    
+    # 1. Elbow Inertia
+    ax1.plot(kmeans_df["k_clusters"], kmeans_df["inertia"], marker="o", color="#e41a1c", linewidth=2)
+    ax1.set_title("Biểu đồ Elbow: Inertia (SSE) theo k\n(Không có điểm gãy sắc nét -> Cụm phức tạp)", fontweight="bold")
+    ax1.set_xlabel("Số cụm (k)", fontweight="bold")
+    ax1.set_ylabel("Inertia (Tổng bình phương khoảng cách)", fontweight="bold")
+    
+    # 2. Silhouette Score
+    ax2.plot(kmeans_df["k_clusters"], kmeans_df["silhouette_score"], marker="s", color="#377eb8", linewidth=2)
+    ax2.set_title("Chỉ số Silhouette Score theo k\n(Điểm thấp chứng minh cụm chồng lấn cao)", fontweight="bold")
+    ax2.set_xlabel("Số cụm (k)", fontweight="bold")
+    ax2.set_ylabel("Silhouette Score", fontweight="bold")
+    
+    # 3. ARI & NMI vs Cell Type
+    ax3.plot(kmeans_df["k_clusters"], kmeans_df["ari_vs_celltype"], marker="^", color="#4daf4a", linewidth=2, label="ARI")
+    ax3.plot(kmeans_df["k_clusters"], kmeans_df["nmi_vs_celltype"], marker="v", color="#984ea3", linewidth=2, label="NMI")
+    ax3.set_title("Mức độ trùng khớp cụm với Cell Type (ARI & NMI)\n(Cụm K-Means không hoàn toàn trùng với nhãn sinh học)", fontweight="bold")
+    ax3.set_xlabel("Số cụm (k)", fontweight="bold")
+    ax3.set_ylabel("Chỉ số tương đồng", fontweight="bold")
+    ax3.legend()
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_dbscan_k_distance(k_dist_5, save_path=None):
+    """
+    Hình 14: Biểu đồ k-distance plot (k=5) xác định ngưỡng eps cho DBSCAN.
+    """
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    x = np.arange(len(k_dist_5))
+    ax.plot(x, k_dist_5, color="#ff7f00", linewidth=2)
+    ax.axhline(3.5, color="red", linestyle="--", label="Ngưỡng eps khuyến nghị (~3.5)")
+    
+    ax.set_title("Biểu đồ k-Distance Plot (k=5) xác định bán kính láng giềng (eps) cho DBSCAN\n(Điểm uốn elbow biểu thị sự chuyển tiếp sang mật độ thưa)", fontweight="bold", pad=12)
+    ax.set_xlabel("Các điểm dữ liệu (đã sắp xếp theo khoảng cách tăng dần)", fontweight="bold")
+    ax.set_ylabel("Khoảng cách tới 5th-Nearest Neighbor", fontweight="bold")
+    ax.legend()
+    
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    return fig
+
+
+def plot_rna_adt_marker_concordance(paired_data, concordance_df, save_path=None):
+    """
+    Hình 15: Scatter / Hexbin tương quan cặp marker sinh học RNA vs ADT.
+    """
+    pairs_to_plot = list(paired_data.keys())[:4]  # Vẽ 4 cặp tiêu biểu
+    fig, axes = plt.subplots(2, 2, figsize=(14, 12))
+    axes = axes.flatten()
+    
+    for i, pair_name in enumerate(pairs_to_plot):
+        ax = axes[i]
+        g_log, a_log = paired_data[pair_name]
+        
+        # Lấy chỉ số tương quan
+        sub_info = concordance_df[concordance_df["marker_pair"] == pair_name].iloc[0]
+        r_p = sub_info["pearson_r"]
+        r_s = sub_info["spearman_rho"]
+        
+        hb = ax.hexbin(g_log, a_log, gridsize=35, cmap="Blues", mincnt=1, bins="log")
+        ax.set_title(f"{pair_name}\n(Pearson r = {r_p:.3f}, Spearman rho = {r_s:.3f})", fontweight="bold")
+        ax.set_xlabel(f"RNA log1p ({sub_info['gene_name']})", fontweight="bold")
+        ax.set_ylabel(f"ADT log1p ({sub_info['adt_name']})", fontweight="bold")
+        cb = fig.colorbar(hb, ax=ax)
+        cb.set_label("Log10(Số lượng tế bào)")
+        
     plt.tight_layout()
     if save_path:
         os.makedirs(os.path.dirname(save_path), exist_ok=True)

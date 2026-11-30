@@ -1,0 +1,10 @@
+﻿Tieu_chi_kiem_tra,Ket_qua_kiem_tra
+Dong bo 2 modality (So te bao co ca RNA va ADT),"Dat 100% (90,261 / 90,261 te bao)"
+Dong nhat panel protein (134 ADT do du tren ca 12 batch),Dat 100% (ca 12 batch deu co du 134 protein)
+Dinh dang du lieu dau vao (raw UMI counts),Dat (luu trong adata.layers['counts'])
+"Kiem tra gia tri bat thuong (Khong am, khong NaN/Inf)","Dat (0 gia tri am, 0 gia tri NaN/Inf)"
+Do thưa RNA raw counts,"89.57% (dac trung dropout single-cell, can mo hinh hoa Negative Binomial)"
+Do thua ADT raw counts,"16.15% (do day dac cao, can mo hinh hoa Negative Binomial + Background)"
+Tinh bo tro tin hieu sinh hoc (RNA-ADT marker correlation),"Tuong quan duong ro net tren cac marker kinh dien (CD14, CD19, CD4, CD8, CD20)"
+Nguy co confounding nguon mau (Donor/Site batch),"Cao (Donor 15078 co mat o 4 site, cac donor khac o 1 site)"
+Danh gia muc do phu hop (a / b / c),"(b) Phu hop co dieu kien (Du lieu dat chuan, can huan luyen tren GPU / Colab do chi phi tinh toan lon)"

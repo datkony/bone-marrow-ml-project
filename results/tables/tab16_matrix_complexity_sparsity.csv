@@ -1,0 +1,12 @@
+﻿Chi_so,Gia_tri
+So te bao train (N),"71,861"
+Tong so dac trung ban dau (P_raw),"14,087"
+So dac trung RNA ban dau,"13,953"
+So dac trung ADT ban dau,134
+Ty le P_raw / N,0.1960
+So dac trung sau feature selection (P_selected: 2000 HVG + 134 ADT),"2,134"
+Ty le P_selected / N,0.0297
+So PC dat 50% phuong sai,>100
+So PC dat 70% phuong sai,>100
+So PC dat 80% phuong sai,>100
+So PC dat 90% phuong sai,>100

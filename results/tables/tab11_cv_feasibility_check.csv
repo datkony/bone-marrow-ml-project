@@ -1,0 +1,46 @@
+﻿cell_type,train_count,n_train_donors,feasible_random_4_1,feasible_random_7_3,feasible_random_6_4,feasible_stratified_kfold_3,feasible_stratified_group_kfold_3
+CD14+ Mono,18656,7,True,True,True,True,True
+CD4+ T activated,5746,7,True,True,True,True,True
+CD4+ T naive,5078,7,True,True,True,True,True
+NK,4414,7,True,True,True,True,True
+Reticulocyte,3901,7,True,True,True,True,True
+Erythroblast,3361,7,True,True,True,True,True
+Naive CD20+ B IGKC+,3167,7,True,True,True,True,True
+CD8+ T naive,2547,7,True,True,True,True,True
+CD16+ Mono,2240,7,True,True,True,True,True
+NK CD158e1+,1572,4,True,True,True,True,True
+Naive CD20+ B IGKC-,1521,6,True,True,True,True,True
+pDC,1389,7,True,True,True,True,True
+cDC2,1265,7,True,True,True,True,True
+G/M prog,1264,7,True,True,True,True,True
+Normoblast,1210,7,True,True,True,True,True
+CD8+ T CD57+ CD45RO+,1103,6,True,True,True,True,True
+HSC,1093,7,True,True,True,True,True
+Lymph prog,1090,7,True,True,True,True,True
+Transitional B,1022,7,True,True,True,True,True
+Proerythroblast,912,6,True,True,True,True,True
+CD8+ T TIGIT+ CD45RO+,868,5,True,True,True,True,True
+CD4+ T activated integrinB7+,837,6,True,True,True,True,True
+CD8+ T CD57+ CD45RA+,797,5,True,True,True,True,True
+CD8+ T TIGIT+ CD45RA+,698,5,True,True,True,True,True
+B1 B IGKC+,654,6,True,True,True,True,True
+CD8+ T CD49f+,599,7,True,True,True,True,True
+T reg,549,5,True,True,True,True,True
+MAIT,539,7,True,True,True,True,True
+B1 B IGKC-,484,6,True,True,True,True,True
+CD8+ T CD69+ CD45RA+,462,5,True,True,True,True,True
+CD8+ T CD69+ CD45RO+,437,5,True,True,True,True,True
+MK/E prog,384,7,True,True,True,True,True
+ILC1,371,7,True,True,True,True,True
+gdT CD158b+,279,4,True,True,True,True,True
+ILC,238,3,True,True,True,True,True
+Plasma cell IGKC+,225,7,True,True,True,True,True
+Plasma cell IGKC-,205,5,True,True,True,True,True
+gdT TCRVD2+,191,4,True,True,True,True,True
+Plasmablast IGKC+,164,4,True,True,True,True,True
+Plasmablast IGKC-,96,3,True,True,True,True,True
+CD4+ T CD314+ CD45RA+,93,2,True,True,True,True,False
+dnT,56,3,True,True,True,True,True
+CD8+ T naive CD127+ CD26- CD101-,42,1,True,True,True,True,False
+T prog cycling,24,1,True,True,True,True,False
+cDC1,18,1,True,True,True,True,False
