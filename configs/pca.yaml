@@ -1,0 +1,26 @@
+# Cấu hình PCA cho dự án Bone Marrow CITE-seq
+pca:
+  # Tiền xử lý
+  n_hvg: 2000                    # Số highly variable genes (seurat_v3, fit trên train-only)
+  use_adt: true                  # Có dùng ADT hay không
+  rna_layer: "counts"            # Layer chứa raw RNA counts
+  normalize_target_sum: 10000    # Tổng library size chuẩn hóa RNA
+  log1p: true                    # Áp dụng log(1+x) sau chuẩn hóa RNA
+  adt_transform: "clr"           # CLR transform cho ADT ("clr" hoặc "zscore")
+  pseudocount: 1.0               # Pseudocount cho CLR (log(x + pseudocount))
+
+  # PCA
+  n_components: 300              # Số PC tối đa tính (capped by min(n_cells, n_features))
+  evr_thresholds: [0.80, 0.90, 0.95]  # Các ngưỡng EVR báo cáo
+  evr_target: 0.90               # Ngưỡng mục tiêu chính để chọn n_pcs
+
+  # Chống rò rỉ dữ liệu
+  fit_on: "train"                # chỉ fit scaler + PCA trên 7 donors train
+  train_donors: [10886, 11466, 12710, 15078, 16710, 18303, 19593]
+  val_donor: 13272
+  test_donor: 28045
+
+  # Output
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  model_dir: "results/models/pca"  # Lưu fitted PCA/scaler artifact
