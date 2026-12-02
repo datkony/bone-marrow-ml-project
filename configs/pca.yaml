@@ -10,7 +10,7 @@ pca:
   pseudocount: 1.0               # Pseudocount cho CLR (log(x + pseudocount))
 
   # PCA
-  n_components: 300              # Số PC tối đa tính (capped by min(n_cells, n_features))
+  n_components: null  # null = maximum feasible min(n_train_cells - 1, n_features); no 300-PC cap
   evr_thresholds: [0.80, 0.90, 0.95]  # Các ngưỡng EVR báo cáo
   evr_target: 0.90               # Ngưỡng mục tiêu chính để chọn n_pcs
 

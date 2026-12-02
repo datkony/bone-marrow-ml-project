@@ -1,5 +1,0 @@
-﻿model,representation,fit_time_sec,fit_ram_mb,X_train_shape,X_val_shape,OS,Processor
-DecisionTree,raw,119.3578,4.29,"(68539, 2000)","(6767, 2000)",Windows 11,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
-GaussianNB,raw,1.0527,522.97,"(68539, 2000)","(6767, 2000)",Windows 11,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
-DecisionTree,pca_300pcs,66.1462,4.26,"(68539, 300)","(6767, 300)",Windows 11,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
-GaussianNB,pca_300pcs,0.2321,78.48,"(68539, 300)","(6767, 300)",Windows 11,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"

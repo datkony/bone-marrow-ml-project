@@ -1,0 +1,4 @@
+﻿threshold,n_components_required,cumulative_evr_at_selected,reached
+0.8,1251,0.8001067825391426,True
+0.9,1586,0.9001770657269448,True
+0.95,1789,0.9500780938796436,True
