@@ -1,0 +1,142 @@
+started: '2026-11-28T20:25:51'
+git_commit: 94bad8dbd208096f491c975d443d5f0ec1bab992
+git_dirty: false
+python: 3.10.21
+packages:
+  numpy: 1.26.4
+  scipy: 1.15.3
+  pandas: 2.3.3
+  scikit-learn: 1.7.2
+  scanpy: 1.11.5
+  anndata: 0.11.4
+  matplotlib: 3.10.9
+data:
+  path: data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+  sha256: a0d193bb30f01a280c219c3ac40fd4b0a46b7c3bcb89223a1053f0f9a4cef434
+stages:
+- eda
+- splits
+- reduction
+methods:
+  eda:
+    integrity: src.eda.integrity:IntegrityStep
+    labels: src.eda.labels:LabelsStep
+    feature_stats: src.eda.features:FeatureStats
+  splits: src.data.splits:SplitStep
+  preprocessing: src.preprocessing.pipeline:PreprocessStep
+  pca: src.reduction.pca:PCAStep
+results:
+  eda:
+    integrity:
+      checks_failed: 0
+      cached: false
+      seconds: 17.8
+      figures:
+      - results/eda/integrity/figures/a_bang_tong_hop_kiem_chung.png
+      - results/eda/integrity/figures/b_x_gex_vs_counts_chia_size_factor.png
+      - results/eda/integrity/figures/c_x_adt_vs_ung_vien.png
+      - results/eda/integrity/figures/d_size_factor_vs_tong_counts_rna.png
+      - results/eda/integrity/figures/e_gia_tri_thieu_theo_cot_obs.png
+    labels:
+      checks_failed: 0
+      cached: false
+      seconds: 1.6
+      figures:
+      - results/eda/labels/figures/fig_class_distribution.png
+      - results/eda/labels/figures/fig_counts_donor_site.png
+      - results/eda/labels/figures/fig_heatmap_DonorID_Site.png
+      - results/eda/labels/figures/fig_heatmap_cell_type_DonorID.png
+      - results/eda/labels/figures/fig_heatmap_cell_type_Site.png
+    feature_stats:
+      checks_failed: 0
+      cached: false
+      seconds: 119.3
+      figures:
+      - results/eda/feature_stats/figures/X_adt_boxplot.png
+      - results/eda/feature_stats/figures/X_feature_stat_histograms.png
+      - results/eda/feature_stats/figures/X_matrix_value_density.png
+      - results/eda/feature_stats/figures/counts_adt_boxplot.png
+      - results/eda/feature_stats/figures/counts_feature_stat_histograms.png
+      - results/eda/feature_stats/figures/counts_matrix_value_density.png
+  splits:
+    splits:
+      checks_failed: 0
+      cached: false
+      seconds: 2.4
+      figures:
+      - results/splits/figures/donor_cv_folds.png
+      - results/splits/figures/random_stratification.png
+  reduction:
+    preprocessing:
+      checks_failed: 0
+      cached: false
+      seconds: 10.8
+      figures:
+      - results/reduction/preprocessing/figures/hvg_dispersion.png
+      - results/reduction/preprocessing/figures/validation_shift.png
+    pca:
+      checks_failed: 0
+      cached: false
+      seconds: 51.2
+      figures:
+      - results/reduction/pca/figures/pca_association.png
+      - results/reduction/pca/figures/pca_box_by_celltype.png
+      - results/reduction/pca/figures/pca_pairs_DonorID.png
+      - results/reduction/pca/figures/pca_pairs_Site.png
+      - results/reduction/pca/figures/pca_pairs_cell_type.png
+      - results/reduction/pca/figures/pca_scree_cumulative.png
+configs:
+  data.yml:
+    data:
+      raw_path: data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+      figures_dir: results/figures
+      tables_dir: results/tables
+      logs_dir: results/logs
+  eda.yaml:
+    eda:
+      out_dir: results/eda
+      seed: 30
+      steps:
+      - integrity
+      - labels
+      - feature_stats
+      params: {}
+  pca.yaml:
+    pca:
+      dims:
+      - 30
+      - 50
+      - 100
+      n_show: 6
+      n_plot_cells: 5000
+      seed: 30
+  preprocessing.yaml:
+    preprocessing:
+      target_sum: 10000
+      n_hvg: 2000
+      hvg_flavor: seurat
+  splits.yaml:
+    splits:
+      class_scope_min_donors: 7
+      donors:
+        train:
+        - '10886'
+        - '11466'
+        - '12710'
+        - '15078'
+        - '16710'
+        - '18303'
+        - '19593'
+        val: '13272'
+        test: '28045'
+      donor_cv_folds: 3
+      random_ratios:
+        RATIO_4_1: 0.2
+        RATIO_7_3: 0.3
+        RATIO_6_4: 0.4
+      random_seeds:
+      - 30
+      - 42
+      - 52
+      random_cv_folds: 3
+      max_prop_diff: 0.005

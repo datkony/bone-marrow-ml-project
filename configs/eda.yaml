@@ -1,0 +1,6 @@
+# Cấu hình EDA. Chọn bước bằng `steps`; tham số từng bước ở `params.<tên bước>`. Đường dẫn tương đối theo gốc repo.
+eda:
+  out_dir: "results/eda"
+  seed: 30
+  steps: [integrity, labels, feature_stats]
+  params: {}

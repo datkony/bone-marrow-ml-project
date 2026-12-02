@@ -1,0 +1,18 @@
+# totalVI theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.1 (đầu vào counts), §5.2 (latent), §6 + giai đoạn 2 (pilot trước).
+totalvi_pilot:             # giai đoạn 2: pilot n_latent = 30 trên tập con train, kiểm tra hội tụ + encoder cố định
+  n_latent: [30]
+  max_train_cells: 10000   # lựa chọn của nhóm
+  n_jobs: 1
+totalvi:
+  n_latent: [30, 50, 100]  # §5.2; 711 chỉ cho hồi quy, pilot riêng ở giai đoạn 6
+  max_train_cells: null    # null = toàn bộ train donor split
+  n_jobs: 3                # số cấu hình train song song (mỗi tiến trình cpu_count // n_jobs luồng torch)
+totalvi_eval:              # metric chuẩn: tái tạo trên donor validation (Gayoso et al. 2021) + scIB; dùng toàn bộ chiều latent
+  n_ppc_samples: 150       # số mẫu dự đoán hậu nghiệm cho MAE/calibration (như Gayoso et al. 2021)
+train:                     # dùng chung; phần còn lại để mặc định scvi-tools (train_size 0,9, early stopping theo validation loss)
+  seed: 30
+  accelerator: cpu         # mặc định mọi hệ điều hành; M1 Max, 8.000 tế bào: CPU 1,4 s/epoch, MPS 2,7 s/epoch
+  batch_key: null          # không dùng biến batch (thống nhất với nhóm); §5.1 chỉ cho phép Site nếu cần
+  max_epochs: 400          # mặc định scvi = min(20000/n × 400, 400) chỉ 117 với 68.539 tế bào: chưa hết KL warmup (~213 epoch)
+  early_stopping_patience: 45  # mặc định scvi: dừng khi validation loss 45 epoch liền không giảm
+  checkpoint_dir: checkpoints/totalvi  # SaveCheckpoint: mô hình tốt nhất theo validation loss; bị ngắt thì train tiếp

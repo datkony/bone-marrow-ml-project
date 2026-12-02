@@ -1,0 +1,56 @@
+{
+ "key": "700df557e3266703aceea3e6625ca246922987f67a4593a2e01d7e3ac29d4e80",
+ "checks": [
+  {
+   "name": "d=30: encoder_params/d30.pkl đọc lại đúng tham số",
+   "passed": true,
+   "detail": "29 tensor, 1,177,921 tham số"
+  },
+  {
+   "name": "d=30: embedding đã lưu khớp encoder và cùng tế bào với PCA",
+   "passed": true,
+   "detail": "train (68539, 30), val (6767, 30)"
+  },
+  {
+   "name": "d=50: encoder_params/d50.pkl đọc lại đúng tham số",
+   "passed": true,
+   "detail": "29 tensor, 1,188,201 tham số"
+  },
+  {
+   "name": "d=50: embedding đã lưu khớp encoder và cùng tế bào với PCA",
+   "passed": true,
+   "detail": "train (68539, 50), val (6767, 50)"
+  },
+  {
+   "name": "d=100: encoder_params/d100.pkl đọc lại đúng tham số",
+   "passed": true,
+   "detail": "29 tensor, 1,213,901 tham số"
+  },
+  {
+   "name": "d=100: embedding đã lưu khớp encoder và cùng tế bào với PCA",
+   "passed": true,
+   "detail": "train (68539, 100), val (6767, 100)"
+  },
+  {
+   "name": "Mọi metric scIB hữu hạn",
+   "passed": true,
+   "detail": "12 metric × 6 embedding"
+  }
+ ],
+ "figures": [
+  "results/reduction/totalvi_eval/figures/reconstruction.png",
+  "results/reduction/totalvi_eval/figures/scib.png"
+ ],
+ "files": [
+  "results/reduction/totalvi_eval/encoder_params/d100.pkl",
+  "results/reduction/totalvi_eval/encoder_params/d30.pkl",
+  "results/reduction/totalvi_eval/encoder_params/d50.pkl",
+  "results/reduction/totalvi_eval/figures/reconstruction.png",
+  "results/reduction/totalvi_eval/figures/scib.png",
+  "results/reduction/totalvi_eval/report.md",
+  "results/reduction/totalvi_eval/tables/association_latent_labels.csv",
+  "results/reduction/totalvi_eval/tables/latent_stats.csv",
+  "results/reduction/totalvi_eval/tables/reconstruction.csv",
+  "results/reduction/totalvi_eval/tables/scib.csv"
+ ]
+}

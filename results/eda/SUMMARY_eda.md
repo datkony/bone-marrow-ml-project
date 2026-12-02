@@ -1,0 +1,7 @@
+# Tóm tắt giai đoạn eda
+
+| Bước | Kiểm chứng đạt | Checkpoint | Báo cáo |
+|---|---|---|---|
+| `integrity` | 19/19 | có | [integrity/report.md](integrity/report.md) |
+| `labels` | 0/0 | có | [labels/report.md](labels/report.md) |
+| `feature_stats` | 0/0 | có | [feature_stats/report.md](feature_stats/report.md) |

@@ -1,0 +1,46 @@
+﻿cell_type,n_donors,n_cells,in_scope
+CD14+ Mono,9,21693,True
+CD4+ T activated,9,6966,True
+CD4+ T naive,9,5897,True
+NK,9,5434,True
+Reticulocyte,9,4272,True
+Erythroblast,9,4039,True
+Naive CD20+ B IGKC+,9,3990,True
+CD8+ T naive,9,3107,True
+CD16+ Mono,9,2635,True
+Naive CD20+ B IGKC-,8,1979,True
+G/M prog,9,1881,True
+pDC,9,1758,True
+HSC,9,1703,True
+cDC2,9,1702,True
+Lymph prog,9,1681,True
+Transitional B,9,1575,True
+Proerythroblast,8,1512,True
+CD8+ T CD57+ CD45RO+,8,1470,True
+Normoblast,9,1435,True
+CD8+ T CD57+ CD45RA+,7,1303,True
+CD8+ T TIGIT+ CD45RO+,7,1160,True
+CD4+ T activated integrinB7+,8,1056,True
+CD8+ T TIGIT+ CD45RA+,7,1032,True
+CD8+ T CD49f+,9,912,True
+CD8+ T CD69+ CD45RO+,7,897,True
+B1 B IGKC+,8,820,True
+MAIT,9,756,True
+CD8+ T CD69+ CD45RA+,7,740,True
+MK/E prog,9,690,True
+B1 B IGKC-,8,613,True
+ILC1,9,552,True
+Plasma cell IGKC+,9,288,True
+Plasma cell IGKC-,7,239,True
+NK CD158e1+,6,2167,False
+gdT CD158b+,5,674,False
+T reg,6,609,False
+ILC,3,238,False
+Plasmablast IGKC+,5,232,False
+gdT TCRVD2+,4,191,False
+Plasmablast IGKC-,4,130,False
+CD4+ T CD314+ CD45RA+,2,93,False
+dnT,3,56,False
+CD8+ T naive CD127+ CD26- CD101-,1,42,False
+T prog cycling,1,24,False
+cDC1,1,18,False
