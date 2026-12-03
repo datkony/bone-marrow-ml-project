@@ -1,40 +1,48 @@
-# Cấu hình phân loại cho dự án Bone Marrow CITE-seq
+# Phân loại Hồi quy Logistic và MLP theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md
+# §5.3 (mô hình, lưới siêu tham số), §6 + Bảng 3 (split, metric, quá khớp, learning curve, chi phí).
 classification:
-  # Nhãn mục tiêu
-  target_col: "cell_type"
-  benchmark_classes_min_donors: 7   # Chỉ dùng lớp có mặt >= 7 donors
+  protocols: ["donor", "random"]   # §6: donor 7/1/1 + random 4:1, 7:3, 6:4 × 3 seed
+  random_ratios: ["RATIO_4_1", "RATIO_7_3", "RATIO_6_4"]
+  random_seeds: [30, 42, 52]
 
-  # Donor split
-  train_donors: [10886, 11466, 12710, 15078, 16710, 18303, 19593]
-  val_donor: 13272
-  test_donor: 28045
+  representations: ["raw", "pca", "totalvi"]   # 2.134 đặc trưng, PCA và totalVI (§5.3)
+  dimensions: [30, 50, 100]                    # §5.2, §6.2
+  standardize_latent: true                      # PCA/totalVI: z-score bằng thống kê train/fold-train
 
-  # Metric ưu tiên
-  primary_metric: "macro_f1"
-  report_metrics: ["macro_f1", "accuracy", "weighted_f1"]
+  # §6.2: chọn một d chung cho PCA/totalVI bằng Macro-F1 validation nội bộ của Logistic Regression.
+  # fixed: null = chọn tự động trên GroupKFold donor train; đặt số nguyên để khóa d (ghi rõ lý do).
+  dimension_selection:
+    fixed: null
+    logistic_regression: {C: 1.0, class_weight: "balanced"}
+    common: {solver: "lbfgs", max_iter: 200, tol: 1.0e-3}
 
-  # Random seed
-  seed: 42
-
-  # Các mô hình triển khai
   models:
-    decision_tree:
+    logistic_regression:
       enabled: true
-      max_depth: null            # null = không giới hạn (phát hiện overfit)
-      min_samples_leaf: 1
-      class_weight: "balanced"
-      random_state: 42
+      C: [0.1, 1.0, 10.0]            # §5.3
+      class_weight: [null, "balanced"]  # §5.3: thử trọng số lớp
+      solver: "lbfgs"
+      max_iter: 200
+      tol: 1.0e-3
 
-    gaussian_nb:
+    mlp:
       enabled: true
-      var_smoothing: 1.0e-9
+      hidden_layer_sizes: [[64], [256]]  # §5.3: chọn kiến trúc
+      alpha: [1.0e-4, 1.0e-3]            # §5.3: chọn alpha
+      batch_size: 512
+      learning_rate_init: 1.0e-3
+      max_iter: 100
+      early_stopping: true               # §5.3; validation nội bộ 10% của train
+      n_iter_no_change: 8
+      validation_fraction: 0.1
 
-  # Biểu diễn đầu vào sẽ chạy
-  representations:
-    - "raw"          # RNA log-normalized + ADT CLR (trước PCA)
-    # - "pca"        # PCA components (thêm sau khi khóa PCA)
-    # - "totalvi"    # totalVI latent (thêm sau Giai đoạn 2)
+  # §6: learning curve theo số mẫu train; chỉ chạy cho donor để giữ chi phí.
+  learning_curve:
+    enabled: true
+    protocols: ["donor"]
+    train_sizes: [0.1, 0.25, 0.5, 0.75, 1.0]
 
-  # Output
-  figures_dir: "results/figures"
-  tables_dir: "results/tables"
+  # Chỉ lưu dự đoán outer validation của donor: bản random có ~930k dòng (~100 MB).
+  save_predictions_protocols: ["donor"]
+
+  seed: 30

@@ -1,9 +1,10 @@
 """
 Chạy toàn bộ luồng: EDA (configs/eda.yaml) → chia dữ liệu (configs/splits.yaml) → tiền xử lý + PCA
 + totalVI
-(configs/preprocessing.yaml, configs/pca.yaml, configs/totalvi.yaml). Dữ liệu: configs/data.yml.
+(configs/preprocessing.yaml, configs/pca.yaml, configs/totalvi.yaml) → phân loại
+(configs/classification.yaml). Dữ liệu: configs/data.yml.
 
-    python -m src.main        # chạy toàn bộ luồng (Windows: .venv\Scripts\python; macOS/Linux: .venv/bin/python)
+    python -m src.main        # chạy toàn bộ luồng (Windows: .venv/Scripts/python; macOS/Linux: .venv/bin/python)
     python -m src.main -v     # thêm: in đường dẫn mọi hình .png đã tạo
 
 Phần phụ thuộc hệ điều hành (mặc định Windows): src/system.py.
@@ -27,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 import yaml  # noqa: E402
 
+from src.classification.step import ClassificationStep  # noqa: E402
 from src.data.splits import SplitStep  # noqa: E402
 from src.eda.base import file_sha256  # noqa: E402
 from src.eda.runner import run_eda, run_steps  # noqa: E402
@@ -37,14 +39,16 @@ from src.totalvi.evaluate import TotalVIEvalStep  # noqa: E402
 from src.totalvi.step import TotalVIPilotStep, TotalVIStep  # noqa: E402
 
 DOCS = ROOT / "docs"
-STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền xử lý + PCA + totalVI
+STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền xử lý + PCA + totalVI → phân loại
     ("eda", run_eda),
     ("splits", lambda load, key: run_steps("splits", [SplitStep()], ROOT / "results", load, key, DOCS)),
     ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep(), TotalVIPilotStep(), TotalVIStep(),
                                                           TotalVIEvalStep()], ROOT / "results" / "reduction",
                                               load, key, DOCS)),
+    ("classification", lambda load, key: run_steps("classification", [ClassificationStep()],
+                                                   ROOT / "results", load, key, DOCS)),
 ]
-PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "scanpy", "anndata", "matplotlib", "torch", "scvi-tools"]
+PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "joblib", "scanpy", "anndata", "matplotlib", "torch", "scvi-tools"]
 
 
 def rel(p: Path) -> str:
@@ -81,7 +85,8 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
         "data": {"path": rel(DATA_PATH), "sha256": data_key},
         "stages": [s for s, _ in STAGES],
         "methods": {"eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps},
-                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep, TotalVIPilotStep, TotalVIStep, TotalVIEvalStep)}},
+                    **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep, TotalVIPilotStep,
+                                                                       TotalVIStep, TotalVIEvalStep, ClassificationStep)}},
         "results": results,
         "configs": configs,
     }

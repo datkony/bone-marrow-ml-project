@@ -1,0 +1,34 @@
+﻿label,cell_type
+0,B1 B IGKC+
+1,B1 B IGKC-
+2,CD14+ Mono
+3,CD16+ Mono
+4,CD4+ T activated
+5,CD4+ T activated integrinB7+
+6,CD4+ T naive
+7,CD8+ T CD49f+
+8,CD8+ T CD57+ CD45RA+
+9,CD8+ T CD57+ CD45RO+
+10,CD8+ T CD69+ CD45RA+
+11,CD8+ T CD69+ CD45RO+
+12,CD8+ T TIGIT+ CD45RA+
+13,CD8+ T TIGIT+ CD45RO+
+14,CD8+ T naive
+15,Erythroblast
+16,G/M prog
+17,HSC
+18,ILC1
+19,Lymph prog
+20,MAIT
+21,MK/E prog
+22,NK
+23,Naive CD20+ B IGKC+
+24,Naive CD20+ B IGKC-
+25,Normoblast
+26,Plasma cell IGKC+
+27,Plasma cell IGKC-
+28,Proerythroblast
+29,Reticulocyte
+30,Transitional B
+31,cDC2
+32,pDC
