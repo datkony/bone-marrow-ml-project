@@ -1,47 +1,79 @@
 # bone-marrow-ml-project
 Comparative Classical Machine Learning Methods for Bone Marrow Cell-Type Classification Using Single-Cell RNA and Protein Data.
 
+Phương pháp và phạm vi theo **`Proposal_hoan_thien_ke_hoach_va_phan_cong3.md`** (tài liệu gốc duy nhất).
+
 ## Bài toán
 
-Đầu vào là các phép đo RNA và protein của một tế bào; đầu ra là **một nhãn `cell_type`**, chẳng hạn `CD14+ Mono`, `HSC` hoặc `Reticulocyte`. Mục tiêu là so sánh Decision Tree, Gaussian Naïve Bayes, Logistic Regression và Linear SVM trên ba biểu diễn: dữ liệu đã tiền xử lý chưa giảm chiều, PCA và totalVI; đồng thời đánh giá khả năng dự đoán trên người hiến mới bằng Macro-F1.
+Đầu vào là các phép đo RNA và protein của một tế bào; đầu ra là **một nhãn `cell_type`**, chẳng hạn `CD14+ Mono`, `HSC` hoặc `Reticulocyte`. Mục tiêu là so sánh các bộ phân loại thuộc ba nhóm (phương án cơ sở: Gaussian Naïve Bayes, Logistic Regression đa lớp, RBF SVM; chọn lại được từ danh sách §5.3) trên ba biểu diễn: 2.134 đặc trưng đã tiền xử lý (2.000 HVG + 134 ADT), PCA và totalVI; đánh giá bằng Macro-F1 trên chia ngẫu nhiên và chia theo người hiến. K-Means và hồi quy từ score của bộ phân loại là các thí nghiệm bắt buộc của môn học.
 
 ```mermaid
 flowchart TD
-    A["RNA + protein và metadata"] --> B["EDA / audit: mô tả và kiểm tra dữ liệu"]
-    B --> C["Chia train / validation / test"]
-    C --> D["Chọn gene HVG trên train; giữ protein sau audit"]
-    D --> E["RNA: normalize + log1p<br/>Protein: CLR<br/>Z-score bằng thống kê train"]
-    D --> F["Counts RNA / protein<br/>Không log1p, CLR, z-score"]
+    A["RNA + protein và metadata"] --> B["EDA / audit"]
+    B --> C["Chia train / validation / test<br/>33 lớp; donor 7/1/1; random 4:1, 7:3, 6:4"]
+    C --> D["Chọn 2.000 HVG trên train; giữ 134 ADT"]
+    D --> E["RNA: normalize + log1p<br/>ADT: CLR<br/>Z-score bằng thống kê train"]
+    D --> F["Counts RNA / ADT<br/>Không log1p, CLR, z-score"]
 
-    subgraph R["Ba biểu diễn đầu vào để so sánh"]
-        R1["Chưa giảm chiều: feature đã chuẩn hóa"]
-        R2["PCA-90: tọa độ thành phần chính"]
-        R3["totalVI: vector latent"]
+    subgraph R["Ba biểu diễn"]
+        R1["2.134 đặc trưng"]
+        R2["PCA d ∈ {30, 50, 100}"]
+        R3["totalVI n_latent ∈ {30, 50, 100}"]
     end
     E --> R1
     E --> R2
     F --> R3
 
-    subgraph M["Bốn bộ phân loại — huấn luyện riêng bằng nhãn train"]
-        M1["Decision Tree"]
-        M2["Gaussian Naïve Bayes"]
-        M3["Softmax–Logistic Regression"]
-        M4["Linear SVM (LinearSVC)"]
+    subgraph M["Bộ phân loại (mỗi nhóm ≥ 1)"]
+        M1["Nhóm 1: Gaussian Naïve Bayes"]
+        M2["Nhóm 2: Logistic Regression"]
+        M3["Nhóm 3: RBF SVM"]
     end
-    R1 --> M1 & M2 & M3 & M4
-    R2 --> M1 & M2 & M3 & M4
-    R3 --> M1 & M2 & M3 & M4
-    M1 --> P["Áp dụng từng mô hình lên validation / test<br/>Dự đoán một nhãn cell_type cho mỗi tế bào"]
-    M2 --> P
-    M3 --> P
-    M4 --> P
-    P --> Q["Đối chiếu nhãn thật: Macro-F1<br/>So sánh mô hình và biểu diễn"]
+    R1 --> M1 & M2 & M3
+    R2 --> M1 & M2 & M3
+    R3 --> M1 & M2 & M3
+    M1 --> Q["Macro-F1 trên validation / test<br/>So sánh mô hình, biểu diễn, chiến lược chia"]
+    M2 --> Q
+    M3 --> Q
 ```
 
-EDA là bước khám phá dữ liệu; PCA và totalVI là bước học biểu diễn cho bộ phân loại. Mỗi trong bốn classifier được chạy riêng trên cả ba biểu diễn, không ghép chúng thành một mô hình. `DummyClassifier` dự đoán lớp phổ biến nhất là baseline đối chứng bổ sung.
-
-Các bước chọn gene, chuẩn hóa và học biểu diễn chỉ được fit trên train/fold-train rồi áp dụng cho validation/test; siêu tham số được chọn bằng CV trong train và quy trình validation đã khóa trước khi đánh giá test. totalVI nhận counts, không dùng đầu vào đã chuẩn hóa của nhánh PCA. Đánh giá gồm chia ngẫu nhiên tế bào và chia riêng theo người hiến. Hồi quy là thí nghiệm bổ trợ theo yêu cầu môn học, dùng score của bộ phân loại làm target liên tục.
+Mọi bước chọn gene, chuẩn hóa, PCA và totalVI chỉ fit trên train/fold-train rồi áp dụng cho validation/test. Donor test `28045` chỉ được đánh giá sau khi khóa cấu hình. `DonorID`/`Site` không dùng làm đặc trưng.
 
 ## Dữ liệu
 
-Dự án sử dụng bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122), gồm **90.261 tế bào**, **13.953 gene RNA** và **134 protein**, với 45 loại tế bào từ 9 người hiến tại 4 địa điểm. Dữ liệu lưu dưới dạng `.h5ad` (AnnData): mỗi hàng là một tế bào, các đặc trưng RNA/protein là đầu vào và `cell_type` là nhãn cần dự đoán. File dữ liệu được đặt trong `data/raw/` và không đưa lên Git.
+Bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122): **90.261 tế bào**, **13.953 gene RNA**, **134 protein**, 45 loại tế bào, 9 người hiến, 4 địa điểm. Dữ liệu và embedding **không đưa lên Git**; tải từ thư mục Drive của nhóm:
+
+**[Google Drive — data](https://drive.google.com/drive/folders/1VmWJDDnl1IYjimjw1-NyPYNggig0olac?usp=sharing)**
+
+| File trên Drive | Kích thước | Đặt vào (tính từ gốc repo) | Bắt buộc? |
+|---|---|---|---|
+| [`GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad`](https://drive.google.com/file/d/1nxVIIj7nBDX2US6sYkscOLHIqc2BDOwZ/view) | 596 MB | `data/raw/` | Có |
+| [`TotalVI Embedding/d30.npz`](https://drive.google.com/file/d/1tqbszbilJuAiJbHeRRYg809qAz4dTvGk/view) | 15 MB | `results/reduction/totalvi/embeddings/` | Có, để phân loại trên totalVI mà không train lại (~2 giờ CPU) |
+| [`TotalVI Embedding/d50.npz`](https://drive.google.com/file/d/1YkDwLBqHk2xWk2b4GLg36kVnvKk8J5rJ/view) | 21 MB | `results/reduction/totalvi/embeddings/` | như trên |
+| [`TotalVI Embedding/d100.npz`](https://drive.google.com/file/d/137i0AbjaccSMFKXZ_hHllLpJCNghoWCF/view) | 35 MB | `results/reduction/totalvi/embeddings/` | như trên |
+
+- Đường dẫn file dữ liệu khai báo trong `configs/data.yml`.
+- Mỗi file embedding chứa `z_train`, `z_val` (trung bình hậu nghiệm của z) và `cell_id_train`, `cell_id_val` của donor split; đọc bằng `src.totalvi.encoder.load_embedding(d)`.
+- Embedding chỉ phủ donor train + validation; random split và donor test cần encode thêm.
+
+## Cài đặt và chạy
+
+```bash
+# môi trường (uv); requirements.txt đồng bộ với environment.yml
+uv venv --python 3.10 .venv && uv pip install -r requirements.txt
+# hoặc conda: conda env create -f environment.yml && conda activate bone-marrow-ml
+
+python -m src.main        # toàn bộ luồng: eda → splits → reduction (tiền xử lý, PCA, totalVI) → classification
+python -m src.main -v     # như trên, in thêm đường dẫn các hình .png
+```
+
+- `python` là `.venv\Scripts\python` trên Windows (môi trường mặc định) hoặc `.venv/bin/python` trên macOS/Linux.
+- Mọi thiết lập nằm trong `configs/`; không có tham số dòng lệnh nào khác `-v`.
+- Mỗi bước có checkpoint: dữ liệu, tham số, mã nguồn và docs không đổi thì bỏ qua. totalVI train trên CPU, mô hình cuối giữ ở `checkpoints/totalvi/` (không commit).
+- Notebook `notebooks/03_pca`, `04_decisiontree`, `05_naivebayes` chạy riêng, đọc khối `pca` trong `configs/pca.yaml`.
+
+## Kết quả và tài liệu
+
+- `results/<giai đoạn>/<bước>/`: `report.md` (lý thuyết, kiểm chứng, phát hiện, diễn giải), `tables/`, `figures/`; `results/runs/<thời điểm>/run.yaml` ghi cấu hình, phương pháp, phiên bản thư viện và git commit của mỗi lần chạy.
+- `docs/`: lý thuyết và cách thực hiện từng bước, có trích mục đề cương.
+- `docs/verify_checklist.md`: các phần còn thiếu hoặc cần kiểm tra lại so với đề cương.
