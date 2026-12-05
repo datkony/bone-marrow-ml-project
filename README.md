@@ -51,10 +51,14 @@ Bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm
 | [`TotalVI Embedding/d30.npz`](https://drive.google.com/file/d/1tqbszbilJuAiJbHeRRYg809qAz4dTvGk/view) | 15 MB | `results/reduction/totalvi/embeddings/` | Có, để phân loại trên totalVI mà không train lại (~2 giờ CPU) |
 | [`TotalVI Embedding/d50.npz`](https://drive.google.com/file/d/1YkDwLBqHk2xWk2b4GLg36kVnvKk8J5rJ/view) | 21 MB | `results/reduction/totalvi/embeddings/` | như trên |
 | [`TotalVI Embedding/d100.npz`](https://drive.google.com/file/d/137i0AbjaccSMFKXZ_hHllLpJCNghoWCF/view) | 35 MB | `results/reduction/totalvi/embeddings/` | như trên |
+| [`TotalVI Models/totalvi_model_d30.pt`](https://drive.google.com/file/d/16iKREvMofkaIkKrnlI_-BYlPvcuXAp7l/view) | 10 MB | `results/reduction/totalvi/models/d30/model.pt` (đổi tên) | Khi cần mã hóa tế bào mới (donor test, random split) |
+| [`TotalVI Models/totalvi_model_d50.pt`](https://drive.google.com/file/d/1b43ntBdvEcsnSrxpV8jxEQQgdBl7UuJ7/view) | 11 MB | `results/reduction/totalvi/models/d50/model.pt` (đổi tên) | như trên |
+| [`TotalVI Models/totalvi_model_d100.pt`](https://drive.google.com/file/d/1rySxRLlVYy3fSxsnaHgVEL6zUCBeuW3Y/view) | 12 MB | `results/reduction/totalvi/models/d100/model.pt` (đổi tên) | như trên |
 
 - Đường dẫn file dữ liệu khai báo trong `configs/data.yml`.
 - Mỗi file embedding chứa `z_train`, `z_val` (trung bình hậu nghiệm của z) và `cell_id_train`, `cell_id_val` của donor split; đọc bằng `src.totalvi.encoder.load_embedding(d)`.
-- Embedding chỉ phủ donor train + validation; random split và donor test cần encode thêm.
+- Embedding chỉ phủ donor train + validation; random split và donor test cần encode thêm bằng mô hình đã train.
+- Mô hình totalVI (scvi-tools 1.3.3) phải đặt đúng `models/d<n>/model.pt` mới nạp được: `src.totalvi.encoder.load_model(d, adata)` rồi `encode(model, adata)`; `adata` tạo bằng `src.totalvi.train.to_anndata` với cùng 2.000 HVG + 134 ADT.
 
 ## Cài đặt và chạy
 
