@@ -60,7 +60,8 @@ def association(z: np.ndarray, lab: dict[str, np.ndarray], seed: int) -> pd.Data
 class PCAStep(EDAStep):
     name = "pca"
     title = "PCA trên 2.134 đặc trưng (fit trên train donor split)"
-    default_params = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))["pca"]
+    default_params = {k: yaml.safe_load(CONFIG.read_text(encoding="utf-8"))["pca"][k]  # khối pca dùng chung với notebook
+                      for k in ("dims", "n_show", "n_plot_cells", "seed")}
     depends = [ASSIGNMENTS, pipeline.CONFIG, ROOT / "src" / "preprocessing" / "pipeline.py"]
 
     def run(self, ctx: EDAContext) -> EDAResult:
