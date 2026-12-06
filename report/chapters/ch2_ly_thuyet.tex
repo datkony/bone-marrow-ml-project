@@ -1,0 +1,72 @@
+\chapter{Kiến thức lý thuyết của các phương pháp}\label{ch:theory}
+
+\section{Tiền xử lý}\label{sec:ch2-prep}
+
+Mọi tham số của bước này (danh sách gene, trung bình, độ lệch chuẩn) chỉ được học trên phần huấn luyện rồi áp dụng nguyên cho phần kiểm tra, để tránh rò rỉ thông tin.
+
+\paragraph{Chuẩn hóa RNA.} Mỗi tế bào được đo với độ sâu khác nhau: tế bào đo sâu có số đếm (counts) lớn hơn dù biểu hiện gene như nhau. Vì vậy mỗi tế bào được đưa về cùng tổng $10^4$ rồi lấy log~\cite{Wolf2018}:
+\begin{equation}
+\tilde x_{ig}=\log\Bigl(1+10^4\cdot\frac{x_{ig}}{\sum_{g'}x_{ig'}}\Bigr),
+\end{equation}
+với $x_{ig}$ là counts của gene $g$ trong tế bào $i$. Phép log giữ được giá trị 0 và làm giảm ảnh hưởng của các giá trị rất lớn.
+
+\paragraph{Chọn gene biến thiên cao (HVG).} Trong gần 14.000 gene, phần lớn gần như không đổi giữa các tế bào nên không giúp phân biệt loại tế bào. Phương pháp Seurat v3~\cite{Stuart2019} chọn 2.000 gene có phương sai lớn nhất \emph{so với mức kỳ vọng ở cùng mức biểu hiện trung bình}, vì gene biểu hiện cao tự nhiên có phương sai lớn hơn.
+
+\paragraph{Chuẩn hóa protein bằng CLR.} Lượng protein đo được phụ thuộc lượng kháng thể bám vào tế bào. CLR so mỗi protein với mức chung của chính tế bào đó~\cite{Aitchison1986}:
+\begin{equation}
+\mathrm{CLR}_{ij}=\log(a_{ij}+1)-\frac{1}{K}\sum_{k=1}^{K}\log(a_{ik}+1),
+\end{equation}
+với $a_{ij}$ là counts của protein $j$ và $K$ là số protein được đo (trong dữ liệu này $K=134$). Giá trị dương nghĩa là protein đó cao hơn mức chung của tế bào.
+
+\paragraph{z-score và cân bằng hai khối.} Mỗi đặc trưng được trừ trung bình và chia độ lệch chuẩn để mọi đặc trưng có cùng thang đo. Sau bước này mỗi tế bào có $P=G+K$ đặc trưng, với $G=2.000$ gene đã chọn ($P=2.134$). Vì khối RNA có số đặc trưng gấp khoảng 15 lần khối protein, nó chiếm phần lớn tổng phương sai. Cấu hình A ghép thẳng hai khối; cấu hình B nhân mỗi khối với một hệ số để tổng phương sai của hai khối bằng nhau, giúp protein không bị lấn át khi giảm chiều.
+
+\section{Phân tích thành phần chính (PCA)}\label{sec:ch2-pca}
+
+PCA tìm các hướng mà dữ liệu thay đổi nhiều nhất. Hướng thứ nhất (PC1) giữ nhiều biến thiên nhất, PC2 giữ nhiều nhất trong phần còn lại và vuông góc với PC1, cứ thế tiếp tục. Các hướng này là vectơ riêng của ma trận hiệp phương sai $\Sigma$ của dữ liệu huấn luyện; trị riêng $\lambda_k$ cho biết lượng phương sai PC thứ $k$ giữ được. Tỷ lệ phương sai giải thích của $d$ PC đầu là
+\begin{equation}
+\mathrm{EVR}(d)=\frac{\lambda_1+\dots+\lambda_d}{\lambda_1+\dots+\lambda_P}.
+\end{equation}
+Số chiều được chọn là $d$ nhỏ nhất đạt $\mathrm{EVR}(d)\ge 90\%$ (gọi là PCA-90; báo thêm 80\% và 95\%). Tế bào mới được chiếu lên các hướng đã học. PCA không dùng nhãn và chỉ nắm được quan hệ tuyến tính~\cite{Hastie2009,Bishop2006}.
+
+\section{totalVI}\label{sec:ch2-totalvi}
+
+totalVI~\cite{Gayoso2021,Gayoso2022} là mô hình học sâu dành riêng cho dữ liệu RNA + protein. Nó gồm hai mạng nơ-ron:
+\begin{itemize}[itemsep=0pt]
+\item \textbf{bộ mã hóa (encoder)} nén counts RNA và protein của một tế bào thành một vectơ ngắn $z_i$ gồm $d$ số (ở đây $d\in\{16,32,64\}$);
+\item \textbf{bộ giải mã (decoder)} từ $z_i$ dựng lại counts RNA và protein, có mô hình hóa đặc điểm của dữ liệu đếm (nhiều số 0, phương sai lớn) và tín hiệu nền của protein.
+\end{itemize}
+Hai mạng được học cùng lúc bằng cách tối đa hóa ELBO, một chỉ số cân bằng giữa \emph{tái tạo tốt dữ liệu} và \emph{giữ $z$ đơn giản}~\cite{Kingma2014}:
+\begin{equation}
+\mathrm{ELBO}=\underbrace{\mathbb E\bigl[\log p(\text{counts}\mid z)\bigr]}_{\text{độ khớp tái tạo}}-\underbrace{\mathrm{KL}\bigl(q(z\mid\text{counts})\,\|\,p(z)\bigr)}_{\text{độ phức tạp của }z}.
+\end{equation}
+ELBO càng cao càng tốt. Số chiều $d$ được chọn theo ELBO trên donor validation. Sau khi huấn luyện, trung bình của $z_i$ được dùng làm biểu diễn của tế bào. Khác PCA, totalVI làm việc trực tiếp trên counts thô và nắm được quan hệ phi tuyến, nhưng tốn thời gian huấn luyện hơn nhiều.
+
+\section{Các mô hình phân loại}\label{sec:ch2-cls}
+
+\subsection{Dummy}\label{sec:ch2-dummy}
+
+Luôn dự đoán lớp đông nhất trong tập huấn luyện, không nhìn vào dữ liệu. Đây là mốc thấp nhất: mô hình thật phải vượt nó.
+
+\subsection{Gaussian Naïve Bayes}\label{sec:ch2-gnb}
+
+Giả định trong mỗi lớp, từng đặc trưng có phân phối chuẩn và các đặc trưng độc lập với nhau~\cite{Bishop2006}. Khi đó xác suất tế bào thuộc lớp $c$ tỷ lệ với
+\begin{equation}
+P(y=c)\prod_{j=1}^{P}\mathcal N\bigl(x_j;\,\mu_{cj},\sigma^2_{cj}\bigr),
+\end{equation}
+và mô hình chọn lớp có xác suất lớn nhất. Mô hình rất nhanh nhưng dự đoán kém khi các đặc trưng tương quan mạnh. Tham số làm trơn cộng thêm một lượng nhỏ vào phương sai để tránh chia cho số quá nhỏ.
+
+\subsection{Hồi quy Softmax--Logistic}\label{sec:ch2-softmax}
+
+Mỗi lớp $c$ có một vectơ trọng số $w_c$; điểm $w_c^\top x+b_c$ được đổi thành xác suất bằng hàm softmax~\cite{Hastie2009}:
+\begin{equation}
+P(y=c\mid x)=\frac{\exp(w_c^\top x+b_c)}{\sum_{k}\exp(w_k^\top x+b_k)}.
+\end{equation}
+Trọng số được học bằng cách tối đa hóa xác suất đúng trên dữ liệu huấn luyện, có thêm phạt L2 để tránh overfitting; tham số $C$ càng nhỏ thì phạt càng mạnh. Tùy chọn \emph{cân bằng lớp} tăng trọng số cho lớp hiếm để mô hình không bỏ qua chúng~\cite{King2001,Pedregosa2011}.
+
+\section{Đánh giá}\label{sec:ch2-eval}
+
+\paragraph{Macro-F1.} Với mỗi lớp, F1 là trung bình điều hòa của precision (trong các tế bào đoán là lớp đó, bao nhiêu đúng) và recall (trong các tế bào thật sự thuộc lớp đó, bao nhiêu được tìm ra). Macro-F1 là trung bình F1 của các lớp trong $\Ctrain$, nên lớp hiếm có trọng số ngang lớp đông~\cite{Sokolova2009}; đây là chỉ số chính vì phân bố lớp lệch mạnh. \emph{Coverage} là tỷ lệ lớp của $\Ctrain$ thật sự có mặt trong tập kiểm tra.
+
+\paragraph{Kiểm định chéo theo donor.} Tế bào của cùng một người giống nhau hơn tế bào của người khác. Vì vậy dữ liệu huấn luyện được chia thành 3 fold \emph{theo người hiến}: mỗi lần, mô hình học trên các donor còn lại và được đánh giá trên donor chưa thấy~\cite{Roberts2017}. Siêu tham số được chọn theo Macro-F1 trung bình qua 3 fold. Chênh lệch giữa điểm trên tập huấn luyện và tập kiểm tra được dùng làm dấu hiệu overfitting.
+
+\paragraph{Calibration.} Một mô hình hiệu chỉnh tốt khi trong các tế bào được gán xác suất 80\%, khoảng 80\% thật sự đúng. Độ hiệu chỉnh được đo bằng Brier score và log-loss (càng nhỏ càng tốt) và biểu đồ reliability~\cite{Brier1950,NiculescuMizil2005}.

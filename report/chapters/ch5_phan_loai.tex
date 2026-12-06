@@ -1,0 +1,289 @@
+% Chương 5 — Phân loại. Số liệu: kết quả bước phân loại sau lần chạy lại.
+\chapter{Phân loại}\label{ch:classification}
+
+\section{Giao thức thực nghiệm}\label{sec:ch5-protocol}
+
+Ba bộ phân loại ở Mục~\ref{sec:ch2-cls} được đánh giá theo hai cách chia dữ liệu của Mục~\ref{sec:ch3-splits}, báo cáo riêng:
+\begin{itemize}[itemsep=0pt,topsep=2pt]
+\item \textbf{Chia theo donor.} Siêu tham số được chọn bằng kiểm định chéo 3 fold theo donor trong 7 donor train. Cấu hình đã chọn được học lại trên toàn bộ train rồi đánh giá một lần trên donor validation 13272; donor test 28045 chưa được dùng.
+\item \textbf{Chia ngẫu nhiên theo tế bào.} Ba tỷ lệ train:validation 4:1, 7:3, 6:4 trên tế bào $\Ctrain$ của 7 donor train; siêu tham số được chọn bằng kiểm định chéo 3 fold phân tầng trong phần train.
+\end{itemize}
+
+Có ba biểu diễn: $P=2.134$ đặc trưng sau tiền xử lý (A); PCA-90 trên dữ liệu cân bằng hai khối (B); latent totalVI $d=16$ (Chương~\ref{ch:reduction}). Tiền xử lý và PCA được học lại trên phần train của mỗi lần chia, nên số PC thay đổi nhẹ giữa các lần chia.
+
+\textbf{totalVI chỉ dùng khi chia theo donor.} Encoder totalVI được huấn luyện một lần, không dùng nhãn, trên mọi tế bào của 7 donor train. Khi chia ngẫu nhiên, tế bào validation đã đi qua bước huấn luyện này, còn huấn luyện lại cho từng tỷ lệ thì quá tốn thời gian. Hạn chế: encoder cũng đã thấy tế bào fold-validation (không nhãn), nên điểm kiểm định chéo của totalVI có thể lạc quan; donor validation 13272 không bị ảnh hưởng.
+
+\section{Lưới siêu tham số và quy tắc chọn}\label{sec:ch5-grid}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Lưới siêu tham số; mọi ô lưới chạy trên cùng các fold. $^\dagger$ Thêm 0,01 hoặc 100 khi $C$ được chọn ở biên}\label{tab:ch5-grid}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Siêu tham số} & \textbf{Giá trị} \\
+\midrule
+Dummy & -- & không tinh chỉnh \\
+Gaussian NB & tham số làm trơn phương sai & $10^{-9}$; $10^{-8}$; $10^{-7}$ \\
+Softmax--Logistic (phạt L2) & $C$ & 0,1; 1; 10$^\dagger$ \\
+& trọng số lớp & không; cân bằng \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Quy tắc chọn.} Cấu hình có Macro-F1 kiểm định chéo trung bình cao nhất được chọn. Hai cấu hình chênh nhau không quá 0,01 được coi là hòa; khi đó ưu tiên lần lượt: recall trung bình cao hơn ở các lớp ít mẫu (số tế bào train dưới trung vị), độ lệch chuẩn qua fold nhỏ hơn, thời gian dự đoán ngắn hơn. 
+
+\textbf{Mở rộng lưới ở biên.} Nếu $C$ được chọn nằm ở biên, nhóm chạy thêm đúng một mức ra ngoài biên rồi chọn lại; nếu vẫn ở biên thì dừng và ghi nhận là giới hạn tìm kiếm. Sáu lần chọn ban đầu dừng ở $C=0{,}1$. Sau khi thêm $C=0{,}01$, PCA-90 (chia theo donor) quay lại $C=0{,}1$; năm lần còn lại ($P=2.134$ ở cả bốn lần chia và totalVI) chọn $C=0{,}01$, tức vẫn ở biên. Lưới Gaussian NB không mở rộng; mức làm trơn được chọn nằm ở biên trong 7/9 lần.
+
+\section{Kết quả trên donor validation}\label{sec:ch5-donor}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Chia theo donor: cấu hình chọn, Macro-F1 kiểm định chéo (CV, trung bình $\pm$ SD qua 3 fold), kết quả trên donor validation 13272 (6.827 tế bào, đủ 34/34 lớp), Macro-F1 train và gap $G$; ``cb'' = trọng số lớp cân bằng; với Gaussian NB, cột tham số là mức làm trơn phương sai}\label{tab:ch5-donor}
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Tham số} & \textbf{CV} & \textbf{Macro-F1} & \textbf{Accuracy} & \textbf{W-F1} & \textbf{F1 train} & \textbf{$G$} & \textbf{Cờ} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{$P=2.134$ đặc trưng ($d=2.134$)}} \\
+Dummy & -- & 0,010 $\pm$ 0,003 & 0,001 & 0,016 & 0,001 & 0,013 & 0,012 & không \\
+Gaussian NB & $10^{-7}$ & 0,250 $\pm$ 0,022 & 0,357 & 0,339 & 0,327 & 0,414 & 0,057 & có \\
+Softmax & $C{=}0{,}01$, cb & 0,625 $\pm$ 0,040 & \textbf{0,776} & \textbf{0,850} & \textbf{0,853} & 0,986 & 0,210 & có \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{PCA-90 ($d=1.345$, fit trên tế bào train thuộc $\Ctrain$)}} \\
+Gaussian NB & $10^{-9}$ & 0,500 $\pm$ 0,039 & 0,627 & 0,694 & 0,694 & 0,697 & 0,070 & có \\
+Softmax & $C{=}0{,}1$, cb & \textbf{0,632} $\pm$ 0,054 & 0,765 & 0,835 & 0,838 & 0,862 & 0,096 & có \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{totalVI ($d=16$)}} \\
+Gaussian NB & $10^{-8}$ & 0,573 $\pm$ 0,039 & 0,712 & 0,778 & 0,761 & 0,747 & 0,034 & không \\
+Softmax & $C{=}0{,}01$, cb & 0,571 $\pm$ 0,030 & 0,689 & 0,756 & 0,747 & 0,754 & 0,065 & có \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dummy luôn đoán CD14+ Mono, lớp đông nhất ở train nhưng chỉ chiếm 1,6\% tế bào donor 13272, nên Macro-F1 chỉ 0,001. Mọi cấu hình Gaussian NB và Softmax--Logistic ở cả hai cách chia (18/18) đều vượt mốc này. Tốt nhất là Softmax--Logistic trên $P=2.134$ (Macro-F1 0,776), sát sau là Softmax--Logistic trên PCA-90 (0,765), cấu hình có điểm kiểm định chéo cao nhất. Chênh lệch 0,011 nhỏ hơn độ lệch chuẩn qua fold (0,040--0,054), nên chưa đủ để xếp hạng hai cấu hình này.
+
+Điểm kiểm định chéo thấp hơn điểm donor validation (Bảng~\ref{tab:ch5-folds}) vì tập lớp của mỗi fold lớn hơn (39--42 lớp so với 34), lớp vắng ở fold-validation có F1 bằng 0, và mỗi fold-train chỉ có 4--5 donor. Bảng này được lập từ dự đoán ngoài fold của cấu hình đã chọn cho từng biểu diễn; mỗi ô ghi Macro-F1 trên fold-validation và (trong ngoặc) Macro-F1 trên fold-train. Báo cáo riêng ba fold, trung bình/độ lệch chuẩn và gap nhằm cho thấy mức biến động theo cách chia donor và khoảng cách giữa kết quả train với donor chưa thấy.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Macro-F1 fold-validation của cấu hình đã chọn (trong ngoặc: Macro-F1 fold-train), trung bình $\pm$ SD và gap trung bình qua fold. Fold-validation 0/1/2 có 30.669/20.921/19.962 tế bào thuộc tập lớp của fold, 42/41/39 lớp, coverage 95\%/93\%/100\%}\label{tab:ch5-folds}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Biểu diễn & Mô hình & Fold 0 & Fold 1 & Fold 2 & TB $\pm$ SD & Gap TB \\
+\midrule
+$P=2.134$ & Gaussian NB & 0,244 (0,450) & 0,233 (0,414) & 0,275 (0,415) & 0,250 $\pm$ 0,022 & 0,173 \\
+$P=2.134$ & Softmax & 0,598 (0,993) & 0,606 (0,985) & 0,671 (0,990) & 0,625 $\pm$ 0,040 & 0,338 \\
+PCA-90 & Gaussian NB & 0,473 (0,749) & 0,481 (0,699) & 0,545 (0,696) & 0,500 $\pm$ 0,039 & 0,194 \\
+PCA-90 & Softmax & 0,583 (0,839) & 0,623 (0,850) & 0,690 (0,831) & 0,632 $\pm$ 0,054 & 0,188 \\
+totalVI & Gaussian NB & 0,553 (0,717) & 0,548 (0,701) & 0,617 (0,690) & 0,573 $\pm$ 0,039 & 0,114 \\
+totalVI & Softmax & 0,566 (0,706) & 0,543 (0,702) & 0,602 (0,694) & 0,571 $\pm$ 0,030 & 0,115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth,trim={0 0 0 89},clip]{ch5_confusion_best_donor.png}
+\caption{Ma trận nhầm lẫn chuẩn hóa theo nhãn thật (đường chéo = recall) của Softmax--Logistic trên $P=2.134$ đặc trưng, donor validation 13272}\label{fig:ch5-confusion}
+\end{figure}
+
+\textbf{Nhầm lẫn của mô hình tốt nhất.}\label{sec:ch5-confusion} Phần lớn lớp được nhận đúng; NK, CD16+ Mono, pDC, Reticulocyte và CD4+ T naive có F1 từ 0,95 trở lên (Hình~\ref{fig:ch5-confusion}). Lỗi tập trung ở các nhóm gần nhau về sinh học: các phân nhóm CD8+ T không naive (F1 0,356--0,689; 36\% CD8+ T CD69+ CD45RO+ bị gán CD8+ T CD69+ CD45RA+), B1 B bị gán Naive CD20+ B cùng chuỗi nhẹ (49\% với IGKC+, 48\% với IGKC$-$), MK/E prog bị gán HSC (51\%). Lớp kém nhất là Plasma cell IGKC$-$ (F1 0,286; 4/5 tế bào bị gán IGKC+), nhưng lớp này chỉ có 5 tế bào nên F1 rất bất ổn. Đây là các trạng thái biệt hóa liên tục, khó tách tuyến tính và có thể chịu ảnh hưởng của khác biệt giữa donor.
+
+\section{Kết quả khi chia ngẫu nhiên}\label{sec:ch5-random}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Chia ngẫu nhiên (một seed): Macro-F1 validation và gap $G$ theo tỷ lệ train:validation; $^\ast$ = bị gắn cờ overfitting. PCA-90 có 1.331, 1.323 và 1.313 PC. Bảng đầy đủ: Bảng~\ref{tab:ch5-random-full}}\label{tab:ch5-random}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{4:1} (13.818 tế bào)} & \multicolumn{2}{c}{\textbf{7:3} (20.727)} & \multicolumn{2}{c}{\textbf{6:4} (27.636)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Biểu diễn} & \textbf{Mô hình} & Macro-F1 & $G$ & Macro-F1 & $G$ & Macro-F1 & $G$ \\
+\midrule
+-- & Dummy & 0,013 & 0,000 & 0,013 & 0,000 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & 0,322 & 0,114$^\ast$ & 0,316 & 0,129$^\ast$ & 0,322 & 0,145$^\ast$ \\
+$P=2.134$ & Softmax & 0,821 & 0,167$^\ast$ & 0,819 & 0,171$^\ast$ & 0,820 & 0,171$^\ast$ \\
+PCA-90 & Gaussian NB & 0,671 & 0,033 & 0,662 & 0,047 & 0,661 & 0,055$^\ast$ \\
+PCA-90 & Softmax & 0,838 & 0,090$^\ast$ & 0,836 & 0,095$^\ast$ & 0,841 & 0,092$^\ast$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở cả ba tỷ lệ, validation có đủ 34/34 lớp và kết quả gần như không đổi theo tỷ lệ (Bảng~\ref{tab:ch5-random}). Khác với chia theo donor, PCA-90 nhỉnh hơn $P=2.134$ với Softmax--Logistic ở cả ba tỷ lệ. Trừ Gaussian NB trên $P=2.134$, điểm chia ngẫu nhiên cao hơn điểm donor validation (Softmax--Logistic trên PCA-90: 0,838 so với 0,765). Vì cùng một donor nằm ở cả hai phía, khoảng cách này phù hợp với dịch chuyển phân bố giữa các donor và site, không chỉ do overfitting.
+
+Bảng~\ref{tab:ch5-random-full} cung cấp các số liệu đầy đủ phía sau phần tóm tắt: cấu hình và số chiều được chọn, Macro-F1 CV trung bình qua ba fold, các metric validation, Macro-F1 train và gap. Mỗi tỷ lệ dùng cùng seed 30 và các tế bào thuộc $\Ctrain$ của 7 donor train; do đó bảng cho phép kiểm tra tính ổn định theo tỷ lệ đồng thời đối chiếu các metric không thể hiện trong biểu đồ tóm tắt. Coverage 34/34 được tính bằng số lớp có mặt trong validation, để tránh diễn giải Macro-F1 mà không biết lớp nào vắng.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Chia ngẫu nhiên (một seed): cấu hình chọn, số chiều $d$, Macro-F1 kiểm định chéo (CV, 3 fold phân tầng), Macro-F1, Accuracy, Weighted-F1 trên validation, Macro-F1 train và gap $G$; coverage validation 34/34 ở mọi tỷ lệ; ``cb'' = trọng số lớp cân bằng}\label{tab:ch5-random-full}
+\begin{tabular}{@{}lllrcccccc@{}}
+\toprule
+Biểu diễn & Mô hình & Tham số & $d$ & CV & Macro-F1 & Acc. & W-F1 & F1 train & $G$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tỷ lệ 4:1 (55.270 / 13.818 tế bào)}} \\
+$P=2.134$ & Dummy & -- & 2.134 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & $10^{-7}$ & 2.134 & 0,322 $\pm$ 0,002 & 0,322 & 0,399 & 0,419 & 0,436 & 0,114 \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,816 $\pm$ 0,004 & 0,821 & 0,913 & 0,914 & 0,988 & 0,167 \\
+PCA-90 & Dummy & -- & 1.331 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+PCA-90 & Gaussian NB & $10^{-8}$ & 1.331 & 0,655 $\pm$ 0,006 & 0,671 & 0,731 & 0,738 & 0,704 & 0,033 \\
+PCA-90 & Softmax & $C{=}1$, cb & 1.331 & 0,835 $\pm$ 0,003 & 0,838 & 0,913 & 0,915 & 0,928 & 0,090 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tỷ lệ 7:3 (48.361 / 20.727 tế bào)}} \\
+$P=2.134$ & Dummy & -- & 2.134 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & $10^{-7}$ & 2.134 & 0,318 $\pm$ 0,003 & 0,316 & 0,394 & 0,416 & 0,445 & 0,129 \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,815 $\pm$ 0,002 & 0,819 & 0,912 & 0,913 & 0,989 & 0,171 \\
+PCA-90 & Dummy & -- & 1.323 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+PCA-90 & Gaussian NB & $10^{-7}$ & 1.323 & 0,653 $\pm$ 0,011 & 0,662 & 0,730 & 0,736 & 0,709 & 0,047 \\
+PCA-90 & Softmax & $C{=}1$, cb & 1.323 & 0,832 $\pm$ 0,003 & 0,836 & 0,912 & 0,914 & 0,931 & 0,095 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tỷ lệ 6:4 (41.452 / 27.636 tế bào)}} \\
+$P=2.134$ & Dummy & -- & 2.134 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & $10^{-7}$ & 2.134 & 0,329 $\pm$ 0,012 & 0,322 & 0,394 & 0,419 & 0,467 & 0,145 \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,806 $\pm$ 0,004 & 0,820 & 0,912 & 0,913 & 0,991 & 0,171 \\
+PCA-90 & Dummy & -- & 1.313 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+PCA-90 & Gaussian NB & $10^{-7}$ & 1.313 & 0,652 $\pm$ 0,004 & 0,661 & 0,725 & 0,732 & 0,716 & 0,055 \\
+PCA-90 & Softmax & $C{=}1$, cb & 1.313 & 0,827 $\pm$ 0,004 & 0,841 & 0,914 & 0,916 & 0,933 & 0,092 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Train--validation gap và cờ overfitting}\label{sec:ch5-overfit}
+
+Gap $G$ là Macro-F1 train trừ Macro-F1 validation. Một cấu hình bị gắn cờ overfitting khi $G\ge\tau$ \emph{và} Macro-F1 fold-validation thấp hơn fold-train ở ít nhất 2/3 fold; ngưỡng $\tau=0{,}05$ là ngưỡng vận hành do nhóm chọn, không phải kiểm định thống kê. Hình~\ref{fig:ch5-gap} được dựng từ điểm outer validation và gap tương ứng của từng cấu hình ở donor split và ba random split; đường đứt đánh dấu $\tau$. Cách trình bày song song giúp thấy đồng thời mức tổng quát hóa và chênh lệch train--validation, là cơ sở để kiểm tra các cờ overfitting chứ không dùng ngưỡng này như kiểm định thống kê.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{ch5_macro_f1_gap_donor.png}
+\caption{Chia theo donor (validation 13272)}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{ch5_macro_f1_gap_random.png}
+\caption{Chia ngẫu nhiên, ba tỷ lệ}
+\end{subfigure}
+\caption{Trên: Macro-F1 outer validation trên $\Ctrain$; dưới: $G$, đường đứt là ngưỡng cảnh báo 0,05. Màu theo mô hình (Dummy, Gaussian NB, Softmax--Logistic)}\label{fig:ch5-gap}
+\end{figure}
+
+15/18 cấu hình bị gắn cờ, đều có fold-validation thấp hơn fold-train ở cả 3/3 fold; ba cấu hình còn lại đều là Gaussian NB trên biểu diễn ít chiều (totalVI theo donor, PCA-90 ở tỷ lệ 4:1 và 7:3). Gap lớn nhất thuộc Softmax--Logistic trên $P=2.134$ (0,210 khi chia theo donor), với Macro-F1 train 0,986--0,991: trong 2.134 chiều, mô hình gần như tách hoàn toàn dữ liệu train. Tăng mức phạt củng cố nhận định này (Bảng~\ref{tab:ch5-reg}): khi giảm $C$ từ 10 xuống 0,01 (trọng số cân bằng), Macro-F1 fold-train chỉ giảm từ 1,000 xuống 0,989, còn điểm kiểm định chéo tăng đều từ 0,611 lên 0,625. Nghiệm vẫn ở biên, nên lưới chưa chạm tới mức phạt tốt nhất. Với PCA-90 và totalVI, gap nhỏ hơn và điểm kiểm định chéo gần như không đổi theo $C$. Cả 9/9 lần chọn Softmax--Logistic đều dùng trọng số lớp cân bằng. Với PCA-90 và totalVI khi chia theo donor, quy tắc hòa quyết định lựa chọn chứ không phải điểm cao nhất: PCA-90 chọn $C=0{,}1$ (0,632) thay vì $C=1$ (0,636); totalVI chọn $C=0{,}01$, cân bằng (0,571) thay vì $C=1$, không trọng số (0,579).
+
+Bảng~\ref{tab:ch5-reg} ghi Macro-F1 train-CV, fold-validation CV và gap trung bình cho từng tổ hợp $C$/trọng số lớp của Softmax--Logistic trên cùng các fold donor; bảng bao gồm mức mở rộng $C=0{,}01$ sau khi nghiệm ban đầu chạm biên. So sánh này cho biết mức phạt ảnh hưởng thế nào tới khả năng tổng quát hóa và liệu việc cân bằng lớp có cải thiện Macro-F1; nó cũng cho thấy kết quả còn ở biên tìm kiếm nên chưa khẳng định đã tìm được mức phạt tối ưu.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Softmax--Logistic, kiểm định chéo theo donor: Macro-F1 fold-train và fold-validation trung bình cùng gap trung bình theo từng ô lưới, gồm mức mở rộng $C=0{,}01$; ``kh'' = không trọng số lớp, ``cb'' = cân bằng}\label{tab:ch5-reg}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Biểu diễn & Tham số & Train-CV & CV & Gap TB \\
+\midrule
+$P=2.134$ & $C{=}0{,}1$, kh & 1,000 & 0,612 & 0,363 \\
+$P=2.134$ & $C{=}0{,}1$, cb & 1,000 & 0,615 & 0,359 \\
+$P=2.134$ & $C{=}1$, kh & 1,000 & 0,615 & 0,359 \\
+$P=2.134$ & $C{=}1$, cb & 1,000 & 0,614 & 0,361 \\
+$P=2.134$ & $C{=}10$, kh & 1,000 & 0,607 & 0,368 \\
+$P=2.134$ & $C{=}10$, cb & 1,000 & 0,611 & 0,364 \\
+$P=2.134$ & $C{=}0{,}01$, kh & 0,998 & 0,620 & 0,352 \\
+$P=2.134$ & $C{=}0{,}01$, cb & 0,989 & 0,625 & 0,338 \\
+PCA-90 & $C{=}0{,}1$, kh & 0,706 & 0,568 & 0,138 \\
+PCA-90 & $C{=}0{,}1$, cb & 0,840 & 0,632 & 0,188 \\
+PCA-90 & $C{=}1$, kh & 0,890 & 0,629 & 0,239 \\
+PCA-90 & $C{=}1$, cb & 0,925 & 0,636 & 0,264 \\
+PCA-90 & $C{=}10$, kh & 0,987 & 0,626 & 0,335 \\
+PCA-90 & $C{=}10$, cb & 0,978 & 0,626 & 0,326 \\
+PCA-90 & $C{=}0{,}01$, kh & 0,362 & 0,323 & 0,041 \\
+PCA-90 & $C{=}0{,}01$, cb & 0,729 & 0,586 & 0,129 \\
+totalVI & $C{=}0{,}1$, kh & 0,722 & 0,577 & 0,127 \\
+totalVI & $C{=}0{,}1$, cb & 0,724 & 0,571 & 0,138 \\
+totalVI & $C{=}1$, kh & 0,747 & 0,579 & 0,147 \\
+totalVI & $C{=}1$, cb & 0,734 & 0,566 & 0,154 \\
+totalVI & $C{=}10$, kh & 0,753 & 0,579 & 0,153 \\
+totalVI & $C{=}10$, cb & 0,736 & 0,563 & 0,159 \\
+totalVI & $C{=}0{,}01$, kh & 0,625 & 0,535 & 0,088 \\
+totalVI & $C{=}0{,}01$, cb & 0,700 & 0,571 & 0,115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Calibration của Softmax--Logistic}\label{sec:ch5-calibration}
+
+Brier đa lớp và log-loss của Softmax--Logistic được tính trên dự đoán ngoài fold và trên validation (Bảng~\ref{tab:ch5-calib}); nhóm chỉ đánh giá, không hiệu chỉnh lại xác suất. Bảng được thu từ xác suất dự đoán của cấu hình cuối ở từng biểu diễn; các metric đều thấp hơn khi xác suất tốt hơn. Trên donor validation, thứ tự Brier trùng thứ tự Macro-F1: $P=2.134$ tốt nhất (0,228), rồi PCA-90 (0,279) và totalVI (0,343). Khi chia ngẫu nhiên, Brier khoảng 0,134--0,139, gần như trùng giữa kiểm định chéo và validation. Kết quả được trình bày để kiểm tra độ tin cậy của xác suất bên cạnh độ đúng của nhãn dự đoán.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Calibration Softmax--Logistic: Brier đa lớp và log-loss (thấp hơn tốt hơn); ``cb'' = trọng số lớp cân bằng}\label{tab:ch5-calib}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+& & & \multicolumn{2}{c}{Train-CV} & \multicolumn{2}{c}{Validation} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Cách chia & Biểu diễn & Tham số & Brier & Log-loss & Brier & Log-loss \\
+\midrule
+theo donor & $P=2.134$ & $C{=}0{,}01$, cb & 0,240 $\pm$ 0,023 & 0,549 $\pm$ 0,048 & 0,228 & 0,521 \\
+theo donor & PCA-90 & $C{=}0{,}1$, cb & 0,301 $\pm$ 0,045 & 0,693 $\pm$ 0,135 & 0,279 & 0,588 \\
+theo donor & totalVI & $C{=}0{,}01$, cb & 0,326 $\pm$ 0,015 & 0,733 $\pm$ 0,042 & 0,343 & 0,702 \\
+4:1 & $P=2.134$ & $C{=}0{,}01$, cb & 0,137 $\pm$ 0,003 & 0,286 $\pm$ 0,007 & 0,134 & 0,283 \\
+4:1 & PCA-90 & $C{=}1$, cb & 0,141 $\pm$ 0,003 & 0,300 $\pm$ 0,005 & 0,136 & 0,284 \\
+7:3 & $P=2.134$ & $C{=}0{,}01$, cb & 0,138 $\pm$ 0,001 & 0,288 $\pm$ 0,004 & 0,134 & 0,283 \\
+7:3 & PCA-90 & $C{=}1$, cb & 0,144 $\pm$ 0,003 & 0,307 $\pm$ 0,005 & 0,139 & 0,292 \\
+6:4 & $P=2.134$ & $C{=}0{,}01$, cb & 0,143 $\pm$ 0,003 & 0,299 $\pm$ 0,005 & 0,134 & 0,281 \\
+6:4 & PCA-90 & $C{=}1$, cb & 0,148 $\pm$ 0,003 & 0,319 $\pm$ 0,005 & 0,139 & 0,293 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reliability diagram được lập one-vs-rest cho từng lớp bằng cách chia xác suất dự đoán thành 10 bin đều trên $[0,1]$; mỗi điểm so sánh xác suất trung bình với tần suất dương thực tế, chỉ hiện bin có mẫu và tăng kích thước điểm theo số mẫu. Hình~\ref{fig:ch5-rel-val} dùng dự đoán trên donor validation 13272; Hình~\ref{fig:ch5-rel-cv} dùng dự đoán ngoài fold gộp từ donor CV (mỗi lớp chỉ lấy ở fold có lớp đó). Đường chéo là calibration hoàn hảo, còn $n_+$ ghi số tế bào thật của lớp, để có thể phân biệt độ lệch xác suất với ảnh hưởng của lớp cực hiếm. Hai hình cho thấy trọng số lớp cân bằng làm lệch xác suất so với tần suất tự nhiên; CD8+ T CD69+ CD45RA+ và HSC bị dự đoán thừa (precision 0,222 và 0,653, trong khi recall 0,895 và 0,986 trên $P=2.134$), còn lớp đông CD4+ T activated bị dự đoán thiếu (precision 0,944, recall 0,780). Vì vậy calibration được kiểm tra để người đọc không diễn giải xác suất đầu ra như tần suất lớp tự nhiên.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_reliability_donor_val.png}
+\caption{Reliability one-vs-rest từng lớp (10 bin đều trên $[0,1]$) trên donor validation 13272, cấu hình Softmax--Logistic đã chọn của mỗi biểu diễn; chỉ vẽ bin có mẫu, cỡ điểm tăng theo số mẫu trong bin; $n_+$ = số tế bào thật thuộc lớp; đường chéo là calibration hoàn hảo}\label{fig:ch5-rel-val}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{ch5_reliability_donor_cv.png}
+\caption{Reliability one-vs-rest từng lớp trên dự đoán ngoài fold của kiểm định chéo theo donor (gộp 3 fold; mỗi lớp chỉ lấy từ các fold có lớp đó)}\label{fig:ch5-rel-cv}
+\end{figure}
+
+\section{So sánh trước và sau giảm chiều}\label{sec:ch5-compare}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Macro-F1 (donor validation; khoảng qua ba tỷ lệ chia ngẫu nhiên) và chi phí khi chia theo donor (69.088 tế bào train; dòng cuối: 8 tiến trình, chưa tính encoder totalVI)}\label{tab:ch5-summary}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{$P=2.134$} & \textbf{PCA-90} & \textbf{totalVI} \\
+\midrule
+Số chiều (donor) & 2.134 & 1.345 & 16 \\
+Gaussian NB, donor & 0,357 & 0,627 & \textbf{0,712} \\
+Softmax--Logistic, donor & \textbf{0,776} & 0,765 & 0,689 \\
+Gaussian NB, ngẫu nhiên & 0,316--0,322 & 0,661--0,671 & -- \\
+Softmax--Logistic, ngẫu nhiên & 0,819--0,821 & \textbf{0,836--0,841} & -- \\
+\midrule
+Thời gian học Softmax--Logistic (s) & 166,25 & 15,63 & 1,82 \\
+Bộ nhớ đỉnh Softmax--Logistic (MB) & 1.184 & 760 & 46 \\
+Toàn bộ khâu chọn và học lại (s) & 472 & 171 & 19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Trước và sau giảm chiều.} Với Softmax--Logistic, giảm chiều gần như không mất thông tin phân loại: PCA-90 chỉ kém $P=2.134$ 0,011 trên donor validation và nhỉnh hơn khi chia ngẫu nhiên; totalVI 16 chiều kém hơn (0,689) nhưng có gap nhỏ hơn. Ngược lại, giảm chiều là điều kiện để Gaussian NB hoạt động tốt: Macro-F1 donor tăng từ 0,357 lên 0,627 (PCA-90) và 0,712 (totalVI) (Bảng~\ref{tab:ch5-summary}). Về chi phí\label{sec:ch5-cost}, Gaussian NB luôn học dưới 0,4 giây; Softmax--Logistic nhanh và nhẹ hơn nhiều khi số chiều giảm (Bảng~\ref{tab:ch5-cost}).
+
+Bảng~\ref{tab:ch5-cost} đo thời gian fit cấu hình đã chọn trên toàn bộ 69.088 tế bào train donor, thời gian dự đoán donor validation và đỉnh RAM cấp phát của tiến trình Python (không tính thư viện đại số tuyến tính). Các số này được thu trong cùng môi trường chạy để so sánh chi phí thực thi; chúng cho thấy giảm chiều làm Softmax--Logistic nhanh và nhẹ hơn, còn totalVI rẻ ở bước phân loại nhưng chưa bao gồm chi phí huấn luyện encoder. Báo cáo chi phí để cân nhắc lợi ích Macro-F1 với tài nguyên tính toán, không dùng nó làm tiêu chí thay thế chất lượng dự đoán.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Chi phí của cấu hình đã chọn khi học lại trên toàn bộ train donor (69.088 tế bào) và dự đoán donor validation; RAM là đỉnh cấp phát bộ nhớ Python, không gồm bộ nhớ của thư viện đại số tuyến tính}\label{tab:ch5-cost}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Biểu diễn & Mô hình & $d$ & Học (s) & Dự đoán (s) & RAM đỉnh (MB) \\
+\midrule
+$P=2.134$ & Gaussian NB & 2.134 & 0,33 & 0,652 & 562 \\
+$P=2.134$ & Softmax & 2.134 & 166,25 & 0,033 & 1.184 \\
+PCA-90 & Gaussian NB & 1.345 & 0,28 & 0,412 & 355 \\
+PCA-90 & Softmax & 1.345 & 15,63 & 0,032 & 760 \\
+totalVI & Gaussian NB & 16 & 0,08 & 0,008 & 4 \\
+totalVI & Softmax & 16 & 1,82 & 0,001 & 46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Vì sao Gaussian NB phụ thuộc mạnh vào biểu diễn.} Gaussian NB là mô hình sinh, giả định đặc trưng độc lập trong mỗi lớp và có phân phối chuẩn~\cite{Hastie2009,Bishop2006}. Gene đồng biểu hiện và protein bề mặt tương quan mạnh, nên tích của 2.134 mật độ một chiều đếm lặp cùng một bằng chứng và làm hậu nghiệm quá tự tin. Softmax--Logistic là mô hình phân biệt: các trọng số được học đồng thời nên tự bù trừ đặc trưng tương quan. Các PC không tương quan trên train và gần chuẩn hơn; latent totalVI có tiên nghiệm chuẩn. Vì vậy Gaussian NB trên totalVI (0,712) vượt Softmax--Logistic trên cùng biểu diễn (0,689). Giải thích này chưa được kiểm chứng riêng, và chênh lệch 0,023 nhỏ so với độ lệch chuẩn qua fold.

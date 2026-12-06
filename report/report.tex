@@ -1,0 +1,179 @@
+% Báo cáo giữa kỳ Học máy — biên dịch bằng XeLaTeX:  latexmk -xelatex report.tex
+\NeedsTeXFormat{LaTeX2e}
+\documentclass[12pt, a4paper, oneside]{book}
+% ---- Công tắc cỡ chữ thân bài (yêu cầu học phần: Times New Roman 13) ----
+\newcommand{\BodyFontSize}{13}      % đổi thành 12 để về cỡ 12pt
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage[left=2.5cm, right=2cm, top=2.5cm, bottom=3cm]{geometry}
+\usepackage[parfill]{parskip}
+\usepackage{indentfirst}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancybox}
+\usepackage{tocloft,calc}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Cỡ chữ: \normalsize = \BodyFontSize pt; \small, \footnotesize, \scriptsize co giãn theo tỷ lệ
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{\BodyFontSize pt}{\fpeval{1.2*\BodyFontSize}pt}%
+  \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@ \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@ \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI}
+\renewcommand\small{\@setfontsize\small{\fpeval{\BodyFontSize-1.5}pt}{\fpeval{1.2*(\BodyFontSize-1.5)}pt}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{\fpeval{\BodyFontSize-2.5}pt}{\fpeval{1.2*(\BodyFontSize-2.5)}pt}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{\fpeval{\BodyFontSize-4}pt}{\fpeval{1.2*(\BodyFontSize-4)}pt}}
+\normalsize
+\def\cleardoublepage{\clearpage\if@twoside \ifodd\c@page\else
+    \hbox{}
+    \thispagestyle{plain}
+    \newpage
+    \if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+
+% Tiêu đề chương theo template (font t5-lmb10 của pdfLaTeX thay bằng Times New Roman cỡ 16pt khi dùng XeLaTeX)
+\titleformat{\chapter}[display]
+{\normalfont\large\filcenter\bfseries}
+{{\chaptertitlename\,\thechapter}}{1pc}
+{\fontsize{16pt}{20pt}\selectfont\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\setlength{\parindent}{1cm}
+\setstretch{1.3}                     % khoảng cách dòng 1,3 (yêu cầu 1,3–1,5)
+\setlength{\emergencystretch}{3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\bf\emph{Báo cáo giữa kỳ Học máy}}
+\rhead{\small\bf\emph{Phân loại tế bào tủy xương từ CITE-seq}}
+\cfoot{\thepage}
+\setlength{\headheight}{16pt}
+
+% Việt hóa tên mục (không dùng babel vì TinyTeX thiếu vietnamese.ldf)
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình vẽ}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\cftfigpresnum}{Hình~}
+\renewcommand{\cfttabpresnum}{Bảng~}
+\setlength{\cftfignumwidth}{2cm}
+\setlength{\cfttabnumwidth}{2cm}
+\captionsetup{font=small, labelfont=bf}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Ctrain}{C_{\mathrm{train}}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% ============================ TRANG BÌA ============================
+\pagenumbering{Alph}
+\thispagestyle{empty}
+\thisfancypage{\fboxrule=8\fboxrule
+	\fboxsep=2\fboxsep
+\fbox}{}
+\begin{center}
+{\fontsize{13pt}{16pt}\selectfont ĐẠI HỌC QUỐC GIA HÀ NỘI}\\
+{\fontsize{13pt}{16pt}\selectfont TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\
+{\fontsize{13pt}{16pt}\selectfont \textbf{KHOA TOÁN -- CƠ -- TIN HỌC}}
+\end{center}
+\vspace{3cm}
+\begin{center}
+{\fontsize{16pt}{22pt}\selectfont\textbf{SO SÁNH CÁC PHƯƠNG PHÁP HỌC MÁY CỔ ĐIỂN TRONG PHÂN LOẠI TẾ BÀO TỦY XƯƠNG TỪ DỮ LIỆU RNA VÀ PROTEIN ĐƠN BÀO}}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\fontsize{14pt}{18pt}\selectfont \textbf{Nguyễn Hoàng Đạt (Trưởng nhóm)\\ Nguyễn Hải Yến\\ Phan Thị Mai Trang}}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\fontsize{14pt}{18pt}\selectfont Báo cáo giữa kỳ\\ Học phần: Học máy}
+\end{center}
+\vspace{1.5cm}
+\begin{center}
+{\fontsize{14pt}{18pt}\selectfont \textbf{Giảng viên hướng dẫn:} Cao Văn Chung}
+\end{center}
+\vfill
+\begin{center}
+{\fontsize{14pt}{18pt}\selectfont \textbf{Hà Nội -- 2026}}
+\end{center}
+
+% ============================ PHẦN ĐẦU ============================
+\clearpage
+\thispagestyle{plain}
+\setcounter{page}{1}
+\pagenumbering{roman}
+
+\chapter*{Danh mục từ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|c|>{\raggedright\arraybackslash}p{10cm}|c|}
+\hline
+\textbf{STT} & \centering\textbf{Tên đầy đủ} & \textbf{Viết tắt} \\ \hline
+1 & Cellular Indexing of Transcriptomes and Epitopes by Sequencing & CITE-seq \\ \hline
+2 & Antibody-Derived Tag (đo protein bề mặt) & ADT \\ \hline
+3 & Gene Expression (khối RNA) & GEX \\ \hline
+4 & Highly Variable Genes (gene biến thiên cao) & HVG \\ \hline
+5 & Centered Log-Ratio & CLR \\ \hline
+6 & Principal Component Analysis & PCA \\ \hline
+7 & Explained Variance Ratio & EVR \\ \hline
+8 & Total Variational Inference (mô hình sinh RNA + protein) & totalVI \\ \hline
+9 & Variational Autoencoder & VAE \\ \hline
+10 & Evidence Lower Bound & ELBO \\ \hline
+11 & Negative Log-Likelihood & NLL \\ \hline
+12 & Cross-Validation (kiểm định chéo) & CV \\ \hline
+13 & Total Variation Distance & TVD \\ \hline
+14 & Mutual Information (thông tin tương hỗ) & MI \\ \hline
+15 & Single-cell Integration Benchmarking & scIB \\ \hline
+\end{tabular}
+\caption*{Danh mục từ viết tắt}
+\end{table}
+
+\cleardoublepage
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================ THÂN BÁO CÁO ============================
+\input{chapters/ch1_gioi_thieu}
+\input{chapters/ch2_ly_thuyet}
+\input{chapters/ch3_du_lieu}
+\input{chapters/ch4_giam_chieu}
+\input{chapters/ch5_phan_loai}
+\input{chapters/ch6_ket_luan}
+\label{lastbodypage}
+
+% ============================ TÀI LIỆU THAM KHẢO ============================
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{unsrt}
+\bibliography{ref}
+
+\end{document}

@@ -1,0 +1,20 @@
+\chapter{Kết luận}\label{ch:conclusion}
+
+\section{Kết luận}\label{sec:ch6-conclusions}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Mô hình tốt nhất.} Trên donor validation, Softmax--Logistic tốt nhất với $P=2.134$ đặc trưng (Macro-F1 0,776), sát sau là Softmax--Logistic trên PCA-90 (0,765). Hai kết quả chênh 0,011, nhỏ hơn độ lệch chuẩn giữa các fold, nên chưa thể nói cái nào hơn. Trên totalVI, Gaussian NB lại nhỉnh hơn Softmax--Logistic (0,712 so với 0,689). Mọi mô hình đều vượt xa Dummy (0,001).
+\item \textbf{Tác dụng của giảm chiều.} Với Softmax--Logistic, giảm chiều gần như không làm mất thông tin: PCA-90 còn 1.345 chiều mà Macro-F1 chỉ giảm 0,011; totalVI chỉ còn 16 chiều nhưng giảm xuống 0,689. Với Gaussian NB, giảm chiều là điều kiện để mô hình dùng được: Macro-F1 tăng từ 0,357 lên 0,627 (PCA-90) và 0,712 (totalVI), vì các trục sau giảm chiều ít tương quan hơn, gần với giả định độc lập của mô hình. PCA ở ngưỡng 90\% phương sai nén rất ít; totalVI nén mạnh và giữ cấu trúc loại tế bào nhỉnh hơn PCA cùng số chiều, nhưng huấn luyện lâu hơn khoảng hai bậc độ lớn.
+\item \textbf{Donor mới khó hơn random split.} Softmax--Logistic trên PCA-90 đạt 0,836--0,841 trên random split nhưng chỉ 0,765 trên donor validation. Khi train và validation chung donor, điểm số cao hơn thực tế; donor mới lệch phân bố so với train (28\% đặc trưng lệch hơn 0,2 SD). Vì vậy điểm trên donor chưa thấy mới phản ánh đúng khả năng dùng mô hình cho người mới.
+\item \textbf{Overfitting.} 15/18 cấu hình bị gắn cờ overfitting. Nặng nhất là Softmax--Logistic trên $P=2.134$: Macro-F1 train 0,986 nhưng donor validation 0,776 (gap 0,210), tức mô hình gần như tách hoàn toàn dữ liệu train. Giảm chiều thu hẹp gap (0,096 với PCA-90, 0,065 với totalVI). Lỗi còn lại tập trung ở các trạng thái biệt hóa liên tục: phân nhóm CD8+ T, B1 B, MK/E prog.
+\item \textbf{Tiền xử lý.} Mọi biến thể tiền xử lý đều tương đương cấu hình gốc: Macro-F1 thay đổi không quá 0,008, nhỏ hơn nhiều độ lệch chuẩn giữa fold (0,040). Cân bằng hai modality (B) tốt hơn ghép thẳng ở cả 3 fold (Macro-F1 tăng 0,037) nên được dùng cho nhánh PCA.
+\end{itemize}
+
+\section{Hạn chế}\label{sec:ch6-limitations}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Chỉ có một donor validation, lại chỉ thuộc một site, nên không tách được ảnh hưởng của donor và của site; kết quả donor là một trường hợp, chưa đại diện cho mọi donor. Donor test chưa được dùng.
+\item Mô hình chỉ học 34/45 lớp có đủ donor. Nhãn do nhà cung cấp dữ liệu chú giải, nên điểm số đo mức khớp với chú giải đó.
+\item Encoder totalVI được học một lần trên cả 7 donor train, nên đã thấy (không kèm nhãn) tế bào validation của từng fold: điểm kiểm định chéo của totalVI có thể lạc quan, và totalVI không dùng được cho random split. Cả ba mô hình totalVI chạy hết số epoch tối đa mà chưa dừng sớm, và không hiệu chỉnh khác biệt donor/site.
+\item Mới chạy một seed nên chưa có trung bình $\pm$ độ lệch chuẩn theo seed; chênh lệch ELBO dưới 0,7\% giữa các số chiều latent chưa được kiểm tra lại. Năm cấu hình Softmax--Logistic vẫn chọn mức phạt mạnh nhất đã thử ($C=0{,}01$) sau một lần mở rộng lưới.
+\end{itemize}
