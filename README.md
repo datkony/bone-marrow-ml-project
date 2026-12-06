@@ -74,8 +74,7 @@ Hướng dẫn đầy đủ (tải dữ liệu, môi trường, tham số, lỗi
 **Windows, trọn gói**: `run.bat` tự cài `uv` nếu thiếu, tạo `.venv` (Python 3.10 do uv tải, không cần Python hệ thống), cài thư viện, tải dữ liệu bằng `gdown`, rồi chạy:
 
 ```bat
-run.bat                                   :: menu: pipeline / UI / chỉ tải dữ liệu (chưa tải gì trước khi chọn)
-run.bat ui                                :: giao diện Streamlit (không tải dữ liệu trước)
+run.bat                                   :: menu: chạy tất cả / từng giai đoạn / chỉ tải dữ liệu
 run.bat download                          :: chỉ môi trường + tải dữ liệu
 run.bat pipeline                          :: mọi giai đoạn
 run.bat pipeline splits classification    :: chỉ các giai đoạn chọn
@@ -90,10 +89,10 @@ uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python -r requi
 python -m src.main                         # eda → splits → reduction (tiền xử lý, PCA, totalVI) → classification
 python -m src.main -v                      # như trên, in thêm đường dẫn các hình .png
 python -m src.main --stage classification  # chỉ chạy giai đoạn chọn (lặp --stage để chọn nhiều)
-streamlit run app.py                       # UI: sửa configs/*.yaml, chạy từng giai đoạn (log trực tiếp), xem kết quả
 ```
 
-- `python`/`streamlit` là `.venv\Scripts\...` trên Windows (môi trường mặc định) hoặc `.venv/bin/...` trên macOS/Linux.
+- Chạy xong: in thư mục kết quả `results/<giai đoạn>/` và mở `results/index.html` (mọi hình của lần chạy) trong trình duyệt.
+- `python` là `.venv\Scripts\...` trên Windows (môi trường mặc định) hoặc `.venv/bin/...` trên macOS/Linux.
 - Mọi thiết lập nằm trong `configs/`; tham số dòng lệnh chỉ có `-v` và `--stage`.
 - Mỗi bước có checkpoint: dữ liệu, tham số, mã nguồn và docs không đổi thì bỏ qua. totalVI train trên CPU, checkpoint ở `checkpoints/totalvi/` (không commit).
 - Notebook và script Colab của Trang (`notebooks/`, `src/reduction/03_pca.py`, `src/models/04_decisiontree.py`, `src/models/05_naivebayes.py`) giữ để tham khảo, không dùng.

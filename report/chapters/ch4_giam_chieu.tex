@@ -4,7 +4,7 @@
 
 \subsection{Phương sai giải thích}
 
-PCA (Mục~\ref{sec:ch2-pca}) được học trên 71.861 tế bào của 7 donor train, với $P=2.134$ đặc trưng sau tiền xử lý (Mục~\ref{sec:ch3-prep}); tế bào donor validation chỉ được chiếu lên các trục đã học. Hai khối được cân bằng theo cấu hình B (Mục~\ref{sec:ab}): khối $m$ (RNA hoặc protein) được nhân với $w_m=1/\sqrt{\operatorname{Tr}\hat\Sigma_m}$, với $\hat\Sigma_m$ là ma trận hiệp phương sai của khối trên train, để mỗi khối chiếm một nửa tổng phương sai (Phụ lục~\ref{app:ch4}).
+PCA (Mục~\ref{sec:ch2-pca}) được học trên 71.861 tế bào của 7 donor train, với $P=2.134$ đặc trưng sau tiền xử lý (Mục~\ref{sec:ch3-prep}); tế bào donor validation chỉ được chiếu lên các trục đã học. Trước PCA, hai khối được cân bằng (Mục~\ref{sec:ch2-prep}): khối $m$ (RNA hoặc protein) được nhân với $w_m=1/\sqrt{\operatorname{Tr}\hat\Sigma_m}$, với $\hat\Sigma_m$ là ma trận hiệp phương sai của khối trên train, để RNA và protein có tổng phương sai bằng nhau. Cách này hơn ghép nối thông thường ở cả 3/3 fold donor CV (Macro-F1 Softmax--Logistic 0,632 $\pm$ 0,054 so với 0,595 $\pm$ 0,040, trung bình $+0{,}037$).
 
 Phổ trị riêng giảm rất nhanh ở khoảng 10 PC đầu rồi gần như phẳng (Hình~\ref{fig:ch4-scree}); bốn PC đầu chỉ giữ 25,8\% phương sai, nên PCA-90 cần tới $d=1.347$ thành phần (Bảng~\ref{tab:ch4-pca-evr}), tức gần như không nén: sau z-score, phương sai còn lại (gồm cả nhiễu kỹ thuật của từng gene) trải đều trên rất nhiều chiều. Ngưỡng 80\% hay 95\% cho Macro-F1 gần như bằng PCA-90 (không hơn từ 0,01 trở lên ở fold nào), nên PCA-90 được giữ.
 
@@ -40,7 +40,7 @@ Trên sáu cặp PC1--PC4 (Hình~\ref{fig:ch4-pca-pairs}), mỗi trục đầu �
 \caption{Sáu cặp PC1--PC4 tô theo loại tế bào; mẫu chung 5.000 tế bào train (seed 30)}\label{fig:ch4-pca-pairs}
 \end{figure}
 
-Tô theo donor và site (Hình~\ref{fig:ch4-pca-donor} và~\ref{fig:ch4-pca-site}, Phụ lục~\ref{app:ch4}) cho thấy \textbf{hiệu ứng batch rõ}: trong cụm T của cặp PC1--PC2 và cụm mono ở phía dương PC1, tế bào của donor 10886, 18303 (site1) và 19593 (site4) tách khỏi các donor khác; cụm NK ở phía âm PC4 chủ yếu thuộc donor 16710. Các trục đầu vì vậy trộn tín hiệu sinh học với khác biệt donor/site.
+Các trục đầu không chỉ mang tín hiệu sinh học mà còn mang \textbf{khác biệt giữa donor}: MI lớn nhất của bốn PC đầu với donor là 0,388 nat, so với 1,036 với loại tế bào (Bảng~\ref{tab:ch4-compare}).
 
 \subsection{Quan hệ của thành phần chính với nhãn}\label{sec:ch4-labels}
 
@@ -63,7 +63,7 @@ Hai chỉ số được dùng. \emph{Thông tin tương hỗ} (MI) giữa một 
 \end{tabular}
 \end{table}
 
-MI với loại tế bào lớn nhất ở PC1 (1,036 nat) và lớn hơn MI với donor/site ở mọi PC, thứ hạng không đổi khi $k=3$ hoặc $10$ (Bảng~\ref{tab:ch4-pc-stats}); tuy vậy MI với donor/site không nhỏ, tức mỗi PC mang cả tín hiệu batch. Trên donor validation, trung bình điểm chiếu lệch khỏi 0 (rõ nhất ở PC1) do khác thành phần loại tế bào và hiệu ứng donor. Boxplot theo loại tế bào (Hình~\ref{fig:ch4-pca-box}, Phụ lục~\ref{app:ch4}) cho thấy mỗi PC chỉ phân biệt vài dòng, các lớp T chồng lên nhau.
+MI với loại tế bào lớn nhất ở PC1 (1,036 nat) và lớn hơn MI với donor/site ở mọi PC, thứ hạng không đổi khi $k=3$ hoặc $10$ (Bảng~\ref{tab:ch4-pc-stats}); tuy vậy MI với donor/site không nhỏ, tức mỗi PC mang cả tín hiệu batch. Trên donor validation, trung bình điểm chiếu lệch khỏi 0 (rõ nhất ở PC1) do khác thành phần loại tế bào và hiệu ứng donor.
 
 Silhouette theo loại tế bào rất thấp (0,026 ở PCA-90) và giảm khi $d$ tăng (Bảng~\ref{tab:ch4-pca-evr}), vì trong hàng nghìn chiều khoảng cách Euclid bị các chiều phương sai nhỏ chi phối. Silhouette theo donor âm và theo site gần 0: hiệu ứng batch mang tính cục bộ, không tạo cụm riêng trên toàn không gian.
 
@@ -71,7 +71,7 @@ Silhouette theo loại tế bào rất thấp (0,026 ở PCA-90) và giảm khi 
 
 \subsection{Huấn luyện và chọn số chiều latent}
 
-totalVI (Mục~\ref{sec:ch2-totalvi}) học không giám sát trên counts của 2.000 HVG và 134 ADT của 7 donor train, không hiệu chỉnh theo donor hay site. Mỗi $d\in\{16,32,64\}$ là một mô hình riêng; 10\% tế bào train được tách ra để dừng sớm (thiết lập ở Bảng~\ref{tab:ch4-tvi-settings}, Phụ lục~\ref{app:ch4}). $d$ được chọn theo ELBO trung bình mỗi tế bào trên donor validation.
+totalVI (Mục~\ref{sec:ch2-totalvi}) học không giám sát trên counts của 2.000 HVG và 134 ADT của 7 donor train, không hiệu chỉnh theo donor hay site. Mỗi $d\in\{16,32,64\}$ là một mô hình riêng; 10\% tế bào train được tách ra để dừng sớm. $d$ được chọn theo ELBO trung bình mỗi tế bào trên donor validation.
 
 \begin{table}[!htbp]
 \centering\small
@@ -89,13 +89,13 @@ totalVI (Mục~\ref{sec:ch2-totalvi}) học không giám sát trên counts của
 \end{tabular}
 \end{table}
 
-Loss giảm nhanh trong khoảng 50 epoch đầu rồi đi ngang, train và kiểm tra nội bộ gần như trùng nhau (Hình~\ref{fig:ch4-tvi-loss}, Phụ lục~\ref{app:ch4}): không có dấu hiệu overfitting. Tuy nhiên loss của $d=64$ vẫn giảm khoảng 0,3\% trong 50 epoch cuối, nên huấn luyện dừng do giới hạn tính toán, chưa chắc đã hội tụ đầy đủ.
+Loss giảm nhanh trong khoảng 50 epoch đầu rồi đi ngang, train và kiểm tra nội bộ chênh nhau tối đa 0,2\%: không có dấu hiệu overfitting. Tuy nhiên loss của $d=64$ vẫn giảm khoảng 0,3\% trong 50 epoch cuối, nên huấn luyện dừng do giới hạn tính toán, chưa chắc đã hội tụ đầy đủ.
 
 \textbf{$d=16$ được chọn} vì có ELBO donor validation cao nhất; xếp hạng theo log-likelihood âm (NLL) của phần tái tạo cũng vậy (thứ tự $16$, $64$, $32$). Chênh lệch dưới 0,7\% và chỉ chạy một seed, nên không thể nói $d=16$ vượt trội rõ ràng. Biểu diễn cho phân loại là trung bình hậu nghiệm của cả 16 chiều latent.
 
 \subsection{Phương sai latent và trực quan hóa}
 
-totalVI phi tuyến nên không có EVR tính trên đầu vào. Để vẽ, nhóm fit PCA trên latent của tế bào train và gọi các trục là Z-PC; tỷ lệ phương sai của Z-PC chỉ mô tả cách phương sai chia giữa các trục latent, không so trực tiếp được với EVR của PCA. Với $d=16$, Z-PC1--Z-PC4 giữ 34,9\% phương sai latent và cần 14 trục để đạt 90\%: phương sai trải gần đều. Với $d=32$ và $64$, mô hình chỉ thực sự dùng khoảng 23 chiều (Phụ lục~\ref{app:ch4}).
+totalVI phi tuyến nên không có EVR tính trên đầu vào. Để vẽ, nhóm fit PCA trên latent của tế bào train và gọi các trục là Z-PC; tỷ lệ phương sai của Z-PC chỉ mô tả cách phương sai chia giữa các trục latent, không so trực tiếp được với EVR của PCA. Với $d=16$, Z-PC1--Z-PC4 giữ 34,9\% phương sai latent và cần 14 trục để đạt 90\%: phương sai trải gần đều. Với $d=32$ và $64$, mô hình chỉ thực sự dùng khoảng 23 chiều (các chiều còn lại giữ dưới 0,1\% phương sai).
 
 \begin{figure}[!htbp]
 \centering
@@ -103,17 +103,56 @@ totalVI phi tuyến nên không có EVR tính trên đầu vào. Để vẽ, nh�
 \caption{Sáu cặp Z-PC1--Z-PC4 của latent totalVI $d=16$, tô theo loại tế bào; cùng 5.000 tế bào train với Hình~\ref{fig:ch4-pca-pairs}}\label{fig:ch4-zpc-pairs}
 \end{figure}
 
-Trên cùng mẫu tế bào (Hình~\ref{fig:ch4-zpc-pairs}), các đám điểm tròn và liền nhau hơn PCA do phân phối tiên nghiệm chuẩn $\mathcal N(0,I)$ của $z$. Z-PC1 vẫn đi từ lympho T (âm) tới mono, tiền thân tủy và dòng hồng cầu (dương); Z-PC3 tách dòng hồng cầu và Transitional B (âm) khỏi tế bào tua cDC1, cDC2 (dương); Z-PC4 hạ thấp nhóm B, HSC, Lymph prog, cDC1. MI lớn nhất của một Z-PC với loại tế bào là 0,723 nat, thấp hơn PC1 của PCA (Bảng~\ref{tab:ch4-tvi-mi}, Phụ lục~\ref{app:ch4}). Latent vẫn mang cấu trúc donor: donor 18303, 10886 dồn về phía âm Z-PC1, donor 16710 về phía âm Z-PC2 (Hình~\ref{fig:ch4-zpc-donor}, Phụ lục~\ref{app:ch4}), vì mô hình không hiệu chỉnh batch.
+Trên cùng mẫu tế bào (Hình~\ref{fig:ch4-zpc-pairs}), các đám điểm tròn và liền nhau hơn PCA do phân phối tiên nghiệm chuẩn $\mathcal N(0,I)$ của $z$. Z-PC1 vẫn đi từ lympho T (âm) tới mono, tiền thân tủy và dòng hồng cầu (dương); Z-PC3 tách dòng hồng cầu và Transitional B (âm) khỏi tế bào tua cDC1, cDC2 (dương); Z-PC4 hạ thấp nhóm B, HSC, Lymph prog, cDC1. MI lớn nhất của một Z-PC với loại tế bào là 0,723 nat, thấp hơn PC1 của PCA. Latent vẫn mang khác biệt donor (MI lớn nhất với donor 0,222 nat) vì mô hình không hiệu chỉnh batch.
 
-NLL tái tạo mỗi tế bào trên donor validation cao hơn trên cùng số tế bào train 30,4\% (RNA) và 48,5\% (protein)~\cite{Gayoso2021} (Bảng~\ref{tab:ch4-tvi-recon}, Phụ lục~\ref{app:ch4}): mô hình tái tạo kém hơn trên donor mới, nhất là protein.
-
-\section{So sánh PCA và totalVI}\label{sec:ch4-compare}
-
-Để so ở cùng số chiều, nhóm dùng bộ chỉ số scIB~\cite{Luecken2022} trên 71.861 tế bào train, với PCA cắt ở 16, 32 hoặc 64 thành phần đầu. Nhóm chỉ số \emph{bảo tồn sinh học} đo mức các loại tế bào được giữ tách biệt; nhóm \emph{trộn batch} đo mức tế bào của các donor trộn lẫn (danh sách chỉ số ở Bảng~\ref{tab:ch4-scib}, Phụ lục~\ref{app:ch4}). Mọi chỉ số nằm trong $[0,1]$, cao hơn là tốt hơn; điểm tổng gồm 60\% sinh học và 40\% batch. Vì không mô hình nào hiệu chỉnh batch, nhóm batch chỉ đo hiệu ứng donor còn sót lại. Ở cả ba số chiều, totalVI có điểm sinh học, batch và tổng cao hơn PCA cùng chiều (Bảng~\ref{tab:ch4-compare} và~\ref{tab:ch4-scib}), nhưng chênh lệch nhỏ (tổng 0,538 so với 0,512 ở $d=16$) và mỗi biểu diễn chỉ chạy một lần. iLISI và kBET của cả hai đều rất thấp (không quá 0,109): láng giềng của một tế bào hầu như cùng donor.
+NLL tái tạo mỗi tế bào trên donor validation cao hơn trên cùng số tế bào train 30,4\% (RNA) và 48,5\% (protein) ở $d=16$, và MAE của protein gần gấp đôi (Bảng~\ref{tab:ch4-tvi-recon})~\cite{Gayoso2021}: mô hình tái tạo kém hơn trên donor mới, nhất là protein. Calibration error của RNA xấp xỉ 0 ở mọi $d$ chỉ do counts rất thưa, nên không mang thông tin.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Tóm tắt so sánh PCA và totalVI (totalVI $d=16$ trừ khi ghi khác; scIB trên 71.861 tế bào train, PCA cắt cùng số chiều)}\label{tab:ch4-compare}
+\caption{Tái tạo của totalVI trên donor validation và cùng số tế bào train (7.365 tế bào mỗi tập). MAE: sai số tuyệt đối trung bình giữa counts quan sát và trung bình 150 mẫu hậu nghiệm; calibration error: bình phương tỷ lệ giá trị quan sát nằm ngoài khoảng [min, max] của các mẫu}\label{tab:ch4-tvi-recon}
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+\textbf{$d$} & \textbf{Modality} & \textbf{NLL train} & \textbf{NLL val} & \textbf{Chênh lệch} & \textbf{MAE train} & \textbf{MAE val} & \textbf{Calib. val} \\
+\midrule
+16 & RNA & 612,6 & 799,1 & +30,4\% & 0,408 & 0,464 & 0,0000 \\
+16 & Protein & 335,5 & 498,1 & +48,5\% & 36,684 & 73,011 & 0,0418 \\
+32 & RNA & 613,2 & 800,1 & +30,5\% & 0,385 & 0,465 & 0,0000 \\
+32 & Protein & 335,9 & 504,6 & +50,3\% & 36,823 & 79,107 & 0,0451 \\
+64 & RNA & 613,8 & 799,9 & +30,3\% & 0,375 & 0,420 & 0,0000 \\
+64 & Protein & 336,4 & 499,3 & +48,4\% & 37,243 & 76,889 & 0,0431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{So sánh PCA và totalVI}\label{sec:ch4-compare}
+
+Để so ở cùng số chiều, nhóm dùng bộ chỉ số scIB~\cite{Luecken2022} trên 71.861 tế bào train, với PCA cắt ở 16, 32 hoặc 64 thành phần đầu. Nhóm \emph{bảo tồn sinh học} (isolated labels, NMI và ARI giữa phân cụm K-means và nhãn, silhouette theo nhãn đổi thang $(s+1)/2$, cLISI) đo mức các loại tế bào được giữ tách biệt; nhóm \emph{trộn batch} (BRAS, iLISI, kBET, graph connectivity) đo mức tế bào của các donor trộn lẫn. Mọi chỉ số nằm trong $[0,1]$, cao hơn là tốt hơn; điểm tổng gồm 60\% sinh học và 40\% batch. Vì không mô hình nào hiệu chỉnh batch, nhóm batch chỉ đo hiệu ứng donor còn sót lại.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Chỉ số scIB của PCA và totalVI ở cùng số chiều (71.861 tế bào train; batch = donor). cLISI ($\approx 1{,}00$ ở mọi biểu diễn) và BRAS không hiển thị nhưng được tính vào điểm tổng hợp}\label{tab:ch4-scib}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Bảo tồn sinh học}} & \multicolumn{3}{c}{\textbf{Trộn batch}} & \multicolumn{3}{c}{\textbf{Tổng hợp}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+\textbf{Biểu diễn} & \textbf{Iso.} & \textbf{NMI} & \textbf{ARI} & \textbf{Sil.} & \textbf{iLISI} & \textbf{kBET} & \textbf{Graph} & \textbf{Sinh học} & \textbf{Batch} & \textbf{Tổng} \\
+\midrule
+totalVI, $d=16$ & 0,671 & 0,690 & 0,281 & 0,548 & 0,005 & 0,109 & 0,808 & \textbf{0,638} & \textbf{0,389} & \textbf{0,538} \\
+PCA, $d=16$ & 0,670 & 0,643 & 0,286 & 0,530 & 0,019 & 0,092 & 0,739 & 0,626 & 0,342 & 0,512 \\
+totalVI, $d=32$ & 0,655 & 0,679 & 0,247 & 0,548 & 0,003 & 0,096 & 0,757 & 0,626 & 0,376 & 0,526 \\
+PCA, $d=32$ & 0,640 & 0,653 & 0,289 & 0,533 & 0,018 & 0,095 & 0,708 & 0,623 & 0,357 & 0,517 \\
+totalVI, $d=64$ & 0,651 & 0,696 & 0,275 & 0,548 & 0,004 & 0,094 & 0,762 & 0,634 & 0,378 & 0,532 \\
+PCA, $d=64$ & 0,600 & 0,662 & 0,296 & 0,531 & 0,025 & 0,094 & 0,678 & 0,618 & 0,373 & 0,520 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở cả ba số chiều, totalVI có điểm sinh học, batch và tổng cao hơn PCA cùng chiều (Bảng~\ref{tab:ch4-scib}), chủ yếu nhờ NMI và graph connectivity, trong khi PCA nhỉnh hơn ở ARI; chênh lệch nhỏ (tổng 0,538 so với 0,512 ở $d=16$) và mỗi biểu diễn chỉ chạy một lần. iLISI và kBET của cả hai đều rất thấp (không quá 0,109): láng giềng của một tế bào hầu như cùng donor. Bảng~\ref{tab:ch4-compare} tóm tắt các tiêu chí còn lại.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Tóm tắt so sánh PCA và totalVI (totalVI $d=16$)}\label{tab:ch4-compare}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Tiêu chí} & \textbf{PCA} & \textbf{totalVI} \\
@@ -122,8 +161,7 @@ Số chiều (PCA-90 trên toàn bộ tế bào train) & 1.347 & 16 \\
 Phương sai giữ lại & 90\% phương sai đầu vào & Không định nghĩa \\
 Phương sai của 4 trục đầu & 25,8\% (PC1--PC4) & 34,9\% latent (Z-PC1--Z-PC4) \\
 MI lớn nhất, 4 trục đầu (nat) & Loại tế bào 1,036; donor 0,388 & Loại tế bào 0,723; donor 0,222 \\
-scIB sinh học/batch/tổng, $d=16$ & 0,626 / 0,342 / 0,512 & 0,638 / 0,389 / 0,538 \\
-scIB tổng, $d=32$; $d=64$ & 0,517; 0,520 & 0,526; 0,532 \\
+scIB tổng, $d=16$ & 0,512 & 0,538 \\
 Thời gian & Khoảng 25 giây & 100,4 phút huấn luyện \\
 \bottomrule
 \end{tabularx}

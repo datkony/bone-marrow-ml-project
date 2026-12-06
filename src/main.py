@@ -19,6 +19,7 @@ Mỗi bước có checkpoint (results/<...>/<bước>/checkpoint.json): dữ li�
 import argparse
 import subprocess
 import sys
+import webbrowser
 from datetime import datetime
 from functools import cache
 from importlib.metadata import version
@@ -111,6 +112,26 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
     return d / "run.yaml"
 
 
+def write_gallery(results: dict) -> Path:
+    """results/index.html: mọi hình của lần chạy, nhóm theo giai đoạn/bước, kèm link report.md và thư mục kết quả."""
+    out = ROOT / "results" / "index.html"
+    body = []
+    for stage, steps in results.items():
+        body.append(f"<h2>{stage}</h2>")
+        for step, r in steps.items():
+            figs = [Path(f).relative_to("results").as_posix() for f in r["figures"]]
+            if not figs:
+                continue
+            d = Path(figs[0]).parent.parent.as_posix()
+            body.append(f'<h3>{step} · <a href="{d}/report.md">report.md</a> · <a href="{d}/">thư mục</a></h3>')
+            body += [f'<figure><a href="{f}"><img src="{f}"></a><figcaption>{f}</figcaption></figure>' for f in figs]
+    css = "body{font-family:sans-serif;margin:2em}img{max-width:100%;border:1px solid #ccc}" \
+          "figure{display:inline-block;width:45%;margin:1em;vertical-align:top}"
+    out.write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kết quả</title><style>{css}</style>'
+                   f'</head><body><h1>Kết quả lần chạy</h1>{"".join(body)}</body></html>', encoding="utf-8")
+    return out
+
+
 def main() -> int:
     utf8_stdout()
     ap = argparse.ArgumentParser(description="Chạy toàn bộ luồng; cấu hình trong configs/.")
@@ -139,6 +160,11 @@ def main() -> int:
     if verbose:
         print("Hình đã tạo:")
         print("\n".join(f"  {f}" for r in steps for f in r["figures"]))
+    print("Kết quả lưu tại:")
+    print("\n".join(f"  {rel(ROOT / 'results' / s)}/" for s in results))
+    gallery = write_gallery(results)
+    print(f"Xem hình: {rel(gallery)} (mở trong trình duyệt)")
+    webbrowser.open(gallery.as_uri())
     return 1 if n_fail else 0
 
 
