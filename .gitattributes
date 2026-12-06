@@ -1,0 +1,6 @@
+# LF cho mọi file văn bản: checkpoint băm mã nguồn/docs, CRLF trên Windows sẽ làm chạy lại mọi bước.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# cmd.exe cần CRLF cho .bat (goto/label lỗi với LF)
+*.bat text eol=crlf

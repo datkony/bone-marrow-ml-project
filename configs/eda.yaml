@@ -1,0 +1,7 @@
+# Cấu hình EDA. Chọn bước bằng `steps`; tham số từng bước ở `params.<tên bước>`. Đường dẫn tương đối theo gốc repo.
+eda:
+  out_dir: "results/eda"
+  seed: 30
+  steps: [integrity, audit, labels, feature_stats]
+  params:
+    feature_stats: {scope: train}   # §5.1 dòng 70: hàng rào Tukey và thống kê đặc trưng chỉ trên 7 donor train (không đọc 13272/28045)

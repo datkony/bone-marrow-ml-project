@@ -1,0 +1,81 @@
+{
+ "key": "134e96dcf41b7718470d6306a8ce6a72410213f9150c15c49d370d5b1652590b",
+ "checks": [
+  {
+   "name": "d=16: encoder_params/d16.pkl đọc lại đúng tham số",
+   "passed": true,
+   "detail": "29 tensor, 1,170,725 tham số"
+  },
+  {
+   "name": "d=16: embedding đã lưu khớp mô hình, cùng tế bào train với d=16",
+   "passed": true,
+   "detail": "train (71861, 16), val (7365, 16)"
+  },
+  {
+   "name": "d=32: encoder_params/d32.pkl đọc lại đúng tham số",
+   "passed": true,
+   "detail": "29 tensor, 1,178,949 tham số"
+  },
+  {
+   "name": "d=32: embedding đã lưu khớp mô hình, cùng tế bào train với d=16",
+   "passed": true,
+   "detail": "train (71861, 32), val (7365, 32)"
+  },
+  {
+   "name": "d=64: encoder_params/d64.pkl đọc lại đúng tham số",
+   "passed": true,
+   "detail": "29 tensor, 1,195,397 tham số"
+  },
+  {
+   "name": "d=64: embedding đã lưu khớp mô hình, cùng tế bào train với d=16",
+   "passed": true,
+   "detail": "train (71861, 64), val (7365, 64)"
+  },
+  {
+   "name": "Mọi metric scIB hữu hạn",
+   "passed": true,
+   "detail": "12 metric × 6 embedding"
+  }
+ ],
+ "figures": [
+  "results/reduction/totalvi_eval/figures/reconstruction.png",
+  "results/reduction/totalvi_eval/figures/scib.png",
+  "results/reduction/totalvi_eval/figures/zpc_box_d16.png",
+  "results/reduction/totalvi_eval/figures/zpc_box_d32.png",
+  "results/reduction/totalvi_eval/figures/zpc_box_d64.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d16_DonorID.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d16_Site.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d16_cell_type.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d32_DonorID.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d32_Site.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d32_cell_type.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d64_DonorID.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d64_Site.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d64_cell_type.png"
+ ],
+ "files": [
+  "results/reduction/totalvi_eval/encoder_params/d16.pkl",
+  "results/reduction/totalvi_eval/encoder_params/d32.pkl",
+  "results/reduction/totalvi_eval/encoder_params/d64.pkl",
+  "results/reduction/totalvi_eval/figures/reconstruction.png",
+  "results/reduction/totalvi_eval/figures/scib.png",
+  "results/reduction/totalvi_eval/figures/zpc_box_d16.png",
+  "results/reduction/totalvi_eval/figures/zpc_box_d32.png",
+  "results/reduction/totalvi_eval/figures/zpc_box_d64.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d16_DonorID.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d16_Site.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d16_cell_type.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d32_DonorID.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d32_Site.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d32_cell_type.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d64_DonorID.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d64_Site.png",
+  "results/reduction/totalvi_eval/figures/zpc_pairs_d64_cell_type.png",
+  "results/reduction/totalvi_eval/report.md",
+  "results/reduction/totalvi_eval/tables/association_zpc_labels.csv",
+  "results/reduction/totalvi_eval/tables/latent_pca_evr.csv",
+  "results/reduction/totalvi_eval/tables/latent_stats.csv",
+  "results/reduction/totalvi_eval/tables/reconstruction.csv",
+  "results/reduction/totalvi_eval/tables/scib.csv"
+ ]
+}

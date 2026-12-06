@@ -1,0 +1,360 @@
+started: '2026-12-06T07:59:29'
+git_commit: ccd154cd69329b29df411a1b032065252a8987f4
+git_dirty: true
+python: 3.10.21
+os: darwin
+packages:
+  numpy: 1.26.4
+  scipy: 1.15.3
+  pandas: 2.3.3
+  scikit-learn: 1.7.2
+  joblib: 1.6.0
+  scanpy: 1.11.5
+  anndata: 0.11.4
+  matplotlib: 3.10.9
+  torch: 2.14.1
+  scvi-tools: 1.3.3
+data:
+  path: data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+  sha256: a0d193bb30f01a280c219c3ac40fd4b0a46b7c3bcb89223a1053f0f9a4cef434
+stages:
+- eda
+- splits
+- reduction
+- classification
+methods:
+  eda:
+    integrity: src.eda.integrity:IntegrityStep
+    audit: src.eda.audit:AuditStep
+    labels: src.eda.labels:LabelsStep
+    feature_stats: src.eda.features:FeatureStats
+  splits: src.data.splits:SplitStep
+  preprocessing: src.preprocessing.pipeline:PreprocessStep
+  pca: src.reduction.pca:PCAStep
+  totalvi: src.totalvi.step:TotalVIStep
+  totalvi_eval: src.totalvi.evaluate:TotalVIEvalStep
+  classification: src.classification.step:ClassificationStep
+  preprocessing_sensitivity: src.evaluation.sensitivity:PreprocessingSensitivityStep
+  modality_weighting: src.evaluation.sensitivity:ModalityWeightingStep
+results:
+  eda:
+    integrity:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/eda/integrity/figures/a_bang_tong_hop_kiem_chung.png
+      - results/eda/integrity/figures/b_x_gex_vs_counts_chia_size_factor.png
+      - results/eda/integrity/figures/c_x_adt_vs_ung_vien.png
+      - results/eda/integrity/figures/d_size_factor_vs_tong_counts_rna.png
+      - results/eda/integrity/figures/e_gia_tri_thieu_theo_cot_obs.png
+    audit:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures: []
+    labels:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/eda/labels/figures/fig_class_distribution.png
+      - results/eda/labels/figures/fig_counts_donor_site.png
+      - results/eda/labels/figures/fig_heatmap_DonorID_Site.png
+      - results/eda/labels/figures/fig_heatmap_cell_type_DonorID.png
+      - results/eda/labels/figures/fig_heatmap_cell_type_Site.png
+    feature_stats:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/eda/feature_stats/figures/X_adt_boxplot.png
+      - results/eda/feature_stats/figures/X_feature_stat_histograms.png
+      - results/eda/feature_stats/figures/X_matrix_value_density.png
+      - results/eda/feature_stats/figures/counts_adt_boxplot.png
+      - results/eda/feature_stats/figures/counts_feature_stat_histograms.png
+      - results/eda/feature_stats/figures/counts_matrix_value_density.png
+  splits:
+    splits:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/splits/figures/donor_cv_folds.png
+      - results/splits/figures/random_stratification.png
+  reduction:
+    preprocessing:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/reduction/preprocessing/figures/hvg_dispersion.png
+      - results/reduction/preprocessing/figures/validation_shift.png
+    pca:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/reduction/pca/figures/pca_box_by_celltype.png
+      - results/reduction/pca/figures/pca_pairs_DonorID.png
+      - results/reduction/pca/figures/pca_pairs_Site.png
+      - results/reduction/pca/figures/pca_pairs_cell_type.png
+      - results/reduction/pca/figures/pca_scree_cumulative.png
+    totalvi:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/reduction/totalvi/figures/loss_curves.png
+    totalvi_eval:
+      checks_failed: 0
+      cached: false
+      seconds: 1484.0
+      figures:
+      - results/reduction/totalvi_eval/figures/reconstruction.png
+      - results/reduction/totalvi_eval/figures/scib.png
+      - results/reduction/totalvi_eval/figures/zpc_pairs_d16.png
+      - results/reduction/totalvi_eval/figures/zpc_pairs_d32.png
+      - results/reduction/totalvi_eval/figures/zpc_pairs_d64.png
+  classification:
+    classification:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/classification/figures/confusion_best_donor.png
+      - results/classification/figures/macro_f1_gap_donor.png
+      - results/classification/figures/macro_f1_gap_random.png
+    preprocessing_sensitivity:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/classification/preprocessing_sensitivity/figures/sensitivity.png
+    modality_weighting:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/classification/modality_weighting/figures/modality_weighting.png
+configs:
+  classification.yaml:
+    classification:
+      protocols:
+      - donor
+      - random
+      representations:
+      - raw
+      - pca
+      - totalvi
+      standardize_latent: false
+      n_jobs: 8
+      seed: 30
+      save_predictions_protocols:
+      - donor
+      models:
+        dummy:
+          enabled: true
+          fixed:
+            strategy: most_frequent
+        decision_tree:
+          enabled: false
+          grid:
+            criterion:
+            - gini
+            - entropy
+            max_depth:
+            - 10
+            - 20
+            - null
+            min_samples_leaf:
+            - 5
+            - 20
+            class_weight:
+            - null
+            - balanced
+          fixed:
+            splitter: best
+        gaussian_nb:
+          enabled: true
+          grid:
+            var_smoothing:
+            - 1.0e-09
+            - 1.0e-08
+            - 1.0e-07
+        logistic_regression:
+          enabled: true
+          grid:
+            C:
+            - 0.1
+            - 1.0
+            - 10.0
+            class_weight:
+            - null
+            - balanced
+          fixed:
+            penalty: l2
+            solver: lbfgs
+            max_iter: 5000
+            tol: 0.0001
+            multi_class: multinomial
+        mlp:
+          enabled: false
+          grid:
+            hidden_layer_sizes:
+            - - 64
+            - - 256
+            alpha:
+            - 0.0001
+            - 0.001
+          fixed:
+            batch_size: 512
+            learning_rate_init: 0.001
+            max_iter: 100
+            early_stopping: true
+            n_iter_no_change: 8
+            validation_fraction: 0.1
+  data.yml:
+    data:
+      raw_path: data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+      figures_dir: results/figures
+      tables_dir: results/tables
+      logs_dir: results/logs
+  eda.yaml:
+    eda:
+      out_dir: results/eda
+      seed: 30
+      steps:
+      - integrity
+      - audit
+      - labels
+      - feature_stats
+      params: {}
+  pca.yaml:
+    pca:
+      evr_thresholds:
+      - 0.8
+      - 0.9
+      - 0.95
+      evr_target: 0.9
+      n_show: 4
+      mi_neighbors:
+      - 3
+      - 5
+      - 10
+      n_plot_cells: 5000
+      seed: 30
+      n_save: 64
+      n_hvg: 2000
+      use_adt: true
+      rna_layer: counts
+      normalize_target_sum: 10000
+      log1p: true
+      adt_transform: clr
+      pseudocount: 1.0
+      n_components: null
+      fit_on: train
+      train_donors:
+      - 10886
+      - 11466
+      - 12710
+      - 15078
+      - 16710
+      - 18303
+      - 19593
+      val_donor: 13272
+      test_donor: 28045
+      figures_dir: results/figures
+      tables_dir: results/tables
+      model_dir: results/models/pca
+  preprocessing.yaml:
+    preprocessing:
+      target_sum: 10000
+      n_hvg: 2000
+      hvg_flavor: seurat_v3
+  sensitivity.yaml:
+    sensitivity:
+      model: logistic_regression
+      fallback_params:
+        C: 1.0
+        class_weight: null
+      seed: 30
+      n_jobs: 7
+      thresholds:
+        macro_f1: 0.01
+        minority_recall: 0.02
+        fold_fraction: 0.66
+      preprocessing:
+        pseudocount: 1.0
+        levels:
+          n_hvg:
+          - 1000
+          - 3000
+          pseudocount:
+          - 0.5
+          - 2.0
+          target_sum:
+          - 5000
+          - 20000
+  splits.yaml:
+    splits:
+      donors:
+        train:
+        - '10886'
+        - '11466'
+        - '12710'
+        - '15078'
+        - '16710'
+        - '18303'
+        - '19593'
+        val: '13272'
+        test: '28045'
+      donor_cv_folds: 3
+      m_offset: 2
+      fold_min_donors: 2
+      fold_min_donors_sensitivity: 3
+      min_cells_sensitivity:
+      - 10
+      - 25
+      - 50
+      random_ratios:
+        RATIO_4_1: 0.2
+        RATIO_7_3: 0.3
+        RATIO_6_4: 0.4
+      random_seeds:
+      - 30
+      random_cv_folds: 3
+      max_prop_diff: 0.005
+  totalvi.yaml:
+    totalvi_pilot:
+      n_latent:
+      - 16
+      - 32
+      - 64
+      train_fraction: 0.1
+      n_jobs: 3
+    totalvi:
+      n_latent:
+      - 16
+      - 32
+      - 64
+      train_fraction: null
+      n_jobs: 3
+    totalvi_eval:
+      n_ppc_samples: 150
+    train:
+      seed: 30
+      accelerator: cpu
+      batch_key: null
+      max_epochs: 400
+      lr: 0.004
+      batch_size: 256
+      train_size: 0.9
+      early_stopping: true
+      early_stopping_monitor: elbo_validation
+      early_stopping_mode: min
+      early_stopping_patience: 45
+      early_stopping_min_delta: 0.0
+      check_val_every_n_epoch: 1
+      reduce_lr_on_plateau: true
+      checkpoint_dir: checkpoints/totalvi

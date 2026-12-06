@@ -1,0 +1,3 @@
+﻿cot,dtype,n_unique,n_thieu,pct_thieu,n_gia_thieu,vi_du
+feature_types,category,2,0,0.0,0,GEX; ADT
+gene_id,category,13953,98,0.6956768651948605,0,ENSG00000241860; ENSG00000237491; ENSG00000228794

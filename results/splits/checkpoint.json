@@ -1,0 +1,67 @@
+{
+ "key": "93e78e8c0ca72278e05d014daf8f74b8bb9760d50b91880df182219aa8adcfcb",
+ "checks": [
+  {
+   "name": "Mỗi donor train nằm ở fold-validation của đúng một fold (donor không giao nhau)",
+   "passed": true,
+   "detail": "GroupKFold: 15078 | 11466,12710,19593 | 10886,16710,18303"
+  },
+  {
+   "name": "C_train khác rỗng và m ≤ số donor train",
+   "passed": true,
+   "detail": "m = 3 + 2 = 5; |C_train| = 34"
+  },
+  {
+   "name": "Donor không lặp giữa train/val/test",
+   "passed": true,
+   "detail": "{'train': ['10886', '11466', '12710', '15078', '16710', '18303', '19593'], 'val': ['13272'], 'test': ['28045']}"
+  },
+  {
+   "name": "RATIO_4_1_s30: phân tầng giữ tỷ lệ lớp",
+   "passed": true,
+   "detail": "max|Δp| = 0.0001; lớp train/val = 34/34"
+  },
+  {
+   "name": "RATIO_4_1_s30: chỉ chứa tế bào 7 donor train (không 13272/28045)",
+   "passed": true,
+   "detail": "donor_part = ['train']"
+  },
+  {
+   "name": "RATIO_7_3_s30: phân tầng giữ tỷ lệ lớp",
+   "passed": true,
+   "detail": "max|Δp| = 0.0000; lớp train/val = 34/34"
+  },
+  {
+   "name": "RATIO_7_3_s30: chỉ chứa tế bào 7 donor train (không 13272/28045)",
+   "passed": true,
+   "detail": "donor_part = ['train']"
+  },
+  {
+   "name": "RATIO_6_4_s30: phân tầng giữ tỷ lệ lớp",
+   "passed": true,
+   "detail": "max|Δp| = 0.0000; lớp train/val = 34/34"
+  },
+  {
+   "name": "RATIO_6_4_s30: chỉ chứa tế bào 7 donor train (không 13272/28045)",
+   "passed": true,
+   "detail": "donor_part = ['train']"
+  }
+ ],
+ "figures": [
+  "results/splits/figures/donor_cv_folds.png",
+  "results/splits/figures/random_stratification.png"
+ ],
+ "files": [
+  "results/splits/figures/donor_cv_folds.png",
+  "results/splits/figures/random_stratification.png",
+  "results/splits/report.md",
+  "results/splits/tables/assignments.csv",
+  "results/splits/tables/class_counts_by_part.csv",
+  "results/splits/tables/class_scope.csv",
+  "results/splits/tables/donor_cv_candidates.csv",
+  "results/splits/tables/donor_cv_folds.csv",
+  "results/splits/tables/donor_partition.csv",
+  "results/splits/tables/manifest.csv",
+  "results/splits/tables/random_split_summary.csv"
+ ]
+}

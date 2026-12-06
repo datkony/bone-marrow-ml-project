@@ -1,0 +1,147 @@
+{
+ "key": "8115560d7234129d9942cfe84765c9271b57f7131e8b7ca47f8258d7ff29d41e",
+ "checks": [
+  {
+   "name": "Đầu vào là counts nguyên ≥ 0, chưa log/CLR/z-score (§5.1)",
+   "passed": true,
+   "detail": "RNA 2000 HVG, ADT 134 protein"
+  },
+  {
+   "name": "Đúng 2.000 HVG chọn trên train + 134 ADT (§5.1)",
+   "passed": true,
+   "detail": "2000 + 134"
+  },
+  {
+   "name": "Train chỉ gồm donor train, validation chỉ donor validation; không có donor test (§6)",
+   "passed": true,
+   "detail": "train ['10886', '11466', '12710', '15078', '16710', '18303', '19593']; val ['13272']"
+  },
+  {
+   "name": "Không đưa cell_type vào totalVI (§5.1)",
+   "passed": true,
+   "detail": "obs: []"
+  },
+  {
+   "name": "d=16: loss hữu hạn",
+   "passed": true,
+   "detail": "400 epoch"
+  },
+  {
+   "name": "d=16: history elbo_validation giảm khi train (đúng early_stopping_mode=min, §5.1)",
+   "passed": true,
+   "detail": "epoch đầu 1641.1 → min 1048.3"
+  },
+  {
+   "name": "d=16: tham số mô hình không đổi sau suy luận validation (hash state_dict, §5.1)",
+   "passed": true,
+   "detail": "e46896d93321"
+  },
+  {
+   "name": "d=16: get_elbo() hữu hạn, ≤ −(NLL gene + NLL protein) vì KL ≥ 0: đúng là ELBO, cao hơn tốt hơn",
+   "passed": true,
+   "detail": "get_elbo = -1379.7; NLL = 1297.9"
+  },
+  {
+   "name": "d=16: validation loss không tăng lại (cuối ≤ 1.01 × min)",
+   "passed": true,
+   "detail": "cuối 1049.3, min 1048.3 (epoch 383)"
+  },
+  {
+   "name": "d=16: encoder cố định (mã hóa lại validation cho cùng z)",
+   "passed": true,
+   "detail": "give_mean=True"
+  },
+  {
+   "name": "d=16: embedding hữu hạn, đúng kích thước",
+   "passed": true,
+   "detail": "train (71861, 16), val (7365, 16)"
+  },
+  {
+   "name": "d=32: loss hữu hạn",
+   "passed": true,
+   "detail": "400 epoch"
+  },
+  {
+   "name": "d=32: history elbo_validation giảm khi train (đúng early_stopping_mode=min, §5.1)",
+   "passed": true,
+   "detail": "epoch đầu 1695.5 → min 1049.3"
+  },
+  {
+   "name": "d=32: tham số mô hình không đổi sau suy luận validation (hash state_dict, §5.1)",
+   "passed": true,
+   "detail": "d1772f28c851"
+  },
+  {
+   "name": "d=32: get_elbo() hữu hạn, ≤ −(NLL gene + NLL protein) vì KL ≥ 0: đúng là ELBO, cao hơn tốt hơn",
+   "passed": true,
+   "detail": "get_elbo = -1388.8; NLL = 1303.7"
+  },
+  {
+   "name": "d=32: validation loss không tăng lại (cuối ≤ 1.01 × min)",
+   "passed": true,
+   "detail": "cuối 1050.1, min 1049.3 (epoch 398)"
+  },
+  {
+   "name": "d=32: encoder cố định (mã hóa lại validation cho cùng z)",
+   "passed": true,
+   "detail": "give_mean=True"
+  },
+  {
+   "name": "d=32: embedding hữu hạn, đúng kích thước",
+   "passed": true,
+   "detail": "train (71861, 32), val (7365, 32)"
+  },
+  {
+   "name": "d=64: loss hữu hạn",
+   "passed": true,
+   "detail": "400 epoch"
+  },
+  {
+   "name": "d=64: history elbo_validation giảm khi train (đúng early_stopping_mode=min, §5.1)",
+   "passed": true,
+   "detail": "epoch đầu 1808.3 → min 1050.8"
+  },
+  {
+   "name": "d=64: tham số mô hình không đổi sau suy luận validation (hash state_dict, §5.1)",
+   "passed": true,
+   "detail": "a2323c25fc90"
+  },
+  {
+   "name": "d=64: get_elbo() hữu hạn, ≤ −(NLL gene + NLL protein) vì KL ≥ 0: đúng là ELBO, cao hơn tốt hơn",
+   "passed": true,
+   "detail": "get_elbo = -1383.5; NLL = 1300.6"
+  },
+  {
+   "name": "d=64: validation loss không tăng lại (cuối ≤ 1.01 × min)",
+   "passed": true,
+   "detail": "cuối 1051.0, min 1050.8 (epoch 398)"
+  },
+  {
+   "name": "d=64: encoder cố định (mã hóa lại validation cho cùng z)",
+   "passed": true,
+   "detail": "give_mean=True"
+  },
+  {
+   "name": "d=64: embedding hữu hạn, đúng kích thước",
+   "passed": true,
+   "detail": "train (71861, 64), val (7365, 64)"
+  }
+ ],
+ "figures": [
+  "results/reduction/totalvi/figures/loss_curves.png"
+ ],
+ "files": [
+  "results/reduction/totalvi/embeddings/d16.npz",
+  "results/reduction/totalvi/embeddings/d32.npz",
+  "results/reduction/totalvi/embeddings/d64.npz",
+  "results/reduction/totalvi/figures/loss_curves.png",
+  "results/reduction/totalvi/models/d16/model.pt",
+  "results/reduction/totalvi/models/d32/model.pt",
+  "results/reduction/totalvi/models/d64/model.pt",
+  "results/reduction/totalvi/report.md",
+  "results/reduction/totalvi/selected.json",
+  "results/reduction/totalvi/tables/loss_history.csv",
+  "results/reduction/totalvi/tables/training.csv",
+  "results/reduction/totalvi/tables/validation_elbo.csv"
+ ]
+}

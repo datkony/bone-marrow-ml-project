@@ -1,0 +1,124 @@
+\chapter{Chi tiết giảm chiều}\label{app:ch4}
+
+\textbf{Cân bằng hai khối cho PCA.} Trên toàn bộ train, hệ số của hai khối là $w_{\mathrm{RNA}}=0{,}0224$ và $w_{\mathrm{ADT}}=0{,}0864$, đưa tỷ trọng RNA trong tổng phương sai từ 93,7\% về 50\%. Trong ba fold donor CV, cấu hình B đổi đóng góp RNA/ADT vào phương sai giữ lại từ khoảng 94,5\%/5,5\% (A) sang 44,5\%/55,5\% và giảm số PC của PCA-90 từ 1.543--1.588 xuống 1.291--1.343.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_pca_pairs_DonorID.png}
+\caption{Sáu cặp PC1--PC4 tô theo donor; cùng 5.000 tế bào train với Hình~\ref{fig:ch4-pca-pairs}}\label{fig:ch4-pca-donor}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_pca_pairs_Site.png}
+\caption{Sáu cặp PC1--PC4 tô theo site; cùng 5.000 tế bào train với Hình~\ref{fig:ch4-pca-pairs}}\label{fig:ch4-pca-site}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_pca_box_by_celltype.png}
+\caption{Phân bố điểm PC1--PC4 theo loại tế bào (sắp theo trung vị PC1, không vẽ ngoại lai); 71.861 tế bào train}\label{fig:ch4-pca-box}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_tvi_loss_curves.png}
+\caption{ELBO âm mỗi tế bào theo epoch của totalVI với $d=16$, $32$, $64$: train và 10\% tế bào train tách làm kiểm tra nội bộ; 71.861 tế bào train}\label{fig:ch4-tvi-loss}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Thiết lập huấn luyện totalVI (giống nhau cho cả ba số chiều latent)}\label{tab:ch4-tvi-settings}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Thiết lập} & \textbf{Giá trị} \\
+\midrule
+Đầu vào & Counts của 2.000 HVG và 134 ADT, 71.861 tế bào train \\
+Biến hiệu chỉnh batch & Không dùng \\
+Số chiều latent $d$ & 16, 32, 64 (mỗi giá trị một mô hình) \\
+Số epoch tối đa & 400 \\
+Tốc độ học; kích thước lô & 0,004; 256 \\
+Tập kiểm tra nội bộ & 10\% tế bào train \\
+Dừng sớm & Theo ELBO trên tập kiểm tra nội bộ, chờ 45 epoch \\
+Seed & 30 \\
+Phần mềm, phần cứng & scvi-tools 1.3.3, CPU (khoảng 15 giây/epoch) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trọng số được giữ lại là của epoch có loss kiểm tra nội bộ thấp nhất. Loss train và kiểm tra nội bộ chênh nhau tối đa 0,2\%. Trong 50 epoch cuối, loss của $d=16$ và $32$ thay đổi dưới 0,05\%, còn của $d=64$ vẫn giảm khoảng 0,3\%.
+
+\textbf{Phương sai latent.} Với $d=16$, cần 12/14/15 Z-PC để đạt 80/90/95\% phương sai latent, và mỗi chiều latent chiếm 4,0--7,9\% phương sai. Với $d=32$ và $64$, Z-PC1--Z-PC4 giữ 31,5\% và 32,4\%, cùng cần 18 Z-PC để đạt 90\%; 9/32 và 41/64 chiều latent có tỷ trọng phương sai dưới 0,1\%, tức cả hai mô hình chỉ thực sự dùng khoảng 23 chiều.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_tvi_zpc_pairs_d16_DonorID.png}
+\caption{Sáu cặp Z-PC1--Z-PC4 của latent totalVI $d=16$, tô theo donor; cùng 5.000 tế bào với Hình~\ref{fig:ch4-zpc-pairs}}\label{fig:ch4-zpc-donor}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_tvi_zpc_box_d16.png}
+\caption{Phân bố điểm Z-PC1--Z-PC4 (totalVI $d=16$) theo loại tế bào, sắp theo trung vị Z-PC1, không vẽ ngoại lai; 71.861 tế bào train}\label{fig:ch4-zpc-box}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Tái tạo của totalVI: NLL mỗi tế bào, MAE và calibration error trên donor validation và cùng số tế bào train (7.365 tế bào mỗi tập)}\label{tab:ch4-tvi-recon}
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+\textbf{$d$} & \textbf{Modality} & \textbf{NLL train} & \textbf{NLL val} & \textbf{Chênh lệch} & \textbf{MAE train} & \textbf{MAE val} & \textbf{Calib. val} \\
+\midrule
+16 & RNA & 612,6 & 799,1 & +30,4\% & 0,408 & 0,464 & 0,0000 \\
+16 & Protein & 335,5 & 498,1 & +48,5\% & 36,684 & 73,011 & 0,0418 \\
+32 & RNA & 613,2 & 800,1 & +30,5\% & 0,385 & 0,465 & 0,0000 \\
+32 & Protein & 335,9 & 504,6 & +50,3\% & 36,823 & 79,107 & 0,0451 \\
+64 & RNA & 613,8 & 799,9 & +30,3\% & 0,375 & 0,420 & 0,0000 \\
+64 & Protein & 336,4 & 499,3 & +48,4\% & 37,243 & 76,889 & 0,0431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MAE là sai số tuyệt đối trung bình giữa counts quan sát và trung bình 150 mẫu dự đoán hậu nghiệm; calibration error $=(1-\frac{1}{NG}\sum_{n,g}I_{ng})^2$, với $N$ tế bào, $G$ đặc trưng và $I_{ng}=1$ khi giá trị quan sát nằm trong khoảng [min, max] của các mẫu~\cite{Gayoso2021}. Calibration error của RNA xấp xỉ $10^{-5}$ ở mọi $d$ do counts rất thưa, nên không mang thông tin.
+
+\begin{table}[H]
+\centering\small
+\caption{MI kNN ($k=5$, nat) giữa Z-PC1--Z-PC4 của latent totalVI và các nhãn (71.861 tế bào train); thứ hạng không đổi với $k=3$, $10$}\label{tab:ch4-tvi-mi}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+\textbf{$d$} & \textbf{Nhãn} & \textbf{Z-PC1} & \textbf{Z-PC2} & \textbf{Z-PC3} & \textbf{Z-PC4} \\
+\midrule
+16 & Loại tế bào & 0,607 & 0,225 & 0,723 & 0,616 \\
+16 & Donor & 0,222 & 0,195 & 0,194 & 0,104 \\
+16 & Site & 0,270 & 0,229 & 0,032 & 0,094 \\
+32 & Loại tế bào & 0,687 & 0,224 & 0,678 & 0,471 \\
+32 & Donor & 0,171 & 0,271 & 0,217 & 0,094 \\
+32 & Site & 0,150 & 0,358 & 0,032 & 0,070 \\
+64 & Loại tế bào & 0,260 & 0,652 & 0,628 & 0,746 \\
+64 & Donor & 0,124 & 0,238 & 0,314 & 0,056 \\
+64 & Site & 0,166 & 0,286 & 0,057 & 0,029 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Chỉ số scIB.} Nhóm bảo tồn sinh học gồm isolated labels (Iso.), NMI và ARI giữa phân cụm K-means và nhãn, silhouette theo nhãn đổi thang $(s+1)/2$ (Sil.) và cLISI; nhóm trộn batch gồm BRAS, iLISI, kBET và graph connectivity (Graph). Ở mọi số chiều, totalVI hơn rõ PCA ở NMI và graph connectivity, còn PCA nhỉnh hơn ở ARI. Silhouette của scIB (0,530--0,548) đã đổi thang, tương ứng silhouette gốc chỉ khoảng 0,06--0,10.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Chỉ số scIB của PCA và totalVI ở cùng số chiều (71.861 tế bào train; batch = donor). cLISI ($\approx 1{,}00$ ở mọi biểu diễn) và BRAS không hiển thị nhưng được tính vào điểm tổng hợp}\label{tab:ch4-scib}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Bảo tồn sinh học}} & \multicolumn{3}{c}{\textbf{Trộn batch}} & \multicolumn{3}{c}{\textbf{Tổng hợp}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+\textbf{Biểu diễn} & \textbf{Iso.} & \textbf{NMI} & \textbf{ARI} & \textbf{Sil.} & \textbf{iLISI} & \textbf{kBET} & \textbf{Graph} & \textbf{Sinh học} & \textbf{Batch} & \textbf{Tổng} \\
+\midrule
+totalVI, $d=16$ & 0,671 & 0,690 & 0,281 & 0,548 & 0,005 & 0,109 & 0,808 & \textbf{0,638} & \textbf{0,389} & \textbf{0,538} \\
+PCA, $d=16$ & 0,670 & 0,643 & 0,286 & 0,530 & 0,019 & 0,092 & 0,739 & 0,626 & 0,342 & 0,512 \\
+totalVI, $d=32$ & 0,655 & 0,679 & 0,247 & 0,548 & 0,003 & 0,096 & 0,757 & 0,626 & 0,376 & 0,526 \\
+PCA, $d=32$ & 0,640 & 0,653 & 0,289 & 0,533 & 0,018 & 0,095 & 0,708 & 0,623 & 0,357 & 0,517 \\
+totalVI, $d=64$ & 0,651 & 0,696 & 0,275 & 0,548 & 0,004 & 0,094 & 0,762 & 0,634 & 0,378 & 0,532 \\
+PCA, $d=64$ & 0,600 & 0,662 & 0,296 & 0,531 & 0,025 & 0,094 & 0,678 & 0,618 & 0,373 & 0,520 \\
+\bottomrule
+\end{tabular}
+\end{table}

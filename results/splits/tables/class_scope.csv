@@ -1,0 +1,46 @@
+﻿cell_type,n_donors_train,n_donors_ge10_cells,n_donors_ge25_cells,n_donors_ge50_cells,n_cells_train,in_C_train
+CD14+ Mono,7,7,7,7,18656,True
+CD4+ T activated,7,7,7,7,5746,True
+CD4+ T naive,7,7,7,7,5078,True
+NK,7,7,7,7,4414,True
+Reticulocyte,7,7,7,7,3901,True
+Erythroblast,7,7,7,6,3361,True
+Naive CD20+ B IGKC+,7,7,7,7,3167,True
+CD8+ T naive,7,7,7,7,2547,True
+CD16+ Mono,7,7,7,5,2240,True
+Naive CD20+ B IGKC-,6,6,6,6,1521,True
+pDC,7,7,5,5,1389,True
+cDC2,7,7,7,7,1265,True
+G/M prog,7,7,6,4,1264,True
+Normoblast,7,7,5,4,1210,True
+CD8+ T CD57+ CD45RO+,6,6,5,5,1103,True
+HSC,7,7,7,6,1093,True
+Lymph prog,7,6,6,5,1090,True
+Transitional B,7,6,6,6,1022,True
+Proerythroblast,6,6,5,3,912,True
+CD8+ T TIGIT+ CD45RO+,5,5,5,3,868,True
+CD4+ T activated integrinB7+,6,6,6,4,837,True
+CD8+ T CD57+ CD45RA+,5,5,5,4,797,True
+CD8+ T TIGIT+ CD45RA+,5,5,5,4,698,True
+B1 B IGKC+,6,6,6,4,654,True
+CD8+ T CD49f+,7,7,6,2,599,True
+T reg,5,5,4,1,549,True
+MAIT,7,6,6,5,539,True
+B1 B IGKC-,6,6,6,3,484,True
+CD8+ T CD69+ CD45RA+,5,5,3,2,462,True
+CD8+ T CD69+ CD45RO+,5,4,4,3,437,True
+MK/E prog,7,5,4,3,384,True
+ILC1,7,7,5,3,371,True
+Plasma cell IGKC+,7,4,2,1,225,True
+Plasma cell IGKC-,5,2,2,2,205,True
+NK CD158e1+,4,4,4,4,1572,False
+gdT CD158b+,4,4,3,2,279,False
+ILC,3,2,2,2,238,False
+gdT TCRVD2+,4,4,3,2,191,False
+Plasmablast IGKC+,4,3,1,1,164,False
+Plasmablast IGKC-,3,2,1,1,96,False
+CD4+ T CD314+ CD45RA+,2,1,1,1,93,False
+dnT,3,3,1,0,56,False
+CD8+ T naive CD127+ CD26- CD101-,1,1,1,0,42,False
+T prog cycling,1,1,0,0,24,False
+cDC1,1,1,0,0,18,False

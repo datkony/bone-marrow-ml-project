@@ -1,0 +1,92 @@
+{
+ "key": "a320a2d76ce1b0d2edbbcd7b62602fc7c58b2256a9eefd79af7eef211837d4d0",
+ "checks": [
+  {
+   "name": "Không dùng tế bào donor test 28045 (§6)",
+   "passed": true,
+   "detail": "donor dùng: ['10886', '11466', '12710', '13272', '15078', '16710', '18303', '19593']"
+  },
+  {
+   "name": "Train/validation và fold-train/fold-val không giao nhau",
+   "passed": true,
+   "detail": "4 split"
+  },
+  {
+   "name": "Metric hữu hạn, Macro-F1 ∈ [0, 1]",
+   "passed": true,
+   "detail": "27 cấu hình"
+  },
+  {
+   "name": "Softmax–Logistic: predict_proba mỗi mẫu tổng = 1 (§5.3)",
+   "passed": true,
+   "detail": "9 mô hình"
+  },
+  {
+   "name": "Mô hình cuối hội tụ (sau tối đa 1 lần nhân đôi max_iter, §5.3)",
+   "passed": true,
+   "detail": "tất cả hội tụ"
+  },
+  {
+   "name": "Calibration Softmax: Brier/log-loss hữu hạn trên outer validation và mọi fold CV (§5.3, §6)",
+   "passed": true,
+   "detail": "9 mô hình; Brier validation 0.134–0.343"
+  },
+  {
+   "name": "Thời gian refit không bất thường (≤ 5 × median fit fold CV cùng cấu hình hoặc ≤ 10s; I4)",
+   "passed": true,
+   "detail": "không ô nào bất thường"
+  }
+ ],
+ "figures": [
+  "results/classification/figures/confusion_best_donor.png",
+  "results/classification/figures/macro_f1_gap_donor.png",
+  "results/classification/figures/macro_f1_gap_random.png",
+  "results/classification/figures/reliability_donor_cv.png",
+  "results/classification/figures/reliability_donor_val.png"
+ ],
+ "files": [
+  "results/classification/figures/confusion_best_donor.png",
+  "results/classification/figures/macro_f1_gap_donor.png",
+  "results/classification/figures/macro_f1_gap_random.png",
+  "results/classification/figures/reliability_donor_cv.png",
+  "results/classification/figures/reliability_donor_val.png",
+  "results/classification/models/RATIO_4_1_s30__pca__dummy.joblib",
+  "results/classification/models/RATIO_4_1_s30__pca__gaussian_nb.joblib",
+  "results/classification/models/RATIO_4_1_s30__pca__logistic_regression.joblib",
+  "results/classification/models/RATIO_4_1_s30__raw__dummy.joblib",
+  "results/classification/models/RATIO_4_1_s30__raw__gaussian_nb.joblib",
+  "results/classification/models/RATIO_4_1_s30__raw__logistic_regression.joblib",
+  "results/classification/models/RATIO_6_4_s30__pca__dummy.joblib",
+  "results/classification/models/RATIO_6_4_s30__pca__gaussian_nb.joblib",
+  "results/classification/models/RATIO_6_4_s30__pca__logistic_regression.joblib",
+  "results/classification/models/RATIO_6_4_s30__raw__dummy.joblib",
+  "results/classification/models/RATIO_6_4_s30__raw__gaussian_nb.joblib",
+  "results/classification/models/RATIO_6_4_s30__raw__logistic_regression.joblib",
+  "results/classification/models/RATIO_7_3_s30__pca__dummy.joblib",
+  "results/classification/models/RATIO_7_3_s30__pca__gaussian_nb.joblib",
+  "results/classification/models/RATIO_7_3_s30__pca__logistic_regression.joblib",
+  "results/classification/models/RATIO_7_3_s30__raw__dummy.joblib",
+  "results/classification/models/RATIO_7_3_s30__raw__gaussian_nb.joblib",
+  "results/classification/models/RATIO_7_3_s30__raw__logistic_regression.joblib",
+  "results/classification/models/donor_7_1_1__pca__dummy.joblib",
+  "results/classification/models/donor_7_1_1__pca__gaussian_nb.joblib",
+  "results/classification/models/donor_7_1_1__pca__logistic_regression.joblib",
+  "results/classification/models/donor_7_1_1__raw__dummy.joblib",
+  "results/classification/models/donor_7_1_1__raw__gaussian_nb.joblib",
+  "results/classification/models/donor_7_1_1__raw__logistic_regression.joblib",
+  "results/classification/models/donor_7_1_1__totalvi__dummy.joblib",
+  "results/classification/models/donor_7_1_1__totalvi__gaussian_nb.joblib",
+  "results/classification/models/donor_7_1_1__totalvi__logistic_regression.joblib",
+  "results/classification/report.md",
+  "results/classification/tables/confusion.csv",
+  "results/classification/tables/cv_results.csv",
+  "results/classification/tables/donor_cv_selected.csv",
+  "results/classification/tables/folds.csv",
+  "results/classification/tables/grid_expansion.csv",
+  "results/classification/tables/per_class.csv",
+  "results/classification/tables/predictions_val.csv",
+  "results/classification/tables/regularization.csv",
+  "results/classification/tables/reliability.csv",
+  "results/classification/tables/summary.csv"
+ ]
+}

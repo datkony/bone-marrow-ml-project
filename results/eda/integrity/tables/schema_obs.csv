@@ -1,0 +1,27 @@
+﻿cot,dtype,n_unique,n_thieu,pct_thieu,n_gia_thieu,vi_du
+GEX_n_genes_by_counts,int32,5309,0,0.0,0,893; 2606; 1867
+GEX_pct_counts_mt,float32,81326,0,0.0,0,6.723979; 8.008829; 6.9597073
+GEX_size_factors,float64,90260,0,0.0,0,0.35653482858572405; 1.2926430867149714; 0.9705578862331704
+GEX_phase,category,3,0,0.0,0,G1; S; G2M
+ADT_n_antibodies_by_counts,int32,88,0,0.0,0,115; 137; 116
+ADT_total_counts,float32,12881,0,0.0,0,2828.0; 8819.0; 4088.0
+ADT_iso_count,float64,140,0,0.0,0,5.0; 21.0; 12.0
+cell_type,category,45,0,0.0,0,Naive CD20+ B IGKC+; CD14+ Mono; HSC
+batch,category,12,0,0.0,0,s1d1; s1d2; s1d3
+ADT_pseudotime_order,float32,13524,76682,84.95585025647844,0,0.7352613; 0.5809186; 0.75437224
+GEX_pseudotime_order,float32,13598,76624,84.8915921605123,0,0.0; 0.9646315; 0.89085096
+Samplename,category,12,0,0.0,0,site1_donor1_cite; site1_donor2_cite; site1_donor3_cite
+Site,category,4,0,0.0,0,site1; site2; site3
+DonorNumber,category,9,0,0.0,0,donor1; donor2; donor3
+Modality,category,1,0,0.0,0,cite
+VendorLot,int64,9,0,0.0,0,3054455; 3054129; 3054716
+DonorID,int64,9,0,0.0,0,15078; 10886; 18303
+DonorAge,int64,8,0,0.0,0,34; 35; 33
+DonorBMI,float64,9,0,0.0,0,24.8; 28.6; 24.0
+DonorBloodType,category,4,0,0.0,0,B-; B+; O+
+DonorRace,category,4,0,0.0,0,White; Asian; Other Race
+Ethnicity,category,2,0,0.0,0,HISPANIC OR LATINO; NOT HISPANIC OR LATINO
+DonorGender,category,2,0,0.0,0,Male; Female
+QCMeds,category,2,0,0.0,0,False; True
+DonorSmoker,category,2,0,0.0,0,Nonsmoker; Smoker
+is_train,category,3,0,0.0,0,train; iid_holdout; test

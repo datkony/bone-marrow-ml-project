@@ -1,0 +1,27 @@
+# totalVI theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.1 "Nhánh totalVI" (đầu vào counts, tham số train, chọn n_latent) và §5.2.
+totalvi_pilot:             # KHÔNG DÙNG (quyết định nhóm: bỏ pilot §8.4); giữ cho TotalVIPilotStep trong src/totalvi/step.py
+  n_latent: [16, 32, 64]
+  train_fraction: 0.1      # tỷ lệ tế bào donor train lấy ngẫu nhiên (seed train.seed)
+  n_jobs: 3
+totalvi:
+  n_latent: [16, 32, 64]   # §5.1: lưới n_latent; chọn theo ELBO donor validation → results/reduction/totalvi/selected.json
+  train_fraction: null     # null = toàn bộ tế bào donor train (không lọc theo cell_type, §5.1)
+  n_jobs: 3                # số cấu hình train song song (mỗi tiến trình cpu_count // n_jobs luồng torch); lựa chọn của nhóm
+totalvi_eval:              # chẩn đoán bổ sung: tái tạo trên donor validation (Gayoso et al. 2021) + scIB; dùng toàn bộ chiều latent
+  n_ppc_samples: 150       # số mẫu dự đoán hậu nghiệm cho MAE/calibration (như Gayoso et al. 2021)
+train:                     # §5.1: khóa chung cho mọi n_latent; ghi tường minh dù trùng mặc định scvi-tools 1.3.3
+  seed: 30
+  accelerator: cpu         # mọi hệ điều hành; M1 Max, 8.000 tế bào: CPU 1,4 s/epoch, MPS 2,7 s/epoch
+  batch_key: null          # §5.1: không dùng DonorID/Site làm batch
+  max_epochs: 400
+  lr: 0.004
+  batch_size: 256
+  train_size: 0.9          # 10% donor train làm validation nội bộ
+  early_stopping: true
+  early_stopping_monitor: elbo_validation
+  early_stopping_mode: min # history `elbo_validation` = ELBO âm (loss), giảm khi mô hình tốt lên; kiểm chứng ở bước totalvi
+  early_stopping_patience: 45
+  early_stopping_min_delta: 0.0
+  check_val_every_n_epoch: 1
+  reduce_lr_on_plateau: true
+  checkpoint_dir: checkpoints/totalvi  # SaveCheckpoint: mô hình tốt nhất theo elbo_validation; bị ngắt thì train tiếp

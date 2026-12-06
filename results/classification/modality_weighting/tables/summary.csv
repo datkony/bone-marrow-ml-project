@@ -1,0 +1,3 @@
+﻿variant,macro_f1_mean,macro_f1_sd,d_macro_f1_mean,d_macro_f1_min,minority_recall_mean,d_minority_recall_mean,n_folds_improved,n_folds,fit_seconds_mean,converged,verdict
+A,0.5953929057142785,0.03988927329750732,0.0,0.0,0.4995288951624955,0.0,0,3,60.94049466667153,True,baseline
+B,0.6319070022894588,0.05421603249950537,0.03651409657518038,0.015053090335449548,0.6050117598532122,0.10548286469071667,3,3,14.712034582994724,True,cải thiện nhất quán

@@ -1,0 +1,23 @@
+{
+ "key": "4a34bfe3843ed87f2e59c6abb8fff6abd5a0f44c606225dcd5f4bb041e5d916a",
+ "checks": [],
+ "figures": [
+  "results/eda/feature_stats/figures/X_adt_boxplot.png",
+  "results/eda/feature_stats/figures/X_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/X_matrix_value_density.png",
+  "results/eda/feature_stats/figures/counts_adt_boxplot.png",
+  "results/eda/feature_stats/figures/counts_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/counts_matrix_value_density.png"
+ ],
+ "files": [
+  "results/eda/feature_stats/figures/X_adt_boxplot.png",
+  "results/eda/feature_stats/figures/X_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/X_matrix_value_density.png",
+  "results/eda/feature_stats/figures/counts_adt_boxplot.png",
+  "results/eda/feature_stats/figures/counts_feature_stat_histograms.png",
+  "results/eda/feature_stats/figures/counts_matrix_value_density.png",
+  "results/eda/feature_stats/report.md",
+  "results/eda/feature_stats/tables/matrix_stats.csv",
+  "results/eda/feature_stats/tables/per_feature_stats.csv"
+ ]
+}

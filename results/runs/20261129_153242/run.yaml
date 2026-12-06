@@ -1,0 +1,189 @@
+started: '2026-11-29T15:32:42'
+git_commit: 1688989eda4a875326423f300f51e90b496c94ba
+git_dirty: false
+python: 3.10.21
+os: darwin
+packages:
+  numpy: 1.26.4
+  scipy: 1.15.3
+  pandas: 2.3.3
+  scikit-learn: 1.7.2
+  scanpy: 1.11.5
+  anndata: 0.11.4
+  matplotlib: 3.10.9
+  torch: 2.14.1
+  scvi-tools: 1.3.3
+data:
+  path: data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+  sha256: a0d193bb30f01a280c219c3ac40fd4b0a46b7c3bcb89223a1053f0f9a4cef434
+stages:
+- eda
+- splits
+- reduction
+methods:
+  eda:
+    integrity: src.eda.integrity:IntegrityStep
+    labels: src.eda.labels:LabelsStep
+    feature_stats: src.eda.features:FeatureStats
+  splits: src.data.splits:SplitStep
+  preprocessing: src.preprocessing.pipeline:PreprocessStep
+  pca: src.reduction.pca:PCAStep
+  totalvi_pilot: src.totalvi.step:TotalVIPilotStep
+  totalvi: src.totalvi.step:TotalVIStep
+  totalvi_eval: src.totalvi.evaluate:TotalVIEvalStep
+results:
+  eda:
+    integrity:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/eda/integrity/figures/a_bang_tong_hop_kiem_chung.png
+      - results/eda/integrity/figures/b_x_gex_vs_counts_chia_size_factor.png
+      - results/eda/integrity/figures/c_x_adt_vs_ung_vien.png
+      - results/eda/integrity/figures/d_size_factor_vs_tong_counts_rna.png
+      - results/eda/integrity/figures/e_gia_tri_thieu_theo_cot_obs.png
+    labels:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/eda/labels/figures/fig_class_distribution.png
+      - results/eda/labels/figures/fig_counts_donor_site.png
+      - results/eda/labels/figures/fig_heatmap_DonorID_Site.png
+      - results/eda/labels/figures/fig_heatmap_cell_type_DonorID.png
+      - results/eda/labels/figures/fig_heatmap_cell_type_Site.png
+    feature_stats:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/eda/feature_stats/figures/X_adt_boxplot.png
+      - results/eda/feature_stats/figures/X_feature_stat_histograms.png
+      - results/eda/feature_stats/figures/X_matrix_value_density.png
+      - results/eda/feature_stats/figures/counts_adt_boxplot.png
+      - results/eda/feature_stats/figures/counts_feature_stat_histograms.png
+      - results/eda/feature_stats/figures/counts_matrix_value_density.png
+  splits:
+    splits:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/splits/figures/donor_cv_folds.png
+      - results/splits/figures/random_stratification.png
+  reduction:
+    preprocessing:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/reduction/preprocessing/figures/hvg_dispersion.png
+      - results/reduction/preprocessing/figures/validation_shift.png
+    pca:
+      checks_failed: 0
+      cached: true
+      seconds: 0.0
+      figures:
+      - results/reduction/pca/figures/pca_association.png
+      - results/reduction/pca/figures/pca_box_by_celltype.png
+      - results/reduction/pca/figures/pca_pairs_DonorID.png
+      - results/reduction/pca/figures/pca_pairs_Site.png
+      - results/reduction/pca/figures/pca_pairs_cell_type.png
+      - results/reduction/pca/figures/pca_scree_cumulative.png
+    totalvi_pilot:
+      checks_failed: 0
+      cached: false
+      seconds: 833.0
+      figures:
+      - results/reduction/totalvi_pilot/figures/loss_curves.png
+    totalvi:
+      checks_failed: 0
+      cached: false
+      seconds: 6355.0
+      figures:
+      - results/reduction/totalvi/figures/loss_curves.png
+    totalvi_eval:
+      checks_failed: 0
+      cached: false
+      seconds: 1900.0
+      figures:
+      - results/reduction/totalvi_eval/figures/reconstruction.png
+      - results/reduction/totalvi_eval/figures/scib.png
+configs:
+  data.yml:
+    data:
+      raw_path: data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+      figures_dir: results/figures
+      tables_dir: results/tables
+      logs_dir: results/logs
+  eda.yaml:
+    eda:
+      out_dir: results/eda
+      seed: 30
+      steps:
+      - integrity
+      - labels
+      - feature_stats
+      params: {}
+  pca.yaml:
+    pca:
+      dims:
+      - 30
+      - 50
+      - 100
+      n_show: 6
+      n_plot_cells: 5000
+      seed: 30
+  preprocessing.yaml:
+    preprocessing:
+      target_sum: 10000
+      n_hvg: 2000
+      hvg_flavor: seurat
+  splits.yaml:
+    splits:
+      class_scope_min_donors: 7
+      donors:
+        train:
+        - '10886'
+        - '11466'
+        - '12710'
+        - '15078'
+        - '16710'
+        - '18303'
+        - '19593'
+        val: '13272'
+        test: '28045'
+      donor_cv_folds: 3
+      random_ratios:
+        RATIO_4_1: 0.2
+        RATIO_7_3: 0.3
+        RATIO_6_4: 0.4
+      random_seeds:
+      - 30
+      - 42
+      - 52
+      random_cv_folds: 3
+      max_prop_diff: 0.005
+  totalvi.yaml:
+    totalvi_pilot:
+      n_latent:
+      - 30
+      max_train_cells: 10000
+      n_jobs: 1
+    totalvi:
+      n_latent:
+      - 30
+      - 50
+      - 100
+      max_train_cells: null
+      n_jobs: 3
+    totalvi_eval:
+      n_ppc_samples: 150
+    train:
+      seed: 30
+      accelerator: cpu
+      batch_key: null
+      max_epochs: 400
+      early_stopping_patience: 45
+      checkpoint_dir: checkpoints/totalvi

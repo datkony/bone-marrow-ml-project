@@ -1,0 +1,166 @@
+\chapter{Chi tiết phân loại}\label{app:classification}
+
+\section{Thiết lập và kết quả theo fold (chia theo donor)}
+
+Softmax--Logistic dùng hồi quy đa lớp với phạt L2, tối đa 5.000 vòng lặp và dung sai $10^{-4}$; nếu chưa hội tụ, số vòng lặp được nhân đôi một lần. Mọi mô hình cuối cùng đều hội tụ với 5.000 vòng lặp.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Macro-F1 fold-validation của cấu hình đã chọn (trong ngoặc: Macro-F1 fold-train), trung bình $\pm$ SD và gap trung bình qua fold. Fold-validation 0/1/2 có 30.669/20.921/19.962 tế bào thuộc tập lớp của fold, 42/41/39 lớp, coverage 95\%/93\%/100\%}\label{tab:ch5-folds}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Biểu diễn & Mô hình & Fold 0 & Fold 1 & Fold 2 & TB $\pm$ SD & Gap TB \\
+\midrule
+$P=2.134$ & Gaussian NB & 0,244 (0,450) & 0,233 (0,414) & 0,275 (0,415) & 0,250 $\pm$ 0,022 & 0,173 \\
+$P=2.134$ & Softmax & 0,598 (0,993) & 0,606 (0,985) & 0,671 (0,990) & 0,625 $\pm$ 0,040 & 0,338 \\
+PCA-90 & Gaussian NB & 0,473 (0,749) & 0,481 (0,699) & 0,545 (0,696) & 0,500 $\pm$ 0,039 & 0,194 \\
+PCA-90 & Softmax & 0,583 (0,839) & 0,623 (0,850) & 0,690 (0,831) & 0,632 $\pm$ 0,054 & 0,188 \\
+totalVI & Gaussian NB & 0,553 (0,717) & 0,548 (0,701) & 0,617 (0,690) & 0,573 $\pm$ 0,039 & 0,114 \\
+totalVI & Softmax & 0,566 (0,706) & 0,543 (0,702) & 0,602 (0,694) & 0,571 $\pm$ 0,030 & 0,115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Chia ngẫu nhiên: kết quả đầy đủ}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Chia ngẫu nhiên (một seed): cấu hình chọn, số chiều $d$, Macro-F1 kiểm định chéo (CV, 3 fold phân tầng), Macro-F1, Accuracy, Weighted-F1 trên validation, Macro-F1 train và gap $G$; coverage validation 34/34 ở mọi tỷ lệ; ``cb'' = trọng số lớp cân bằng}\label{tab:ch5-random-full}
+\begin{tabular}{@{}lllrcccccc@{}}
+\toprule
+Biểu diễn & Mô hình & Tham số & $d$ & CV & Macro-F1 & Acc. & W-F1 & F1 train & $G$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tỷ lệ 4:1 (55.270 / 13.818 tế bào)}} \\
+$P=2.134$ & Dummy & -- & 2.134 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & $10^{-7}$ & 2.134 & 0,322 $\pm$ 0,002 & 0,322 & 0,399 & 0,419 & 0,436 & 0,114 \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,816 $\pm$ 0,004 & 0,821 & 0,913 & 0,914 & 0,988 & 0,167 \\
+PCA-90 & Dummy & -- & 1.331 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+PCA-90 & Gaussian NB & $10^{-8}$ & 1.331 & 0,655 $\pm$ 0,006 & 0,671 & 0,731 & 0,738 & 0,704 & 0,033 \\
+PCA-90 & Softmax & $C{=}1$, cb & 1.331 & 0,835 $\pm$ 0,003 & 0,838 & 0,913 & 0,915 & 0,928 & 0,090 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tỷ lệ 7:3 (48.361 / 20.727 tế bào)}} \\
+$P=2.134$ & Dummy & -- & 2.134 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & $10^{-7}$ & 2.134 & 0,318 $\pm$ 0,003 & 0,316 & 0,394 & 0,416 & 0,445 & 0,129 \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,815 $\pm$ 0,002 & 0,819 & 0,912 & 0,913 & 0,989 & 0,171 \\
+PCA-90 & Dummy & -- & 1.323 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+PCA-90 & Gaussian NB & $10^{-7}$ & 1.323 & 0,653 $\pm$ 0,011 & 0,662 & 0,730 & 0,736 & 0,709 & 0,047 \\
+PCA-90 & Softmax & $C{=}1$, cb & 1.323 & 0,832 $\pm$ 0,003 & 0,836 & 0,912 & 0,914 & 0,931 & 0,095 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tỷ lệ 6:4 (41.452 / 27.636 tế bào)}} \\
+$P=2.134$ & Dummy & -- & 2.134 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+$P=2.134$ & Gaussian NB & $10^{-7}$ & 2.134 & 0,329 $\pm$ 0,012 & 0,322 & 0,394 & 0,419 & 0,467 & 0,145 \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,806 $\pm$ 0,004 & 0,820 & 0,912 & 0,913 & 0,991 & 0,171 \\
+PCA-90 & Dummy & -- & 1.313 & 0,013 $\pm$ 0,000 & 0,013 & 0,270 & 0,115 & 0,013 & 0,000 \\
+PCA-90 & Gaussian NB & $10^{-7}$ & 1.313 & 0,652 $\pm$ 0,004 & 0,661 & 0,725 & 0,732 & 0,716 & 0,055 \\
+PCA-90 & Softmax & $C{=}1$, cb & 1.313 & 0,827 $\pm$ 0,004 & 0,841 & 0,914 & 0,916 & 0,933 & 0,092 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phản ứng với mức phạt (chia theo donor)}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Softmax--Logistic, kiểm định chéo theo donor: Macro-F1 fold-train và fold-validation trung bình cùng gap trung bình theo từng ô lưới, gồm mức mở rộng $C=0{,}01$; ``kh'' = không trọng số lớp, ``cb'' = cân bằng}\label{tab:ch5-reg}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Biểu diễn & Tham số & Train-CV & CV & Gap TB \\
+\midrule
+$P=2.134$ & $C{=}0{,}1$, kh & 1,000 & 0,612 & 0,363 \\
+$P=2.134$ & $C{=}0{,}1$, cb & 1,000 & 0,615 & 0,359 \\
+$P=2.134$ & $C{=}1$, kh & 1,000 & 0,615 & 0,359 \\
+$P=2.134$ & $C{=}1$, cb & 1,000 & 0,614 & 0,361 \\
+$P=2.134$ & $C{=}10$, kh & 1,000 & 0,607 & 0,368 \\
+$P=2.134$ & $C{=}10$, cb & 1,000 & 0,611 & 0,364 \\
+$P=2.134$ & $C{=}0{,}01$, kh & 0,998 & 0,620 & 0,352 \\
+$P=2.134$ & $C{=}0{,}01$, cb & 0,989 & 0,625 & 0,338 \\
+PCA-90 & $C{=}0{,}1$, kh & 0,706 & 0,568 & 0,138 \\
+PCA-90 & $C{=}0{,}1$, cb & 0,840 & 0,632 & 0,188 \\
+PCA-90 & $C{=}1$, kh & 0,890 & 0,629 & 0,239 \\
+PCA-90 & $C{=}1$, cb & 0,925 & 0,636 & 0,264 \\
+PCA-90 & $C{=}10$, kh & 0,987 & 0,626 & 0,335 \\
+PCA-90 & $C{=}10$, cb & 0,978 & 0,626 & 0,326 \\
+PCA-90 & $C{=}0{,}01$, kh & 0,362 & 0,323 & 0,041 \\
+PCA-90 & $C{=}0{,}01$, cb & 0,729 & 0,586 & 0,129 \\
+totalVI & $C{=}0{,}1$, kh & 0,722 & 0,577 & 0,127 \\
+totalVI & $C{=}0{,}1$, cb & 0,724 & 0,571 & 0,138 \\
+totalVI & $C{=}1$, kh & 0,747 & 0,579 & 0,147 \\
+totalVI & $C{=}1$, cb & 0,734 & 0,566 & 0,154 \\
+totalVI & $C{=}10$, kh & 0,753 & 0,579 & 0,153 \\
+totalVI & $C{=}10$, cb & 0,736 & 0,563 & 0,159 \\
+totalVI & $C{=}0{,}01$, kh & 0,625 & 0,535 & 0,088 \\
+totalVI & $C{=}0{,}01$, cb & 0,700 & 0,571 & 0,115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Calibration và chi phí tính toán}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Calibration Softmax--Logistic: Brier đa lớp và log-loss (thấp hơn tốt hơn); ``cb'' = trọng số lớp cân bằng}\label{tab:ch5-calib}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+& & & \multicolumn{2}{c}{Train-CV} & \multicolumn{2}{c}{Validation} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Cách chia & Biểu diễn & Tham số & Brier & Log-loss & Brier & Log-loss \\
+\midrule
+theo donor & $P=2.134$ & $C{=}0{,}01$, cb & 0,240 $\pm$ 0,023 & 0,549 $\pm$ 0,048 & 0,228 & 0,521 \\
+theo donor & PCA-90 & $C{=}0{,}1$, cb & 0,301 $\pm$ 0,045 & 0,693 $\pm$ 0,135 & 0,279 & 0,588 \\
+theo donor & totalVI & $C{=}0{,}01$, cb & 0,326 $\pm$ 0,015 & 0,733 $\pm$ 0,042 & 0,343 & 0,702 \\
+4:1 & $P=2.134$ & $C{=}0{,}01$, cb & 0,137 $\pm$ 0,003 & 0,286 $\pm$ 0,007 & 0,134 & 0,283 \\
+4:1 & PCA-90 & $C{=}1$, cb & 0,141 $\pm$ 0,003 & 0,300 $\pm$ 0,005 & 0,136 & 0,284 \\
+7:3 & $P=2.134$ & $C{=}0{,}01$, cb & 0,138 $\pm$ 0,001 & 0,288 $\pm$ 0,004 & 0,134 & 0,283 \\
+7:3 & PCA-90 & $C{=}1$, cb & 0,144 $\pm$ 0,003 & 0,307 $\pm$ 0,005 & 0,139 & 0,292 \\
+6:4 & $P=2.134$ & $C{=}0{,}01$, cb & 0,143 $\pm$ 0,003 & 0,299 $\pm$ 0,005 & 0,134 & 0,281 \\
+6:4 & PCA-90 & $C{=}1$, cb & 0,148 $\pm$ 0,003 & 0,319 $\pm$ 0,005 & 0,139 & 0,293 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Chi phí của cấu hình đã chọn khi học lại trên toàn bộ train donor (69.088 tế bào) và dự đoán donor validation; RAM là đỉnh cấp phát bộ nhớ Python, không gồm bộ nhớ của thư viện đại số tuyến tính}\label{tab:ch5-cost}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Biểu diễn & Mô hình & $d$ & Học (s) & Dự đoán (s) & RAM đỉnh (MB) \\
+\midrule
+$P=2.134$ & Gaussian NB & 2.134 & 0,33 & 0,652 & 562 \\
+$P=2.134$ & Softmax & 2.134 & 166,25 & 0,033 & 1.184 \\
+PCA-90 & Gaussian NB & 1.345 & 0,28 & 0,412 & 355 \\
+PCA-90 & Softmax & 1.345 & 15,63 & 0,032 & 760 \\
+totalVI & Gaussian NB & 16 & 0,08 & 0,008 & 4 \\
+totalVI & Softmax & 16 & 1,82 & 0,001 & 46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Macro-F1 và gap train--validation}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{ch5_macro_f1_gap_donor.png}
+\caption{Chia theo donor (validation 13272)}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{ch5_macro_f1_gap_random.png}
+\caption{Chia ngẫu nhiên, ba tỷ lệ}
+\end{subfigure}
+\caption{Trên: Macro-F1 outer validation trên $\Ctrain$; dưới: $G$, đường đứt là ngưỡng cảnh báo 0,05. Màu theo mô hình (Dummy, Gaussian NB, Softmax--Logistic)}\label{fig:ch5-gap}
+\end{figure}
+
+\section{Reliability diagram của Softmax--Logistic}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch5_reliability_donor_val.png}
+\caption{Reliability one-vs-rest từng lớp (10 bin đều trên $[0,1]$) trên donor validation 13272, cấu hình Softmax--Logistic đã chọn của mỗi biểu diễn; chỉ vẽ bin có mẫu, cỡ điểm tăng theo số mẫu trong bin; $n_+$ = số tế bào thật thuộc lớp; đường chéo là calibration hoàn hảo}\label{fig:ch5-rel-val}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch5_reliability_donor_cv.png}
+\caption{Như Hình~\ref{fig:ch5-rel-val} nhưng trên dự đoán ngoài fold của kiểm định chéo theo donor (gộp 3 fold; mỗi lớp chỉ lấy từ các fold có lớp đó)}\label{fig:ch5-rel-cv}
+\end{figure}

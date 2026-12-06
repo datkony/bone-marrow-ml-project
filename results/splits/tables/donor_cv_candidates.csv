@@ -1,0 +1,7 @@
+﻿fold,val_donors,n_val_donors,n_fit,n_val,classes_mf2,coverage_val_mf2,n_val_in_classes_mf2,n_val_outside_mf2,missing_in_val_mf2,classes_mf3,coverage_val_mf3,n_val_in_classes_mf3,n_val_outside_mf3,missing_in_val_mf3,splitter
+0,15078,1,41192,30669,42,0.9523809523809523,30669,0,CD4+ T CD314+ CD45RA+;dnT,39,0.9743589743589743,30444,225,dnT,StratifiedGroupKFold
+1,"11466,18303",2,54282,17579,40,0.925,17490,89,ILC;NK CD158e1+;Plasmablast IGKC-,39,0.9230769230769231,17406,173,ILC;NK CD158e1+;Plasmablast IGKC-,StratifiedGroupKFold
+2,"10886,12710,16710,19593",4,48248,23613,38,1.0,22474,1139,,28,1.0,19894,3719,,StratifiedGroupKFold
+0,15078,1,41192,30669,42,0.9523809523809523,30669,0,CD4+ T CD314+ CD45RA+;dnT,39,0.9743589743589743,30444,225,dnT,GroupKFold
+1,"11466,12710,19593",3,50875,20986,41,0.926829268292683,20921,65,CD4+ T CD314+ CD45RA+;ILC;Plasmablast IGKC-,40,0.95,20921,65,ILC;Plasmablast IGKC-,GroupKFold
+2,"10886,16710,18303",3,51655,20206,39,1.0,19962,244,,32,1.0,17820,2386,,GroupKFold

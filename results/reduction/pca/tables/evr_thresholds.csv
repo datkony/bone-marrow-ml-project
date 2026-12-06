@@ -1,0 +1,4 @@
+﻿threshold,d,evr_cumulative,main
+0.8,838,0.800207,False
+0.9,1347,0.9000759,True
+0.95,1657,0.9500668,False

@@ -1,0 +1,37 @@
+{
+ "key": "732ca62cc26a7aa63067db4d530318c4f24617687bb08780d448c4c24c75418d",
+ "checks": [
+  {
+   "name": "EVR giảm dần, tổng = 1 khi giữ mọi thành phần",
+   "passed": true,
+   "detail": "2134 thành phần, EVR tích lũy = 1.0000"
+  },
+  {
+   "name": "Điểm chiếu train có mean ≈ 0 (§5.2)",
+   "passed": true,
+   "detail": "max|mean|/SD = 1.0e-06"
+  }
+ ],
+ "figures": [
+  "results/reduction/pca/figures/pca_box_by_celltype.png",
+  "results/reduction/pca/figures/pca_pairs_DonorID.png",
+  "results/reduction/pca/figures/pca_pairs_Site.png",
+  "results/reduction/pca/figures/pca_pairs_cell_type.png",
+  "results/reduction/pca/figures/pca_scree_cumulative.png"
+ ],
+ "files": [
+  "results/reduction/pca/embeddings/pca.npz",
+  "results/reduction/pca/figures/pca_box_by_celltype.png",
+  "results/reduction/pca/figures/pca_pairs_DonorID.png",
+  "results/reduction/pca/figures/pca_pairs_Site.png",
+  "results/reduction/pca/figures/pca_pairs_cell_type.png",
+  "results/reduction/pca/figures/pca_scree_cumulative.png",
+  "results/reduction/pca/report.md",
+  "results/reduction/pca/tables/components.csv",
+  "results/reduction/pca/tables/evr_thresholds.csv",
+  "results/reduction/pca/tables/mutual_info_pc_labels.csv",
+  "results/reduction/pca/tables/plot_sample_cells.csv",
+  "results/reduction/pca/tables/score_stats.csv",
+  "results/reduction/pca/tables/silhouette.csv"
+ ]
+}
