@@ -6,7 +6,7 @@ Yêu cầu giữa kỳ của học phần: giảm chiều + trực quan hóa; ph
 | # | Việc | § | Người/agent | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|
 | 1 | Tiền xử lý HVG `seurat_v3`; train lại totalVI `n_latent` 16/32/64, chọn theo ELBO validation | §5.1, §5.2 | Task 1 | — | xong (400 epoch cả 3, chưa early stop; chọn d = 16, ELBO −1.379,7; 0 check fail) |
-| 2 | Upload embedding + mô hình d16/32/64 lên Drive, cập nhật README | §7.4 | Task 1 | 1 | **user upload tay** 7 file trong `.agents/drive_upload/` (connector không có quyền ghi thư mục nhóm; file > 10 MB) |
+| 2 | Upload embedding + mô hình d16/32/64 lên Drive, cập nhật README | §7.4 | Task 1 | 1 | xong (6 file trên Drive, link trong README; `selected.json` nằm trong git) |
 | 3 | totalVI: latent-space EVR (PCA trên latent), trực quan hóa 4 trục đầu, reconstruction score | §5.2, GĐ3 | Task 1 | 1 | xong (Z-PC đạt 90%: 14/18/18) |
 | 4 | Splits `C_train` (m = q_max + 2), StratifiedGroupKFold, random split trong 7 donor train | §4, §6 | Task 2 | — | xong (34 lớp, GroupKFold, q_max 3, m 5) |
 | 5 | PCA theo EVR 90% (báo 80/95), PC1–PC4 sáu cặp | §5.2 | Task 2 | 1 (Preprocessor) | xong; sau khóa B (#18): d90 = 1.347; 80%: 838; 95%: 1.657 (A cũ: 1.586 / 1.251 / 1.789) |
@@ -15,7 +15,7 @@ Yêu cầu giữa kỳ của học phần: giảm chiều + trực quan hóa; ph
 | 8 | UI Streamlit (chọn config, chạy từng giai đoạn, xem kết quả), `run.bat`, `HUONG_DAN.txt` | §7.3, §7.4 | Task 2 | — | xong (Drive ID d16/32/64 = TODO) |
 | 9 | Audit: bảng donor–site–class 9 donor, data dictionary, `data_audit_notes.md` | GĐ0, GĐ1 | Task 3 | — | xong (0 check fail; chờ thành viên khác kiểm tra chéo Bảng 2a) |
 | 10 | **Chạy phân loại trên totalVI** (n_latent đã chọn; donor + random split) | §5.3 | điều phối | 1, 6 | xong; chạy lại sau review (#18): donor LR raw 0,776, LR PCA-B 0,765, NB totalVI 0,712; random chỉ raw/PCA |
-| 11 | Điền Drive id d16/32/64 vào `run.bat` | §7.4 | điều phối | 2, 8 | chờ user upload (#2) |
+| 11 | Điền Drive id d16/32/64 vào `run.bat` | §7.4 | điều phối | 2, 8 | xong (đã kiểm tra tải bằng gdown khớp từng byte) |
 | 12 | Phân tích độ nhạy: HVG 1.000/2.000/3.000, pseudocount 0,5/1/2, target sum 5.000/10.000/20.000 | §5.1, GĐ1 | Task 4 | 1, 6 | xong (6/6 check; 6 biến thể đều tương đương baseline, \|Δ\| ≤ 0,01) |
 | 13 | Đối chứng A/B cân bằng hai modality RNA/ADT | §5.1 | Task 4 | 1, 6 | xong (B +0,037 Macro-F1, 3/3 fold) → nhóm khóa B cho nhánh PCA, raw giữ A (#18) |
 | 14 | Pilot 10%/25% train, đối chứng Decision Tree vs K-NN (5.000 train / 1.000 query) | GĐ1 | Task 4 | 6 | bỏ (quyết định nhóm); `TotalVIPilotStep` giữ code, gỡ khỏi `src/main.py` |

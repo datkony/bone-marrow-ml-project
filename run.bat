@@ -12,13 +12,12 @@ cd /d "%~dp0"
 
 rem ======== Drive ID (TODO = chua co, bo qua tai) ========
 set "ID_DATA=1nxVIIj7nBDX2US6sYkscOLHIqc2BDOwZ"
-set "ID_SELECTED=TODO"
-set "ID_EMB_D16=TODO"
-set "ID_EMB_D32=TODO"
-set "ID_EMB_D64=TODO"
-set "ID_MODEL_D16=TODO"
-set "ID_MODEL_D32=TODO"
-set "ID_MODEL_D64=TODO"
+set "ID_EMB_D16=17I2dkBriTJkuNTN-NTwpYrw3j65FPpjC"
+set "ID_EMB_D32=1i96rtdH7mI0olwk2zEZVHkEz4d_82ZDh"
+set "ID_EMB_D64=1YCPo5S5kf0fouU6Mw1wSI4bMS3NTuSfp"
+set "ID_MODEL_D16=1TJL2AalhW6biUHDrCH0zCAm7NkUaKob7"
+set "ID_MODEL_D32=1mVeOEcZuZm6n_XdElDkZ4D_VOdWRwwbV"
+set "ID_MODEL_D64=1VrugsRKyEk5irZZwn1jSAOTc9Se3Q988"
 rem ========================================================
 
 set "PY=.venv\Scripts\python.exe"
@@ -87,7 +86,6 @@ exit /b 0
 rem tra 1 neu co tep tuy chon tai that bai (tep TODO chi bao, khong tinh la loi)
 :download_optional
 set "DL_FAIL=0"
-call :get "%ID_SELECTED%" "%TV%\selected.json" || set "DL_FAIL=1"
 call :get "%ID_EMB_D16%" "%TV%\embeddings\d16.npz" || set "DL_FAIL=1"
 call :get "%ID_EMB_D32%" "%TV%\embeddings\d32.npz" || set "DL_FAIL=1"
 call :get "%ID_EMB_D64%" "%TV%\embeddings\d64.npz" || set "DL_FAIL=1"

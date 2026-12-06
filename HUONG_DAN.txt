@@ -16,8 +16,8 @@ Bản sao trên Drive của nhóm (cùng tệp + embedding/mô hình totalVI đ�
 
 Đặt tệp (tính từ gốc repo):
   data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad     <- BẮT BUỘC
-  results/reduction/totalvi/selected.json + embeddings/d<n>.npz            <- tùy chọn: phân loại trên totalVI mà không
-                                                                             cần train (cần CẢ HAI; n = n_latent trong selected.json)
+  results/reduction/totalvi/embeddings/d<n>.npz                           <- tùy chọn: phân loại trên totalVI mà không cần
+                                                                             train (n = n_latent trong selected.json, đã có sẵn trong git)
   results/reduction/totalvi/models/d<n>/model.pt                           <- tùy chọn: mã hóa tế bào mới
 Đường dẫn tệp dữ liệu khai báo ở configs/data.yml.
 

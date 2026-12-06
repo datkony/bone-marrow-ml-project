@@ -8,7 +8,7 @@ Quyết định của nhóm: bỏ K-Means; LinearSVC để cuối kỳ (§8.4 x�
 
 - [x] Gộp nhánh tích hợp (`Yen`, `Hoàng-Đạt`, `maitrang`) vào `main`.
 - [x] Chia sẻ dữ liệu, embedding và mô hình totalVI qua Drive (link trong README, mục "Dữ liệu").
-- [ ] Tải lên Drive embedding/mô hình totalVI mới (n_latent 16/32/64) và điền Drive ID vào khối đầu `run.bat`.
+- [x] Tải lên Drive embedding/mô hình totalVI mới (n_latent 16/32/64) và điền Drive ID vào khối đầu `run.bat`.
 - [x] Script `src/models/04_decisiontree.py`, `05_naivebayes.py`, `src/reduction/03_pca.py` (Trang) giữ để tham khảo, không dùng; 04/05 đang lỗi `KeyError` (`target_col`, `train_donors` không còn trong `configs/classification.yaml`) — không sửa.
 
 ## 2. Chia dữ liệu và benchmark lớp (§4, §6)

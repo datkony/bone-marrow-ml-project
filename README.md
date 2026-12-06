@@ -44,13 +44,12 @@ Bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm
 | File trên Drive | Kích thước | Đặt vào (tính từ gốc repo) | Bắt buộc? |
 |---|---|---|---|
 | [`GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad`](https://drive.google.com/file/d/1nxVIIj7nBDX2US6sYkscOLHIqc2BDOwZ/view) | 596 MB | `data/raw/` | Có |
-| `TotalVI Embedding/d16.npz` (chờ upload) | 12 MB | `results/reduction/totalvi/embeddings/` | Có, để phân loại trên totalVI mà không train lại (~1,7 giờ CPU, 3 cấu hình song song) |
-| `TotalVI Embedding/d32.npz` (chờ upload) | 17 MB | `results/reduction/totalvi/embeddings/` | như trên |
-| `TotalVI Embedding/d64.npz` (chờ upload) | 28 MB | `results/reduction/totalvi/embeddings/` | như trên |
-| `TotalVI Embedding/selected.json` (chờ upload) | 271 B | `results/reduction/totalvi/selected.json` | Có, bước phân loại đọc `n_latent` được chọn |
-| `TotalVI Models/totalvi_model_d16.pt` (chờ upload) | 11 MB | `results/reduction/totalvi/models/d16/model.pt` (đổi tên) | Khi cần mã hóa tế bào mới (donor test) |
-| `TotalVI Models/totalvi_model_d32.pt` (chờ upload) | 11 MB | `results/reduction/totalvi/models/d32/model.pt` (đổi tên) | như trên |
-| `TotalVI Models/totalvi_model_d64.pt` (chờ upload) | 12 MB | `results/reduction/totalvi/models/d64/model.pt` (đổi tên) | như trên |
+| [`TotalVI Embedding/d16.npz`](https://drive.google.com/file/d/17I2dkBriTJkuNTN-NTwpYrw3j65FPpjC/view) | 12 MB | `results/reduction/totalvi/embeddings/` | Có, để phân loại trên totalVI mà không train lại (~1,7 giờ CPU, 3 cấu hình song song) |
+| [`TotalVI Embedding/d32.npz`](https://drive.google.com/file/d/1i96rtdH7mI0olwk2zEZVHkEz4d_82ZDh/view) | 17 MB | `results/reduction/totalvi/embeddings/` | như trên |
+| [`TotalVI Embedding/d64.npz`](https://drive.google.com/file/d/1YCPo5S5kf0fouU6Mw1wSI4bMS3NTuSfp/view) | 28 MB | `results/reduction/totalvi/embeddings/` | như trên |
+| [`TotalVI Models/totalvi_model_d16.pt`](https://drive.google.com/file/d/1TJL2AalhW6biUHDrCH0zCAm7NkUaKob7/view) | 11 MB | `results/reduction/totalvi/models/d16/model.pt` (đổi tên) | Khi cần mã hóa tế bào mới (donor test) |
+| [`TotalVI Models/totalvi_model_d32.pt`](https://drive.google.com/file/d/1mVeOEcZuZm6n_XdElDkZ4D_VOdWRwwbV/view) | 11 MB | `results/reduction/totalvi/models/d32/model.pt` (đổi tên) | như trên |
+| [`TotalVI Models/totalvi_model_d64.pt`](https://drive.google.com/file/d/1VrugsRKyEk5irZZwn1jSAOTc9Se3Q988/view) | 12 MB | `results/reduction/totalvi/models/d64/model.pt` (đổi tên) | như trên |
 
 - Đường dẫn file dữ liệu khai báo trong `configs/data.yml`.
 - `n_latent` được chọn theo ELBO trên donor validation (§5.1): **16** (ELBO/tế bào: d16 −1.379,7; d32 −1.388,8; d64 −1.383,5); đọc bằng `src.totalvi.encoder.selected_n_latent()`.
