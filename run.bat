@@ -2,7 +2,7 @@
 rem Chay tron goi tren Windows: (1) tao .venv + cai thu vien (uv), (2) tai du lieu tu Drive (gdown), (3) chay pipeline.
 rem Buoc da xong thi bo qua. Chay xong: in thu muc ket qua va mo results\index.html (hinh) trong trinh duyet.
 rem Cach dung:
-rem   run.bat                                  menu chon phan can chay
+rem   run.bat                                  menu chon kich ban thuc nghiem KB1-KB4
 rem   run.bat download                         chi tao moi truong + tai du lieu
 rem   run.bat pipeline                         chay moi giai doan (python -m src.main)
 rem   run.bat pipeline splits classification   chi chay cac giai doan chon (--stage)
@@ -32,22 +32,24 @@ if not "%~1"=="" (
     exit /b 2
 )
 echo.
-echo   1 = chay tat ca: eda -^> splits -^> reduction -^> classification
-echo   2 = eda             (phan tich du lieu)
-echo   3 = splits          (chia train/validation/test, donor CV, random split)
-echo   4 = reduction       (tien xu ly, PCA, totalVI ~2 gio)
-echo   5 = classification  (phan loai; can splits)
-echo   6 = splits + classification (dung embedding totalVI tai ve, khong train lai)
+echo   Kich ban thuc nghiem (xem HUONG_DAN.txt Phan 3):
+echo   1 = KB1 Khao sat du lieu (EDA)
+echo   2 = KB2 Chia du lieu (donor 7/1/1, donor CV, random split)
+echo   3 = KB3 Giam chieu: tien xu ly, PCA, totalVI (~2 gio; can KB2)
+echo   4 = KB4 Phan loai + kiem tra do nhay (can KB2; totalVI tu KB3 hoac tai ve)
+echo   5 = tat ca KB1 -^> KB4
+echo   6 = KB2 + KB4 dung embedding totalVI tai ve (khong train lai)
 echo   7 = chi tai du lieu
 choice /c 1234567 /m "Chon"
 set "ARGS="
 set "MENU=1"
 if errorlevel 7 goto :download_only
 if errorlevel 6 (set "ARGS= --stage splits --stage classification" & goto :menu_run)
-if errorlevel 5 (set "ARGS= --stage classification" & goto :menu_run)
-if errorlevel 4 (set "ARGS= --stage reduction" & goto :menu_run)
-if errorlevel 3 (set "ARGS= --stage splits" & goto :menu_run)
-if errorlevel 2 (set "ARGS= --stage eda" & goto :menu_run)
+if errorlevel 5 goto :menu_run
+if errorlevel 4 (set "ARGS= --stage classification" & goto :menu_run)
+if errorlevel 3 (set "ARGS= --stage reduction" & goto :menu_run)
+if errorlevel 2 (set "ARGS= --stage splits" & goto :menu_run)
+set "ARGS= --stage eda"
 :menu_run
 call :data || goto :fail
 goto :run

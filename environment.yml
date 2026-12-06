@@ -33,6 +33,5 @@ dependencies:
       - torch>=2.0.0
       - psutil
       - gdown>=5.0  # tải dữ liệu từ Drive (run.bat)
-      - streamlit>=1.37  # UI: streamlit run app.py
       - scib-metrics
       - scvi-tools>=1.0.0
