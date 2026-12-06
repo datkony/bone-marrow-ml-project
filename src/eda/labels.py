@@ -1,4 +1,6 @@
-"""Bước EDA `labels`: phân bố cell_type/DonorID/Site, ba bảng chéo và phạm vi lớp theo số người hiến (proposal §4, §5.1).
+"""Bước EDA `labels`: phân bố cell_type/DonorID/Site, ba bảng chéo (Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.1) và phạm vi
+lớp theo số người hiến trên cả 9 donor — chỉ là đối chiếu "quy tắc tuyển chọn cũ" của §4 Bảng 1; benchmark chính thức
+C_train (train-only) do bước `splits` tính.
 
 Lý thuyết: docs/eda/labels.md."""
 
@@ -39,7 +41,7 @@ def class_scope(ct_cd: pd.DataFrame, min_donors: int) -> tuple[pd.DataFrame, pd.
 class LabelsStep(EDAStep):
     name = "labels"
     title = "Phân bố nhãn, donor, site và bảng chéo"
-    default_params = {"min_donors": 7}  # §4: "lớp có mặt ở ≥7 người hiến"
+    default_params = {"min_donors": 7}  # §4 Bảng 1: quy tắc cũ ≥7/9 donor, chỉ để đối chiếu (không phải C_train)
 
     def run(self, ctx: EDAContext) -> EDAResult:
         res = EDAResult()
@@ -78,9 +80,8 @@ class LabelsStep(EDAStep):
         """Ý nghĩa cho phạm vi lớp (§4), chỉ số (§6) và chia donor (§5.1, §6), sinh từ bảng đã tính."""
         k = self.params["min_donors"]
         sc = summ.iloc[1]  # dòng "có mặt ở ≥k donor"
-        res.add_interpretation(f"Quy tắc ≥{k} donor (§4) giữ {sc.n_classes}/{summ.n_classes.iloc[0]} lớp với {sc.pct_cells:.1f}% tế bào ⇒ "
-                               + ("giữ phần lớn quan sát như §4 kỳ vọng" if sc.pct_cells > 50 else "KHÔNG còn giữ phần lớn quan sát như §4 giả định")
-                               + "; các lớp bị loại phải được công bố (§4).")
+        res.add_interpretation(f"Quy tắc cũ ≥{k}/9 donor (§4 Bảng 1, dùng nhãn cả donor validation/test) giữ {sc.n_classes}/{summ.n_classes.iloc[0]} lớp "
+                               f"với {sc.pct_cells:.1f}% tế bào; chỉ là số đối chiếu, KHÔNG phải benchmark — C_train train-only ở bước splits (§4).")
         kept = per[per[f"ge_{k}_donors"]].set_index("cell_type").n_cells
         ir = kept.max() / kept.min()
         res.add_interpretation(f"Trong {len(kept)} lớp, lớn nhất/nhỏ nhất = {ir:,.0f} lần (lớp nhỏ nhất `{kept.idxmin()}`: "
@@ -103,9 +104,9 @@ class LabelsStep(EDAStep):
         tr_sites = set(ds.columns[ds.reindex([d for d in TRAIN_DONORS if d in ds.index]).sum() > 0])
         held = {d: set(ds.columns[ds.loc[d] > 0]) for d in (VAL_DONOR, TEST_DONOR) if d in ds.index}
         miss = {d: s - tr_sites for d, s in held.items() if s - tr_sites}
-        res.add_interpretation("Site của donor validation/test đều có trong train ⇒ Site đủ điều kiện làm biến batch cho totalVI (§5.1)."
-                               if not miss else "Site " + "; ".join(f"{sorted(s)} của donor {d}" for d, s in miss.items())
-                               + " không có trong train ⇒ không dùng Site làm biến batch totalVI cho donor đó (§5.1).")
+        res.add_interpretation(("Site của donor validation/test đều có trong train." if not miss else "Site " + "; ".join(
+            f"{sorted(s)} của donor {d}" for d, s in miss.items()) + " không có trong train.")
+                               + " Mô tả thuần; totalVI không dùng biến batch (`batch_key=None`, §5.1).")
 
     # ---------------------------------------------------------------- figures
     def _fig_class(self, res, per, n) -> None:

@@ -2,4 +2,4 @@
 
 | Bước | Kiểm chứng đạt | Checkpoint | Báo cáo |
 |---|---|---|---|
-| `splits` | 14/14 | có | [splits/report.md](splits/report.md) |
+| `splits` | 9/9 | có | [splits/report.md](splits/report.md) |

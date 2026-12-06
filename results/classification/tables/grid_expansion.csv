@@ -1,0 +1,7 @@
+﻿protocol,split_name,representation,model,param,grid,edge,added,best_before,best_after,still_at_edge
+donor,donor_7_1_1,raw,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+donor,donor_7_1_1,pca,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.1, ""class_weight"": ""balanced""}",False
+donor,donor_7_1_1,totalvi,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_4_1_s30,raw,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_7_3_s30,raw,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_6_4_s30,raw,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True

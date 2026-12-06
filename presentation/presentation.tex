@@ -1,0 +1,385 @@
+% Slide giữa kỳ — biên dịch: xelatex -interaction=nonstopmode presentation.tex (2 lần)
+% Mọi con số lấy từ kết quả pipeline (thư mục results); hình chép sang figures/.
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usetheme{metropolis}
+\metroset{sectionpage=none, numbering=fraction}
+\usepackage{appendixnumberbeamer}
+
+\usepackage{fontspec}
+\setsansfont{DejaVuSans}[Extension=.ttf, BoldFont=DejaVuSans-Bold, ItalicFont=DejaVuSans-Oblique, BoldItalicFont=DejaVuSans-BoldOblique]
+\setmainfont{DejaVuSerif}[Extension=.ttf, BoldFont=DejaVuSerif-Bold, ItalicFont=DejaVuSerif-Italic, BoldItalicFont=DejaVuSerif-BoldItalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=DejaVuSansMono-Bold]
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{colortbl}
+\graphicspath{{figures/}}
+
+\definecolor{cblue}{HTML}{457B9D}
+\definecolor{cgreen}{HTML}{2A9D8F}
+\definecolor{cred}{HTML}{E63946}
+\definecolor{cgray}{HTML}{6C757D}
+\definecolor{highlight}{HTML}{E8F5E9}
+\newcommand{\hl}[1]{\textcolor{cblue}{\textbf{#1}}}
+\newcommand{\pending}[1]{\begin{center}\fbox{\parbox{0.8\textwidth}{\centering\vspace{1.2cm}\textcolor{cgray}{Chờ kết quả chạy lại: #1}\vspace{1.2cm}}}\end{center}}
+
+\title{Phân loại tế bào tủy xương từ dữ liệu RNA và protein đơn bào}
+\subtitle{So sánh các phương pháp học máy cổ điển — Báo cáo giữa kỳ}
+\author{Nguyễn Hoàng Đạt \and Nguyễn Hải Yến \and Phan Thị Mai Trang}
+\institute{Môn Học máy \quad·\quad GVHD: \rule{4cm}{0.4pt}}
+\date{12/2026}
+
+\begin{document}
+
+\maketitle
+
+%================= NỘI DUNG CHÍNH (~10 phút) =================
+\section{Bài toán và dữ liệu}
+
+\begin{frame}{Dự đoán loại của từng tế bào từ RNA + protein}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering
+\begin{tabular}{lr}
+\toprule
+Tế bào & 90.261 \\
+Gene (GEX) & 13.953 \\
+Protein (ADT) & 134 \\
+Loại tế bào & 45 \\
+Donor / Site & 9 / 4 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}{\scriptsize CITE-seq BMMC, NeurIPS 2021 [1–3]}
+\column{0.56\textwidth}
+\begin{itemize}
+  \item Phân loại đa lớp: 2.134 đặc trưng (2.000 HVG + 134 ADT), PCA, totalVI.
+  \item Lớp mất cân bằng (lớn/nhỏ = 91 lần) $\Rightarrow$ chỉ số chính \hl{Macro-F1}.
+  \item Câu hỏi chính: điểm số giữ được bao nhiêu trên \hl{donor mới}?
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Đánh giá trên donor chưa thấy; benchmark 34 lớp $C_{train}$}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\begin{tabular}{llr}
+\toprule
+Phần & Donor & Tế bào $C_{train}$ \\
+\midrule
+Train & 7 donor & 69.088 \\
+Validation & 13272 & 6.827 \\
+Test (khóa) & 28045 & 10.481 \\
+\bottomrule
+\end{tabular}
+\column{0.48\textwidth}
+\begin{itemize}
+  \item $C_{train}$: lớp có ở $\ge m = 5$ donor train $\Rightarrow$ \hl{34 lớp}.
+  \item Chọn siêu tham số: donor CV 3 fold.
+  \item Đối chứng: random split 4:1, 7:3, 6:4 trong 7 donor train.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\section{Tiền xử lý}
+
+\begin{frame}{Tiền xử lý: đổi lựa chọn không làm đổi kết quả}
+\centering
+\includegraphics[height=5.0cm]{sensitivity.png}
+
+\small Softmax–Logistic, donor CV 3 fold: $|\Delta\text{Macro-F1}| \le 0{,}008$ ($\approx 1/5$ SD giữa fold); không biến thể nào tăng $\ge 0{,}01$ ở $\ge 2/3$ fold $\Rightarrow$ giữ \hl{2.000 HVG}, pseudocount 1, tổng 10.000.
+\end{frame}
+
+\begin{frame}{Cân bằng hai modality (B) tăng Macro-F1 của PCA ở cả 3 fold}
+\centering
+\includegraphics[height=4.6cm]{modality.png}
+
+\small B: mỗi khối nhân $1/\sqrt{\operatorname{tr}\hat\Sigma_{train}}$ $\Rightarrow$ tỷ trọng phương sai RNA 93,7\% $\to$ 50\%.\\
+B $-$ A: \hl{+0,037} Macro-F1 trung bình, $\ge 0{,}01$ ở 3/3 fold, recall lớp ít mẫu +0,105 $\Rightarrow$ khóa B cho PCA.
+\end{frame}
+
+\section{Giảm chiều và trực quan hóa}
+
+\begin{frame}{PCA: PC1–PC4 tô theo loại tế bào; PCA-90 cần 1.347 thành phần}
+\centering
+\includegraphics[height=4.7cm]{pca_pairs_cell_type.png}
+
+\small PC1–PC4 giữ 25,8\% phương sai; số PC đạt 80/90/95\%: 838 / \hl{1.347} / 1.657 trên 2.134.\\
+PCA-80/95 cho Macro-F1 tương đương PCA-90 (0,629 / 0,632 / 0,633) $\Rightarrow$ giữ PCA-90.
+\end{frame}
+
+\begin{frame}{totalVI [4]: chọn số chiều latent d = 16 theo ELBO}
+\centering
+\includegraphics[height=4.9cm]{zpc_pairs_d16.png}
+
+\small ELBO validation ($\uparrow$): d = 16 \hl{$-1379{,}67$} · d = 32 $-1388{,}76$ · d = 64 $-1383{,}55$.\\
+scIB tổng (d = 16): totalVI 0,538 so với PCA 0,512.
+\end{frame}
+
+\section{Phân loại}
+
+\begin{frame}{Donor mới: Softmax–Logistic trên 2.134 đặc trưng tốt nhất}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Biểu diễn & Dummy & GNB & Softmax \\
+\midrule
+P = 2.134 & 0,001 & 0,357 & \cellcolor{highlight}\textbf{0,776} \\
+PCA-90 & 0,001 & 0,627 & 0,765 \\
+totalVI & 0,001 & 0,712 & 0,689 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}{\scriptsize Macro-F1 trên 34 lớp, donor 13272 (6.827 tế bào, coverage 100\%)}
+\column{0.48\textwidth}
+\begin{itemize}
+  \item Mọi mô hình vượt xa baseline Dummy.
+  \item GNB cần giảm chiều: 0,357 $\to$ 0,712 với totalVI.
+  \item Donor CV (trung bình 3 fold) thấp hơn: Softmax 0,625 / 0,632 / 0,571 (P / PCA / totalVI).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Random split cho điểm cao hơn donor split}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Mô hình & Donor & Random \\
+\midrule
+Softmax, P = 2.134 & 0,776 & 0,820 \\
+Softmax, PCA-90 & 0,765 & \textbf{0,838} \\
+GNB, P = 2.134 & 0,357 & 0,320 \\
+GNB, PCA-90 & 0,627 & 0,665 \\
+Dummy & 0,001 & 0,013 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}{\scriptsize Macro-F1 validation; random = trung bình 4:1, 7:3, 6:4 (seed 30)}
+\column{0.46\textwidth}
+\begin{itemize}
+  \item Random để cùng donor ở cả train và validation $\Rightarrow$ Softmax cao hơn 0,04–0,07.
+  \item Softmax trên 2.134 đặc trưng: train 0,986 so với donor 0,776 (gap 0,21).
+  \item 15/18 cấu hình bị gắn cờ overfitting.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\section{Kết luận}
+
+\begin{frame}{Hạn chế và kế hoạch cuối kỳ}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Hạn chế}
+\small
+\begin{itemize}
+  \item Validation/test mỗi tập 1 donor; donor và site trộn lẫn.
+  \item Chỉ seed 30; K-Means bỏ; Decision Tree tắt (phụ lục).
+  \item totalVI chạy hết 400 epoch, chưa xác nhận hội tụ.
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Cuối kỳ (28/12/2026)}
+\small
+\begin{itemize}
+  \item Bật Decision Tree, thêm LinearSVC.
+  \item Hồi quy Ridge, RandomForestRegressor từ xác suất Softmax–Logistic.
+  \item Khóa cấu hình, mở donor test 28045.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tài liệu tham khảo}
+\scriptsize
+\begin{enumerate}
+  \item[{[1]}] Stoeckius et al., ``Simultaneous epitope and transcriptome measurement in single cells'', Nature Methods 14, 2017.
+  \item[{[2]}] Luecken et al., ``A sandbox for prediction and integration of DNA, RNA, and proteins in single cells'', NeurIPS Datasets and Benchmarks 2021.
+  \item[{[3]}] NCBI GEO, hồ sơ GSE194122.
+  \item[{[4]}] Gayoso et al., ``Joint probabilistic modeling of single-cell multi-omic data with totalVI'', Nature Methods 18, 2021.
+  \item[{[5]}] Wolf et al., ``SCANPY: large-scale single-cell gene expression data analysis'', Genome Biology 19, 2018.
+  \item[{[6]}] Pedregosa et al., ``Scikit-learn: Machine Learning in Python'', JMLR 12, 2011.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[standout]
+  Cảm ơn thầy cô và các bạn!\\[1em]
+  {\large Câu hỏi?}
+\end{frame}
+
+%================= PHỤ LỤC =================
+\appendix
+\section{Phụ lục}
+
+\begin{frame}[standout]
+  Phụ lục
+\end{frame}
+
+\begin{frame}{Phụ lục A1 — Audit: ma trận X của nhà cung cấp chưa log, phải bắt đầu từ counts}
+\begin{itemize}
+  \item 19/19 kiểm chứng tự động đạt; counts nguyên $\ge 0$, không thiếu nhãn.
+  \item $X_{GEX} = C/s_i$ trên 131.353.640 giá trị khác 0 (sai số tương đối tối đa $5{,}95\times10^{-8}$); $\max X_{GEX} = 2{,}1\times10^{7}$ nên chưa log.
+  \item $X_{ADT} = \log(1 + C/g_i)$, lệch CLR của kế hoạch tới 4,3 $\Rightarrow$ tính lại CLR từ counts.
+  \item 36 tên trùng GEX↔ADT là hai phép đo khác nhau: định danh theo tên kèm loại phép đo.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A2 — Phân bố 45 lớp (thang log)}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering
+\includegraphics[height=6.5cm]{class_distribution.png}
+\column{0.56\textwidth}
+\small
+\begin{itemize}
+  \item Lớn nhất CD14+ Mono 21.693 tế bào; 5 lớp dưới 100 tế bào.
+  \item Donor validation 13272 chỉ có 5 tế bào Plasma cell IGKC-: Macro-F1 donor dễ dao động.
+  \item 8/9 donor thuộc một site (15078 thuộc cả 4): donor và site không tách được.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A3 — Donor CV 3 fold theo nhóm donor và coverage}
+\centering
+\includegraphics[width=0.66\textwidth]{donor_cv_folds.png}
+\small
+\begin{itemize}
+  \item Chia nhóm thường: coverage fold validation thấp nhất 92,7\% (chia nhóm có phân tầng: 92,5\%); số lớp theo fold ($m_f = 2$): 42 / 41 / 39.
+  \item Coverage $C_{train}$: validation 100\%, test 97,1\% (vắng T reg); 11 lớp bị loại (3,9\% tế bào train).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A4 — Tiền xử lý §5.1 (fit trên train)}
+\begin{itemize}
+  \item RNA: chuẩn hóa tổng 10.000 rồi $\log(1+x)$, giữ 2.000 HVG (phương pháp Seurat v3 trên counts train, scanpy [5]).
+  \item ADT: CLR theo tế bào (pseudocount 1); ghép P = 2.134, z-score bằng thống kê train.
+  \item 28\% đặc trưng donor validation lệch $> 0{,}2$ SD so với train (RNA 25\%, ADT 69\%).
+  \item Sau z-score, RNA chiếm 94\% tổng phương sai $\Rightarrow$ lý do kiểm tra A/B.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A5 — PCA: phổ trị riêng và EVR tích lũy}
+\centering
+\includegraphics[width=0.9\textwidth]{pca_scree.png}
+
+\small PC1 9,15\%, PC2 8,24\%; sau z-score, phương sai còn lại trải đều trên nhiều chiều nên PCA-90 nén ít.
+\end{frame}
+
+\begin{frame}{Phụ lục A6 — totalVI: ELBO và NLL theo số chiều latent}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering\footnotesize
+\begin{tabular}{rrr}
+\toprule
+$d$ & ELBO val. $\uparrow$ & NLL gene / prot. \\
+\midrule
+\rowcolor{highlight} 16 & $-1379{,}67$ & 799,1 / 498,8 \\
+32 & $-1388{,}76$ & 799,9 / 503,8 \\
+64 & $-1383{,}55$ & 800,1 / 500,5 \\
+\bottomrule
+\end{tabular}
+\column{0.56\textwidth}
+\small
+\begin{itemize}
+  \item Counts 2.000 HVG + 134 ADT, không dùng biến batch, seed 30, tối đa 400 epoch, dừng sớm sau 45 epoch không cải thiện, 90\% tế bào train nội bộ (scvi-tools).
+  \item Cả 3 cấu hình chạy hết 400 epoch (khoảng 100 phút mỗi cấu hình).
+  \item ELBO và NLL cho cùng thứ hạng [16, 64, 32]; 14 Z-PC đạt 90\% phương sai latent (d = 16).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A7 — PCA vs totalVI: scIB và tái tạo}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+scIB (d = 16) & Bảo tồn sinh học & Loại batch (donor) & Tổng \\
+\midrule
+totalVI & 0,638 & 0,389 & \textbf{0,538} \\
+PCA & 0,626 & 0,342 & 0,512 \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item totalVI không dùng biến batch: điểm loại batch chỉ đo hiệu ứng donor còn lại.
+  \item NLL tái tạo trên donor validation cao hơn train: gene +30\%, protein +49\%.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A8 — Thiết lập phân loại (scikit-learn [6])}
+\footnotesize
+\begin{tabular}{p{0.36\textwidth}p{0.58\textwidth}}
+\toprule
+Mô hình & Lưới siêu tham số (§5.3) \\
+\midrule
+Dummy (luôn đoán lớp phổ biến nhất) & baseline \\
+Gaussian NB & làm trơn phương sai $10^{-9}, 10^{-8}, 10^{-7}$ \\
+Softmax–Logistic (L2, L-BFGS) & $C$ 0,1 / 1 / 10 (+0,01 nếu nghiệm ở biên); trọng số lớp: không / cân bằng \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item Biểu diễn: P = 2.134 (A), PCA-90 (B, fit lại mỗi fold), totalVI d = 16.
+  \item Random split không dùng totalVI vì encoder đã thấy tế bào validation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A9 — Donor CV từng fold (Macro-F1)}
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+Biểu diễn & Mô hình & Fold 0 & Fold 1 & Fold 2 & TB ± SD \\
+\midrule
+P = 2.134 & GNB & 0,244 & 0,233 & 0,275 & 0,250 ± 0,022 \\
+P = 2.134 & Softmax & 0,598 & 0,606 & 0,671 & 0,625 ± 0,040 \\
+PCA-90 & GNB & 0,473 & 0,481 & 0,545 & 0,500 ± 0,039 \\
+PCA-90 & Softmax & 0,583 & 0,623 & 0,690 & 0,632 ± 0,054 \\
+totalVI & GNB & 0,553 & 0,548 & 0,617 & 0,573 ± 0,039 \\
+totalVI & Softmax & 0,566 & 0,543 & 0,602 & 0,571 ± 0,030 \\
+\bottomrule
+\end{tabular}
+
+
+\vspace{0.2cm}\small Fold validation: 30.669 / 20.921 / 19.962 tế bào; 42 / 41 / 39 lớp; coverage 95 / 93 / 100\%.
+\end{frame}
+
+\begin{frame}{Phụ lục A10 — Calibration Softmax–Logistic (donor split)}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Train-CV} & \multicolumn{2}{c}{Donor validation} \\
+Biểu diễn & Brier & Log-loss & Brier & Log-loss \\
+\midrule
+P = 2.134 & 0,240 & 0,549 & 0,228 & 0,521 \\
+PCA-90 & 0,301 & 0,693 & 0,279 & 0,588 \\
+totalVI & 0,326 & 0,733 & 0,343 & 0,702 \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item Cả 9 cấu hình Softmax được chọn đều dùng trọng số lớp cân bằng: xác suất bị kéo về lớp ít mẫu.
+  \item Chỉ đánh giá calibration, không hiệu chỉnh xác suất.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A11 — Sai khác so với kế hoạch (quyết định của nhóm)}
+\footnotesize
+\centering
+\begin{tabular}{p{0.42\textwidth}p{0.52\textwidth}}
+\toprule
+Kế hoạch & Giữa kỳ \\
+\midrule
+K-Means (§5.3) & Bỏ khỏi đồ án \\
+4 classifier trước giữa kỳ (§8.4) & Decision Tree đã cài nhưng tắt; LinearSVC để cuối kỳ \\
+Seed 30, 42, 52 & Chỉ seed 30 \\
+Pilot totalVI & Bỏ \\
+Chọn chiều totalVI theo ΔNLL (§5.2) & Dùng toàn bộ chiều latent \\
+totalVI theo từng split & Random split không dùng totalVI \\
+A là baseline (§5.1) & B chỉ cho PCA; P = 2.134 giữ A \\
+Số HVG (§5.1) & Giữ 2.000 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\end{document}

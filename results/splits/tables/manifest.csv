@@ -1,7 +1,12 @@
 ﻿key,value
 donor_cv_splitter,GroupKFold
+q_max,3
+m,5
+m_f,2
 random_splitter,train_test_split(stratify) + StratifiedKFold
-n_classes_scope,33
+random_seeds,[30]
+n_classes_C_train,34
+C_train,B1 B IGKC+;B1 B IGKC-;CD14+ Mono;CD16+ Mono;CD4+ T activated;CD4+ T activated integrinB7+;CD4+ T naive;CD8+ T CD49f+;CD8+ T CD57+ CD45RA+;CD8+ T CD57+ CD45RO+;CD8+ T CD69+ CD45RA+;CD8+ T CD69+ CD45RO+;CD8+ T TIGIT+ CD45RA+;CD8+ T TIGIT+ CD45RO+;CD8+ T naive;Erythroblast;G/M prog;HSC;ILC1;Lymph prog;MAIT;MK/E prog;NK;Naive CD20+ B IGKC+;Naive CD20+ B IGKC-;Normoblast;Plasma cell IGKC+;Plasma cell IGKC-;Proerythroblast;Reticulocyte;T reg;Transitional B;cDC2;pDC
 sklearn,1.7.2
 input_obs_sha256,7837d6e168b9f7c2a18f6940c001395588be3f0b4af56b88e941ae7f42f254b4
-assignments_sha256,ed1695ae09c16475d0ec2645055fb0adab339b1c8bae5df76181e7604eeb3288
+assignments_sha256,c7622a64e00969fd8e885877beb35f09ed51c9230c04ce6196128c5026d708e3

@@ -3,7 +3,8 @@
 datasets/
 
 # File phụ do agent tạo (bản xem, mẫu trích, file tạm)
-agents-stuff/
+.agents/
+agents-stuff
 
 # Các định dạng file dữ liệu single-cell & dữ liệu lớn
 *.h5ad
@@ -117,3 +118,10 @@ $RECYCLE.BIN/
 !.vscode/extensions.json
 .idea/
 *.sublime-workspace
+
+# Bản sao lưu / tệp tạm do app.py tạo khi Lưu cấu hình
+configs/*.bak
+configs/*.tmp
+
+# LaTeX intermediate
+*.xdv

@@ -1,7 +1,7 @@
 # Thống kê mô tả theo đặc trưng và toàn ma trận (counts và X)
 
 Bước `feature_stats` · 90,261 tế bào × 14,087 đặc trưng · seed 30
-· tham số: `{'scope': 'all', 'chunk': 500}`
+· tham số: `{'scope': 'train', 'chunk': 500}`
 
 ## Lý thuyết và phương pháp
 
@@ -9,7 +9,7 @@ Bước `feature_stats` · 90,261 tế bào × 14,087 đặc trưng · seed 30
 
 Thống kê mô tả theo **từng đặc trưng** (gene/protein) và trên **toàn ma trận**, báo cáo riêng RNA (GEX) và ADT, riêng hai nguồn
 `layers["counts"]` và `X` (proposal §5.1; Bảng 3 TN1; GĐ1 “thống kê từng đặc trưng và tổng thể theo RNA/ADT”).
-Mặc định `scope="all"` (§5.1: toàn bộ ma trận); `scope` nhận `all | train | val | test`.
+Cấu hình chính `scope="train"` (`configs/eda.yaml`): §5.1 chỉ cho gắn cờ Tukey "trên từng feature của train", nên mọi thống kê đặc trưng tính trên 7 donor train, không dùng donor validation 13272 / test 28045; `scope` nhận `all | train | val | test` (mặc định code `all`).
 
 ### Thống kê (§5.1)
 
@@ -73,16 +73,16 @@ ngoài hàng rào Tukey (Hoaglin, Iglewicz & Tukey, 1986, *JASA* 81(396)); tỷ 
 
 ## Phát hiện
 
-- counts/GEX (90,261 × 13,953): tỷ lệ 0 = 89.57%; mean = 0.4045, median = 0, SD = 20.66, max = 35451; 0 đặc trưng toàn 0; IQR > 0 ở 1,385 đặc trưng (trung vị 5.63% ngoài hàng rào Tukey), IQR = 0 ở 12,568.
-- counts/ADT (90,261 × 134): tỷ lệ 0 = 16.15%; mean = 21.81, median = 4, SD = 171.2, max = 32452; 0 đặc trưng toàn 0; IQR > 0 ở 134 đặc trưng (trung vị 9.22% ngoài hàng rào Tukey), IQR = 0 ở 0.
-- X/GEX (90,261 × 13,953): tỷ lệ 0 = 89.57%; mean = 1.504, median = 0, SD = 798, max = 2.10789e+07; 0 đặc trưng toàn 0; IQR > 0 ở 1,385 đặc trưng (trung vị 6.67% ngoài hàng rào Tukey), IQR = 0 ở 12,568.
-- X/ADT (90,261 × 134): tỷ lệ 0 = 16.15%; mean = 0.7414, median = 0.5481, SD = 0.7391, max = 7.91091; 0 đặc trưng toàn 0; IQR > 0 ở 134 đặc trưng (trung vị 2.92% ngoài hàng rào Tukey), IQR = 0 ở 0.
+- counts/GEX (71,861 × 13,953): tỷ lệ 0 = 89.75%; mean = 0.4004, median = 0, SD = 21.73, max = 35451; 0 đặc trưng toàn 0; IQR > 0 ở 1,356 đặc trưng (trung vị 5.49% ngoài hàng rào Tukey), IQR = 0 ở 12,597.
+- counts/ADT (71,861 × 134): tỷ lệ 0 = 16.21%; mean = 23.52, median = 4, SD = 181.3, max = 25412; 0 đặc trưng toàn 0; IQR > 0 ở 134 đặc trưng (trung vị 9.24% ngoài hàng rào Tukey), IQR = 0 ở 0.
+- X/GEX (71,861 × 13,953): tỷ lệ 0 = 89.75%; mean = 1.674, median = 0, SD = 884, max = 2.10789e+07; 0 đặc trưng toàn 0; IQR > 0 ở 1,356 đặc trưng (trung vị 6.49% ngoài hàng rào Tukey), IQR = 0 ở 12,597.
+- X/ADT (71,861 × 134): tỷ lệ 0 = 16.21%; mean = 0.7494, median = 0.5451, SD = 0.7565, max = 7.76402; 0 đặc trưng toàn 0; IQR > 0 ở 134 đặc trưng (trung vị 2.82% ngoài hàng rào Tukey), IQR = 0 ở 0.
 
 ## Diễn giải kết quả
 
-- RNA có 90% số 0, ADT 16%; trung bình counts mỗi phần tử ADT gấp 54 lần RNA (hơn một bậc độ lớn) ⇒ hai khối phải chuẩn hóa riêng (log1p cho RNA, CLR cho ADT) rồi mới ghép (§5.1).
-- 12,568/13,953 gene (90%) có IQR = 0 ⇒ hàng rào Tukey vô nghĩa với các gene này, nên chỉ mô tả bằng phân vị giá trị khác 0 (`nz_*`).
-- Mỗi protein ADT có trung vị 9.2% counts ngoài hàng rào Tukey, vượt xa 0.7% của phân phối chuẩn ⇒ đuôi phải dài tự nhiên của counts, không phải lỗi; trên X_ADT (dạng log) còn 2.9% ⇒ biến đổi log/CLR (§5.1) nén đuôi này.
+- RNA có 90% số 0, ADT 16%; trung bình counts mỗi phần tử ADT gấp 59 lần RNA (hơn một bậc độ lớn) ⇒ hai khối phải chuẩn hóa riêng (log1p cho RNA, CLR cho ADT) rồi mới ghép (§5.1).
+- 12,597/13,953 gene (90%) có IQR = 0 ⇒ hàng rào Tukey vô nghĩa với các gene này, nên chỉ mô tả bằng phân vị giá trị khác 0 (`nz_*`).
+- Mỗi protein ADT có trung vị 9.2% counts ngoài hàng rào Tukey, vượt xa 0.7% của phân phối chuẩn ⇒ đuôi phải dài tự nhiên của counts, không phải lỗi; trên X_ADT (dạng log) còn 2.8% ⇒ biến đổi log/CLR (§5.1) nén đuôi này.
 - Max X_GEX = 2.11e+07, gấp 595 lần max counts ⇒ chia cho size factor nhỏ khuếch đại giá trị cực trị; không dùng X làm đầu vào (§5.1).
 
 ## Hình
@@ -91,37 +91,37 @@ ngoài hàng rào Tukey (Hoaglin, Iglewicz & Tukey, 1986, *JASA* 81(396)); tỷ 
 
 ![counts_matrix_value_density](figures/counts_matrix_value_density.png)
 
-Mật độ giá trị > 0 trên toàn ma trận, RNA và ADT riêng; nguồn layers["counts"], scope = all, n = 90,261.
+Mật độ giá trị > 0 trên toàn ma trận, RNA và ADT riêng; nguồn layers["counts"], scope = train, n = 71,861.
 
 ### counts_adt_boxplot
 
 ![counts_adt_boxplot](figures/counts_adt_boxplot.png)
 
-Boxplot từng protein ADT (Tukey 1,5·IQR); nguồn layers["counts"], scope = all, n = 90,261.
+Boxplot từng protein ADT (Tukey 1,5·IQR); nguồn layers["counts"], scope = train, n = 71,861.
 
 ### X_matrix_value_density
 
 ![X_matrix_value_density](figures/X_matrix_value_density.png)
 
-Mật độ giá trị > 0 trên toàn ma trận, RNA và ADT riêng; nguồn X, scope = all, n = 90,261.
+Mật độ giá trị > 0 trên toàn ma trận, RNA và ADT riêng; nguồn X, scope = train, n = 71,861.
 
 ### X_adt_boxplot
 
 ![X_adt_boxplot](figures/X_adt_boxplot.png)
 
-Boxplot từng protein ADT (Tukey 1,5·IQR); nguồn X, scope = all, n = 90,261.
+Boxplot từng protein ADT (Tukey 1,5·IQR); nguồn X, scope = train, n = 71,861.
 
 ### counts_feature_stat_histograms
 
 ![counts_feature_stat_histograms](figures/counts_feature_stat_histograms.png)
 
-Histogram mean, SD, CV, tỷ lệ 0, skewness theo đặc trưng; nguồn layers["counts"], scope = all, n = 90,261.
+Histogram mean, SD, CV, tỷ lệ 0, skewness theo đặc trưng; nguồn layers["counts"], scope = train, n = 71,861.
 
 ### X_feature_stat_histograms
 
 ![X_feature_stat_histograms](figures/X_feature_stat_histograms.png)
 
-Histogram mean, SD, CV, tỷ lệ 0, skewness theo đặc trưng; nguồn X, scope = all, n = 90,261.
+Histogram mean, SD, CV, tỷ lệ 0, skewness theo đặc trưng; nguồn X, scope = train, n = 71,861.
 
 ## Bảng
 

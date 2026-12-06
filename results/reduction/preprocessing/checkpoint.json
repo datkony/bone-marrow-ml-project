@@ -1,8 +1,8 @@
 {
- "key": "1a732a5058258ac2761690f17a3dfc3b07abd4df5b98ea1b8d6475bbe1fd9d0f",
+ "key": "2a054a8c84c244b759503665bb1d7297adfd857d763e71eaa6b2e6b65b98257a",
  "checks": [
   {
-   "name": "Số đặc trưng = n_hvg + 134 ADT (§5)",
+   "name": "Số đặc trưng = n_hvg + 134 ADT (§5.1)",
    "passed": true,
    "detail": "P = 2134"
   },
@@ -14,7 +14,7 @@
   {
    "name": "Train sau z-score: mean ≈ 0, SD ≈ 1",
    "passed": true,
-   "detail": "max|mean| = 9.5e-05; max|SD−1| = 6.1e-04"
+   "detail": "max|mean| = 1.1e-04; max|SD−1| = 7.1e-04"
   }
  ],
  "figures": [

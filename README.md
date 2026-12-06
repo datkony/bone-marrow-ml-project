@@ -1,40 +1,36 @@
 # bone-marrow-ml-project
 Comparative Classical Machine Learning Methods for Bone Marrow Cell-Type Classification Using Single-Cell RNA and Protein Data.
 
-Phương pháp và phạm vi theo **`Proposal_hoan_thien_ke_hoach_va_phan_cong3.md`** (tài liệu gốc duy nhất).
+Phương pháp và phạm vi theo **`Proposal_do_an_hoc_may_ban_cuoi_cung.md`** (bản cuối cùng, tài liệu gốc duy nhất).
 
 ## Bài toán
 
-Đầu vào là các phép đo RNA và protein của một tế bào; đầu ra là **một nhãn `cell_type`**, chẳng hạn `CD14+ Mono`, `HSC` hoặc `Reticulocyte`. Mục tiêu là so sánh các bộ phân loại thuộc ba nhóm (phương án cơ sở: Gaussian Naïve Bayes, Logistic Regression đa lớp, RBF SVM; chọn lại được từ danh sách §5.3) trên ba biểu diễn: 2.134 đặc trưng đã tiền xử lý (2.000 HVG + 134 ADT), PCA và totalVI; đánh giá bằng Macro-F1 trên chia ngẫu nhiên và chia theo người hiến. K-Means và hồi quy từ score của bộ phân loại là các thí nghiệm bắt buộc của môn học.
+Đầu vào là các phép đo RNA và protein của một tế bào; đầu ra là **một nhãn `cell_type`**, chẳng hạn `CD14+ Mono`, `HSC` hoặc `Reticulocyte`. So sánh baseline `DummyClassifier` và các bộ phân loại Gaussian Naïve Bayes, Softmax–Logistic (đợt giữa kỳ; Decision Tree đã cài đặt nhưng tắt, LinearSVC để cuối kỳ) trên ba biểu diễn: P = 2.134 đặc trưng đã tiền xử lý (2.000 HVG + 134 ADT), PCA-90 và totalVI; đánh giá bằng Macro-F1 trên benchmark lớp $C_{train}$ với chia theo người hiến và chia ngẫu nhiên (§5.3, §6). Hồi quy từ xác suất Softmax–Logistic làm ở cuối kỳ; K-Means bị bỏ (quyết định của nhóm).
 
 ```mermaid
 flowchart TD
     A["RNA + protein và metadata"] --> B["EDA / audit"]
-    B --> C["Chia train / validation / test<br/>33 lớp; donor 7/1/1; random 4:1, 7:3, 6:4"]
-    C --> D["Chọn 2.000 HVG trên train; giữ 134 ADT"]
-    D --> E["RNA: normalize + log1p<br/>ADT: CLR<br/>Z-score bằng thống kê train"]
+    B --> C["Chia dữ liệu: donor 7/1/1; donor CV 3 fold<br/>C_train: lớp ở ≥ m = q_max + 2 donor train<br/>random 4:1, 7:3, 6:4 trong 7 donor train (seed 30)"]
+    C --> D["2.000 HVG seurat_v3 trên counts train; giữ 134 ADT"]
+    D --> E["RNA: normalize_total 10.000 + log1p<br/>ADT: CLR<br/>Z-score bằng thống kê train"]
     D --> F["Counts RNA / ADT<br/>Không log1p, CLR, z-score"]
 
     subgraph R["Ba biểu diễn"]
-        R1["2.134 đặc trưng"]
-        R2["PCA d ∈ {30, 50, 100}"]
-        R3["totalVI n_latent ∈ {30, 50, 100}"]
+        R1["P = 2.134 đặc trưng"]
+        R2["PCA-90 (trọng số khối B; số PC đạt 90% EVR)"]
+        R3["totalVI, n_latent ∈ {16, 32, 64} chọn bằng ELBO validation<br/>(chỉ giao thức donor)"]
     end
     E --> R1
     E --> R2
     F --> R3
 
-    subgraph M["Bộ phân loại (mỗi nhóm ≥ 1)"]
-        M1["Nhóm 1: Gaussian Naïve Bayes"]
-        M2["Nhóm 2: Logistic Regression"]
-        M3["Nhóm 3: RBF SVM"]
+    subgraph M["Bộ phân loại"]
+        M0["Dummy (most_frequent)"]
+        M1["Gaussian NB<br/>(Decision Tree: cài sẵn, tắt)"]
+        M2["Softmax–Logistic"]
     end
-    R1 --> M1 & M2 & M3
-    R2 --> M1 & M2 & M3
-    R3 --> M1 & M2 & M3
-    M1 --> Q["Macro-F1 trên validation / test<br/>So sánh mô hình, biểu diễn, chiến lược chia"]
-    M2 --> Q
-    M3 --> Q
+    R1 & R2 & R3 --> M0 & M1 & M2
+    M0 & M1 & M2 --> Q["Macro-F1 trên C_train + coverage<br/>CV trong train chọn siêu tham số; donor validation báo cáo<br/>cờ overfitting §6, calibration Softmax"]
 ```
 
 Mọi bước chọn gene, chuẩn hóa, PCA và totalVI chỉ fit trên train/fold-train rồi áp dụng cho validation/test. Donor test `28045` chỉ được đánh giá sau khi khóa cấu hình. `DonorID`/`Site` không dùng làm đặc trưng.
@@ -48,33 +44,50 @@ Bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm
 | File trên Drive | Kích thước | Đặt vào (tính từ gốc repo) | Bắt buộc? |
 |---|---|---|---|
 | [`GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad`](https://drive.google.com/file/d/1nxVIIj7nBDX2US6sYkscOLHIqc2BDOwZ/view) | 596 MB | `data/raw/` | Có |
-| [`TotalVI Embedding/d30.npz`](https://drive.google.com/file/d/1tqbszbilJuAiJbHeRRYg809qAz4dTvGk/view) | 15 MB | `results/reduction/totalvi/embeddings/` | Có, để phân loại trên totalVI mà không train lại (~2 giờ CPU) |
-| [`TotalVI Embedding/d50.npz`](https://drive.google.com/file/d/1YkDwLBqHk2xWk2b4GLg36kVnvKk8J5rJ/view) | 21 MB | `results/reduction/totalvi/embeddings/` | như trên |
-| [`TotalVI Embedding/d100.npz`](https://drive.google.com/file/d/137i0AbjaccSMFKXZ_hHllLpJCNghoWCF/view) | 35 MB | `results/reduction/totalvi/embeddings/` | như trên |
-| [`TotalVI Models/totalvi_model_d30.pt`](https://drive.google.com/file/d/16iKREvMofkaIkKrnlI_-BYlPvcuXAp7l/view) | 10 MB | `results/reduction/totalvi/models/d30/model.pt` (đổi tên) | Khi cần mã hóa tế bào mới (donor test, random split) |
-| [`TotalVI Models/totalvi_model_d50.pt`](https://drive.google.com/file/d/1b43ntBdvEcsnSrxpV8jxEQQgdBl7UuJ7/view) | 11 MB | `results/reduction/totalvi/models/d50/model.pt` (đổi tên) | như trên |
-| [`TotalVI Models/totalvi_model_d100.pt`](https://drive.google.com/file/d/1rySxRLlVYy3fSxsnaHgVEL6zUCBeuW3Y/view) | 12 MB | `results/reduction/totalvi/models/d100/model.pt` (đổi tên) | như trên |
+| `TotalVI Embedding/d16.npz` (chờ upload) | 12 MB | `results/reduction/totalvi/embeddings/` | Có, để phân loại trên totalVI mà không train lại (~1,7 giờ CPU, 3 cấu hình song song) |
+| `TotalVI Embedding/d32.npz` (chờ upload) | 17 MB | `results/reduction/totalvi/embeddings/` | như trên |
+| `TotalVI Embedding/d64.npz` (chờ upload) | 28 MB | `results/reduction/totalvi/embeddings/` | như trên |
+| `TotalVI Embedding/selected.json` (chờ upload) | 271 B | `results/reduction/totalvi/selected.json` | Có, bước phân loại đọc `n_latent` được chọn |
+| `TotalVI Models/totalvi_model_d16.pt` (chờ upload) | 11 MB | `results/reduction/totalvi/models/d16/model.pt` (đổi tên) | Khi cần mã hóa tế bào mới (donor test) |
+| `TotalVI Models/totalvi_model_d32.pt` (chờ upload) | 11 MB | `results/reduction/totalvi/models/d32/model.pt` (đổi tên) | như trên |
+| `TotalVI Models/totalvi_model_d64.pt` (chờ upload) | 12 MB | `results/reduction/totalvi/models/d64/model.pt` (đổi tên) | như trên |
 
 - Đường dẫn file dữ liệu khai báo trong `configs/data.yml`.
-- Mỗi file embedding chứa `z_train`, `z_val` (trung bình hậu nghiệm của z) và `cell_id_train`, `cell_id_val` của donor split; đọc bằng `src.totalvi.encoder.load_embedding(d)`.
-- Embedding chỉ phủ donor train + validation; random split và donor test cần encode thêm bằng mô hình đã train.
-- Mô hình totalVI (scvi-tools 1.3.3) phải đặt đúng `models/d<n>/model.pt` mới nạp được: `src.totalvi.encoder.load_model(d, adata)` rồi `encode(model, adata)`; `adata` tạo bằng `src.totalvi.train.to_anndata` với cùng 2.000 HVG + 134 ADT.
+- `n_latent` được chọn theo ELBO trên donor validation (§5.1): **16** (ELBO/tế bào: d16 −1.379,7; d32 −1.388,8; d64 −1.383,5); đọc bằng `src.totalvi.encoder.selected_n_latent()`.
+- Mỗi file embedding chứa `z_train`, `z_val` (trung bình hậu nghiệm của z) và `cell_id_train`, `cell_id_val`; đọc bằng `src.totalvi.encoder.load_embedding(d)`. Embedding phủ **toàn bộ** tế bào donor train (71.861) và donor validation (7.365), không lọc theo lớp; bước phân loại chỉ dùng embedding cho giao thức donor (random split lấy tế bào từ chính 7 donor train mà encoder đã thấy, §5.1); donor test cần mã hóa thêm bằng mô hình đã train.
+- Mô hình mới train trên HVG `seurat_v3`; embedding/mô hình d30/d50/d100 cũ trên Drive (HVG `seurat` cũ) không dùng được với code hiện tại.
+- Mô hình totalVI (scvi-tools 1.3.3) phải đặt đúng `models/d<n>/model.pt` mới nạp được: `src.totalvi.encoder.load_model(d, adata)` rồi `encode(model, adata)`; `adata` tạo bằng `src.totalvi.train.to_anndata` với cùng 2.000 HVG (`results/reduction/preprocessing/tables/hvg.csv`) + 134 ADT.
 
 ## Cài đặt và chạy
 
-```bash
-# môi trường (uv); requirements.txt đồng bộ với environment.yml
-uv venv --python 3.10 .venv && uv pip install -r requirements.txt
-# hoặc conda: conda env create -f environment.yml && conda activate bone-marrow-ml
+Hướng dẫn đầy đủ (tải dữ liệu, môi trường, tham số, lỗi thường gặp): **[`HUONG_DAN.txt`](HUONG_DAN.txt)**.
 
-python -m src.main        # toàn bộ luồng: eda → splits → reduction (tiền xử lý, PCA, totalVI) → classification
-python -m src.main -v     # như trên, in thêm đường dẫn các hình .png
+**Windows, trọn gói**: `run.bat` tự cài `uv` nếu thiếu, tạo `.venv` (Python 3.10 do uv tải, không cần Python hệ thống), cài thư viện, tải dữ liệu bằng `gdown`, rồi chạy:
+
+```bat
+run.bat                                   :: menu: pipeline / UI / chỉ tải dữ liệu (chưa tải gì trước khi chọn)
+run.bat ui                                :: giao diện Streamlit (không tải dữ liệu trước)
+run.bat download                          :: chỉ môi trường + tải dữ liệu
+run.bat pipeline                          :: mọi giai đoạn
+run.bat pipeline splits classification    :: chỉ các giai đoạn chọn
 ```
 
-- `python` là `.venv\Scripts\python` trên Windows (môi trường mặc định) hoặc `.venv/bin/python` trên macOS/Linux.
-- Mọi thiết lập nằm trong `configs/`; không có tham số dòng lệnh nào khác `-v`.
-- Mỗi bước có checkpoint: dữ liệu, tham số, mã nguồn và docs không đổi thì bỏ qua. totalVI train trên CPU, mô hình cuối giữ ở `checkpoints/totalvi/` (không commit).
-- Notebook `notebooks/03_pca`, `04_decisiontree`, `05_naivebayes` chạy riêng, đọc khối `pca` trong `configs/pca.yaml`.
+**Thủ công** (mọi hệ điều hành):
+
+```bash
+uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+# hoặc conda: conda env create -f environment.yml && conda activate bone-marrow-ml
+
+python -m src.main                         # eda → splits → reduction (tiền xử lý, PCA, totalVI) → classification
+python -m src.main -v                      # như trên, in thêm đường dẫn các hình .png
+python -m src.main --stage classification  # chỉ chạy giai đoạn chọn (lặp --stage để chọn nhiều)
+streamlit run app.py                       # UI: sửa configs/*.yaml, chạy từng giai đoạn (log trực tiếp), xem kết quả
+```
+
+- `python`/`streamlit` là `.venv\Scripts\...` trên Windows (môi trường mặc định) hoặc `.venv/bin/...` trên macOS/Linux.
+- Mọi thiết lập nằm trong `configs/`; tham số dòng lệnh chỉ có `-v` và `--stage`.
+- Mỗi bước có checkpoint: dữ liệu, tham số, mã nguồn và docs không đổi thì bỏ qua. totalVI train trên CPU, checkpoint ở `checkpoints/totalvi/` (không commit).
+- Notebook và script Colab của Trang (`notebooks/`, `src/reduction/03_pca.py`, `src/models/04_decisiontree.py`, `src/models/05_naivebayes.py`) giữ để tham khảo, không dùng.
 
 ## Kết quả và tài liệu
 

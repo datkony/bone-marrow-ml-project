@@ -1,0 +1,46 @@
+{
+ "key": "dc1266c675538f580be4425704198a152476b2ea8ccd4275f51dedbef194fa8b",
+ "checks": [
+  {
+   "name": "Donor không giao nhau giữa train/validation/test",
+   "passed": true,
+   "detail": "7/1/1 theo configs/splits.yaml; giao nhau: không"
+  },
+  {
+   "name": "9 donor của Bảng 2a = 9 DonorID trong obs, tổng tế bào = n_obs",
+   "passed": true,
+   "detail": "9 donor, 90,261/90,261 tế bào"
+  },
+  {
+   "name": "Mọi donor có Site xác định (ghi rõ donor nhiều site)",
+   "passed": true,
+   "detail": "8 donor một site; nhiều site: 15078 (site2 (10,465); site3 (9,521); site4 (5,456); site1 (5,227))"
+  },
+  {
+   "name": "Donor validation/test mỗi donor đúng một Site",
+   "passed": true,
+   "detail": "13272: site4; 28045: site3"
+  },
+  {
+   "name": "Bảng 2a: không trường bắt buộc nào trống/'Chờ audit'",
+   "passed": true,
+   "detail": "0 ô thiếu trên ['Site', 'so_te_bao', 'so_lop_quan_sat', 'lop_chinh_pct']"
+  },
+  {
+   "name": "Data dictionary: mọi trường AnnData có ý nghĩa và vai trò predictor",
+   "passed": true,
+   "detail": "38 trường; chờ audit: không"
+  },
+  {
+   "name": "Trường cấp donor hằng trong mỗi donor",
+   "passed": true,
+   "detail": "['DonorNumber', 'VendorLot', 'DonorAge', 'DonorBMI', 'DonorBloodType', 'DonorRace', 'Ethnicity', 'DonorGender', 'QCMeds', 'DonorSmoker']; không hằng: không"
+  }
+ ],
+ "figures": [],
+ "files": [
+  "results/eda/audit/report.md",
+  "results/eda/audit/tables/bang_2a_donor_site_class.csv",
+  "results/eda/audit/tables/data_dictionary.csv"
+ ]
+}

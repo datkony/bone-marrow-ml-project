@@ -1,0 +1,105 @@
+\chapter{Kiến thức lý thuyết của các phương pháp}\label{ch:theory}
+
+Chương này tóm tắt cơ sở lý thuyết của các phương pháp dùng ở giữa kỳ; định nghĩa theo đề cương (mục 5.1--5.3 và 6). Ký hiệu: tế bào $i=1,\dots,n$ có counts RNA $x_i\in\mathbb N^{G}$, counts protein (ADT) $a_i\in\mathbb N^{T}$ với $T=134$ và nhãn $y_i\in\Ctrain$, $K=|\Ctrain|$. Mọi tham số học từ dữ liệu chỉ được fit trên train (hoặc fold-train) rồi áp dụng nguyên cho phần giữ lại.
+
+\section{Tiền xử lý dữ liệu hai modality}\label{sec:ch2-prep}
+
+\paragraph{Chuẩn hóa RNA.} Tổng counts của tế bào (\emph{library size}) phụ thuộc nhiều vào hiệu suất bắt giữ và độ sâu giải trình tự. Mỗi tế bào được đưa về cùng tổng $L=10^4$ rồi lấy log~\cite{Wolf2018}:
+\begin{equation}
+\tilde x_{ig}=\log\Bigl(1+\frac{L\,x_{ig}}{s_i}\Bigr),\qquad s_i=\sum_{g\in\mathcal G}x_{ig},
+\end{equation}
+với $\mathcal G$ là \emph{toàn bộ} gene, để hệ số quy mô không phụ thuộc danh sách gene được chọn. $\log(1+\cdot)$ xử lý được giá trị 0, nén đuôi phải của counts và giảm sự phụ thuộc của phương sai vào trung bình; sau đó mới giữ các HVG.
+
+\paragraph{Chọn gene biến thiên cao (HVG) theo Seurat v3.} Với counts quá phân tán, phương sai tăng theo trung bình nên không thể xếp hạng gene trực tiếp theo phương sai. Phương pháp Seurat v3~\cite{Stuart2019,Wolf2018} làm việc trên counts train: tính trung bình $\mu_g$ và phương sai mỗi gene, khớp quan hệ trung bình--phương sai bằng hồi quy cục bộ (loess) $\log_{10}\hat\sigma_g^2=f(\log_{10}\mu_g)$, rồi chuẩn hóa theo độ lệch chuẩn \emph{kỳ vọng}:
+\begin{equation}
+u_{ig}=\min\Bigl(\frac{x_{ig}-\mu_g}{\hat\sigma_g},\,\sqrt n\Bigr),\qquad
+\sigma^2_{g,\mathrm{norm}}=\widehat{\operatorname{Var}}_i(u_{ig}).
+\end{equation}
+$\sigma^2_{g,\mathrm{norm}}>1$ nghĩa là gene biến thiên nhiều hơn mức dự kiến từ nhiễu ở cùng mức biểu hiện; ngưỡng cắt $\sqrt n$ hạn chế ảnh hưởng của vài tế bào cực trị. Giữ 2.000 gene có $\sigma^2_{g,\mathrm{norm}}$ lớn nhất; cùng 134 protein, đầu vào có $P=2.134$ đặc trưng.
+
+\paragraph{Biến đổi CLR cho ADT.} Counts protein mang tính tương đối (phụ thuộc lượng kháng thể bắt được và nền không đặc hiệu). Biến đổi log-tỷ số định tâm của Aitchison~\cite{Aitchison1986}, chuẩn cho CITE-seq~\cite{Stoeckius2017}, so mỗi protein với trung bình hình học trong cùng tế bào:
+\begin{equation}
+\mathrm{CLR}_{it}=\log(a_{it}+1)-\frac{1}{T}\sum_{k=1}^{T}\log(a_{ik}+1).
+\end{equation}
+Pseudocount 1 xử lý counts bằng 0; nhân mọi counts của một tế bào với một hằng số chỉ dịch các log một lượng chung bị trừ đi, nên CLR (xấp xỉ) bất biến với quy mô theo tế bào.
+
+\paragraph{z-score và cân bằng hai khối.} Mỗi đặc trưng được chuẩn hóa $x'_{ij}=(x_{ij}-\hat\mu_j)/\hat s_j$ bằng trung bình, độ lệch chuẩn của train, để không đặc trưng nào chi phối PCA chỉ vì biên độ số (đặc trưng có $\hat s_j=0$ được báo cáo riêng). Tuy vậy, với $\hat\Sigma_m$ là hiệp phương sai mẫu (mẫu số $n-1$) của khối $m\in\{\mathrm R,\mathrm{ADT}\}$ có $p_m$ đặc trưng, tổng phương sai khối $\operatorname{Tr}(\hat\Sigma_m)\approx p_m$, nên khối RNA ($p_{\mathrm R}=2.000$) lớn gấp khoảng 15 lần khối ADT ($134$). Đề cương đặt hai cấu hình:
+\begin{equation}
+X^{(A)}=\bigl[X_{\mathrm R},X_{\mathrm{ADT}}\bigr],\qquad
+X^{(B)}=\bigl[w_{\mathrm R}X_{\mathrm R},\,w_{\mathrm{ADT}}X_{\mathrm{ADT}}\bigr],\qquad
+w_m=1\big/\sqrt{\operatorname{Tr}(\hat\Sigma_{m,\mathrm{train}})} .
+\end{equation}
+Ở B, $\operatorname{Tr}(w_m^2\hat\Sigma_m)=1$ cho mỗi khối, tức mỗi đặc trưng ADT nặng hơn đặc trưng RNA khoảng $\sqrt{p_{\mathrm R}/p_{\mathrm{ADT}}}$ lần. Đây là cân bằng ``năng lượng phương sai'', không khẳng định hai modality có giá trị sinh học ngang nhau; A là cấu hình cơ sở, quy tắc chuyển sang B và phạm vi áp dụng ở Chương~\ref{ch:data}. Counts đầu vào totalVI không được cân bằng.
+
+\section{Phân tích thành phần chính (PCA)}\label{sec:ch2-pca}
+
+Cho $\tilde X\in\mathbb R^{n\times P}$ là ma trận train đã định tâm, $\hat\Sigma=\tilde X^\top\tilde X/(n-1)$. PCA tìm $k$ hướng trực giao giữ nhiều phương sai nhất, tương đương cực tiểu sai số tái tạo~\cite{Hastie2009,Bishop2006}:
+\begin{equation}
+V_k=\arg\max_{V^\top V=I_k}\operatorname{Tr}\bigl(V^\top\hat\Sigma V\bigr)=\arg\min_{V^\top V=I_k}\bigl\lVert\tilde X-\tilde XVV^\top\bigr\rVert_F^2 .
+\end{equation}
+Nghiệm là $k$ vector riêng đầu của $\hat\Sigma=V\Lambda V^\top$ ($\lambda_1\ge\dots\ge\lambda_P\ge0$); từ phân rã giá trị suy biến $\tilde X=UDV^\top$ có $\lambda_j=d_j^2/(n-1)$ và điểm chiếu $Z_k=\tilde XV_k=U_kD_k$, các thành phần không tương quan, $\operatorname{Var}(z_j)=\lambda_j$, trung bình 0 trên tập fit. Tế bào mới được chiếu bằng tham số train: $z=V_k^\top(x-\bar x_{\mathrm{train}})$. Tỷ lệ phương sai giải thích và quy tắc chọn số chiều:
+\begin{equation}
+\mathrm{EVR}_j=\frac{\lambda_j}{\sum_{l=1}^{P}\lambda_l},\qquad
+\mathrm{EVR}_{\mathrm{cum}}(k)=\sum_{j=1}^{k}\mathrm{EVR}_j,\qquad
+d_q=\min\{k:\mathrm{EVR}_{\mathrm{cum}}(k)\ge q\}.
+\end{equation}
+Số chiều chính là $d_{0,9}$ (PCA-90, tiêu chí vận hành đăng ký trước); $d_{0,8}$, $d_{0,95}$ dùng kiểm tra độ nhạy. Khi phân loại, PCA được fit lại trong từng fold-train. PCA không giám sát: nó tối đa hóa phương sai, không phải khả năng phân biệt lớp, nên PC1--PC4 (dùng để trực quan hóa) chưa chắc là các trục tách loại tế bào tốt nhất.
+
+\section{totalVI}\label{sec:ch2-totalvi}
+
+totalVI~\cite{Gayoso2021,Gayoso2022} là mô hình sinh xác suất dạng bộ mã hóa tự động biến phân (VAE)~\cite{Kingma2014} cho counts RNA và protein của cùng tế bào. Khác PCA, nó dùng trực tiếp counts (không log, CLR hay z-score) và học biến tiềm ẩn chung $z_i\in\mathbb R^{d}$ qua mạng nơ-ron phi tuyến. Mô hình sinh:
+\begin{equation}
+\begin{aligned}
+&z_i\sim\mathcal N(0,I_d),\qquad \rho_i=\operatorname{softmax}\bigl(f_\rho(z_i)\bigr),\qquad x_{ig}\mid z_i\sim\mathrm{NB}\bigl(\ell_i\rho_{ig},\,r_g\bigr),\\
+&a_{it}\mid z_i,\beta_{it}\sim\eta_{it}\,\mathrm{NB}(\beta_{it},\tilde r_t)+(1-\eta_{it})\,\mathrm{NB}(\alpha_{it}\beta_{it},\tilde r_t),\qquad \beta_{it}\sim\operatorname{LogNormal}(c_t,\delta_t^2),
+\end{aligned}
+\end{equation}
+với $\mathrm{NB}(\mu,r)$ là nhị thức âm trung bình $\mu$, phương sai $\mu+\mu^2/r$ (mô tả counts quá phân tán). Với RNA, $\rho_i$ là tỷ lệ biểu hiện trên các gene, $\ell_i=\sum_g x_{ig}$ là library size quan sát. Với protein, counts là hỗn hợp của \emph{nền} $\beta_{it}$ (gắn kháng thể không đặc hiệu, prior ước lượng từ dữ liệu) và \emph{tín hiệu} lớn hơn nền $\alpha_{it}=1+f_\alpha(z_i)_t$ lần, $\eta_{it}=\operatorname{sigmoid}(f_\eta(z_i)_t)$ là xác suất chỉ có nền; $f_\rho,f_\alpha,f_\eta$ là các nhánh của decoder (tham số $\theta$). Không khai báo biến batch (donor, site) vì donor validation/test chưa thấy khi huấn luyện; đổi lại latent không được hiệu chỉnh hiệu ứng donor/site.
+
+Hậu nghiệm $p(z_i,\beta_i\mid x_i,a_i)$ không tính được nên được xấp xỉ bằng $q_\phi$ do encoder dùng chung sinh ra, với $q_\phi(z_i\mid x_i,a_i)=\mathcal N\bigl(\mu_\phi(x_i,a_i),\operatorname{diag}\sigma^2_\phi(x_i,a_i)\bigr)$. Encoder và decoder được học đồng thời bằng cách cực đại cận dưới bằng chứng (ELBO):
+\begin{multline}
+\mathrm{ELBO}_i=\mathbb E_{q_\phi}\bigl[\log p_\theta(x_i\mid z_i)+\log p_\theta(a_i\mid z_i,\beta_i)\bigr]\\
+-\mathrm{KL}\bigl(q_\phi(z_i)\,\|\,p(z_i)\bigr)-\mathrm{KL}\bigl(q_\phi(\beta_i)\,\|\,p(\beta_i)\bigr)\le\log p_\theta(x_i,a_i).
+\end{multline}
+Số hạng đầu đo độ khớp tái tạo; các số hạng KL kéo hậu nghiệm về prior, đóng vai trò điều chuẩn. ELBO là cận dưới, không phải log-likelihood biên. Gradient được ước lượng bằng phép tham số hóa lại $z=\mu_\phi+\sigma_\phi\odot\varepsilon$, $\varepsilon\sim\mathcal N(0,I)$~\cite{Kingma2014}; tối ưu theo minibatch, trọng số KL tăng dần từ 0 lên 1 (KL warm-up), dừng sớm khi ELBO trên 10\% tế bào train giữ lại hết cải thiện. Quá trình không dùng nhãn.
+
+Mỗi $d\in\{16,32,64\}$ là một mô hình riêng; chọn $d$ có ELBO trung bình mỗi tế bào cao nhất trên donor validation, tính bằng mô hình đã cố định (hold-out chỉ đi qua encoder). Biểu diễn tế bào là trung bình hậu nghiệm $\hat z_i=\mu_\phi(x_i,a_i)$, dùng mọi chiều latent. Sai số tái tạo $-\log p_\theta(x_i\mid\hat z_i)$, $-\log p_\theta(a_i\mid\hat z_i)$ trên hold-out là chỉ số chẩn đoán theo từng modality. totalVI phi tuyến nên không có EVR của dữ liệu đầu vào; PCA trên $\hat Z$ cho \emph{EVR trong không gian latent}, không phải phương sai RNA--ADT gốc được giữ và không so trực tiếp với EVR của PCA gốc.
+
+\section{Các mô hình phân loại}\label{sec:ch2-cls}
+
+\paragraph{Mô hình đối chứng Dummy.} Luôn dự đoán lớp phổ biến nhất của train, $\hat y=\arg\max_k n_k$, không dùng đặc trưng; Macro-F1 của nó bằng F1 của lớp lớn nhất chia cho $K$. Mô hình không vượt mốc này thì lợi ích dự đoán chưa được chứng minh.
+
+\paragraph{Gaussian Naïve Bayes (mô hình sinh).} Giả định các đặc trưng độc lập có điều kiện theo lớp và có phân phối chuẩn trong từng lớp~\cite{Bishop2006,Hastie2009}:
+\begin{equation}
+\log p(k\mid x)=\log\pi_k-\frac12\sum_{j=1}^{P}\Bigl[\log(\sigma^2_{kj}+\varepsilon)+\frac{(x_j-\mu_{kj})^2}{\sigma^2_{kj}+\varepsilon}\Bigr]+\text{const},\qquad \varepsilon=\gamma\max_{j}\widehat{\operatorname{Var}}(x_j),
+\end{equation}
+với $\pi_k=n_k/n$ và $\mu_{kj},\sigma^2_{kj}$ ước lượng hợp lý cực đại; $\hat y=\arg\max_k p(k\mid x)$. Hệ số làm trơn phương sai $\gamma$ (lưới $10^{-9},10^{-8},10^{-7}$) cộng $\varepsilon$ vào mọi phương sai lớp: không có nó, một đặc trưng gần hằng trong một lớp (gene thưa ở lớp ít mẫu) có $\sigma^2_{kj}\to0$ làm số hạng bình phương bùng nổ và một đặc trưng quyết định dự đoán; $\gamma$ lớn hơn làm phân phối lớp phẳng và ổn định hơn. Giả định độc lập chỉ là xấp xỉ vì gene và protein tương quan mạnh, nên xác suất thường quá tự tin. Mô hình không có trọng số lớp.
+
+\paragraph{Hồi quy Softmax--Logistic đa lớp (mô hình phân biệt, tuyến tính).}~\cite{Hastie2009,James2023}
+\begin{equation}
+p(k\mid x)=\frac{\exp(w_k^\top x+b_k)}{\sum_{r=1}^{K}\exp(w_r^\top x+b_r)},\qquad
+\min_{W,b}\ \frac12\lVert W\rVert_F^2-C\sum_{i=1}^{n}\omega_{y_i}\log p(y_i\mid x_i).
+\end{equation}
+Mục tiêu là entropy chéo có trọng số cộng điều chuẩn L2, lồi chặt theo $W$ nên có nghiệm duy nhất, giải bằng phương pháp tựa Newton L-BFGS~\cite{Liu1989}. $C$ là nghịch đảo cường độ điều chuẩn: $C$ nhỏ ép trọng số nhỏ (mô hình đơn giản, ít phương sai), $C$ lớn cho phép khớp sát train (lưới $0{,}1;1;10$). Trọng số lớp $\omega_k=1$ hoặc cân bằng $\omega_k=n/(Kn_k)$~\cite{King2001,Pedregosa2011}: mỗi lớp đóng góp tổng trọng số như nhau, tăng recall lớp ít mẫu nhưng làm xác suất lệch khỏi tần suất tự nhiên, nên calibration được đánh giá theo cấu hình được chọn.
+
+\section{Giao thức đánh giá và các chỉ số}\label{sec:ch2-eval}
+
+\paragraph{Chỉ số phân loại.} Với lớp $c$: $\mathrm P_c=\mathrm{TP}_c/(\mathrm{TP}_c+\mathrm{FP}_c)$, $\mathrm R_c=\mathrm{TP}_c/(\mathrm{TP}_c+\mathrm{FN}_c)$, $\mathrm F1_c=2\mathrm P_c\mathrm R_c/(\mathrm P_c+\mathrm R_c)$ (bằng 0 khi mẫu số bằng 0). Chỉ số chính là Macro-F1 trên tập lớp cố định $\Ctrain$~\cite{Sokolova2009}, kèm độ phủ lớp:
+\begin{equation}
+\text{Macro-F1}=\frac{1}{|\Ctrain|}\sum_{c\in\Ctrain}\mathrm F1_c,\qquad
+\mathrm{Coverage}=\frac{|C_{\mathrm{observed}}|}{|\Ctrain|},
+\end{equation}
+với $C_{\mathrm{observed}}$ là các lớp có mẫu thật trong tập đánh giá. Macro-F1 cho mọi lớp trọng số như nhau nên nhạy với lớp hiếm; Accuracy và Weighted-F1 bị lớp lớn chi phối và chỉ là chỉ số phụ. Giữ cố định $\Ctrain$ để không che lớp vắng; Macro-F1$_{\mathrm{observed}}$ (chỉ trên $C_{\mathrm{observed}}$) là chỉ số bổ sung, đọc cùng coverage. Khoảng cách tổng quát hóa $G_{F1,\mathrm{obs}}=\text{Macro-F1}_{\mathrm{train}}-\text{Macro-F1}_{\mathrm{val}}$, tính trên cùng $C^{\mathrm{val}}_{\mathrm{observed}}$, có ngưỡng cảnh báo 0,05; cấu hình chỉ bị gắn cờ overfitting khi vượt ngưỡng và fold-validation thấp hơn fold-train ở ít nhất hai phần ba số fold.
+
+\paragraph{Kiểm định chéo theo donor.} Tế bào cùng donor chia sẻ hiệu ứng người hiến và địa điểm nên không độc lập; chia ngẫu nhiên theo tế bào đặt cùng donor ở cả hai phía và làm ước lượng hiệu năng trên donor mới lạc quan~\cite{Roberts2017}. Kiểm định chéo theo nhóm chia tập donor train $\mathcal D$ thành $F=3$ phần rời nhau; ở fold $f$, mô hình với siêu tham số $\lambda$ fit trên tế bào của $\mathcal D\setminus\mathcal D_f$ và đánh giá trên $\mathcal D_f$:
+\begin{equation}
+\widehat M_{\mathrm{CV}}(\lambda)=\frac1F\sum_{f=1}^{F}\text{Macro-F1}\bigl(\hat h_\lambda^{(-f)};\mathcal D_f\bigr),\qquad \lambda^\ast=\arg\max_\lambda\widehat M_{\mathrm{CV}}(\lambda).
+\end{equation}
+Biến thể phân tầng cố gắng giữ tỷ lệ lớp giữa các fold nhưng không bảo đảm, vì đơn vị chia là donor~\cite{Pedregosa2011}. Tập lớp mỗi fold chỉ lấy từ donor fold-train, $C^{(f)}=\{c:N^{(f)}_{d,c}\ge2\}$ ($N^{(f)}_{d,c}$ là số donor fold-train có lớp $c$; quy tắc tạo $\Ctrain$ ở Chương~\ref{ch:data}). Chênh lệch $\le0{,}01$ Macro-F1 coi là hòa, phân định tiếp bằng recall nhóm lớp ít mẫu, độ lệch chuẩn qua fold, rồi thời gian dự đoán. $\lambda^\ast$ được fit lại trên toàn bộ train và đánh giá một lần trên donor validation, vốn không tham gia chọn siêu tham số. Chia ngẫu nhiên theo tế bào (4:1, 7:3, 6:4) chỉ đo tổng quát hóa khi donor có mặt ở cả hai phía, không thay thế đánh giá theo donor.
+
+\paragraph{Calibration.} Bộ phân loại được hiệu chỉnh tốt nếu trong các mẫu được gán xác suất $p$ cho lớp $c$, tỷ lệ thực sự thuộc $c$ xấp xỉ $p$. Với Softmax--Logistic, nhóm dùng hai quy tắc chấm điểm thích hợp (đạt cực tiểu kỳ vọng khi xác suất dự đoán bằng xác suất thật)~\cite{Gneiting2007}, Brier đa lớp~\cite{Brier1950} và log-loss, đều thấp hơn là tốt hơn:
+\begin{equation}
+\mathrm{BS}=\frac1N\sum_{i=1}^{N}\sum_{c\in\Ctrain}\bigl(\hat p_{ic}-\mathbb 1[y_i=c]\bigr)^2\in[0,2],\qquad
+\mathrm{LL}=-\frac1N\sum_{i=1}^{N}\ln\hat p_{i,y_i};
+\end{equation}
+log-loss phạt rất nặng dự đoán sai mà quá tự tin. Biểu đồ độ tin cậy một-đối-phần-còn-lại~\cite{NiculescuMizil2005} chia $[0,1]$ thành 10 khoảng đều; với các mẫu có $\hat p_{ic}$ trong khoảng $B_b$, vẽ tỷ lệ thực $\frac{1}{|B_b|}\sum_{i\in B_b}\mathbb 1[y_i=c]$ theo xác suất trung bình $\frac{1}{|B_b|}\sum_{i\in B_b}\hat p_{ic}$; điểm dưới đường chéo nghĩa là quá tự tin. Nhóm chỉ đánh giá, không fit bộ hiệu chỉnh.

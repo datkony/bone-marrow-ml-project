@@ -1,12 +1,15 @@
-# Chia dữ liệu theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md (§4, §6). Đường dẫn tương đối theo gốc repo.
+# Chia dữ liệu theo Proposal_do_an_hoc_may_ban_cuoi_cung.md (§4 dòng 50–58, §6 dòng 147–185). Đường dẫn tương đối theo gốc repo.
 splits:
-  class_scope_min_donors: 7    # §4: tập chính = lớp có mặt ở ≥ 7/9 người hiến (33 lớp, benchmark khám phá)
   donors:                      # §6 Bảng 2: 7 donor train / 1 validation / 1 test
     train: ["10886", "11466", "12710", "15078", "16710", "18303", "19593"]
     val: "13272"
     test: "28045"
-  donor_cv_folds: 3            # §6: GroupKFold ba fold trên bảy donor train
+  donor_cv_folds: 3            # §6: StratifiedGroupKFold 3 fold trên 7 donor train (GroupKFold nếu không khả thi)
+  m_offset: 2                  # §4: m = q_max + 2; C_train = {c : số donor train có lớp c ≥ m}
+  fold_min_donors: 2           # §4: m_f = 2 trong từng fold (chỉ tính từ donor fold-train)
+  fold_min_donors_sensitivity: 3   # §4: phân tích độ nhạy m_f = 3
+  min_cells_sensitivity: [10, 25, 50]  # §4: độ nhạy ngưỡng số tế bào tối thiểu/lớp/donor
   random_ratios: {RATIO_4_1: 0.20, RATIO_7_3: 0.30, RATIO_6_4: 0.40}   # §6: train:validation 4:1, 7:3, 6:4
-  random_seeds: [30, 42, 52]   # §6: tối thiểu 3 seed cố định (giá trị seed: lựa chọn của nhóm)
-  random_cv_folds: 3           # §6: CV bên trong train để chọn siêu tham số (số fold: lựa chọn của nhóm)
-  max_prop_diff: 0.005         # ngưỡng kiểm chứng phân tầng: max_c |p_train(c) − p_val(c)|
+  random_seeds: [30]           # §6 ghi 30/42/52; nhóm chỉ chạy seed 30 (seed tham chiếu) — lệch kế hoạch, ghi rõ
+  random_cv_folds: 3           # §6: StratifiedKFold trong train để chọn siêu tham số (số fold: lựa chọn của nhóm)
+  max_prop_diff: 0.005         # ngưỡng kiểm chứng phân tầng: max_c |p_train(c) − p_val(c)| (lựa chọn của nhóm)

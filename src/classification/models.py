@@ -1,7 +1,9 @@
-"""Bộ ước lượng, lưới siêu tham số và metric cho Hồi quy Logistic / MLP.
+"""Bộ ước lượng, lưới siêu tham số và metric (Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.3, §6).
 
-Lưới nhỏ theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.3; mọi fit chỉ nhận train/fold-train,
-validation ngoài không được dùng để chọn siêu tham số hay early stopping (§6).
+Lưới và tham số cố định đọc từ configs/classification.yaml (`models.<tên>.grid`, `.fixed`, `.expand_at_edge`). Mọi fit
+chỉ nhận train/fold-train. ConvergenceWarning: tăng `max_iter` gấp đôi đúng một lần; vẫn không hội tụ thì đánh dấu (§5.3).
+Nghiệm ở biên lưới: mở rộng đúng một lần theo hướng biên (§5.3). Calibration Softmax: Brier đa lớp, log-loss, reliability
+one-vs-rest 10 bin (§5.3, §6).
 """
 
 from __future__ import annotations
@@ -10,124 +12,147 @@ import itertools
 import json
 import time
 import tracemalloc
+import warnings
 
 import numpy as np
 import pandas as pd
+from sklearn.dummy import DummyClassifier
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
+from sklearn.calibration import calibration_curve
+from sklearn.metrics import (accuracy_score, brier_score_loss, confusion_matrix, f1_score, log_loss,
+                             precision_recall_fscore_support, recall_score)
+from sklearn.naive_bayes import GaussianNB
 from sklearn.neural_network import MLPClassifier
+from sklearn.tree import DecisionTreeClassifier
 
-MODEL_NAMES = {"logistic_regression": "Logistic Regression", "mlp": "MLP"}
-
-
-def _as_list(x):
-    return x if isinstance(x, (list, tuple)) else [x]
-
-
-def grid(model: str, cfg: dict) -> list[dict]:
-    """Sinh lưới nhỏ; mỗi dict là một cấu hình đầy đủ để tái lập."""
-    if model == "logistic_regression":
-        keys = ("C", "class_weight")
-        vals = [_as_list(cfg[k]) for k in keys]
-        return [dict(zip(keys, v)) for v in itertools.product(*vals)]
-    if model == "mlp":
-        keys = ("hidden_layer_sizes", "alpha")
-        vals = [_as_list(cfg[k]) for k in keys]
-        return [dict(zip(keys, v)) for v in itertools.product(*vals)]
-    raise ValueError(model)
+ESTIMATORS = {"dummy": DummyClassifier, "decision_tree": DecisionTreeClassifier, "gaussian_nb": GaussianNB,
+              "logistic_regression": LogisticRegression, "mlp": MLPClassifier}
+MODEL_NAMES = {"dummy": "Dummy (most_frequent)", "decision_tree": "Decision Tree", "gaussian_nb": "Gaussian NB",
+               "logistic_regression": "Softmax–Logistic", "mlp": "MLP"}
 
 
-def make_model(model: str, params: dict, seed: int, common: dict):
-    """Tạo estimator sklearn từ một cấu hình lưới; nhãn luôn là số nguyên (tránh lỗi sklearn với nhãn chuỗi)."""
-    if model == "logistic_regression":
-        return LogisticRegression(
-            C=float(params["C"]),
-            class_weight=None if params["class_weight"] in (None, "none", "None") else str(params["class_weight"]),
-            solver=str(common.get("solver", "lbfgs")),
-            max_iter=int(common.get("max_iter", 300)),
-            tol=float(common.get("tol", 1e-3)),
-            random_state=seed,
-        )
-    if model == "mlp":
-        hidden = params["hidden_layer_sizes"]
-        hidden = tuple(hidden) if isinstance(hidden, (list, tuple)) else (int(hidden),)
-        return MLPClassifier(
-            hidden_layer_sizes=hidden,
-            alpha=float(params["alpha"]),
-            batch_size=int(common.get("batch_size", 512)),
-            learning_rate_init=float(common.get("learning_rate_init", 1e-3)),
-            max_iter=int(common.get("max_iter", 80)),
-            early_stopping=bool(common.get("early_stopping", True)),
-            n_iter_no_change=int(common.get("n_iter_no_change", 8)),
-            validation_fraction=float(common.get("validation_fraction", 0.1)),
-            shuffle=True,
-            random_state=seed,
-        )
-    raise ValueError(model)
+def grid(cfg: dict) -> list[dict]:
+    """Tích Descartes của `cfg['grid']`; lưới rỗng (Dummy) = một cấu hình {}."""
+    g = cfg.get("grid") or {}
+    return [dict(zip(g, v)) for v in itertools.product(*g.values())]
+
+
+def make_model(model: str, params: dict, cfg: dict, seed: int):
+    est = ESTIMATORS[model](**(cfg.get("fixed") or {}), **params)
+    if "random_state" in est.get_params():
+        est.set_params(random_state=seed)
+    return est
 
 
 def param_text(params: dict) -> str:
     return json.dumps(params, ensure_ascii=False, sort_keys=True)
 
 
-def fit_model(model: str, params: dict, common: dict, seed: int, x_fit, y_fit,
-              x_val=None, y_val=None, x_train_eval=None, y_train_eval=None) -> tuple[object, dict]:
-    """Fit một cấu hình, đo thời gian/RAM, trả (estimator, metrics)."""
-    est = make_model(model, params, seed, common)
-    tracemalloc.start()
-    t0 = time.perf_counter()
-    est.fit(x_fit, y_fit)
-    fit_sec = time.perf_counter() - t0
-    peak_mb = tracemalloc.get_traced_memory()[1] / 1024 / 1024
-    tracemalloc.stop()
-
-    out = {"fit_seconds": fit_sec, "peak_python_mb": peak_mb,
-           "n_iter": int(np.asarray(getattr(est, "n_iter_", 0)).ravel().max() if np.size(getattr(est, "n_iter_", 0)) else 0)}
-    if x_val is not None:
-        t1 = time.perf_counter()
-        pred = est.predict(x_val)
-        out |= {"val_macro_f1": float(f1_score(y_val, pred, average="macro", zero_division=0)),
-                "val_accuracy": float(accuracy_score(y_val, pred)),
-                "predict_seconds": time.perf_counter() - t1}
-        if hasattr(est, "predict_proba"):
-            p = est.predict_proba(x_val)
-            out["val_mean_top_prob"] = float(np.max(p, axis=1).mean())
-    if x_train_eval is not None:
-        t1 = time.perf_counter()
-        pred = est.predict(x_train_eval)
-        out |= {"train_macro_f1": float(f1_score(y_train_eval, pred, average="macro", zero_division=0)),
-                "train_accuracy": float(accuracy_score(y_train_eval, pred)),
-                "train_predict_seconds": time.perf_counter() - t1}
-    return est, out
+def fit_model(model: str, params: dict, cfg: dict, seed: int, x, y):
+    """Fit một cấu hình; trả (estimator, {fit_seconds, peak_python_mb, converged, max_iter_used})."""
+    est = make_model(model, params, cfg, seed)
+    for attempt in range(2):
+        tracemalloc.start()
+        t0 = time.perf_counter()
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always", ConvergenceWarning)
+            est.fit(x, y)
+        info = {"fit_seconds": time.perf_counter() - t0, "peak_python_mb": tracemalloc.get_traced_memory()[1] / 2**20}
+        tracemalloc.stop()
+        converged = not any(issubclass(i.category, ConvergenceWarning) for i in w)
+        if converged or attempt or "max_iter" not in est.get_params():
+            break
+        est.set_params(max_iter=2 * est.get_params()["max_iter"])  # §5.3: tăng gấp đôi đúng một lần
+    return est, info | {"converged": converged, "max_iter_used": est.get_params().get("max_iter", "")}
 
 
-def metrics_detail(y_true: np.ndarray, y_pred: np.ndarray, labels: np.ndarray, class_names: np.ndarray,
-                   split_name: str, n_features: int, selected_d: int | None) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
-    """Metric tổng hợp + per-class + confusion matrix dạng dài (đếm và chuẩn hóa theo nhãn thật)."""
+def scores(y_true, y_pred, labels, minority=None) -> dict:
+    """§6: Macro-F1 trên nhãn cố định (zero_division=0), Macro-F1_observed, coverage, Accuracy, Weighted-F1."""
+    obs = np.intersect1d(labels, y_true)
+    out = {"macro_f1": f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0),
+           "macro_f1_observed": f1_score(y_true, y_pred, labels=obs, average="macro", zero_division=0),
+           "coverage": len(obs) / len(labels), "accuracy": accuracy_score(y_true, y_pred),
+           "weighted_f1": f1_score(y_true, y_pred, labels=labels, average="weighted", zero_division=0),
+           "n_cells": len(y_true), "n_classes_observed": len(obs)}
+    if minority is not None:  # §5.3: recall trung bình nhóm lớp có số mẫu train < median (lớp có mặt)
+        m = np.intersect1d(minority, y_true)
+        out["minority_recall"] = recall_score(y_true, y_pred, labels=m, average="macro", zero_division=0) if len(m) else np.nan
+    return out
+
+
+def minority_classes(y_fit, labels) -> np.ndarray:
+    n = pd.Series(y_fit).value_counts().reindex(labels, fill_value=0)
+    return n.index[n < n.median()].to_numpy()
+
+
+def per_class(y_true, y_pred, labels) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Precision/recall/F1/support từng lớp và confusion matrix dạng dài (đếm + chuẩn hóa theo nhãn thật)."""
     p, r, f, s = precision_recall_fscore_support(y_true, y_pred, labels=labels, zero_division=0)
     cm = confusion_matrix(y_true, y_pred, labels=labels)
-    row_sum = cm.sum(axis=1, keepdims=True)
-    cm_norm = np.divide(cm, row_sum, out=np.zeros_like(cm, dtype=float), where=row_sum > 0)
-    per_class = pd.DataFrame({
-        "split": split_name, "cell_type": class_names, "precision": p, "recall": r, "f1_score": f,
-        "support": s, "n_features": n_features, "selected_d": selected_d if selected_d is not None else "",
-    })
-    long = pd.DataFrame({
-        "split": split_name,
-        "true_cell_type": np.repeat(class_names, len(class_names)),
-        "pred_cell_type": np.tile(class_names, len(class_names)),
-        "count": cm.ravel(),
-        "row_normalized": cm_norm.ravel(),
-    })
-    summary = {
-        "split": split_name,
-        "macro_f1": float(f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)),
-        "weighted_f1": float(f1_score(y_true, y_pred, labels=labels, average="weighted", zero_division=0)),
-        "accuracy": float(accuracy_score(y_true, y_pred)),
-        "n_cells": int(len(y_true)),
-        "n_classes_true": int(len(np.unique(y_true))),
-        "n_classes_pred": int(len(np.unique(y_pred))),
-        "n_features": int(n_features),
-        "selected_d": selected_d if selected_d is not None else "",
-    }
-    return summary, per_class, long
+    rows = cm.sum(axis=1, keepdims=True)
+    norm = np.divide(cm, rows, out=np.zeros_like(cm, dtype=float), where=rows > 0)
+    pc = pd.DataFrame({"cell_type": labels, "precision": p, "recall": r, "f1_score": f, "support": s})
+    long = pd.DataFrame({"true_cell_type": np.repeat(labels, len(labels)), "pred_cell_type": np.tile(labels, len(labels)),
+                         "count": cm.ravel(), "row_normalized": norm.ravel()})
+    return pc, long
+
+
+def select(cv: pd.DataFrame) -> dict[str, dict]:
+    """§5.3 quy tắc chọn: Macro-F1 CV trung bình cao nhất; chênh ≤ 0,01 coi là hòa → recall nhóm lớp ít mẫu cao hơn
+    → SD qua fold nhỏ hơn → thời gian predict thấp hơn. Cấu hình không hội tụ bị loại nếu còn cấu hình khác."""
+    best = {}
+    for m, t in cv.groupby("model"):
+        g = t.groupby("params").agg(mean=("macro_f1", "mean"), sd=("macro_f1", "std"), minority=("minority_recall", "mean"),
+                                    predict=("predict_seconds", "mean"), converged=("converged", "all")).reset_index()
+        g = g[g.converged] if g.converged.any() else g
+        tie = g[g["mean"] >= g["mean"].max() - 0.01].fillna({"sd": 0, "minority": 0})
+        best[m] = json.loads(tie.sort_values(["minority", "sd", "predict"], ascending=[False, True, True]).iloc[0]["params"])
+    return best
+
+
+def expansion(cv: pd.DataFrame, models: dict) -> list[tuple[str, dict]]:
+    """§5.3: nghiệm tốt nhất ở biên lưới của tham số k trong `expand_at_edge: {k: hệ số}` → thêm đúng một mức theo hướng
+    biên (min / hệ số hoặc max × hệ số; C: 0,1 → 0,01, 10 → 100), giữ nguyên các tham số còn lại của lưới. Gọi một lần."""
+    best, extra = select(cv), []
+    for m, c in models.items():
+        for k, f in (c.get("expand_at_edge") or {}).items():
+            g, v = c["grid"][k], best[m][k]
+            new = v / f if v == min(g) else v * f if v == max(g) else None
+            if new is not None:
+                extra += [(m, prm | {k: new}) for prm in grid(c) if prm[k] == v]
+    return extra
+
+
+def at_edge(cv_model: pd.DataFrame, best: dict) -> dict:
+    """{tham số số: giá trị} khi nghiệm chọn nằm ở biên các mức đã thử (≥ 2 mức) — "giới hạn tìm kiếm" (§5.3)."""
+    tried = [json.loads(p) for p in cv_model.params.unique()]
+    out = {}
+    for k, v in best.items():
+        vals = {q[k] for q in tried if isinstance(q.get(k), (int, float)) and not isinstance(q.get(k), bool)}
+        if len(vals) > 1 and v in (min(vals), max(vals)):
+            out[k] = v
+    return out
+
+
+def calibration(y, proba, classes) -> dict:
+    """§6: Brier đa lớp = trung bình theo mẫu của tổng (p_ic − 1[y_i = c])² trên danh sách lớp cố định (sklearn ≥ 1.7,
+    `labels`) và log-loss −mean ln p_{i,y_i} (epsilon của sklearn chỉ tránh log 0); không hiệu chỉnh xác suất."""
+    return {"brier": brier_score_loss(y, proba, labels=classes), "log_loss": log_loss(y, proba, labels=classes)}
+
+
+def reliability(parts, n_bins: int) -> pd.DataFrame:
+    """§6: reliability one-vs-rest từng lớp, `n_bins` khoảng đều trên [0, 1] (`calibration_curve`, strategy uniform);
+    parts = [(y, proba, classes)] (vd các fold CV, gộp theo lớp ở các phần mô hình có lớp đó). Chỉ giữ bin có mẫu + số mẫu."""
+    by_class: dict = {}
+    for y, p, classes in parts:
+        for j, c in enumerate(classes):
+            by_class.setdefault(c, []).append((y == c, p[:, j]))
+    edges, rows = np.linspace(0, 1, n_bins + 1), []
+    for c, v in by_class.items():
+        pos, pr = np.concatenate([a for a, _ in v]), np.concatenate([b for _, b in v])
+        frac, mean = calibration_curve(pos, pr, n_bins=n_bins)
+        n = np.bincount(np.searchsorted(edges[1:-1], pr), minlength=n_bins)  # đúng quy tắc chia bin của calibration_curve
+        rows.append(pd.DataFrame({"cell_type": c, "mean_predicted": mean, "fraction_positive": frac, "n": n[n > 0],
+                                  "n_positive": int(pos.sum())}))
+    return pd.concat(rows, ignore_index=True)

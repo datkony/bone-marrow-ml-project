@@ -1,182 +1,92 @@
 {
- "key": "a1af0d62cc7aa1666746fd9647bd676b15b16583620656c06db77fba7116b1c4",
+ "key": "a320a2d76ce1b0d2edbbcd7b62602fc7c58b2256a9eefd79af7eef211837d4d0",
  "checks": [
   {
-   "name": "Split donor không dùng donor test 28045 (§6)",
+   "name": "Không dùng tế bào donor test 28045 (§6)",
    "passed": true,
-   "detail": "test=['28045']; dùng=['10886', '11466', '12710', '13272', '15078', '16710', '18303', '19593']"
+   "detail": "donor dùng: ['10886', '11466', '12710', '13272', '15078', '16710', '18303', '19593']"
   },
   {
-   "name": "Mọi split có train và validation khác rỗng",
+   "name": "Train/validation và fold-train/fold-val không giao nhau",
    "passed": true,
-   "detail": "10 split"
+   "detail": "4 split"
   },
   {
-   "name": "donor_7_1_1: train/validation không giao nhau",
+   "name": "Metric hữu hạn, Macro-F1 ∈ [0, 1]",
    "passed": true,
-   "detail": "train 68,539, val 6,767"
+   "detail": "27 cấu hình"
   },
   {
-   "name": "donor_7_1_1: các fold CV trong train không giao nhau",
+   "name": "Softmax–Logistic: predict_proba mỗi mẫu tổng = 1 (§5.3)",
    "passed": true,
-   "detail": "3 fold"
+   "detail": "9 mô hình"
   },
   {
-   "name": "RATIO_4_1_s30: train/validation không giao nhau",
+   "name": "Mô hình cuối hội tụ (sau tối đa 1 lần nhân đôi max_iter, §5.3)",
    "passed": true,
-   "detail": "train 68,629, val 17,158"
+   "detail": "tất cả hội tụ"
   },
   {
-   "name": "RATIO_4_1_s30: các fold CV trong train không giao nhau",
+   "name": "Calibration Softmax: Brier/log-loss hữu hạn trên outer validation và mọi fold CV (§5.3, §6)",
    "passed": true,
-   "detail": "3 fold"
+   "detail": "9 mô hình; Brier validation 0.134–0.343"
   },
   {
-   "name": "RATIO_4_1_s42: train/validation không giao nhau",
+   "name": "Thời gian refit không bất thường (≤ 5 × median fit fold CV cùng cấu hình hoặc ≤ 10s; I4)",
    "passed": true,
-   "detail": "train 68,629, val 17,158"
-  },
-  {
-   "name": "RATIO_4_1_s42: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_4_1_s52: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 68,629, val 17,158"
-  },
-  {
-   "name": "RATIO_4_1_s52: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_7_3_s30: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 60,050, val 25,737"
-  },
-  {
-   "name": "RATIO_7_3_s30: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_7_3_s42: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 60,050, val 25,737"
-  },
-  {
-   "name": "RATIO_7_3_s42: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_7_3_s52: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 60,050, val 25,737"
-  },
-  {
-   "name": "RATIO_7_3_s52: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_6_4_s30: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 51,472, val 34,315"
-  },
-  {
-   "name": "RATIO_6_4_s30: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_6_4_s42: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 51,472, val 34,315"
-  },
-  {
-   "name": "RATIO_6_4_s42: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
-  },
-  {
-   "name": "RATIO_6_4_s52: train/validation không giao nhau",
-   "passed": true,
-   "detail": "train 51,472, val 34,315"
-  },
-  {
-   "name": "RATIO_6_4_s52: các fold CV trong train không giao nhau",
-   "passed": true,
-   "detail": "3 fold"
+   "detail": "không ô nào bất thường"
   }
  ],
  "figures": [
   "results/classification/figures/confusion_best_donor.png",
-  "results/classification/figures/dimension_selection.png",
-  "results/classification/figures/generalization_gap.png",
-  "results/classification/figures/learning_curve.png",
-  "results/classification/figures/macro_f1_validation.png",
-  "results/classification/figures/per_class_f1_donor.png"
+  "results/classification/figures/macro_f1_gap_donor.png",
+  "results/classification/figures/macro_f1_gap_random.png",
+  "results/classification/figures/reliability_donor_cv.png",
+  "results/classification/figures/reliability_donor_val.png"
  ],
  "files": [
   "results/classification/figures/confusion_best_donor.png",
-  "results/classification/figures/dimension_selection.png",
-  "results/classification/figures/generalization_gap.png",
-  "results/classification/figures/learning_curve.png",
-  "results/classification/figures/macro_f1_validation.png",
-  "results/classification/figures/per_class_f1_donor.png",
-  "results/classification/models/donor_7_1_1__pca__logistic_regression.joblib",
-  "results/classification/models/donor_7_1_1__pca__mlp.joblib",
-  "results/classification/models/donor_7_1_1__raw__logistic_regression.joblib",
-  "results/classification/models/donor_7_1_1__raw__mlp.joblib",
+  "results/classification/figures/macro_f1_gap_donor.png",
+  "results/classification/figures/macro_f1_gap_random.png",
+  "results/classification/figures/reliability_donor_cv.png",
+  "results/classification/figures/reliability_donor_val.png",
+  "results/classification/models/RATIO_4_1_s30__pca__dummy.joblib",
+  "results/classification/models/RATIO_4_1_s30__pca__gaussian_nb.joblib",
   "results/classification/models/RATIO_4_1_s30__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_4_1_s30__pca__mlp.joblib",
+  "results/classification/models/RATIO_4_1_s30__raw__dummy.joblib",
+  "results/classification/models/RATIO_4_1_s30__raw__gaussian_nb.joblib",
   "results/classification/models/RATIO_4_1_s30__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_4_1_s30__raw__mlp.joblib",
-  "results/classification/models/RATIO_4_1_s42__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_4_1_s42__pca__mlp.joblib",
-  "results/classification/models/RATIO_4_1_s42__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_4_1_s42__raw__mlp.joblib",
-  "results/classification/models/RATIO_4_1_s52__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_4_1_s52__pca__mlp.joblib",
-  "results/classification/models/RATIO_4_1_s52__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_4_1_s52__raw__mlp.joblib",
+  "results/classification/models/RATIO_6_4_s30__pca__dummy.joblib",
+  "results/classification/models/RATIO_6_4_s30__pca__gaussian_nb.joblib",
   "results/classification/models/RATIO_6_4_s30__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_6_4_s30__pca__mlp.joblib",
+  "results/classification/models/RATIO_6_4_s30__raw__dummy.joblib",
+  "results/classification/models/RATIO_6_4_s30__raw__gaussian_nb.joblib",
   "results/classification/models/RATIO_6_4_s30__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_6_4_s30__raw__mlp.joblib",
-  "results/classification/models/RATIO_6_4_s42__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_6_4_s42__pca__mlp.joblib",
-  "results/classification/models/RATIO_6_4_s42__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_6_4_s42__raw__mlp.joblib",
-  "results/classification/models/RATIO_6_4_s52__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_6_4_s52__pca__mlp.joblib",
-  "results/classification/models/RATIO_6_4_s52__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_6_4_s52__raw__mlp.joblib",
+  "results/classification/models/RATIO_7_3_s30__pca__dummy.joblib",
+  "results/classification/models/RATIO_7_3_s30__pca__gaussian_nb.joblib",
   "results/classification/models/RATIO_7_3_s30__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_7_3_s30__pca__mlp.joblib",
+  "results/classification/models/RATIO_7_3_s30__raw__dummy.joblib",
+  "results/classification/models/RATIO_7_3_s30__raw__gaussian_nb.joblib",
   "results/classification/models/RATIO_7_3_s30__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_7_3_s30__raw__mlp.joblib",
-  "results/classification/models/RATIO_7_3_s42__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_7_3_s42__pca__mlp.joblib",
-  "results/classification/models/RATIO_7_3_s42__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_7_3_s42__raw__mlp.joblib",
-  "results/classification/models/RATIO_7_3_s52__pca__logistic_regression.joblib",
-  "results/classification/models/RATIO_7_3_s52__pca__mlp.joblib",
-  "results/classification/models/RATIO_7_3_s52__raw__logistic_regression.joblib",
-  "results/classification/models/RATIO_7_3_s52__raw__mlp.joblib",
+  "results/classification/models/donor_7_1_1__pca__dummy.joblib",
+  "results/classification/models/donor_7_1_1__pca__gaussian_nb.joblib",
+  "results/classification/models/donor_7_1_1__pca__logistic_regression.joblib",
+  "results/classification/models/donor_7_1_1__raw__dummy.joblib",
+  "results/classification/models/donor_7_1_1__raw__gaussian_nb.joblib",
+  "results/classification/models/donor_7_1_1__raw__logistic_regression.joblib",
+  "results/classification/models/donor_7_1_1__totalvi__dummy.joblib",
+  "results/classification/models/donor_7_1_1__totalvi__gaussian_nb.joblib",
+  "results/classification/models/donor_7_1_1__totalvi__logistic_regression.joblib",
   "results/classification/report.md",
-  "results/classification/tables/class_mapping.csv",
   "results/classification/tables/confusion.csv",
-  "results/classification/tables/cost.csv",
   "results/classification/tables/cv_results.csv",
-  "results/classification/tables/dimension_selection.csv",
-  "results/classification/tables/learning_curve.csv",
+  "results/classification/tables/donor_cv_selected.csv",
+  "results/classification/tables/folds.csv",
+  "results/classification/tables/grid_expansion.csv",
   "results/classification/tables/per_class.csv",
   "results/classification/tables/predictions_val.csv",
-  "results/classification/tables/skipped_representations.csv",
+  "results/classification/tables/regularization.csv",
+  "results/classification/tables/reliability.csv",
   "results/classification/tables/summary.csv"
  ]
 }

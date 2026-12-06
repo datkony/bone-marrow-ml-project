@@ -1,0 +1,22 @@
+# Kiểm tra độ nhạy theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.1 (src/evaluation/sensitivity.py).
+# Chung: 3 fold donor CV trong 7 donor train (results/splits), tập lớp C^(f)_train của từng fold, seed 30,
+# Softmax–Logistic với siêu tham số cố định = cấu hình bước classification đã chọn (results/classification/tables/summary.csv).
+sensitivity:
+  model: logistic_regression                 # §5.1: Softmax–Logistic làm baseline downstream (fixed lấy từ configs/classification.yaml)
+  fallback_params: {C: 1.0, class_weight: null}  # chỉ dùng khi chưa có summary.csv (mặc định sklearn trong lưới §5.3)
+  seed: 30
+  n_jobs: 7                                  # số biến thể fit song song mỗi fold (joblib; lựa chọn của nhóm theo số lõi CPU)
+  thresholds:                                # §5.1: ngưỡng quyết định vận hành đặt trước
+    macro_f1: 0.01                           # |ΔMacro-F1| ≤ 0,01 = tương đương; ≥ 0,01 = cải thiện
+    minority_recall: 0.02                    # recall lớp ít mẫu không giảm quá 0,02
+    fold_fraction: 0.66                      # "ở tối thiểu hai phần ba fold": ceil(0,66 × 3 fold) = 2
+
+  preprocessing:                             # §5.1: mỗi lần đổi MỘT yếu tố quanh baseline (lựa chọn của nhóm: one-factor-at-a-time)
+    pseudocount: 1.0                         # baseline CLR §5.1 (= clr() src/eda/base.py); n_hvg/target_sum baseline lấy từ configs/preprocessing.yaml
+    levels:
+      n_hvg: [1000, 3000]                    # §5.1 "Chọn đặc trưng": 1.000 / 3.000 HVG
+      pseudocount: [0.5, 2.0]                # §5.1 ADT CLR: pseudocount 0,5 / 2
+      target_sum: [5000, 20000]              # §5.1 RNA normalize_total: 5.000 / 20.000
+
+# Biểu diễn: preprocessing_sensitivity trên ma trận P đặc trưng (raw); modality_weighting A/B trên PCA-90 fit lại theo fold
+# (configs/pca.yaml evr_target) — §5.3 "cấu hình B chỉ được kiểm tra thêm với PCA ... cùng một Softmax–Logistic baseline".

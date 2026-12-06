@@ -1,9 +1,9 @@
 """
-Tiền xử lý nhánh PCA theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.1; cấu hình configs/preprocessing.yaml;
+Tiền xử lý nhánh PCA theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.1; cấu hình configs/preprocessing.yaml;
 lý thuyết docs/preprocessing.md.
 
-RNA: normalize_total(10.000) → log1p → 2.000 HVG theo độ phân tán (scanpy flavor="seurat") → z-score từng gene.
-ADT: CLR theo tế bào (134 protein) → z-score từng protein. Mọi tham số chỉ học trên tế bào train (§5, §6).
+RNA: 2.000 HVG chọn trên counts train (scanpy flavor="seurat_v3"); normalize_total(10.000) trên toàn bộ gene → log1p
+→ lấy HVG đã khóa → z-score từng gene. ADT: CLR theo tế bào (pseudocount 1) → z-score. Mọi tham số chỉ học trên train.
 """
 
 from __future__ import annotations
@@ -31,8 +31,10 @@ class Preprocessor:
         import anndata as ad
         import scanpy as sc
 
-        logn = lognorm(ctx.counts_gex[rows], self.target_sum)
-        self.hvg_table = sc.pp.highly_variable_genes(ad.AnnData(logn, var=pd.DataFrame(index=ctx.gex_names)),
+        counts = ctx.counts_gex[rows]
+        logn = lognorm(counts, self.target_sum)
+        x = counts.astype(np.float32) if self.hvg_flavor == "seurat_v3" else logn  # seurat_v3 cần counts (§5.1)
+        self.hvg_table = sc.pp.highly_variable_genes(ad.AnnData(x, var=pd.DataFrame(index=ctx.gex_names)),
                                                      flavor=self.hvg_flavor, n_top_genes=self.n_hvg, inplace=False)
         self.hvg = np.flatnonzero(self.hvg_table["highly_variable"].to_numpy())
         self.feature_names = [f"GEX:{g}" for g in ctx.gex_names[self.hvg]] + [f"ADT:{p}" for p in ctx.adt_names]
@@ -48,11 +50,12 @@ class Preprocessor:
 
 
 def donor_rows(ctx: EDAContext) -> dict[str, np.ndarray]:
-    """Chỉ số hàng train/val của donor split trong phạm vi lớp, lấy từ results/splits (không dùng donor test)."""
-    a = pd.read_csv(ASSIGNMENTS, usecols=["cell_id", "in_scope", "donor_part"], dtype={"cell_id": str})
+    """Chỉ số hàng train/val của donor split: TOÀN BỘ tế bào của donor train / donor val, không lọc theo lớp
+    (HVG, scaler, totalVI là bước không giám sát; §5.1). Lấy từ results/splits; không dùng donor test."""
+    a = pd.read_csv(ASSIGNMENTS, usecols=["cell_id", "donor_part"], dtype={"cell_id": str})
     if not np.array_equal(a.cell_id.to_numpy(), ctx.adata.obs_names.astype(str).to_numpy()):
         raise ValueError("assignments.csv không khớp thứ tự tế bào của dữ liệu; chạy lại giai đoạn splits.")
-    return {p: np.flatnonzero(a.in_scope & (a.donor_part == p)) for p in ("train", "val")}
+    return {p: np.flatnonzero(a.donor_part == p) for p in ("train", "val")}
 
 
 def fitted(ctx: EDAContext):
@@ -82,14 +85,13 @@ class PreprocessStep(EDAStep):
         return res
 
     def _tables(self, res, ctx, prep):
-        hv = prep.hvg_table.reset_index(names="gene")
-        res.add_table("hvg", hv[["gene", "means", "dispersions", "dispersions_norm", "highly_variable"]])
+        res.add_table("hvg", prep.hvg_table.reset_index(names="gene"))
         res.add_table("scaler", pd.DataFrame({"feature": prep.feature_names, "mean_train": prep.scaler.mean_,
                                               "sd_train": prep.scaler.scale_}))
 
     def _checks(self, res, prep, xtr, xva, rows):
         p = len(prep.feature_names)
-        res.add_check("Số đặc trưng = n_hvg + 134 ADT (§5)", p == prep.n_hvg + 134, f"P = {p}")
+        res.add_check("Số đặc trưng = n_hvg + 134 ADT (§5.1)", p == prep.n_hvg + 134, f"P = {p}")
         res.add_check("Ma trận sau tiền xử lý hữu hạn", np.isfinite(xtr).all() and np.isfinite(xva).all(), "train và val")
         mu, sd = xtr.mean(0), xtr.std(0)
         live = prep.scaler.var_ > 0
@@ -111,14 +113,15 @@ class PreprocessStep(EDAStep):
 
     def _fig_hvg(self, res, prep, n):
         hv = prep.hvg_table
+        y = "variances_norm" if "variances_norm" in hv else "dispersions_norm"  # seurat_v3 / seurat
         fig, ax = plt.subplots(figsize=(6, 4.5))
         sel = hv.highly_variable.to_numpy()
-        scatter(ax, hv.means[~sel], hv.dispersions_norm[~sel], color="0.7", s=3, alpha=0.5, label="gene khác")
-        scatter(ax, hv.means[sel], hv.dispersions_norm[sel], color=BLUE, s=3, alpha=0.6, label=f"{sel.sum()} HVG")
-        ax.set(xscale="log", xlabel="Trung bình biểu hiện (log-normalized)", ylabel="Độ phân tán chuẩn hóa")
+        scatter(ax, hv.means[~sel], hv[y][~sel], color="0.7", s=3, alpha=0.5, label="gene khác")
+        scatter(ax, hv.means[sel], hv[y][sel], color=BLUE, s=3, alpha=0.6, label=f"{sel.sum()} HVG")
+        ax.set(xscale="log", yscale="log", xlabel="Trung bình biểu hiện", ylabel=f"{y} ({prep.hvg_flavor})")
         ax.legend(markerscale=4, fontsize=8)
-        suptitle(fig, "Chọn HVG theo độ phân tán", n, "train")
-        res.add_figure("hvg_dispersion", fig, f"Trung bình vs độ phân tán chuẩn hóa của {len(hv):,} gene, train n = {n:,}.")
+        suptitle(fig, f"Chọn HVG ({prep.hvg_flavor})", n, "train")
+        res.add_figure("hvg_dispersion", fig, f"Trung bình vs {y} của {len(hv):,} gene, train n = {n:,}.")
 
     def _fig_shift(self, res, prep, xva):
         n_g = prep.n_hvg

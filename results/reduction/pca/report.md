@@ -1,119 +1,114 @@
-# PCA trên 2.134 đặc trưng (fit trên train donor split)
+# PCA trên P = 2.134 đặc trưng (fit trên donor train, trọng số khối theo configs/pca.yaml)
 
 Bước `pca` · 90,261 tế bào × 14,087 đặc trưng · seed 30
-· tham số: `{'dims': [30, 50, 100], 'n_show': 6, 'n_plot_cells': 5000, 'seed': 30}`
+· tham số: `{'evr_thresholds': [0.8, 0.9, 0.95], 'evr_target': 0.9, 'n_show': 4, 'mi_neighbors': [3, 5, 10], 'n_plot_cells': 5000, 'seed': 30, 'n_save': 64, 'modality_weighting': 'B'}`
 
 ## Lý thuyết và phương pháp
 
 ### Mục đích
 
-Giảm chiều ma trận 2.134 đặc trưng bằng PCA, báo cáo lượng phương sai bảo tồn, điểm chiếu và liên hệ của PC1–PC6 với nhãn (§5.2, Bảng 3 TN2).
+Giảm chiều ma trận P = 2.134 đặc trưng bằng PCA, chọn số chiều chính theo EVR (PCA-90), mô tả điểm chiếu và liên hệ của PC1–PC4 với nhãn (`Proposal_do_an_hoc_may_ban_cuoi_cung.md` §5.2 dòng 99–111, Bảng 3 TN3–TN4).
 
 ### Lý thuyết
 
-- PCA tìm các hướng trực giao có phương sai lớn nhất của ma trận train đã định tâm $X$. Với ma trận hiệp phương sai $\Sigma=\frac{1}{n-1}X^\top X$, thành phần $j$ là vector riêng $v_j$ với trị riêng $\lambda_j$ (giảm dần); điểm chiếu $z_j = Xv_j$.
-- $\mathrm{EVR}_j=\lambda_j/\sum_l \lambda_l$; $\mathrm{EVR}_{cum}(d)=\sum_{j\le d}\mathrm{EVR}_j$.
+- Trọng số khối (§5.1, `configs/pca.yaml` `modality_weighting`): A = $[X_R, X_{ADT}]$; B = $[w_R X_R, w_{ADT}X_{ADT}]$, $w_m=1/\sqrt{\operatorname{Tr}(\hat\Sigma_{m,train})}$ (mẫu số $n-1$), học trên train và áp nguyên cho validation. **Nhánh PCA khóa B** (quyết định của nhóm theo quy tắc §5.1: bước `modality_weighting` cho B tăng Macro-F1 ≥ 0,01 ở 3/3 fold, recall lớp ít mẫu không giảm). Sau B, khối ADT (134 đặc trưng) có tổng phương sai bằng khối RNA (2.000), nên PCA-90 cần ít PC hơn A. Raw P = 2.134 giữ A (§5.3).
+- PCA tìm các hướng trực giao có phương sai lớn nhất của ma trận train đã định tâm $X$. Với $\Sigma=\frac{1}{n-1}X^\top X$, thành phần $j$ là vector riêng $v_j$ với trị riêng $\lambda_j$ (giảm dần); điểm chiếu $z_j = Xv_j$.
+- $\mathrm{EVR}_j=\lambda_j/\sum_{l=1}^{P}\lambda_l$; $\mathrm{EVR}_{cum}(k)=\sum_{j\le k}\mathrm{EVR}_j$ (§5.2).
+- d chính = $\min\{k: \mathrm{EVR}_{cum}(k)\ge 0{,}90\}$ (**PCA-90**); báo cáo thêm ngưỡng 80% và 95% để kiểm tra độ nhạy. Ngưỡng là tiêu chí vận hành đăng ký trước, không phải tối ưu phổ quát (§5.2).
 - Do định tâm, trung bình điểm chiếu trên tập fit ≈ 0 (§5.2).
-- $\eta^2 = SS_{between}/SS_{total}=\frac{F\,df_b}{F\,df_b+df_w}$ (ANOVA một yếu tố); bổ sung Kruskal–Wallis $H$ và $\eta^2_H=(H-k+1)/(n-k)$ khi giả định ANOVA không đạt (§5.2).
-- Mutual information giữa từng PC và nhãn; silhouette với nhãn tham chiếu (§5.2).
+- Mutual information kNN giữa từng PC (liên tục) và nhãn (phân loại), `n_neighbors` = 5 là chính, 3 và 10 là độ nhạy; báo cáo nếu thứ hạng PC đổi (§5.2). Silhouette theo nhãn tham chiếu trên mẫu tế bào chung (§5.2).
 
 ### Cách thực hiện
 
 | Nội dung (mục) | Thiết lập | Hàm |
 |---|---|---|
-| Fit / transform (§5.2) | Fit trên train donor split, transform validation | `sklearn.decomposition.PCA(svd_solver="covariance_eigh")` |
-| Số chiều (§5.2, TN2) | $d\in\{30, 50, 100\}$ cho phân loại/phân cụm; $d=\lfloor 2134/3\rfloor=711$ cho hồi quy; PCA lồng nhau nên fit một lần 711 thành phần | — |
-| Thống kê thành phần (§5.2) | Eigenvalue, EVR, EVR tích lũy; mean, median, variance, SD, min, max, tứ phân vị điểm chiếu (train và validation) | `numpy` |
-| Sáu thành phần (§5.2) | PC1–PC6 theo EVR giảm dần; 15 cặp scatter tô theo `cell_type`, `DonorID`, `Site` | `matplotlib` |
-| Liên hệ với nhãn (§5.2) | Boxplot PC1–PC6 theo `cell_type`; MI, η², Kruskal–Wallis cho `cell_type`/`DonorID`/`Site` trên train | `mutual_info_classif`, `scipy.stats.f_oneway`, `scipy.stats.kruskal` |
-| Silhouette (§5.2) | Theo `cell_type`/`DonorID`/`Site` tại mỗi $d$ | `sklearn.metrics.silhouette_score` |
+| Trọng số khối (§5.1) | B: $w_m$ từ tổng `np.var(ddof=1)` từng khối trên donor train | `modality_weights` |
+| Fit / transform (§5.2) | Fit trên toàn bộ tế bào donor train (đầu ra `preprocessing.fitted` × trọng số khối), transform donor validation; giữ mọi thành phần để EVR đúng định nghĩa | `PCA(svd_solver="covariance_eigh")` |
+| Số chiều (§5.2) | d tại EVR 80/90/95%; PCA-90 là cấu hình chính cho phân loại (bước phân loại fit lại PCA-90 trên từng fold/split-train) | `np.searchsorted` |
+| Thống kê PC1–PC4 (§5.2) | mean, median, variance, SD, min, max, tứ phân vị trên train và validation | `numpy` |
+| Trực quan hóa (§5.2) | 6 cặp PC1–PC4 tô theo `cell_type`, `DonorID`, `Site`; boxplot PC1–PC4 theo `cell_type`; bảng màu 60 màu phân biệt cho 45 lớp (`palette`); hàm vẽ dùng chung với Z-PC của `totalvi_eval` | `fig_pairs`, `fig_box` |
+| Liên hệ với nhãn (§5.2) | MI của PC1–PC4 với `cell_type`/`DonorID`/`Site`, `discrete_features=False`, `random_state=30` | `mutual_info_classif` |
+| Silhouette (§5.2) | Theo 3 nhãn tại d của mỗi ngưỡng EVR | `silhouette_score` |
 
-- Lấy mẫu vẽ và silhouette: 5.000 tế bào train, seed 30; danh sách `cell_id` lưu ở `tables/plot_sample_cells.csv` để totalVI dùng cùng tập (§5.2).
-- Chọn $d$ bằng validation thực hiện ở bước phân loại; bước này báo cáo cả ba giá trị.
+Lựa chọn của nhóm: mẫu vẽ/silhouette 5.000 tế bào train, seed 30, lưu `tables/plot_sample_cells.csv` để mọi biểu diễn dùng cùng danh sách (§5.2 yêu cầu cùng tế bào/seed, không nêu số); `embeddings/pca.npz` lưu 64 PC đầu cho `totalvi_eval`. Bỏ η²/Kruskal–Wallis và 15 cặp PC1–PC6 của kế hoạch cũ (bản cuối cùng không yêu cầu).
 
 ### Cách kiểm chứng
 
-- EVR giảm dần, EVR tích lũy ≤ 1.
+- EVR giảm dần; giữ mọi thành phần thì EVR tích lũy = 1.
 - Điểm chiếu train có $|\text{mean}|/\text{SD} \approx 0$.
 
 ### Đầu ra
 
-`tables/components.csv`, `evr_by_d.csv`, `score_stats.csv`, `association_pc_labels.csv`, `silhouette.csv`, `plot_sample_cells.csv`; hình scree + EVR tích lũy, 15 cặp × 3 nhãn, boxplot theo `cell_type`, heatmap η²/MI.
+`tables/components.csv`, `evr_thresholds.csv`, `score_stats.csv`, `mutual_info_pc_labels.csv`, `silhouette.csv`, `plot_sample_cells.csv`; `embeddings/pca.npz` (`z_train`, `z_val`, `cell_id_train`, `cell_id_val`; không commit); hình scree + EVR tích lũy, 6 cặp × 3 nhãn, boxplot theo `cell_type`.
 
 ### Cách đọc kết quả
 
-- η²: 0,01 nhỏ, 0,06 trung bình, 0,14 lớn (Cohen, 1988).
 - Silhouette: > 0,5 cấu trúc rõ, 0,25–0,5 cấu trúc yếu, < 0,25 cụm chồng lấn nhiều (Kaufman & Rousseeuw, 1990).
+- MI (nat) = 0 nghĩa là độc lập; MI ước lượng không diễn giải như quan hệ nhân quả (§5.2).
 
 ### Hạn chế
 
-- PCA tối đa hóa phương sai, không tối đa hóa khả năng phân lớp; PC có EVR lớn chưa chắc phân biệt `cell_type` tốt.
-- Với $n$ lớn, p-value gần như luôn ≈ 0; đọc η², η²_H, MI thay vì p-value.
+- PCA tối đa hóa phương sai, không tối đa hóa khả năng phân lớp; PC1–PC4 chưa chắc là các chiều phân biệt `cell_type` tốt nhất (§5.2).
+- So sánh Macro-F1 giữa PCA-80/90/95 (độ nhạy downstream, §5.2) ở bước `pca_dimension` (`results/classification/pca_dimension/`); bước phân loại dùng PCA-90.
 - Silhouette ưu tiên cụm lồi; lớp kéo dài cho silhouette thấp dù vẫn tách được.
 
 ## Kiểm chứng tự động (2/2 đạt)
 
 | Kiểm tra | Kết quả | Chi tiết |
 |---|---|---|
-| EVR giảm dần, tổng ≤ 1 | ĐẠT | EVR tích lũy tại 711 thành phần = 0.569 |
-| Điểm chiếu train có mean ≈ 0 (§5.2) | ĐẠT | max|mean|/SD = 2.5e-05 |
+| EVR giảm dần, tổng = 1 khi giữ mọi thành phần | ĐẠT | 2134 thành phần, EVR tích lũy = 1.0000 |
+| Điểm chiếu train có mean ≈ 0 (§5.2) | ĐẠT | max|mean|/SD = 1.0e-06 |
 
 ## Phát hiện
 
-- EVR tích lũy: d=30: 21.3%, d=50: 23.0%, d=100: 26.1%, d=6: 14.4%, d=711: 56.9%.
-- η² lớn nhất: DonorID PC2 = 0.11, Site PC5 = 0.10, cell_type PC1 = 0.93.
-- Silhouette (mẫu train): d=30 cell_type 0.193, d=30 DonorID -0.024, d=30 Site 0.015, d=50 cell_type 0.173, d=50 DonorID -0.022, d=50 Site 0.011, d=100 cell_type 0.135, d=100 DonorID -0.023, d=100 Site 0.006.
+- Trọng số khối B (§5.1): w_RNA = 0.0224, w_ADT = 0.0864.
+- PCA-90% (d chính) = 1347 PC; 80%: d = 838, 90%: d = 1347, 95%: d = 1657 trên P = 2134; PC1–PC4 giữ 25.8% (train n = 71,861).
+- MI với cell_type (k=5): PC1 = 1.04, PC2 = 0.67, PC3 = 0.80, PC4 = 0.52; thứ hạng các PC không đổi với n_neighbors 3/5/10.
+- Silhouette (5,000 tế bào train chung): d=838 cell_type 0.036, d=838 DonorID -0.017, d=838 Site 0.010, d=1347 cell_type 0.026, d=1347 DonorID -0.016, d=1347 Site 0.010, d=1657 cell_type 0.022, d=1657 DonorID -0.015, d=1657 Site 0.009.
 
 ## Diễn giải kết quả
 
-- 6 PC đầu giữ 14%, 100 PC giữ 26% phương sai: phương sai trải trên rất nhiều chiều, nên chọn d bằng hiệu quả phân loại trên validation (§5.2) thay vì theo EVR.
-- η² lớn nhất với cell_type = 0.93 (lớn); với DonorID = 0.11 (trung bình), Site = 0.10 (trung bình): các PC đầu chủ yếu mã hóa loại tế bào, nhưng vẫn mang một phần khác biệt nguồn mẫu.
-- Silhouette theo cell_type tại d=30 là 0.19 (cụm chồng lấn nhiều), cao hơn DonorID (-0.02): tế bào gần nhau theo loại hơn theo donor, nhưng các lớp vẫn chồng lấn nên cần bộ phân loại có giám sát thay vì chỉ dựa vào khoảng cách.
-- Silhouette giảm khi tăng d (0.19 → 0.17 → 0.13): các chiều thêm vào ít thông tin về cell_type và làm loãng khoảng cách; gợi ý d nhỏ có lợi cho K-Means.
+- PCA-90 cần 1347/2134 thành phần (63% số chiều): sau z-score (trọng số khối B) phương sai trải đều trên nhiều chiều, nên PCA-90 nén ít; đây là tiêu chí giữ phương sai đã đăng ký, khả năng phân lớp được đánh giá ở bước phân loại (§5.2).
+- MI lớn nhất của PC1–PC4: cell_type 1.04, DonorID 0.39, Site 0.39 nat: các trục đầu mang thông tin loại tế bào và cả nguồn mẫu (cần lưu ý confounding, §5.2). MI không diễn giải như quan hệ nhân quả.
+- Silhouette tại d=1347: cell_type 0.03, DonorID -0.02; là phân tích hậu nghiệm, không dùng để fit PCA hay chọn d (§5.2).
 
 ## Hình
-
-### pca_association
-
-![pca_association](figures/pca_association.png)
-
-η² và mutual information của PC1–PC6 với cell_type/DonorID/Site, train n = 68,539.
 
 ### pca_scree_cumulative
 
 ![pca_scree_cumulative](figures/pca_scree_cumulative.png)
 
-EVR từng thành phần và EVR tích lũy đến d = 711, train n = 68,539.
+EVR từng thành phần và EVR tích lũy; đường đứt = số PC đạt 80%, 90%, 95%; train n = 71,861.
 
 ### pca_pairs_cell_type
 
 ![pca_pairs_cell_type](figures/pca_pairs_cell_type.png)
 
-15 cặp PC1–PC6 tô theo cell_type, 5,000 tế bào train (seed 30).
+6 cặp PC1–PC4 tô theo cell_type, 5,000 tế bào train (mẫu chung, seed 30, `tables/plot_sample_cells.csv`).
 
 ### pca_pairs_DonorID
 
 ![pca_pairs_DonorID](figures/pca_pairs_DonorID.png)
 
-15 cặp PC1–PC6 tô theo DonorID, 5,000 tế bào train (seed 30).
+6 cặp PC1–PC4 tô theo DonorID, 5,000 tế bào train (mẫu chung, seed 30, `tables/plot_sample_cells.csv`).
 
 ### pca_pairs_Site
 
 ![pca_pairs_Site](figures/pca_pairs_Site.png)
 
-15 cặp PC1–PC6 tô theo Site, 5,000 tế bào train (seed 30).
+6 cặp PC1–PC4 tô theo Site, 5,000 tế bào train (mẫu chung, seed 30, `tables/plot_sample_cells.csv`).
 
 ### pca_box_by_celltype
 
 ![pca_box_by_celltype](figures/pca_box_by_celltype.png)
 
-Boxplot điểm PC1–PC6 theo cell_type (sắp theo median PC1), train n = 68,539.
+Boxplot điểm PC1–PC4 theo cell_type (sắp theo median PC1, không vẽ outlier), train n = 71,861.
 
 ## Bảng
 
 - [`components.csv`](tables/components.csv)
-- [`evr_by_d.csv`](tables/evr_by_d.csv)
+- [`evr_thresholds.csv`](tables/evr_thresholds.csv)
 - [`score_stats.csv`](tables/score_stats.csv)
-- [`association_pc_labels.csv`](tables/association_pc_labels.csv)
+- [`mutual_info_pc_labels.csv`](tables/mutual_info_pc_labels.csv)
 - [`silhouette.csv`](tables/silhouette.csv)
 - [`plot_sample_cells.csv`](tables/plot_sample_cells.csv)

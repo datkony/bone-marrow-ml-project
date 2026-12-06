@@ -1,17 +1,21 @@
 """
-Encoder totalVI (Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.2): tọa độ latent = trung bình hậu nghiệm của z,
-encoder cố định sau khi train (validation/test chỉ đi qua encoder, không train lại).
+Encoder totalVI (Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.1, §5.2): tọa độ latent = trung bình hậu nghiệm của z,
+mô hình cố định sau khi train (validation/test chỉ suy luận, không train lại).
 
-Bước phân loại đọc embedding đã lưu bằng `load_embedding(d)`; mã hóa dữ liệu mới bằng `load_model` + `encode`.
+Bước phân loại: `selected_n_latent()` (chọn theo ELBO donor validation) rồi `load_embedding(d)`; mã hóa dữ liệu mới
+(vd donor test) bằng `load_model` + `encode`, AnnData tạo bằng `src.totalvi.train.to_anndata` với cùng danh sách HVG.
 """
 
 from __future__ import annotations
+
+import json
 
 import numpy as np
 
 from src.eda.base import ROOT
 
 OUT = ROOT / "results" / "reduction"
+SELECTED = OUT / "totalvi" / "selected.json"
 
 
 def encode(model, adata) -> np.ndarray:
@@ -34,6 +38,11 @@ def load_model(n_latent: int, adata, step: str = "totalvi"):
 
 
 def load_embedding(n_latent: int, step: str = "totalvi") -> dict[str, np.ndarray]:
-    """{'z_train', 'z_val', 'cell_id_train', 'cell_id_val'} của donor split."""
+    """{'z_train', 'z_val', 'cell_id_train', 'cell_id_val'}: toàn bộ tế bào donor train / donor validation."""
     with np.load(emb_path(n_latent, step)) as f:
         return dict(f)
+
+
+def selected_n_latent() -> int:
+    """n_latent được chọn theo ELBO donor validation (bước `totalvi`, §5.1)."""
+    return json.loads(SELECTED.read_text(encoding="utf-8"))["n_latent"]

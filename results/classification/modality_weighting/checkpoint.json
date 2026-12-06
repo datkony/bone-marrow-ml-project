@@ -1,0 +1,39 @@
+{
+ "key": "f2e74ea33dcd6fb1123f200f134b58223548af863c305fe425499e0da164fe96",
+ "checks": [
+  {
+   "name": "Chỉ dùng tế bào 7 donor train (không validation 13272, không test 28045; §6)",
+   "passed": true,
+   "detail": "donor dùng: ['10886', '11466', '12710', '15078', '16710', '18303', '19593']"
+  },
+  {
+   "name": "Metric hữu hạn, Macro-F1 ∈ [0, 1]",
+   "passed": true,
+   "detail": "6 lần fit"
+  },
+  {
+   "name": "Softmax–Logistic hội tụ (tối đa 1 lần nhân đôi max_iter, §5.3)",
+   "passed": true,
+   "detail": "tất cả hội tụ"
+  },
+  {
+   "name": "B tái lập Macro-F1 CV của bước classification (pca, cùng fold/siêu tham số)",
+   "passed": true,
+   "detail": "max |Δ| = 0.0e+00"
+  },
+  {
+   "name": "B: tổng phương sai mẫu mỗi khối sau nhân trọng số ≈ 1 (§5.1)",
+   "passed": true,
+   "detail": "Tr = 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000"
+  }
+ ],
+ "figures": [
+  "results/classification/modality_weighting/figures/modality_weighting.png"
+ ],
+ "files": [
+  "results/classification/modality_weighting/figures/modality_weighting.png",
+  "results/classification/modality_weighting/report.md",
+  "results/classification/modality_weighting/tables/folds.csv",
+  "results/classification/modality_weighting/tables/summary.csv"
+ ]
+}

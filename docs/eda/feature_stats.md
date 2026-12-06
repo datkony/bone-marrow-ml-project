@@ -2,7 +2,7 @@
 
 Thống kê mô tả theo **từng đặc trưng** (gene/protein) và trên **toàn ma trận**, báo cáo riêng RNA (GEX) và ADT, riêng hai nguồn
 `layers["counts"]` và `X` (proposal §5.1; Bảng 3 TN1; GĐ1 “thống kê từng đặc trưng và tổng thể theo RNA/ADT”).
-Mặc định `scope="all"` (§5.1: toàn bộ ma trận); `scope` nhận `all | train | val | test`.
+Cấu hình chính `scope="train"` (`configs/eda.yaml`): §5.1 chỉ cho gắn cờ Tukey "trên từng feature của train", nên mọi thống kê đặc trưng tính trên 7 donor train, không dùng donor validation 13272 / test 28045; `scope` nhận `all | train | val | test` (mặc định code `all`).
 
 ### Thống kê (§5.1)
 

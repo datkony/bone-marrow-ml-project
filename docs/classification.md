@@ -1,64 +1,66 @@
 ### Mục đích
 
-Huấn luyện và đánh giá hai bộ phân loại thuộc Nhóm 2 của Proposal_hoan_thien_ke_hoach_va_phan_cong3.md §5.3 — Hồi quy Logistic (softmax) và Multi-Layer Perceptron (MLP) — trên ba dạng đầu vào: ma trận 2.134 đặc trưng sau tiền xử lý, biểu diễn PCA và biểu diễn totalVI. Mục tiêu là so sánh hiệu quả, chi phí, độ ổn định và dấu hiệu quá khớp giữa hai chiến lược chia dữ liệu (donor và random) theo §6, Bảng 3.
+So sánh baseline `DummyClassifier` và ba bộ phân loại chính của `Proposal_do_an_hoc_may_ban_cuoi_cung.md` §5.3 (dòng 131–143) — Decision Tree, Gaussian Naïve Bayes, Softmax–Logistic — trên ba biểu diễn: ma trận P = 2.134 đặc trưng, PCA-90 và totalVI; theo hai giao thức chia của §6 (donor-held-out và random cell split). totalVI chỉ chạy giao thức donor (xem Hạn chế).
+
+**Lệch kế hoạch (quyết định của nhóm):** §5.3 và §8.4 (GĐ2, GĐ4) xếp bốn bộ phân loại (Decision Tree, Gaussian NB, Softmax–Logistic, LinearSVC) trước giữa kỳ. Đợt giữa kỳ chỉ bật baseline Dummy + Gaussian NB + Softmax–Logistic (yêu cầu môn học: giảm chiều + trực quan hóa và ≥ 2 mô hình hoàn chỉnh); Decision Tree đã cài đặt nhưng tắt (`enabled: false`), LinearSVC để cuối kỳ (chưa cài đặt), MLP tắt. K-Means bị bỏ khỏi đồ án. Random split chỉ chạy seed 30 (§6 ghi 30/42/52). Random split không chạy totalVI (`representations_by_protocol`, xem Hạn chế).
 
 ### Lý thuyết
 
-- **Hồi quy Logistic softmax.** Với $K$ lớp, mô hình tính $p(y=k\mid x)=\dfrac{e^{w_k^\top x+b_k}}{\sum_{j=1}^{K}e^{w_j^\top x+b_j}}$ và tối thiểu hóa negative log-likelihood có điều chuẩn L2:
-  $$\mathcal{L}(W)=-\frac{1}{n}\sum_{i=1}^{n}\log p(y_i\mid x_i)+\frac{1}{2C}\lVert W\rVert_2^2 .$$
-  $C$ càng nhỏ càng điều chuẩn mạnh. `class_weight="balanced"` nhân trọng số mẫu của lớp $k$ với $n/(K n_k)$, giúp lớp hiếm không bị bỏ qua.
-- **MLP.** Mạng truyền thẳng với $L$ lớp ẩn, hàm kích hoạt ReLU, đầu ra softmax; tối thiểu hóa log-loss cộng điều chuẩn L2 với hệ số `alpha`. `early_stopping=True` giữ lại một phần dữ liệu train (`validation_fraction`) để theo dõi loss và dừng khi không cải thiện sau `n_iter_no_change` epoch; đây là validation nội bộ của train, không phải outer validation.
-- **Macro-F1.** $\mathrm{Macro\text{-}F1}=\frac{1}{K}\sum_{k=1}^{K}\frac{2P_kR_k}{P_k+R_k}$; mỗi lớp có trọng số bằng nhau nên phù hợp dữ liệu mất cân bằng (§6).
-- **Generalization gap.** $\mathrm{gap}=\mathrm{Macro\text{-}F1}_{train}-\mathrm{Macro\text{-}F1}_{validation}$. Gap lớn gợi ý quá khớp; gap nhỏ nhưng điểm donor thấp hơn random có thể phản ánh dịch chuyển donor/site hơn là quá khớp (§6).
-- **Learning curve.** Điểm validation khi tăng dần tỷ lệ mẫu train; nếu điểm còn tăng khi thêm dữ liệu thì mô hình chưa bão hòa, nếu gap tăng nhanh thì có dấu hiệu quá khớp.
-- **Chuẩn hóa biểu diễn tiềm ẩn.** Điểm PCA và totalVI được z-score theo trung bình/độ lệch chuẩn của đúng fold-train/split-train trước khi đưa vào mô hình; đây là tham số tiền xử lý nên cũng chỉ học trên train.
+- **Dummy (most_frequent)**: luôn dự đoán lớp phổ biến nhất ở train; mốc không dùng feature (§5.3).
+- **Decision Tree**: chia đệ quy theo ngưỡng một đặc trưng, chọn phép chia giảm nhiều nhất độ vẩn đục Gini $1-\sum_k p_k^2$ hoặc entropy $-\sum_k p_k\log p_k$; `max_depth`, `min_samples_leaf` kiểm soát độ phức tạp (§5.3).
+- **Gaussian NB**: $p(y=k\mid x)\propto \pi_k\prod_j \mathcal N(x_j;\mu_{kj},\sigma^2_{kj}+\epsilon)$, $\epsilon$ = `var_smoothing` × phương sai lớn nhất; giả định độc lập có điều kiện là xấp xỉ (§5.3).
+- **Softmax–Logistic**: $p(y=k\mid x)=e^{w_k^\top x+b_k}/\sum_r e^{w_r^\top x+b_r}$, tối thiểu log-loss + L2 $\frac{1}{2C}\lVert W\rVert^2$; `class_weight="balanced"` nhân trọng số lớp $k$ với $n/(Kn_k)$ (§5.3).
+- **Macro-F1 trên $C_{train}$** = $\frac{1}{|C_{train}|}\sum_{c\in C_{train}} F1_c$ với `labels=C_train`, `zero_division=0` (lớp vắng ở hold-out có F1 = 0, không bị che); **Macro-F1_observed** chỉ trên lớp có mặt; $Coverage=|C_{observed}|/|C_{train}|$ (§6).
+- **Generalization gap** $G_{F1,obs}=\text{MacroF1}_{train}(C^{val}_{observed})-\text{MacroF1}_{val}(C^{val}_{observed})$; ngưỡng cảnh báo 0,05 (§6). Tính cho outer split và cho từng fold CV (train = fold-train, val = fold-val).
+- **Cờ overfitting (§6)**: gắn cờ khi $G_{F1,obs}$ outer ≥ 0,05 **và** Macro-F1 fold-val thấp hơn fold-train (cùng chiều) ở ≥ 2/3 fold ($\lceil 0{,}66\cdot 3\rceil = 2$). Phản ứng regularization: báo cáo train-CV/CV theo từng mức `C` (gồm mức mở rộng) và `var_smoothing` (bảng `regularization`).
+- **Calibration Softmax (§5.3, §6)**: Brier đa lớp $BS=\frac1N\sum_i\sum_{c}(p_{ic}-\mathbb 1[y_i=c])^2$ (`brier_score_loss(labels=classes_)`, sklearn ≥ 1.7 tính đúng tổng theo lớp), log-loss $-\frac1N\sum_i\ln p_{i,y_i}$ (`log_loss(labels=classes_)`; epsilon của sklearn chỉ tránh log 0); reliability one-vs-rest từng lớp, 10 bin đều trên [0, 1] (`calibration_curve`), chỉ bin có mẫu, kèm số mẫu/bin. Danh sách lớp = `classes_` của mô hình ($C_{train}$ ở outer, $C^{(f)}_{train}$ ở fold). Không fit calibrator.
 
 ### Cách thực hiện
 
 | Nội dung (mục) | Thiết lập | Hàm |
 |---|---|---|
-| Split (§6) | Đọc `results/splits/tables/assignments.csv`: donor 7/1/1 và random 4:1, 7:3, 6:4 × 3 seed; không tạo split mới | `src.classification.data.build_splits` |
-| Nhãn (§4) | 33 lớp có mặt ở ≥ 7/9 donor; `LabelEncoder` chỉ đổi tên lớp sang số nguyên | `encode_labels` |
-| Biểu diễn raw (§5.1) | 2.000 HVG + 134 ADT, fit `Preprocessor` trên đúng fold-train/split-train | `RepresentationBuilder.build("raw")` |
-| Biểu diễn PCA (§5.2) | PCA fit trên fold-train/split-train, giữ tối đa 100 thành phần; $d\in\{30,50,100\}$ là tiền tố | `RepresentationBuilder.build("pca")` |
-| Biểu diễn totalVI (§5.2) | Đọc embedding của encoder cố định (đã train trên donor train) và z-score theo train/fold-train | `RepresentationBuilder.build("totalvi")` |
-| Chọn $d$ (§6.2) | Macro-F1 của Hồi quy Logistic trên GroupKFold donor train; một $d$ chung cho PCA và totalVI | `ClassificationStep._select_dimension` |
-| Hồi quy Logistic (§5.3) | L2, $C\in\{0{,}1;1;10\}$, `class_weight` ∈ {none, balanced}; solver lbfgs | `models.grid`, `models.make_model` |
-| MLP (§5.3) | Kiến trúc `[64]`, `[256]`; `alpha` ∈ {1e-4, 1e-3}; early stopping nội bộ | `models.make_model` |
-| Chọn siêu tham số (§6) | Lưới nhỏ trên 3 fold CV có sẵn trong train (GroupKFold donor hoặc các fold của random split); ưu tiên Macro-F1 trung bình cao, cùng điểm thì độ lệch chuẩn thấp | `ClassificationStep._tune_rep` |
-| Đánh giá (§6, Bảng 3) | Macro-F1, Accuracy, Weighted-F1, precision/recall/F1 từng lớp, confusion matrix chuẩn hóa theo nhãn thật | `models.metrics_detail` |
-| Quá khớp (§6) | Gap Macro-F1/Accuracy train−validation; learning curve theo tỷ lệ mẫu train (chỉ donor) | `fit_model`, `_learning_curve` |
-| Chi phí (§6) | Thời gian fit, thời gian dự đoán, peak RAM Python (`tracemalloc`) | `fit_model` |
+| Split (§6) | Đọc `results/splits/tables/assignments.csv`: donor 7/1/1 + random 4:1, 7:3, 6:4 (seed 30) | `data.build_splits` |
+| Tập lớp (§4) | Outer split: $C_{train}$. Fold donor CV: $C^{(f)}_{train}$ ($m_f=2$, chỉ donor fold-train); fold-train/fold-val chỉ giữ tế bào thuộc tập lớp của fold. Fold random: $C_{train}$ | `splits.classes_in_donors` |
+| raw (§5.1) | `Preprocessor` (seurat_v3 HVG, normalize/log1p, CLR, z-score) fit trên đúng fold-train/split-train | `RepresentationBuilder.build("raw")` |
+| PCA-90 (§5.1, §5.2) | Trọng số khối B (`configs/pca.yaml` `modality_weighting`: mỗi khối × $1/\sqrt{\operatorname{Tr}\hat\Sigma_{m}}$ học trên fold-train/split-train), rồi PCA fit trên chính tập đó, giữ số PC nhỏ nhất đạt 90% EVR | `pca.modality_weights`, `PCA(n_components=0.9)` |
+| totalVI (§5.1, §5.2) | Chỉ giao thức donor. Embedding encoder cố định, `n_latent = selected_n_latent()` (ELBO validation); thiếu thì bỏ qua và ghi trong báo cáo | `RepresentationBuilder.build("totalvi")` |
+| Lưới (§5.3) | DT `criterion` gini/entropy × `max_depth` 10/20/None × `min_samples_leaf` 5/20 × `class_weight` None/balanced; GNB `var_smoothing` 1e-9/1e-8/1e-7; Logistic L2, `C` 0,1/1/10 × `class_weight` None/balanced, lbfgs, `max_iter` 5000, `tol` 1e-4, `multi_class="multinomial"` | `models.grid`, `make_model` |
+| Hội tụ (§5.3) | `ConvergenceWarning` → nhân đôi `max_iter` một lần; vẫn không hội tụ → đánh dấu, loại khỏi chọn | `models.fit_model` |
+| Chọn siêu tham số (§5.3, §6) | Macro-F1 CV trung bình cao nhất; chênh ≤ 0,01 coi là hòa → recall trung bình nhóm lớp có số mẫu train < median → SD qua fold nhỏ hơn → thời gian predict thấp hơn | `models.select` |
+| Mở rộng lưới (§5.3) | Sau lưới chính, nếu `C` chọn ở biên 0,1/10 → chạy thêm đúng một mức theo hướng biên (0,01 hoặc 100; mọi `class_weight`) trên cùng fold rồi chọn lại; vẫn ở biên → ghi "giới hạn tìm kiếm". GaussianNB `var_smoothing` ở biên chỉ ghi giới hạn tìm kiếm (KH không có quy tắc mở rộng) | `models.expansion`, `models.at_edge` (`expand_at_edge` trong YAML) |
+| Đánh giá (§6) | Fit lại cấu hình đã chọn trên toàn bộ split-train; outer validation: Macro-F1 ($C_{train}$), Macro-F1_observed, coverage, Accuracy, Weighted-F1, precision/recall/F1 từng lớp, confusion chuẩn hóa theo nhãn thật, $G_{F1,obs}$, thời gian fit/predict, peak RAM Python | `models.scores`, `per_class` |
+| Theo fold (§6) | Mỗi ô lưới × fold: metric fold-val + Macro-F1 fold-train, $G_{F1,obs}$ fold; bảng từng fold donor CV của cấu hình chọn (Macro-F1, coverage, cỡ fold, số lớp) + mean ± SD | `_fit_score`, `donor_cv_selected` |
+| Calibration (§5.3, §6) | Softmax–Logistic: Brier/log-loss mọi ô lưới × fold (train-CV) và outer validation; reliability từng lớp cho cấu hình chọn ở donor: OOF train-CV (gộp 3 fold, mỗi lớp chỉ từ fold có lớp đó) và donor validation | `models.calibration`, `models.reliability` |
 
-- Outer validation chỉ dùng để báo cáo. Siêu tham số được chọn trên các fold nằm trong train; validation ngoài (donor `13272` hoặc phần `V` của random split) không tham gia chọn cấu hình.
-- Với random split, toàn bộ lưới và tiền xử lý được học lại trên fold-train; outer validation không tham gia chọn siêu tham số.
-- Donor test `28045` không được dùng trong bất kỳ fit/tuning nào của giao thức donor. Giao thức random lấy mẫu trên toàn bộ phạm vi 33 lớp nên có thể chứa tế bào của donor này, đúng như §6 mô tả (random split đo khả năng trong cùng phân bố).
-- `cv_results.csv` lưu toàn bộ cấu hình lưới trên từng fold để tái lập; `predictions_val.csv` lưu dự đoán outer validation của cấu hình được chọn.
+Lựa chọn của nhóm: biểu diễn fit trên các tế bào dùng để fit bộ phân loại (đã lọc theo tập lớp); không z-score điểm PCA/latent (`standardize_latent: false`); mọi (fold × ô lưới) chạy song song `n_jobs` tiến trình; seed 30. Raw P = 2.134 giữ A (§5.3: "A là baseline cho ma trận kết hợp", B chỉ kiểm tra với PCA); PCA khóa B vì B đạt điều kiện chuyển A → B của §5.1 (bước `modality_weighting`). Ngưỡng kiểm tra thời gian refit (5 × median fit fold, tối thiểu 10 s) là lựa chọn của nhóm.
+
+- Outer validation không tham gia chọn siêu tham số. Donor test `28045` không được đọc ở bất kỳ giao thức nào (random split chỉ lấy 7 donor train).
 
 ### Cách kiểm chứng
 
-- Danh sách split donor không chứa donor test 28045; train và validation không giao nhau; các fold CV trong train không giao nhau.
-- Mọi split có train và validation khác rỗng, mỗi tập giữ đủ 33 lớp (do split đã bảo đảm).
-- Ma trận biểu diễn hữu hạn, đúng số đặc trưng ($P=2.134$ cho raw, $d$ cho PCA/totalVI).
-- Kết quả ghi cả dòng train và validation để tính gap; không dùng điểm train làm kết quả cuối.
+- Không tế bào nào của donor 28045; train/validation và fold-train/fold-val không giao nhau.
+- Macro-F1 ∈ [0, 1]; Softmax–Logistic có `predict_proba` tổng = 1; mô hình cuối hội tụ.
+- Brier/log-loss Softmax hữu hạn ở outer validation và mọi fold.
+- Thời gian refit không vượt 5 × median thời gian fit fold CV của cùng cấu hình (và > 10 s): phát hiện máy ngủ/tranh chấp CPU làm hỏng cột thời gian (RQ2). Lần chạy chốt dùng `caffeinate -i` (macOS).
+- Báo số cấu hình vượt baseline Dummy.
 
 ### Đầu ra
 
-`results/classification/tables/`: `summary.csv` (metric tổng hợp train/validation), `per_class.csv`, `confusion.csv`, `cv_results.csv` (toàn bộ lưới trên fold), `predictions_val.csv` (dự đoán outer validation của donor; random không lưu để tránh ~100 MB), `learning_curve.csv`, `cost.csv`, `dimension_selection.csv`, `class_mapping.csv`, `skipped_representations.csv`. `results/classification/models/*.joblib` cho từng split/biểu diễn/mô hình; các hình `macro_f1_validation`, `generalization_gap`, `per_class_f1_donor`, `confusion_best_donor`, `learning_curve`, `dimension_selection`; `report.md`.
+`tables/summary.csv` (một dòng/split × biểu diễn × mô hình: tham số chọn, số chiều, metric `val_*`/`train_*`, `gap_f1_obs`, `val_brier`/`val_log_loss` (Softmax), CV mean ± SD, số fold val < train, `overfit_flag`, thời gian, RAM, hội tụ), `cv_results.csv` (mọi ô lưới × fold, gồm mức mở rộng; metric fold-val, `train_macro_f1*`, `gap_f1_obs`, `brier`, `log_loss`), `grid_expansion.csv`, `regularization.csv` (train-CV/CV theo từng cấu hình), `donor_cv_selected.csv` (từng fold donor CV của cấu hình chọn), `reliability.csv`, `folds.csv` (cỡ, số lớp, coverage, số PC của từng fold), `per_class.csv`, `confusion.csv`, `predictions_val.csv` (chỉ donor); `models/*.joblib` (không commit); hình `macro_f1_gap_<protocol>`, `confusion_best_donor`, `reliability_donor_val`, `reliability_donor_cv`.
 
 ### Cách đọc kết quả
 
-- So sánh Macro-F1 validation giữa raw, PCA và totalVI trong cùng split; không so sánh điểm donor với điểm random như hai phép đo độc lập vì thành phần kiểm tra khác nhau.
-- Gap dương lớn kèm điểm validation thấp là dấu hiệu quá khớp; gap nhỏ nhưng điểm donor thấp hơn random gợi ý dịch chuyển phân bố donor/site.
-- Learning curve còn dốc khi thêm dữ liệu: mô hình có thể hưởng lợi từ nhiều mẫu hơn; curve bão hòa sớm: thêm dữ liệu ít cải thiện.
-- $C$ nhỏ hoặc `alpha` lớn thường giảm gap nhưng có thể giảm cả điểm validation; chọn cấu hình theo Macro-F1 trung bình trên fold, không theo một fold đơn lẻ.
-- Thời gian/RAM giúp so sánh chi phí; MLP thường đắt hơn Hồi quy Logistic nhưng có thể học quan hệ phi tuyến.
+- So sánh mô hình/biểu diễn trong cùng giao thức; không gộp donor và random vào một bảng như các lần thử tương đương (§6).
+- Mô hình không vượt Dummy theo Macro-F1 thì lợi ích dự đoán chưa được chứng minh (§5.3).
+- Đọc Macro-F1 trên $C_{train}$ cùng coverage và Macro-F1_observed; F1 của lớp vắng ở hold-out không phải hiệu năng đã kiểm chứng (§6).
+- $G_{F1,obs}\ge 0{,}05$ chỉ là cảnh báo; cờ overfitting cần thêm điều kiện ≥ 2/3 fold; donor split thấp hơn random có thể do dịch chuyển phân bố, không chỉ overfitting (§6).
+- Donor validation 13272 chỉ có 5 tế bào `Plasma cell IGKC-` (xem `eda/labels`): một lớp hiếm F1 = 0 kéo Macro-F1 donor xuống $1/|C_{train}|$ ≈ 0,03; đọc cùng `per_class.csv`.
+- Calibration: `class_weight="balanced"` đẩy xác suất về phía lớp ít mẫu, nên xác suất không đọc như tần suất tự nhiên (§5.3); Brier/log-loss so sánh giữa biểu diễn trong cùng giao thức.
 
-### Hạn chế
+### Hạn chế / chưa làm
 
-- totalVI là encoder cố định đã train trên donor train; bước này không fit lại totalVI. Nếu thiếu artifact embedding cho đúng các $d$ trong `configs/classification.yaml`, biểu diễn totalVI được bỏ qua và ghi vào `skipped_representations.csv` (không silently bỏ). Random split cần encoder áp lên cả tế bào ngoài donor train/validation; nếu embedding hiện có chưa phủ đủ, split đó cũng được ghi nhận là bỏ qua thay vì fit lại encoder để tránh rò rỉ.
-- MLP dùng early stopping với validation nội bộ lấy ngẫu nhiên (không phân tầng) của sklearn; lớp rất hiếm có thể không xuất hiện trong phần nội bộ này.
-- Lưới siêu tham số nhỏ theo §5.3, không tìm kiếm toàn diện; kết quả phụ thuộc seed và số fold.
-- Split donor chỉ có một donor validation và một donor test; kết luận về khả năng khái quát hóa bị giới hạn bởi số donor độc lập.
-- Peak RAM đo bằng `tracemalloc` chỉ tính allocation của Python (không gồm bộ nhớ native của BLAS); dùng để so sánh tương đối giữa mô hình.
-- `predictions_val.csv` chỉ lưu outer validation của donor; dự đoán của 9 random split (~930 nghìn dòng) không lưu để tránh file quá lớn, nhưng metric/confusion/per-class vẫn đầy đủ.
+- **Random split không chạy totalVI (quyết định của nhóm, B1):** encoder totalVI được train trên toàn bộ 71.861 tế bào của 7 donor train, mà random split cũng lấy tế bào từ chính 7 donor đó, nên tế bào random validation đã đi qua bước train totalVI (không nhãn). §5.1 yêu cầu train totalVI "chỉ trên donor train hoặc train partition tương ứng", nên ô random/totalVI sẽ là transductive, không so được với raw/PCA (fit lại theo split). Train lại totalVI cho từng `RATIO_*` (~3 × 100 phút CPU) để cuối kỳ nếu cần.
+- **Donor CV trên totalVI (hạn chế đã công bố):** encoder đã thấy tế bào fold-validation (không nhãn) nên điểm CV totalVI (dùng để chọn siêu tham số) có thể lạc quan hơn raw/PCA; train lại theo từng fold nằm ngoài ngân sách. Outer donor validation 13272 không bị ảnh hưởng (chỉ đi qua encoder cố định).
+- GaussianNB: `var_smoothing` ở biên lưới (raw) là giới hạn tìm kiếm; KH không có quy tắc mở rộng cho GNB nên không mở rộng.
+- Chưa làm: LinearSVC (cuối kỳ), learning curve, độ nhạy $m_f=3$ theo Macro-F1, seed 42/52, bootstrap theo donor, PSI/TVD dịch chuyển phân bố, chốt cấu hình cuối bằng donor validation, đánh giá donor test.
+- Peak RAM đo bằng `tracemalloc` (allocation Python/NumPy, không gồm bộ nhớ native của BLAS).

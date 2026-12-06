@@ -1,4 +1,4 @@
-﻿fold,val_donors,n_fit,n_val,classes_fit,classes_val
-0,15078,39439,29100,33,33
-1,"11466,12710,19593",47861,20678,33,33
-2,"10886,16710,18303",49778,18761,33,33
+﻿fold,val_donors,n_val_donors,n_fit,n_val,classes_mf2,coverage_val_mf2,n_val_in_classes_mf2,n_val_outside_mf2,missing_in_val_mf2,classes_mf3,coverage_val_mf3,n_val_in_classes_mf3,n_val_outside_mf3,missing_in_val_mf3,splitter
+0,15078,1,41192,30669,42,0.9523809523809523,30669,0,CD4+ T CD314+ CD45RA+;dnT,39,0.9743589743589743,30444,225,dnT,GroupKFold
+1,"11466,12710,19593",3,50875,20986,41,0.926829268292683,20921,65,CD4+ T CD314+ CD45RA+;ILC;Plasmablast IGKC-,40,0.95,20921,65,ILC;Plasmablast IGKC-,GroupKFold
+2,"10886,16710,18303",3,51655,20206,39,1.0,19962,244,,32,1.0,17820,2386,,GroupKFold

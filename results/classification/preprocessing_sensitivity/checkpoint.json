@@ -1,0 +1,50 @@
+{
+ "key": "cc0400f44455479a5138f3dcb4db0c8f824c7c73a42ef6255338de7c545f88e6",
+ "checks": [
+  {
+   "name": "Chỉ dùng tế bào 7 donor train (không validation 13272, không test 28045; §6)",
+   "passed": true,
+   "detail": "donor dùng: ['10886', '11466', '12710', '15078', '16710', '18303', '19593']"
+  },
+  {
+   "name": "Metric hữu hạn, Macro-F1 ∈ [0, 1]",
+   "passed": true,
+   "detail": "21 lần fit"
+  },
+  {
+   "name": "Softmax–Logistic hội tụ (tối đa 1 lần nhân đôi max_iter, §5.3)",
+   "passed": true,
+   "detail": "tất cả hội tụ"
+  },
+  {
+   "name": "baseline tái lập Macro-F1 CV của bước classification (raw, cùng fold/siêu tham số)",
+   "passed": true,
+   "detail": "max |Δ| = 0.0e+00"
+  },
+  {
+   "name": "P = n_hvg + 134 ADT ở mọi biến thể (§5.1)",
+   "passed": true,
+   "detail": "baseline: 2134, n_hvg=1000: 1134, n_hvg=3000: 3134, pseudocount=0.5: 2134, pseudocount=2: 2134, target_sum=5000: 2134, target_sum=20000: 2134"
+  },
+  {
+   "name": "HVG seurat_v3 chọn trên counts nên không đổi theo pseudocount/target_sum (Jaccard = 1)",
+   "passed": true,
+   "detail": "min Jaccard = 1.000"
+  }
+ ],
+ "figures": [
+  "results/classification/preprocessing_sensitivity/figures/per_class_delta.png",
+  "results/classification/preprocessing_sensitivity/figures/sensitivity.png"
+ ],
+ "files": [
+  "results/classification/preprocessing_sensitivity/figures/per_class_delta.png",
+  "results/classification/preprocessing_sensitivity/figures/sensitivity.png",
+  "results/classification/preprocessing_sensitivity/report.md",
+  "results/classification/preprocessing_sensitivity/tables/distribution.csv",
+  "results/classification/preprocessing_sensitivity/tables/folds.csv",
+  "results/classification/preprocessing_sensitivity/tables/hvg_stability.csv",
+  "results/classification/preprocessing_sensitivity/tables/per_class_delta.csv",
+  "results/classification/preprocessing_sensitivity/tables/per_class_recall.csv",
+  "results/classification/preprocessing_sensitivity/tables/summary.csv"
+ ]
+}

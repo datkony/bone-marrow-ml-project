@@ -1,48 +1,49 @@
-# Phân loại Hồi quy Logistic và MLP theo Proposal_hoan_thien_ke_hoach_va_phan_cong3.md
-# §5.3 (mô hình, lưới siêu tham số), §6 + Bảng 3 (split, metric, quá khớp, learning curve, chi phí).
+# Phân loại theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.3 (dòng 131–143) và §6 (dòng 175–212).
+# Split/tập lớp lấy từ results/splits (configs/splits.yaml): donor 7/1/1 + random 4:1, 7:3, 6:4 (seed 30).
 classification:
-  protocols: ["donor", "random"]   # §6: donor 7/1/1 + random 4:1, 7:3, 6:4 × 3 seed
-  random_ratios: ["RATIO_4_1", "RATIO_7_3", "RATIO_6_4"]
-  random_seeds: [30, 42, 52]
+  protocols: ["donor", "random"]
+  representations: ["raw", "pca", "totalvi"]   # raw P = 2.134 (A); PCA-90 (pca.evr_target, trọng số khối pca.modality_weighting,
+                                               # fit theo fold/split-train); totalVI n_latent = src.totalvi.encoder.selected_n_latent()
+  representations_by_protocol:                 # ghi đè `representations` theo giao thức
+    random: ["raw", "pca"]                     # B1 (quyết định nhóm): encoder totalVI train trên cả 7 donor train ⊃ tế bào random
+                                               # validation; §5.1 yêu cầu train "chỉ trên donor train hoặc train partition tương ứng"
+  standardize_latent: false   # kế hoạch không yêu cầu z-score điểm PCA/latent (lựa chọn của nhóm: không chuẩn hóa)
+  n_jobs: 8                   # số cấu hình lưới chạy song song mỗi fold (joblib; lựa chọn của nhóm theo số lõi CPU)
+  seed: 30                    # random_state của Decision Tree / Logistic (§5.3)
+  save_predictions_protocols: ["donor"]   # chỉ lưu dự đoán outer validation của donor (random: bảng quá lớn)
+  calibration_models: ["logistic_regression"]   # §5.3/§6: Brier đa lớp, log-loss (train-CV + outer validation), reliability (donor)
+  calibration_bins: 10                          # §6: reliability one-vs-rest, 10 khoảng đều trên [0, 1]
+  overfitting: {gap: 0.05, fold_fraction: 0.66} # §6: cờ khi G_F1,obs ≥ 0,05 và fold-val < fold-train ở ≥ ceil(0,66 × 3) = 2 fold
+  runtime_check: {factor: 5, min_seconds: 10}   # I4 (lựa chọn của nhóm): refit > 5 × median fit fold CV (và > 10 s) = bất thường
 
-  representations: ["raw", "pca", "totalvi"]   # 2.134 đặc trưng, PCA và totalVI (§5.3)
-  dimensions: [30, 50, 100]                    # §5.2, §6.2
-  standardize_latent: true                      # PCA/totalVI: z-score bằng thống kê train/fold-train
-
-  # §6.2: chọn một d chung cho PCA/totalVI bằng Macro-F1 validation nội bộ của Logistic Regression.
-  # fixed: null = chọn tự động trên GroupKFold donor train; đặt số nguyên để khóa d (ghi rõ lý do).
-  dimension_selection:
-    fixed: null
-    logistic_regression: {C: 1.0, class_weight: "balanced"}
-    common: {solver: "lbfgs", max_iter: 200, tol: 1.0e-3}
-
-  models:
-    logistic_regression:
+  models:                     # grid = lưới khảo sát (§5.3 bảng mô hình); fixed = tham số khóa ngoài lưới (§5.3)
+    dummy:                    # baseline không học từ feature; không tuning
       enabled: true
-      C: [0.1, 1.0, 10.0]            # §5.3
-      class_weight: [null, "balanced"]  # §5.3: thử trọng số lớp
-      solver: "lbfgs"
-      max_iter: 200
-      tol: 1.0e-3
-
-    mlp:
+      fixed: {strategy: most_frequent}
+    decision_tree:            # đã cài đặt; tắt ở đợt giữa kỳ (yêu cầu môn học: ≥ 2 mô hình hoàn chỉnh) — quyết định của nhóm
+      enabled: false
+      grid:
+        criterion: [gini, entropy]
+        max_depth: [10, 20, null]
+        min_samples_leaf: [5, 20]
+        class_weight: [null, balanced]
+      fixed: {splitter: best}
+    gaussian_nb:              # không có class_weight (§5.3)
       enabled: true
-      hidden_layer_sizes: [[64], [256]]  # §5.3: chọn kiến trúc
-      alpha: [1.0e-4, 1.0e-3]            # §5.3: chọn alpha
-      batch_size: 512
-      learning_rate_init: 1.0e-3
-      max_iter: 100
-      early_stopping: true               # §5.3; validation nội bộ 10% của train
-      n_iter_no_change: 8
-      validation_fraction: 0.1
-
-  # §6: learning curve theo số mẫu train; chỉ chạy cho donor để giữ chi phí.
-  learning_curve:
-    enabled: true
-    protocols: ["donor"]
-    train_sizes: [0.1, 0.25, 0.5, 0.75, 1.0]
-
-  # Chỉ lưu dự đoán outer validation của donor: bản random có ~930k dòng (~100 MB).
-  save_predictions_protocols: ["donor"]
-
-  seed: 30
+      grid:
+        var_smoothing: [1.0e-9, 1.0e-8, 1.0e-7]
+    logistic_regression:      # Softmax–Logistic multinomial, L2, lbfgs
+      enabled: true
+      grid:
+        C: [0.1, 1.0, 10.0]
+        class_weight: [null, balanced]
+      expand_at_edge: {C: 10}   # §5.3: nghiệm ở biên 0,1/10 → mở rộng đúng một lần (0,01 hoặc 100) trong train-CV
+      fixed: {penalty: l2, solver: lbfgs, max_iter: 5000, tol: 1.0e-4, multi_class: multinomial}  # sklearn 1.7 còn multi_class (deprecated)
+    mlp:                      # không có trong bản cuối cùng (§5.3 "không triển khai MLP"): tắt, giữ cấu hình cũ
+      enabled: false
+      grid:
+        hidden_layer_sizes: [[64], [256]]
+        alpha: [1.0e-4, 1.0e-3]
+      fixed: {batch_size: 512, learning_rate_init: 1.0e-3, max_iter: 100, early_stopping: true, n_iter_no_change: 8,
+              validation_fraction: 0.1}
+    # linear_svc: §5.3 có LinearSVC — để cuối kỳ theo quyết định của nhóm (chưa cài đặt)

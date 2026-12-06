@@ -1,0 +1,113 @@
+\chapter{Dữ liệu, chia dữ liệu và tiền xử lý}\label{ch:data}
+
+\section{Dữ liệu và khảo sát}\label{sec:ch3-data}
+
+\textbf{Nguồn và cấu trúc.} Dữ liệu là bộ CITE-seq tủy xương người của NeurIPS 2021 Open Problems, công bố trên GEO với mã GSE194122~\cite{GEO_GSE194122,Luecken2021,Stoeckius2017}. Tệp gồm 90.261 tế bào và 14.087 đặc trưng: 13.953 gene (RNA) và 134 protein bề mặt (ADT) đo trên cùng tế bào. Mỗi tế bào có nhãn loại tế bào (45 lớp), mã người hiến (9 donor) và địa điểm thu mẫu (4 site); cả ba trường đều không thiếu ở tế bào nào. Ma trận rất thưa ở RNA (89,57\% phần tử counts bằng 0) nhưng dày ở ADT (16,15\%). Nhãn loại tế bào là biến đích; donor và site chỉ dùng để chia dữ liệu và phân tích dịch chuyển, không làm biến dự báo (§4).
+
+\textbf{Kiểm tra toàn vẹn và nguồn gốc giá trị.} 19/19 kiểm chứng tự động về cấu trúc và 7/7 kiểm chứng audit donor đều đạt. Counts UMI gốc của cả hai modality là số nguyên, không âm, hữu hạn. 36 tên đặc trưng xuất hiện ở cả hai modality (ví dụ CD14, CD19) là va chạm tên giữa gene và protein, tức hai phép đo khác nhau, nên được giữ riêng theo cặp (modality, tên). Tệp còn kèm một ma trận giá trị \emph{đã xử lý sẵn} của nhà cung cấp; kiểm tra số học trên mọi phần tử khác 0 cho thấy:
+(i) khối RNA bằng counts chia cho hệ số kích thước của nhà cung cấp, \emph{chưa lấy log} (sai số tương đối lớn nhất $5{,}95\times10^{-8}$; giá trị lớn nhất $2{,}108\times10^7$, gấp 595 lần counts lớn nhất), và hệ số này chỉ tương quan yếu với tổng counts RNA (Pearson log--log $r=0{,}307$); (ii) khối ADT bằng $\log(1+C_{ij}/g_i)$ với $g_i$ là trung bình nhân counts trên 134 ADT và 6 isotype của tế bào (sai số lớn nhất $2{,}4\times10^{-7}$), khác CLR của đề cương (Pearson $r=0{,}952$, sai số lớn nhất 4,33; Bảng~\ref{tab:ch3-adt-candidates}). Vì vậy mọi tiền xử lý và totalVI đều bắt đầu từ counts gốc, không dùng ma trận đã xử lý sẵn.
+
+\textbf{Nhãn, donor và site.} Số tế bào mỗi lớp trải từ 18 (cDC1) đến 21.693 (CD14+ Mono, 24,0\%) (Hình~\ref{fig:ch3-class-dist}, Phụ lục). Quy tắc chọn lớp cũ ``có mặt ở ít nhất 7/9 donor'' giữ 33 lớp, 85.787 tế bào (95,0\%), nhưng dùng nhãn của cả donor validation/test nên chỉ là số đối chiếu, không phải benchmark (Mục~\ref{sec:ch3-splits}). 8/9 donor chỉ thuộc một site; riêng donor 15078 có mặt ở cả 4 site, nên hiệu ứng donor và site trộn lẫn. Donor validation 13272 (site4, 7.365 tế bào) và donor test 28045 (site3, 11.035 tế bào) đều có 36 lớp; khoảng cách biến phân toàn phần (TVD) giữa tỷ lệ lớp của chúng và của 7 donor train là 0,385 và 0,236, nằm trong khoảng TVD giữa các donor train với nhau (0,180--0,453). Đây là thống kê mô tả trước huấn luyện, không chứng minh hai donor này đại diện cho donor mới. Bảng audit 9 donor ở Phụ lục (Bảng~\ref{tab:ch3-donor-audit}).
+
+\textbf{Thống kê đặc trưng} (tính trên 71.861 tế bào của 7 donor train, vì đề cương chỉ cho gắn cờ ngoại lai trên train; Bảng~\ref{tab:ch3-matrix-stats}). Trung bình counts mỗi phần tử ADT gấp khoảng 59 lần RNA, nên hai khối được chuẩn hóa riêng rồi mới ghép. 12.597/13.953 gene có $IQR=0$ nên hàng rào Tukey suy biến; với các gene này chỉ mô tả tỷ lệ 0 và phân vị của giá trị khác 0. Mỗi protein có trung vị 9,24\% counts ngoài hàng rào Tukey (so với khoảng 0,7\% của phân phối chuẩn): đây là đuôi phải tự nhiên của dữ liệu đếm, không bị loại hay cắt (§5.1); sau biến đổi log của nhà cung cấp, tỷ lệ này còn 2,82\%.
+
+\section{Chia dữ liệu và benchmark lớp}\label{sec:ch3-splits}
+
+\textbf{Donor-held-out 7/1/1} (§6 Bảng 2). Train gồm 7 donor 10886, 11466, 12710, 15078, 16710, 18303, 19593 (71.861 tế bào); donor 13272 làm validation; donor 28045 làm test. Donor test được giữ kín cho tới khi benchmark, tiền xử lý, siêu tham số và mô hình đã khóa; báo cáo giữa kỳ chưa mở donor này.
+
+\textbf{CV theo donor.} Siêu tham số được chọn bằng CV 3 fold trên 7 donor train, mỗi donor nằm ở fold-validation của đúng một fold. Cả StratifiedGroupKFold và GroupKFold đều cho fold không giao donor; coverage lớp thấp nhất ở fold-validation lần lượt là 92,5\% và 92,7\%, nên GroupKFold được chọn (tiêu chí của nhóm: không kém về coverage thấp nhất; Bảng~\ref{tab:ch3-cv-candidates}). Fold lớn nhất chỉ gồm donor 15078 (30.669 tế bào), gấp khoảng 1,5 lần fold nhỏ nhất, nên điểm từng fold có độ tin cậy khác nhau và được báo cáo riêng. Trong mỗi fold, tập lớp $C^{(f)}_{\mathrm{train}}$ chỉ dùng donor fold-train với $m_f=2$ (Bảng~\ref{tab:ch3-cv-folds}).
+
+\begin{table}[H]
+\centering\small
+\caption{Donor CV (GroupKFold): cỡ fold, số lớp và coverage fold-validation}\label{tab:ch3-cv-folds}
+\begin{tabular}{@{}clrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{3}{c}{$m_f=2$ (chính)} & \multicolumn{2}{c}{$m_f=3$ (độ nhạy)} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+\textbf{Fold} & \textbf{Donor val} & \textbf{$n$ fit} & \textbf{$n$ val} & \textbf{Lớp} & \textbf{Coverage} & \textbf{Ngoài lớp} & \textbf{Lớp} & \textbf{Coverage} \\
+\midrule
+0 & 15078 & 41.192 & 30.669 & 42 & 95,2\% & 0 & 39 & 97,4\% \\
+1 & 11466, 12710, 19593 & 50.875 & 20.986 & 41 & 92,7\% & 65 & 40 & 95,0\% \\
+2 & 10886, 16710, 18303 & 51.655 & 20.206 & 39 & 100,0\% & 244 & 32 & 100,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Benchmark $\Ctrain$} (§4). Lớp $c$ vào benchmark khi số donor train chứa $c$ đạt $m=q_{\max}+2$, với $q_{\max}$ là số donor validation lớn nhất trong một fold. Ở đây $q_{\max}=3$ nên $m=5$, cho 34 lớp chiếm 69.088/71.861 tế bào train; nhãn của donor 13272 và 28045 không tham gia định nghĩa lớp. 11 lớp bị loại (2.773 tế bào, 3,9\% train; Bảng~\ref{tab:ch3-excluded}); đáng chú ý NK CD158e1+ có 1.572 tế bào train nhưng chỉ ở 4 donor nên vẫn bị loại. Khi chỉ tính một donor nếu donor đó có ít nhất 10/25/50 tế bào của lớp, số lớp đạt $m=5$ giảm còn 31/28/17 (chỉ để báo cáo, không đổi $\Ctrain$). Trong $\Ctrain$, lớp lớn nhất (CD14+ Mono, 18.656 tế bào train) gấp khoảng 91 lần lớp nhỏ nhất (Plasma cell IGKC-, 205 tế bào): mất cân bằng cao, nên Macro-F1 là chỉ số chính. Bảng~\ref{tab:ch3-partition} cho quy mô sau lọc: donor validation có đủ 34 lớp, donor test thiếu T reg (coverage 97,1\%). Lớp Plasma cell IGKC- chỉ có 5 tế bào ở donor validation, nên F1 của lớp này và Macro-F1 trên donor validation dễ dao động.
+
+\begin{table}[H]
+\centering\small
+\caption{Quy mô các phần của donor split sau khi lọc theo $\Ctrain$ (34 lớp)}\label{tab:ch3-partition}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Phần} & \textbf{Tổng} & \textbf{Trong $\Ctrain$} & \textbf{Ngoài $\Ctrain$} & \textbf{Lớp có mặt} & \textbf{Coverage} & \textbf{Lớp vắng} \\
+\midrule
+Train (7 donor) & 71.861 & 69.088 & 2.773 & 34 & 100,0\% & -- \\
+Validation (13272) & 7.365 & 6.827 & 538 & 34 & 100,0\% & -- \\
+Test (28045) & 11.035 & 10.481 & 554 & 33 & 97,1\% & T reg \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Random cell split} (§6). Chỉ dùng tế bào thuộc $\Ctrain$ của 7 donor train (không bao giờ dùng 13272/28045), phân tầng theo nhãn, ba tỷ lệ train:validation 4:1 (55.270/13.818 tế bào), 7:3 (48.361/20.727) và 6:4 (41.452/27.636); chênh lệch tỷ lệ lớp lớn nhất giữa hai phía không quá $5{,}3\times10^{-5}$ (Bảng~\ref{tab:ch3-random}). Siêu tham số được chọn bằng StratifiedKFold 3 fold trong phần train (số fold là lựa chọn của nhóm). Đề cương đặt ba seed 30, 42, 52; giữa kỳ nhóm chỉ chạy seed tham chiếu 30 (lệch kế hoạch). totalVI không được dùng trong random split vì encoder đã học trên chính các tế bào này. Do cùng một donor nằm ở cả hai phía, kết quả random split lạc quan hơn và được báo cáo tách riêng khỏi donor split.
+
+\section{Tiền xử lý}\label{sec:ch3-prep}
+
+Quy trình theo §5.1 (lý thuyết ở Mục~\ref{sec:ch2-prep}): chọn 2.000 HVG bằng scanpy, flavor Seurat v3 trên counts train; chuẩn hóa tổng counts RNA của mỗi tế bào trên toàn bộ 13.953 gene về 10.000, lấy $\log(1+x)$ rồi mới giữ các HVG đã khóa; CLR theo tế bào cho ADT với pseudocount 1; z-score từng đặc trưng bằng trung bình và độ lệch chuẩn của train, áp dụng nguyên cho phần validation. Bộ tiền xử lý tham chiếu được fit trên toàn bộ 71.861 tế bào của 7 donor train (không lọc theo lớp vì HVG và z-score là bước không giám sát, đồng thời §5.1 yêu cầu totalVI dùng toàn bộ tế bào train; đây là lựa chọn của nhóm) và áp dụng cho donor validation; khi phân loại, cùng quy trình được fit lại trên từng fold-train và split-train.
+
+Kết quả: $P=2.000+134=2.134$ đặc trưng; không đặc trưng nào có phương sai train bằng 0; sau z-score, $\max|\text{mean}|=1{,}1\times10^{-4}$ và $\max|\text{SD}-1|=7{,}1\times10^{-4}$ trên train. Khi chuẩn hóa donor validation bằng thống kê train, trung bình đặc trưng nằm trong $[-1{,}02;\,1{,}56]$ và 28\% đặc trưng lệch hơn 0,2 SD (RNA 25\%, ADT 69\%; Hình~\ref{fig:ch3-prep}, Phụ lục): donor mới khác phân bố train, nên điểm donor split phản ánh cả dịch chuyển phân bố chứ không chỉ quá khớp. Sau z-score, mỗi đặc trưng có phương sai 1 nên khối RNA (2.000 đặc trưng) chiếm 94\% tổng phương sai đầu vào; đây là động cơ của phép kiểm tra cân bằng modality ở mục sau.
+
+\subsection{Cân bằng hai modality (A/B)}\label{sec:ab}
+
+Theo §5.1 và §5.3, A/B được kiểm tra trên nhánh PCA với Softmax--Logistic làm mô hình chuẩn: trên mỗi fold donor CV, tiền xử lý và PCA-90 được fit lại trên fold-train, siêu tham số giữ cố định ($C=0{,}1$, trọng số lớp cân bằng; chọn bằng CV ở bước phân loại), chỉ đổi trọng số khối. Trọng số B là $w_{\mathrm{RNA}}=0{,}0224$ và $w_{\mathrm{ADT}}=0{,}0864$, đưa tỷ trọng RNA trong tổng phương sai đầu vào từ 93,7\% về 50,0\% và tỷ trọng RNA trong phương sai mà PCA-90 giữ lại từ 94,4--94,6\% xuống 44,5\%; số PC cần cho 90\% EVR giảm từ 1.543--1.588 xuống 1.291--1.343.
+
+\begin{table}[H]
+\centering\small
+\caption{A (ghép khối) và B (cân bằng tổng phương sai) trên PCA-90 + Softmax--Logistic, 3 fold donor CV}\label{tab:ch3-ab}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Macro-F1}} & \multicolumn{3}{c}{\textbf{Recall lớp ít mẫu}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Fold} & \textbf{A} & \textbf{B} & \textbf{$\Delta$} & \textbf{A} & \textbf{B} & \textbf{$\Delta$} \\
+\midrule
+0 & 0,568 & 0,583 & $+0{,}015$ & 0,452 & 0,539 & $+0{,}087$ \\
+1 & 0,577 & 0,623 & $+0{,}046$ & 0,493 & 0,599 & $+0{,}106$ \\
+2 & 0,641 & 0,690 & $+0{,}049$ & 0,554 & 0,678 & $+0{,}124$ \\
+\midrule
+TB $\pm$ SD & $0{,}595\pm0{,}040$ & $0{,}632\pm0{,}054$ & $+0{,}037$ & 0,500 & 0,605 & $+0{,}105$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B tăng Macro-F1 ở cả 3/3 fold (thấp nhất $+0{,}015$) và tăng recall lớp ít mẫu ở mọi fold (Bảng~\ref{tab:ch3-ab}, Hình~\ref{fig:ch3-modality} ở Phụ lục), nên đạt điều kiện \emph{cải thiện nhất quán} của §5.1. Mức tăng trung bình ($+0{,}037$) xấp xỉ độ lệch chuẩn giữa fold của A (0,040), nhưng là so sánh cặp trên cùng fold và cùng chiều ở cả ba fold. Vì vậy nhánh PCA được khóa ở cấu hình B. Đầu vào $P=2.134$ đặc trưng giữ A vì đề cương chỉ yêu cầu A/B cho PCA; counts đầu vào totalVI không được cân bằng (§5.1). Hạn chế: siêu tham số được chọn khi nhánh PCA đã dùng B và không tune lại cho A, nên so sánh có thể hơi thiên về B. B chỉ cân bằng năng lượng phương sai, không chứng minh hai modality có giá trị thông tin ngang nhau.
+
+\subsection{Phân tích độ nhạy tiền xử lý}\label{sec:sensitivity}
+
+\textbf{Thiết kế.} Theo §5.1, mỗi lần chỉ đổi một yếu tố quanh baseline: số HVG 1.000/\textbf{2.000}/3.000, pseudocount CLR 0,5/\textbf{1}/2 và target sum 5.000/\textbf{10.000}/20.000 (in đậm là baseline), tổng cộng 7 cấu hình (lựa chọn của nhóm: không chạy lưới 27 tổ hợp). Toàn bộ tiền xử lý được fit lại trên từng fold-train của 3 fold donor CV; mô hình là Softmax--Logistic trên $P$ đặc trưng (cấu hình A) với siêu tham số cố định ($C=0{,}01$, trọng số lớp cân bằng; chọn bằng CV ở bước phân loại). Chỉ dùng 7 donor train; donor validation và test không tham gia. Baseline tái lập đúng Macro-F1 CV của bước phân loại ($|\Delta|=0$). Quy tắc quyết định (§5.1, ngưỡng vận hành đặt trước, không phải kiểm định thống kê): một biến thể \emph{cải thiện nhất quán} khi $\Delta$Macro-F1 $\geq0{,}01$ ở ít nhất 2/3 fold, không fold nào giảm quá 0,01 và recall lớp ít mẫu không giảm quá 0,02 ở ít nhất 2/3 fold; \emph{tương đương} khi $|\Delta|\leq0{,}01$ ở ít nhất 2/3 fold với cùng điều kiện recall. Lớp ít mẫu là lớp có số tế bào fold-train dưới trung vị.
+
+\begin{table}[H]
+\centering\small
+\caption{Độ nhạy tiền xử lý (Softmax--Logistic cố định, 3 fold donor CV); mọi biến thể đều \emph{tương đương} baseline. $\Delta$: so với baseline cùng fold; F$\geq$: số fold tăng ít nhất 0,01; L: số lớp (trên 41) có thay đổi recall trung bình qua fold vượt 0,05}\label{tab:ch3-sens}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Biến thể} & \textbf{Macro-F1} & \textbf{$\Delta$ TB} & \textbf{$\Delta$ theo fold} & \textbf{F$\geq$} & \textbf{$\Delta$ recall ít mẫu} & \textbf{L} \\
+\midrule
+Baseline & $0{,}625\pm0{,}040$ & -- & -- & -- & -- & -- \\
+1.000 HVG & $0{,}633\pm0{,}038$ & $+0{,}008$ & $[+0{,}005;\,+0{,}010]$ & 1/3 & $+0{,}021$ & 4 \\
+3.000 HVG & $0{,}622\pm0{,}036$ & $-0{,}003$ & $[-0{,}009;\,+0{,}001]$ & 0/3 & $-0{,}013$ & 1 \\
+Pseudocount 0,5 & $0{,}625\pm0{,}042$ & $+0{,}000$ & $[-0{,}003;\,+0{,}002]$ & 0/3 & $+0{,}005$ & 1 \\
+Pseudocount 2 & $0{,}623\pm0{,}038$ & $-0{,}002$ & $[-0{,}005;\,+0{,}001]$ & 0/3 & $-0{,}005$ & 1 \\
+Target sum 5.000 & $0{,}623\pm0{,}035$ & $-0{,}002$ & $[-0{,}008;\,+0{,}001]$ & 0/3 & $-0{,}003$ & 1 \\
+Target sum 20.000 & $0{,}627\pm0{,}043$ & $+0{,}001$ & $[0{,}000;\,+0{,}005]$ & 0/3 & $+0{,}005$ & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Thay đổi nhỏ hơn nhiều so với dao động giữa fold.} Macro-F1 baseline theo fold là 0,598/0,606/0,671 (SD 0,040). Trung bình $|\Delta|$ lớn nhất là 0,008 (1.000 HVG, khoảng 0,19 SD); bốn biến thể pseudocount và target sum chỉ lệch 0,000--0,002 (dưới 0,06 SD); thay đổi lớn nhất ở một fold đơn lẻ là 0,010. Thứ tự các fold (fold 0 < fold 1 < fold 2) giữ nguyên ở cả 7 cấu hình (Hình~\ref{fig:ch3-sens} ở Phụ lục): dao động do \emph{donor nào} nằm ở fold-validation lớn hơn nhiều so với dao động do lựa chọn tiền xử lý.
+
+\textbf{Recall từng lớp} (trung bình qua fold, 41 lớp xuất hiện ở ít nhất một fold-validation; Hình~\ref{fig:ch3-per-class} ở Phụ lục). Với pseudocount và target sum, 39--40/41 lớp đổi recall không quá 0,02 (trung vị $|\Delta|\leq0{,}0033$); lớp duy nhất vượt 0,05 là Plasma cell IGKC- ($-0{,}072$ đến $+0{,}126$). Lớp này chỉ có 5 tế bào ở fold-validation của fold 2, nên đúng thêm hoặc sai thêm một tế bào đã làm recall fold đó đổi 0,2, tức khoảng 0,067 trên trung bình ba fold: đây là nhiễu do cỡ mẫu, không phải tác động có hệ thống. Với 3.000 HVG, 34/41 lớp nằm trong 0,02 và cũng chỉ Plasma cell IGKC- vượt 0,05. 1.000 HVG là biến thể duy nhất có tác động rõ hơn: 24/41 lớp trong 0,02, bốn lớp vượt 0,05 (CD8+ T CD49f+ $+0{,}061$, B1 B IGKC- $+0{,}057$, T reg $+0{,}051$, Plasma cell IGKC- $-0{,}059$), phần lớn theo chiều tăng. Tuy vậy, mức tăng Macro-F1 chỉ đạt 0,01 ở 1/3 fold nên không phải cải thiện nhất quán.
+
+\textbf{Ổn định của biểu diễn.} Pseudocount và target sum chỉ dịch và co giãn phân phối trước z-score (phân vị 1/50/99\% của CLR: $-2{,}36/-0{,}10/3{,}26$ ở baseline, $-2{,}87/-0{,}02/3{,}42$ với 0,5, $-1{,}93/-0{,}15/3{,}07$ với 2); z-score theo đặc trưng đưa mọi biến thể về cùng thang, và thứ hạng phương sai protein gần như không đổi (Spearman $\geq0{,}986$). Jaccard danh sách HVG giữa các cặp fold là 0,754 (thấp nhất 0,691) với 2.000 HVG, gần bằng 0,765 (1.000) và 0,763 (3.000).
+
+\textbf{Quyết định.} Cả sáu biến thể đều \emph{tương đương} baseline và không biến thể nào cải thiện nhất quán, nên giữ pseudocount 1 và target sum 10.000 theo đúng §5.1. Với số HVG, §5.1 quy định chọn cấu hình ít đặc trưng hơn khi các cấu hình tương đương, tức 1.000 HVG. Nhóm vẫn giữ 2.000 HVG (lệch kế hoạch có chủ đích): lợi ích của 1.000 HVG nằm trong dao động giữa fold, 2.000 là cấu hình đăng ký trước, và đổi sang 1.000 buộc phải huấn luyện lại totalVI cùng mọi bước sau đó. Đổi lại, 1.000 HVG rẻ hơn: thời gian fit trung bình 72 giây so với 109 giây. Kết luận chung là các lựa chọn tiền xử lý không làm thay đổi kết luận của báo cáo. Hạn chế: chỉ đổi một yếu tố mỗi lần nên không phát hiện được tương tác; siêu tham số cố định; chỉ có 3 fold nên kết quả mang tính mô tả.

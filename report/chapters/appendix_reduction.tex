@@ -1,0 +1,76 @@
+\chapter{Chi tiết giảm chiều}\label{app:ch4}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_pca_pairs_DonorID.png}
+\caption{Sáu cặp PC1--PC4 tô theo donor; cùng 5.000 tế bào train với Hình~\ref{fig:ch4-pca-pairs}}\label{fig:ch4-pca-donor}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_pca_pairs_Site.png}
+\caption{Sáu cặp PC1--PC4 tô theo site; cùng 5.000 tế bào train với Hình~\ref{fig:ch4-pca-pairs}}\label{fig:ch4-pca-site}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_pca_box_by_celltype.png}
+\caption{Phân bố điểm PC1--PC4 theo loại tế bào (sắp theo trung vị PC1, không vẽ ngoại lai); 71.861 tế bào train}\label{fig:ch4-pca-box}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_tvi_loss_curves.png}
+\caption{ELBO âm mỗi tế bào theo epoch của totalVI với $n_{\mathrm{latent}}=16/32/64$: train và 10\% validation nội bộ; 71.861 tế bào train}\label{fig:ch4-tvi-loss}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_tvi_zpc_pairs_d16_DonorID.png}
+\caption{Sáu cặp Z-PC1--Z-PC4 của latent totalVI $d=16$, tô theo donor; cùng 5.000 tế bào với Hình~\ref{fig:ch4-zpc-pairs}}\label{fig:ch4-zpc-donor}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ch4_tvi_zpc_box_d16.png}
+\caption{Phân bố điểm Z-PC1--Z-PC4 (totalVI $d=16$) theo loại tế bào, sắp theo trung vị Z-PC1, không vẽ ngoại lai; 71.861 tế bào train}\label{fig:ch4-zpc-box}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Tái tạo của totalVI: NLL mỗi tế bào, MAE và calibration error trên donor validation và cùng số tế bào train (7.365 tế bào mỗi tập)}\label{tab:ch4-tvi-recon}
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+\textbf{$d$} & \textbf{Modality} & \textbf{NLL train} & \textbf{NLL val} & \textbf{Chênh lệch} & \textbf{MAE train} & \textbf{MAE val} & \textbf{Calib. val} \\
+\midrule
+16 & RNA & 612,6 & 799,1 & +30,4\% & 0,408 & 0,464 & 0,0000 \\
+16 & Protein & 335,5 & 498,1 & +48,5\% & 36,684 & 73,011 & 0,0418 \\
+32 & RNA & 613,2 & 800,1 & +30,5\% & 0,385 & 0,465 & 0,0000 \\
+32 & Protein & 335,9 & 504,6 & +50,3\% & 36,823 & 79,107 & 0,0451 \\
+64 & RNA & 613,8 & 799,9 & +30,3\% & 0,375 & 0,420 & 0,0000 \\
+64 & Protein & 336,4 & 499,3 & +48,4\% & 37,243 & 76,889 & 0,0431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MAE là sai số tuyệt đối trung bình giữa counts quan sát và trung bình 150 mẫu dự đoán hậu nghiệm; calibration error $=(1-\frac{1}{NG}\sum_{n,g}I_{ng})^2$, với $I_{ng}=1$ khi giá trị quan sát nằm trong khoảng [min, max] của các mẫu~\cite{Gayoso2021}.
+
+\begin{table}[H]
+\centering\small
+\caption{MI kNN ($k=5$, nat) giữa Z-PC1--Z-PC4 của latent totalVI và các nhãn (71.861 tế bào train); thứ hạng không đổi với $k=3$, $10$}\label{tab:ch4-tvi-mi}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+\textbf{$d$} & \textbf{Nhãn} & \textbf{Z-PC1} & \textbf{Z-PC2} & \textbf{Z-PC3} & \textbf{Z-PC4} \\
+\midrule
+16 & Loại tế bào & 0,607 & 0,225 & 0,723 & 0,616 \\
+16 & Donor & 0,222 & 0,195 & 0,194 & 0,104 \\
+16 & Site & 0,270 & 0,229 & 0,032 & 0,094 \\
+32 & Loại tế bào & 0,687 & 0,224 & 0,678 & 0,471 \\
+32 & Donor & 0,171 & 0,271 & 0,217 & 0,094 \\
+32 & Site & 0,150 & 0,358 & 0,032 & 0,070 \\
+64 & Loại tế bào & 0,260 & 0,652 & 0,628 & 0,746 \\
+64 & Donor & 0,124 & 0,238 & 0,314 & 0,056 \\
+64 & Site & 0,166 & 0,286 & 0,057 & 0,029 \\
+\bottomrule
+\end{tabular}
+\end{table}

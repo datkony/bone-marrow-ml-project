@@ -1,0 +1,34 @@
+{
+ "key": "9158742305b9b4cf576a12b05bdb5c28b9c7c745172a111e81c7cf1004d97bb0",
+ "checks": [
+  {
+   "name": "Chỉ dùng tế bào 7 donor train (không validation 13272, không test 28045; §6)",
+   "passed": true,
+   "detail": "donor dùng: ['10886', '11466', '12710', '15078', '16710', '18303', '19593']"
+  },
+  {
+   "name": "Metric hữu hạn, Macro-F1 ∈ [0, 1]",
+   "passed": true,
+   "detail": "9 lần fit"
+  },
+  {
+   "name": "Softmax–Logistic hội tụ (tối đa 1 lần nhân đôi max_iter, §5.3)",
+   "passed": true,
+   "detail": "tất cả hội tụ"
+  },
+  {
+   "name": "PCA-90 tái lập Macro-F1 CV của bước classification (pca, cùng fold/siêu tham số)",
+   "passed": true,
+   "detail": "max |Δ| = 0.0e+00"
+  }
+ ],
+ "figures": [
+  "results/classification/pca_dimension/figures/pca_dimension.png"
+ ],
+ "files": [
+  "results/classification/pca_dimension/figures/pca_dimension.png",
+  "results/classification/pca_dimension/report.md",
+  "results/classification/pca_dimension/tables/folds.csv",
+  "results/classification/pca_dimension/tables/summary.csv"
+ ]
+}

@@ -1,75 +1,50 @@
 {
- "key": "293113528a4e89d7a05ce5ecb32f91346209bed789778200c376003ae37f4f2b",
+ "key": "93e78e8c0ca72278e05d014daf8f74b8bb9760d50b91880df182219aa8adcfcb",
  "checks": [
+  {
+   "name": "Mỗi donor train nằm ở fold-validation của đúng một fold (donor không giao nhau)",
+   "passed": true,
+   "detail": "GroupKFold: 15078 | 11466,12710,19593 | 10886,16710,18303"
+  },
+  {
+   "name": "C_train khác rỗng và m ≤ số donor train",
+   "passed": true,
+   "detail": "m = 3 + 2 = 5; |C_train| = 34"
+  },
   {
    "name": "Donor không lặp giữa train/val/test",
    "passed": true,
-   "detail": "{'test': ['28045'], 'train': ['10886', '11466', '12710', '15078', '16710', '18303', '19593'], 'val': ['13272']}"
-  },
-  {
-   "name": "Tập test có đủ 33 lớp (§6 Bảng 2)",
-   "passed": true,
-   "detail": "33 lớp, 10,481 tế bào"
-  },
-  {
-   "name": "Tập train có đủ 33 lớp (§6 Bảng 2)",
-   "passed": true,
-   "detail": "33 lớp, 68,539 tế bào"
-  },
-  {
-   "name": "Tập val có đủ 33 lớp (§6 Bảng 2)",
-   "passed": true,
-   "detail": "33 lớp, 6,767 tế bào"
-  },
-  {
-   "name": "Mỗi donor train nằm ở fold-validation của đúng một fold",
-   "passed": true,
-   "detail": "GroupKFold theo DonorID"
+   "detail": "{'train': ['10886', '11466', '12710', '15078', '16710', '18303', '19593'], 'val': ['13272'], 'test': ['28045']}"
   },
   {
    "name": "RATIO_4_1_s30: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
+   "detail": "max|Δp| = 0.0001; lớp train/val = 34/34"
   },
   {
-   "name": "RATIO_4_1_s42: phân tầng giữ tỷ lệ lớp",
+   "name": "RATIO_4_1_s30: chỉ chứa tế bào 7 donor train (không 13272/28045)",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
-  },
-  {
-   "name": "RATIO_4_1_s52: phân tầng giữ tỷ lệ lớp",
-   "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
+   "detail": "donor_part = ['train']"
   },
   {
    "name": "RATIO_7_3_s30: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 34/34"
   },
   {
-   "name": "RATIO_7_3_s42: phân tầng giữ tỷ lệ lớp",
+   "name": "RATIO_7_3_s30: chỉ chứa tế bào 7 donor train (không 13272/28045)",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
-  },
-  {
-   "name": "RATIO_7_3_s52: phân tầng giữ tỷ lệ lớp",
-   "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
+   "detail": "donor_part = ['train']"
   },
   {
    "name": "RATIO_6_4_s30: phân tầng giữ tỷ lệ lớp",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
+   "detail": "max|Δp| = 0.0000; lớp train/val = 34/34"
   },
   {
-   "name": "RATIO_6_4_s42: phân tầng giữ tỷ lệ lớp",
+   "name": "RATIO_6_4_s30: chỉ chứa tế bào 7 donor train (không 13272/28045)",
    "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
-  },
-  {
-   "name": "RATIO_6_4_s52: phân tầng giữ tỷ lệ lớp",
-   "passed": true,
-   "detail": "max|Δp| = 0.0000; lớp train/val = 33/33"
+   "detail": "donor_part = ['train']"
   }
  ],
  "figures": [
@@ -81,7 +56,9 @@
   "results/splits/figures/random_stratification.png",
   "results/splits/report.md",
   "results/splits/tables/assignments.csv",
+  "results/splits/tables/class_counts_by_part.csv",
   "results/splits/tables/class_scope.csv",
+  "results/splits/tables/donor_cv_candidates.csv",
   "results/splits/tables/donor_cv_folds.csv",
   "results/splits/tables/donor_partition.csv",
   "results/splits/tables/manifest.csv",

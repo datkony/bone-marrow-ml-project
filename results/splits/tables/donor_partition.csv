@@ -1,4 +1,4 @@
-﻿donor_part,n_cells,n_classes
-test,10481,33
-train,68539,33
-val,6767,33
+﻿donor_part,n_cells,n_in_C_train,n_outside_C_train,n_classes_observed,coverage,absent_classes
+train,71861,69088,2773,34,1.0,
+val,7365,6827,538,34,1.0,
+test,11035,10481,554,33,0.9705882352941176,T reg

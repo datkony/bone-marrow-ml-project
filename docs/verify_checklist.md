@@ -1,43 +1,53 @@
-# Danh sách cần kiểm tra lại (đối chiếu Proposal_hoan_thien_ke_hoach_va_phan_cong3.md)
+# Danh sách cần kiểm tra lại (đối chiếu Proposal_do_an_hoc_may_ban_cuoi_cung.md)
 
-Cập nhật: 05/12/2026, trên nhánh tích hợp `Yen` + `Hoàng-Đạt` + `maitrang`. Mốc giữa kỳ 14/12, cuối kỳ 28/12 (§8.4).
-Đánh dấu `[x]` khi có tệp đầu ra/commit, người phụ trách đã tự chạy và một thành viên khác đã rà soát (§8.4, điều kiện hoàn thành).
+Cập nhật: 06/12/2026, theo bản cuối cùng. Mốc giữa kỳ 14/12, cuối kỳ 28/12 (§8.4).
+Đánh dấu `[x]` khi có tệp đầu ra/commit, người phụ trách đã tự chạy và một thành viên khác đã rà soát (§8.4).
+Quyết định của nhóm: bỏ K-Means; LinearSVC để cuối kỳ (§8.4 xếp trước giữa kỳ — lệch kế hoạch); notebook/script Colab không dùng; random split chỉ seed 30.
 
 ## 1. Tích hợp và chia sẻ
 
-- [ ] Đưa nhánh tích hợp lên `main` (cần quyền push hoặc pull request). Người phụ trách: Đạt (§8.4 GĐ4 "tích hợp mã nguồn").
-- [ ] Chia sẻ embedding totalVI cho nhóm: `results/reduction/totalvi/embeddings/d{30,50,100}.npz` bị `.gitignore` nên chưa từng được push. Chọn một cách: gửi qua Drive, hoặc mỗi máy tự chạy `python -m src.main` (~2 giờ CPU, mô hình cuối giữ ở `checkpoints/totalvi/*/final/`).
-- [ ] Notebook của Trang (`03_pca`, `04_decisiontree`, `05_naivebayes`) và pipeline cùng đọc khối `pca` trong `configs/pca.yaml`; kiểm tra notebook vẫn chạy sau khi gộp.
+- [x] Gộp nhánh tích hợp (`Yen`, `Hoàng-Đạt`, `maitrang`) vào `main`.
+- [x] Chia sẻ dữ liệu, embedding và mô hình totalVI qua Drive (link trong README, mục "Dữ liệu").
+- [ ] Tải lên Drive embedding/mô hình totalVI mới (n_latent 16/32/64) và điền Drive ID vào khối đầu `run.bat`.
+- [x] Script `src/models/04_decisiontree.py`, `05_naivebayes.py`, `src/reduction/03_pca.py` (Trang) giữ để tham khảo, không dùng; 04/05 đang lỗi `KeyError` (`target_col`, `train_donors` không còn trong `configs/classification.yaml`) — không sửa.
 
-## 2. Phân loại (§5.3, §6.2, Bảng 3 TN3, TN5, TN6; GĐ2, GĐ5)
+## 2. Chia dữ liệu và benchmark lớp (§4, §6)
 
-- [ ] RBF SVM chưa có; thiếu mô hình nhóm 3 nên chưa đạt "ít nhất một mô hình cho mỗi nhóm" (GĐ5). Người phụ trách: Yến + Đạt.
-- [ ] GaussianNB nằm trong notebook, chưa vào pipeline phân loại; chạy trên raw và PCA-90 (không phải d ∈ {30, 50, 100}), chưa có totalVI. Người phụ trách: Trang.
-- [ ] Decision Tree và MLP không thuộc bộ cơ sở GaussianNB / Logistic Regression / RBF SVM (§5.3 cho phép chọn lại): nhóm cần chốt bộ ba classifier cho bảng chính.
-- [ ] totalVI trong phân loại chỉ chạy được cho split donor; random split bị bỏ qua vì embedding chỉ phủ donor train + validation.
-- [ ] §6.2: biểu diễn "không dùng lại giữa các fold có train khác nhau". Embedding totalVI hiện học trên cả 7 donor train rồi dùng cho GroupKFold chọn d và tuning, nên encoder đã thấy tế bào fold-validation. Cần train lại totalVI theo fold/split (chi phí ~1–2 giờ CPU mỗi lần) hoặc ghi rõ hạn chế.
-- [ ] Seed random split: code dùng 30/42/52, §6.2 ghi {0, 1, 2}. Đổi sẽ làm thay đổi mọi random split.
-- [ ] Đánh giá donor test 28045: chỉ chạy sau khi khóa cấu hình (§6).
+- [x] $C_{train}$ train-only: $m = q_{max}+2$, tập lớp từng fold với $m_f=2$, độ nhạy $m_f=3$ và ngưỡng 10/25/50 tế bào (bảng); `results/splits/`.
+- [x] Donor CV: StratifiedGroupKFold/GroupKFold theo tiêu chí độ phủ, báo coverage từng fold.
+- [x] Random split chỉ trong $C_{train}$ của 7 donor train, 4:1 / 7:3 / 6:4.
+- [ ] Seed 42, 52 cho random split (kế hoạch §6; nhóm hiện chỉ chạy seed 30).
+- [ ] Bảng 2a audit donor (Site, số tế bào, số lớp, phân bố lớp 9 donor) và thành viên khác kiểm tra (§6).
+- [ ] So sánh Macro-F1 giữa $m_f=2$ và $m_f=3$ (tiêu chí nhạy ngưỡng §4).
 
-## 3. Thí nghiệm chưa làm
+## 3. Tiền xử lý và giảm chiều (§5.1, §5.2)
 
-- [ ] TN4 phương thức RNA / ADT / kết hợp (Bảng 3): chưa có.
-- [ ] TN7 K-Means (§5.3, §6.2): chỉ có bản sơ bộ trong notebook của Trang (k = 2–33, trên PCA). Còn thiếu lưới k {10, 20, 33, 40, 50}, chạy trên totalVI, purity/entropy/homogeneity/completeness/V-measure, Silhouette trên cùng 5.000 tế bào giữa các biểu diễn.
-- [ ] TN9 hồi quy (GĐ6): chưa bắt đầu (`configs/regression.yaml`, `scripts/run_regression.py` rỗng); thiếu teacher score, Ridge + RandomForestRegressor, pilot totalVI 711 chiều.
+- [x] HVG `seurat_v3` trên counts; tiền xử lý fit train-only (Task tiền xử lý/totalVI).
+- [x] PCA-90 (báo 80/95%), PC1–PC4 6 cặp trên mẫu chung, MI kNN k = 3/5/10, silhouette; `results/reduction/pca/`.
+- [x] Độ nhạy HVG 1.000/3.000, target_sum 5.000/20.000, pseudocount CLR 0,5/2, cấu hình A/B cân bằng modality (§5.1); B khóa cho nhánh PCA.
+- [x] So sánh Macro-F1 PCA-80/90/95 (§5.2): `results/classification/pca_dimension/` (tương đương, giữ PCA-90).
+- [x] totalVI: chọn n_latent ∈ {16, 32, 64} bằng ELBO validation, PCA-latent Z-PC1–Z-PC4 (cặp theo cell_type/DonorID/Site + boxplot), hash trước/sau inference (Task totalVI).
 
-## 4. Giảm chiều
+## 4. Phân loại (§5.3, §6)
 
-- [ ] Bỏ ΔNLL hoán vị, chọn 6 chiều và 15 cặp scatter của totalVI là quyết định của nhóm, lệch §5.2: cần xin xác nhận của giảng viên (§6.2 "ghi rõ quyết định giảng viên trước khi thay thiết kế").
-- [ ] totalVI chưa xác nhận hội tụ: cả 3 cấu hình chạy hết 400 epoch, early stopping không kích hoạt (`results/reduction/totalvi/report.md`).
-- [ ] `results/reduction/pca/tables/plot_sample_cells.csv` (5.000 tế bào) được hứa dùng chung cho totalVI (§5.2, §6.2) nhưng chưa bước nào dùng.
-- [ ] Sửa bước PCA theo kết quả rà soát: chữ đè/nhãn bị cắt ở hình scree và heatmap; bảng màu 33 lớp khó phân biệt; caption scree/boxplot; bỏ hai câu diễn giải tự đặt (K-Means, "cần bộ phân loại có giám sát"); diễn giải thêm η²_H; ghi rõ không chuẩn hóa điểm PC (§6.2); header report ghi 90.261 × 14.087 thay vì 68.539 × 2.134. Có thể bỏ hình 15 cặp theo Site và heatmap η²/MI (không bắt buộc).
-- [ ] Notebook PCA của Trang dùng HVG `seurat_v3` và chọn số PC theo EVR 90%, khác §5.1/§5.2 (HVG theo độ phân tán, d ∈ {30, 50, 100}); trùng với bước PCA của pipeline. Nhóm chốt dùng một bản.
-- [ ] DBSCAN, UMAP, kNN purity (notebook/hình của Trang) không có trong đề cương (§5.3: "chỉ dùng K-Means").
+- [x] Dummy + Gaussian NB + Softmax–Logistic (Decision Tree cài sẵn, tắt) với lưới §5.3; raw / PCA-90 / totalVI (totalVI chỉ donor); Macro-F1 trên $C_{train}$ + coverage + Macro-F1_observed, $G_{F1,obs}$ outer + từng fold, cờ overfitting §6, bảng từng fold donor CV.
+- [ ] LinearSVC (cuối kỳ).
+- [x] Calibration Softmax–Logistic: Brier, log-loss, reliability diagram trên train-CV và donor validation (§5.3, §6).
+- [x] Mở rộng lưới `C` (0,01 / 100) khi nghiệm ở biên (§5.3): tự động một lần (`expand_at_edge`); raw/totalVI vẫn ở biên 0,01 → giới hạn tìm kiếm.
+- [ ] Learning curve cho mô hình tốt nhất trên random split, fit lại HVG/scaling/PCA theo subset (§6).
+- [ ] Pilot K-NN vs Decision Tree (thời gian, RAM, Macro-F1) (§3).
+- [ ] Distribution shift: TVD tỷ lệ lớp, PSI đặc trưng (§6).
+- [x] totalVI trong CV: encoder đã thấy tế bào fold-validation (không nhãn) — đã ghi hạn chế (docs/classification.md); không train theo fold (ngoài ngân sách). Random split không chạy totalVI (B1).
+- [ ] Đánh giá donor test 28045: chỉ sau khi khóa toàn bộ cấu hình (§6).
 
-## 5. Bộ sản phẩm giữa kỳ (GĐ4, hạn 14/12)
+## 5. Thí nghiệm cuối kỳ
 
-- [ ] Báo cáo (`report/report.tex`) và slide (`presentation/presentation.tex`) chưa cập nhật từ 20/11.
-- [ ] `HUONG_DAN.txt` (tạo môi trường, đặt dữ liệu, cấu trúc thư mục, cách chạy) chưa có; README cần lệnh chạy lại kết quả.
-- [ ] Tệp đầu ra theo tên trong kế hoạch: `data_audit_notes.md`, `preprocessing_spec.md`, `evaluation_protocol.md` chưa có (nội dung phần lớn đã nằm trong `docs/` và `results/eda/`).
-- [ ] `project_protocol.md` mâu thuẫn với đề cương chính: sửa hoặc ghi rõ không dùng.
-- [ ] Chạy thử gói bàn giao trên máy khác/môi trường sạch (Windows là môi trường mặc định).
+- [x] K-Means (§5.3): nhóm quyết định bỏ khỏi đồ án.
+- [ ] Hồi quy (§6): teacher Softmax–Logistic OOF, Ridge + RandomForestRegressor, raw / PCA-1/3 / totalVI.
+
+## 6. Bộ sản phẩm (§7.4, §8.4)
+
+- [x] `HUONG_DAN.txt`, `run.bat` (Windows trọn gói), UI `app.py`, README cập nhật lệnh chạy.
+- [x] Báo cáo (`report/report.tex`, thân 28 trang) và slide (`presentation/presentation.tex`, 10 phút) theo bản cuối cùng; còn nhóm điền bảng Phân công + tên GVHD.
+- [ ] Test tự động tối thiểu (a)–(h) của §7 (hiện chỉ có kiểm chứng trong từng bước).
+- [ ] Chạy thử `run.bat` trên máy Windows sạch.

@@ -1,0 +1,39 @@
+﻿nhom,truong,kieu,khoang_vi_du,y_nghia,predictor
+X,X,"csr_matrix float32 (90261, 14087)","[0, 2.108e+07]; nnz 141,495,252 (11.1%)","Ma trận do nhà cung cấp xử lý: GEX = counts / GEX_size_factors (chưa log), ADT = log1p(counts / trung bình nhân 134 ADT + 6 isotype) — đã kiểm chứng ở bước integrity",Không — tính lại từ counts (§5.1)
+layers,counts,"csr_matrix float32 (90261, 14087)","[0, 3.545e+04]; nnz 141,495,252 (11.1%)","UMI counts thô, cả GEX và ADT (số nguyên ≥ 0)",Có — nguồn duy nhất của 2.000 HVG + 134 ADT sau tiền xử lý fit trên train (§5.1); counts cho totalVI
+obsm,ADT_X_pca,"ndarray (90261, 50)","[-7.642, 9.474]",PCA ADT của nhà cung cấp (50 chiều),"Không — nhà cung cấp tính trên mọi tế bào gồm donor validation/test (rò rỉ, §6)"
+obsm,ADT_X_umap,"ndarray (90261, 2)","[-10.04, 20.27]",UMAP ADT của nhà cung cấp (2 chiều),"Không — nhà cung cấp tính trên mọi tế bào gồm donor validation/test (rò rỉ, §6)"
+obsm,ADT_isotype_controls,"DataFrame (90261, 6)","[0, 2.485]","Giá trị 6 kháng thể isotype đối chứng nền, cùng chuẩn hóa với X_ADT (integrity khôi phục counts nguyên từ đây)",Không — không thuộc 134 ADT (§4)
+obsm,GEX_X_pca,"ndarray (90261, 50)","[-18.51, 69.79]",PCA RNA của nhà cung cấp (50 chiều),"Không — nhà cung cấp tính trên mọi tế bào gồm donor validation/test (rò rỉ, §6)"
+obsm,GEX_X_umap,"ndarray (90261, 2)","[-10.87, 24.77]",UMAP RNA của nhà cung cấp (2 chiều),"Không — nhà cung cấp tính trên mọi tế bào gồm donor validation/test (rò rỉ, §6)"
+uns,dataset_id,str,openproblems_bmmc_cite,Mã bộ dữ liệu Open Problems,Không — metadata
+uns,genome,str,GRCh38,Bộ gen tham chiếu,Không — metadata
+uns,organism,str,human,Loài,Không — metadata
+obs,GEX_n_genes_by_counts,int32,"[50, 7674]",Số gene có count > 0 trong tế bào,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,GEX_pct_counts_mt,float32,"[0, 19.99]",% counts thuộc gene ty thể,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,GEX_size_factors,float64,"[0.0001965, 9.589]",Size factor RNA của nhà cung cấp; X_GEX = counts / size factor,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,GEX_phase,category,3 giá trị: G1; G2M; S,Pha chu kỳ tế bào (G1/S/G2M) do nhà cung cấp gán,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,ADT_n_antibodies_by_counts,int32,"[51, 140]",Số protein có count > 0 trong tế bào,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,ADT_total_counts,float32,"[200, 3.958e+04]",Tổng counts ADT của tế bào,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,ADT_iso_count,float64,"[0, 246]",Tổng counts 6 isotype của tế bào,"Không — chỉ số QC của nhà cung cấp, không thuộc 2.134 đặc trưng (§5.1)"
+obs,cell_type,category,45 giá trị: B1 B IGKC+; B1 B IGKC-; CD14+ Mono; CD16+ Mono; CD4+ T CD314+ CD45RA+; CD4+ T activated; …,Nhãn loại tế bào (45 lớp) của nhà cung cấp,Không — biến đích (§4)
+obs,batch,category,12 giá trị: s1d1; s1d2; s1d3; s2d1; s2d4; s2d5; …,Lô = site × donor (vd s1d1),Không — mã hóa Site + donor (§4)
+obs,ADT_pseudotime_order,float32,"[0, 1]; NaN 76,682","Thứ tự pseudotime (ADT) của nhà cung cấp, chỉ có ở một phần tế bào","Không — nhà cung cấp tính trên mọi tế bào gồm donor validation/test (rò rỉ, §6); thiếu ~85%"
+obs,GEX_pseudotime_order,float32,"[0, 1]; NaN 76,624","Thứ tự pseudotime (RNA) của nhà cung cấp, chỉ có ở một phần tế bào","Không — nhà cung cấp tính trên mọi tế bào gồm donor validation/test (rò rỉ, §6); thiếu ~85%"
+obs,Samplename,category,12 giá trị: site1_donor1_cite; site1_donor2_cite; site1_donor3_cite; site2_donor1_cite; site2_donor4_cite; site2_donor5_cite; …,"Tên mẫu site_donor_cite, 1–1 với batch",Không — mã hóa Site + donor (§4)
+obs,Site,category,4 giá trị: site1; site2; site3; site4,Địa điểm thu mẫu/giải trình tự (4 site),Không — nguy cơ confounding (§4); dùng thống kê dịch chuyển
+obs,DonorNumber,category,9 giá trị: donor1; donor2; donor3; donor4; donor5; donor6; …,"Số thứ tự donor của nhà cung cấp (donor1–donor9), 1–1 với DonorID","Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,Modality,category,1 giá trị: cite,Công nghệ đo (chỉ 'cite'),Không — hằng
+obs,VendorLot,int64,9 giá trị: 3051675; 3051683; 3054129; 3054455; 3054457; 3054716; …,Lô mẫu tủy của nhà cung cấp,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,DonorID,int64,9 giá trị: 10886; 11466; 12710; 13272; 15078; 16710; …,Mã người hiến (9 donor); khóa chia donor-held-out,Không — lối tắt nhận dạng donor (§4); dùng chia nhóm (§6)
+obs,DonorAge,int64,8 giá trị: 22; 27; 31; 33; 34; 35; …,Tuổi người hiến,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,DonorBMI,float64,9 giá trị: 23.8; 24.0; 24.8; 27.8; 28.6; 31.0; …,BMI người hiến,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,DonorBloodType,category,4 giá trị: A+; B+; B-; O+,Nhóm máu người hiến,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,DonorRace,category,4 giá trị: Asian; Black or African American; Other Race; White,Chủng tộc người hiến,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,Ethnicity,category,2 giá trị: HISPANIC OR LATINO; NOT HISPANIC OR LATINO,Dân tộc (Hispanic/Latino hay không),"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,DonorGender,category,2 giá trị: Female; Male,Giới tính người hiến,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,QCMeds,category,2 giá trị: False; True,Cờ thuốc dùng của người hiến (theo nhà cung cấp),"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,DonorSmoker,category,2 giá trị: Nonsmoker; Smoker,Hút thuốc hay không,"Không — hằng trong mỗi donor, tương đương định danh donor (§4)"
+obs,is_train,category,3 giá trị: iid_holdout; test; train,Phân chia train / iid_holdout / test của cuộc thi NeurIPS 2021,Không — nhóm dùng chia donor của configs/splits.yaml (§6)
+var,feature_types,category,2 giá trị: ADT; GEX,Modality của feature: GEX (RNA) / ADT (protein),Không — dùng để tách modality
+var,gene_id,category,13953 giá trị: ENSG00000000419; ENSG00000000457; ENSG00000000460; ENSG00000000938; ENSG00000000971; ENSG00000001036; …; NaN 98,"Mã Ensembl của gene GEX; ADT trùng tên gene mang cùng mã, ADT còn lại NaN",Không — định danh feature

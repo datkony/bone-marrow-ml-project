@@ -1,0 +1,112 @@
+% Chương 5 — Phân loại (§5.3, §6 của kế hoạch cuối cùng). Số liệu: kết quả bước phân loại sau lần chạy lại.
+\chapter{Phân loại}\label{ch:classification}
+
+Chương này trình bày thực nghiệm phân loại theo §5.3 và §6: baseline Dummy (lớp phổ biến nhất), Gaussian Naïve Bayes (GNB) và Softmax--Logistic trên ba biểu diễn của Chương~\ref{ch:data} và Chương~\ref{ch:reduction}; lý thuyết ở Chương~\ref{ch:theory}. Lệch kế hoạch (quyết định của nhóm): §8.4 xếp bốn bộ phân loại trước giữa kỳ, nhưng đợt này chỉ bật GNB và Softmax--Logistic; Decision Tree đã cài đặt nhưng tắt, LinearSVC để cuối kỳ.
+
+\section{Giao thức thực nghiệm}\label{sec:ch5-protocol}
+
+\textbf{Hai giao thức chia} (§6) được báo cáo riêng, không gộp vào cùng một bảng so sánh:
+\begin{itemize}[itemsep=0pt]
+\item \emph{Donor-held-out 7/1/1}: train gồm 7 donor, outer validation là donor 13272; donor test 28045 không được đọc ở bất kỳ bước nào. Siêu tham số được chọn bằng CV 3 fold nhóm theo donor bên trong 7 donor train (GroupKFold, vì StratifiedGroupKFold cho độ phủ lớp tối thiểu qua các fold thấp hơn; xem Chương~\ref{ch:data}). Mỗi fold dùng tập lớp riêng chỉ tính từ donor fold-train ($m_f=2$); outer validation chỉ dùng để đánh giá một lần cấu hình đã chọn.
+\item \emph{Random cell split}: chỉ lấy tế bào thuộc $\Ctrain$ của 7 donor train, chia phân tầng theo nhãn với tỷ lệ train:validation 4:1, 7:3 và 6:4. Kế hoạch đặt ba seed 30, 42, 52; đợt giữa kỳ chỉ chạy seed 30 (seed tham chiếu), nên chưa có mean $\pm$ SD theo seed. Siêu tham số chọn bằng 3 fold StratifiedKFold bên trong phần train.
+\end{itemize}
+
+\textbf{Ba biểu diễn} (§5.3). (i) Ma trận $P=2.134$ đặc trưng sau tiền xử lý (2.000 HVG + 134 ADT, cấu hình A, trước giảm chiều); (ii) PCA-90: số PC nhỏ nhất đạt 90\% EVR, với trọng số khối B; (iii) latent totalVI với $n_\text{latent}$ đã chọn theo ELBO donor validation (Chương~\ref{ch:reduction}). Tiền xử lý, trọng số khối và PCA được fit lại trên đúng fold-train hoặc split-train rồi áp nguyên cho phần giữ lại, nên số PC của PCA-90 thay đổi nhẹ theo fold. Điểm PCA và latent không được z-score lại (lựa chọn của nhóm).
+
+\textbf{totalVI chỉ chạy giao thức donor.} Encoder totalVI được huấn luyện một lần (không dùng nhãn) trên toàn bộ tế bào của 7 donor train. Random split lấy tế bào từ chính 7 donor đó, nên tế bào random validation đã đi qua bước huấn luyện encoder, trái với yêu cầu của §5.1 (totalVI chỉ học trên phần train tương ứng); ô random/totalVI sẽ không so sánh được với $P=2.134$/PCA-90 vốn fit lại theo split, và huấn luyện lại totalVI cho từng tỷ lệ vượt ngân sách giữa kỳ (quyết định của nhóm). Trong donor CV, encoder cũng đã ``thấy'' tế bào fold-validation (không nhãn), nên điểm CV của totalVI có thể lạc quan hơn; outer donor validation 13272 không bị ảnh hưởng vì chỉ đi qua encoder cố định.
+
+\section{Lưới siêu tham số và quy tắc chọn}\label{sec:ch5-grid}
+
+Lưới theo §5.3: GNB với mức làm trơn phương sai $\in\{10^{-9},10^{-8},10^{-7}\}$ (không có trọng số lớp); Softmax--Logistic multinomial, L2, lbfgs (tối đa 5.000 vòng lặp, dung sai $10^{-4}$) với $C\in\{0{,}1;1;10\}\times$ trọng số lớp $\in\{$không, cân bằng$\}$; Dummy không tinh chỉnh. Mọi ô lưới chạy trên cùng các fold với seed 30. Cấu hình được chọn theo Macro-F1 CV trung bình cao nhất; chênh lệch $\le 0{,}01$ coi là hòa, khi đó lần lượt ưu tiên recall trung bình của nhóm lớp có số mẫu train dưới trung vị, SD qua fold nhỏ hơn, rồi thời gian dự đoán thấp hơn. Cấu hình chọn được fit lại trên toàn bộ phần train và đánh giá một lần trên outer validation. Nếu lbfgs chưa hội tụ, số vòng lặp được nhân đôi một lần; mọi mô hình cuối đều hội tụ với 5.000 vòng lặp.
+
+\textbf{Mở rộng lưới tự động ở biên} (§5.3). Nếu $C$ chọn được nằm ở biên 0,1 hoặc 10, nhóm chạy thêm đúng một mức theo hướng biên (0,01 hoặc 100, với cả hai lựa chọn trọng số lớp) trên cùng các fold rồi chọn lại; nếu vẫn ở biên thì ghi là giới hạn tìm kiếm, không mở rộng tiếp. Sáu lần chọn ban đầu dừng ở $C=0{,}1$ (bốn ô $P=2.134$, PCA-90 donor, totalVI donor). Sau khi thêm $C=0{,}01$, PCA-90 donor quay lại $C=0{,}1$; năm ô còn lại chọn $C=0{,}01$ và vẫn ở biên (giới hạn tìm kiếm). Random PCA-90 chọn $C=1$. Kế hoạch không có quy tắc mở rộng cho GNB; mức làm trơn ở biên ($10^{-7}$ trên $P=2.134$ và PCA-90 tỷ lệ 7:3, 6:4; $10^{-9}$ trên PCA-90 donor) chỉ được ghi nhận là giới hạn tìm kiếm.
+
+\section{Kết quả trên donor validation}\label{sec:ch5-donor}
+
+Donor validation 13272 có 6.827 tế bào thuộc $\Ctrain$ và chứa đủ 34/34 lớp (coverage 100\%), nên Macro-F1 trên $\Ctrain$ trùng với Macro-F1 trên các lớp quan sát. Bảng~\ref{tab:ch5-donor} tóm tắt kết quả.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Giao thức donor: cấu hình chọn, Macro-F1 CV (3 fold, trung bình $\pm$ SD), kết quả trên donor validation 13272 (6.827 tế bào, coverage 34/34), Macro-F1 train và gap $G_{F1,\mathrm{obs}}$; ``cb'' = trọng số lớp cân bằng; cột GNB ghi mức làm trơn phương sai}\label{tab:ch5-donor}
+\begin{tabular}{@{}lllrccccccl@{}}
+\toprule
+Biểu diễn & Mô hình & Tham số & $d$ & CV & Macro-F1 & Acc. & W-F1 & F1 train & $G_{F1,\mathrm{obs}}$ & Cờ \\
+\midrule
+$P=2.134$ & Dummy & -- & 2.134 & 0,010 $\pm$ 0,003 & 0,001 & 0,016 & 0,001 & 0,013 & 0,012 & không \\
+$P=2.134$ & GNB & $10^{-7}$ & 2.134 & 0,250 $\pm$ 0,022 & 0,357 & 0,339 & 0,327 & 0,414 & 0,057 & có \\
+$P=2.134$ & Softmax & $C{=}0{,}01$, cb & 2.134 & 0,625 $\pm$ 0,040 & \textbf{0,776} & \textbf{0,850} & \textbf{0,853} & 0,986 & 0,210 & có \\
+PCA-90 & GNB & $10^{-9}$ & 1.345 & 0,500 $\pm$ 0,039 & 0,627 & 0,694 & 0,694 & 0,697 & 0,070 & có \\
+PCA-90 & Softmax & $C{=}0{,}1$, cb & 1.345 & \textbf{0,632} $\pm$ 0,054 & 0,765 & 0,835 & 0,838 & 0,862 & 0,096 & có \\
+totalVI & GNB & $10^{-8}$ & 16 & 0,573 $\pm$ 0,039 & 0,712 & 0,778 & 0,761 & 0,747 & 0,034 & không \\
+totalVI & Softmax & $C{=}0{,}01$, cb & 16 & 0,571 $\pm$ 0,030 & 0,689 & 0,756 & 0,747 & 0,754 & 0,065 & có \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dummy luôn dự đoán lớp phổ biến nhất ở train (CD14+ Mono), chỉ chiếm 1,6\% tế bào donor 13272, nên Macro-F1 chỉ 0,001; cả 18/18 cấu hình GNB và Softmax--Logistic của hai giao thức đều vượt baseline. Tốt nhất trên donor validation là Softmax--Logistic trên $P=2.134$ (Macro-F1 0,776, Accuracy 0,850), sát với Softmax--Logistic trên PCA-90 (0,765) vốn có Macro-F1 CV cao nhất (0,632); chênh lệch 0,011 nhỏ so với SD qua fold (0,040--0,054) nên chưa đủ để khẳng định thứ hạng. Theo §6, donor validation chỉ dùng để chọn cấu hình cuối; donor test chưa được mở.
+
+\textbf{Kết quả theo fold} (§6). Bảng~\ref{tab:ch5-folds} cho Macro-F1 từng fold donor CV của cấu hình đã chọn; fold-validation có 30.669, 20.921 và 19.962 tế bào, 42, 41 và 39 lớp, coverage 95\%, 93\% và 100\% (Chương~\ref{ch:data}). Fold 2 cao nhất ở mọi cấu hình. Macro-F1 CV thấp hơn donor validation (0,625 so với 0,776 cho Softmax trên $P=2.134$), một phần vì tập lớp của fold lớn hơn (39--42 so với 34 lớp), lớp vắng ở fold-validation có F1 bằng 0, và fold-train chỉ có 4--5 donor.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Macro-F1 fold-validation của cấu hình đã chọn (trong ngoặc: Macro-F1 fold-train), trung bình $\pm$ SD và gap trung bình qua fold}\label{tab:ch5-folds}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Biểu diễn & Mô hình & Fold 0 & Fold 1 & Fold 2 & TB $\pm$ SD & Gap TB \\
+\midrule
+$P=2.134$ & GNB & 0,244 (0,450) & 0,233 (0,414) & 0,275 (0,415) & 0,250 $\pm$ 0,022 & 0,173 \\
+$P=2.134$ & Softmax & 0,598 (0,993) & 0,606 (0,985) & 0,671 (0,990) & 0,625 $\pm$ 0,040 & 0,338 \\
+PCA-90 & GNB & 0,473 (0,749) & 0,481 (0,699) & 0,545 (0,696) & 0,500 $\pm$ 0,039 & 0,194 \\
+PCA-90 & Softmax & 0,583 (0,839) & 0,623 (0,850) & 0,690 (0,831) & 0,632 $\pm$ 0,054 & 0,188 \\
+totalVI & GNB & 0,553 (0,717) & 0,548 (0,701) & 0,617 (0,690) & 0,573 $\pm$ 0,039 & 0,114 \\
+totalVI & Softmax & 0,566 (0,706) & 0,543 (0,702) & 0,602 (0,694) & 0,571 $\pm$ 0,030 & 0,115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\textwidth]{ch5_confusion_best_donor.png}
+\caption{Ma trận nhầm lẫn chuẩn hóa theo nhãn thật (đường chéo = recall) của Softmax--Logistic trên $P=2.134$ đặc trưng, donor validation 13272 (6.827 tế bào)}\label{fig:ch5-confusion}
+\end{figure}
+
+\textbf{Ma trận nhầm lẫn của mô hình donor tốt nhất.}\label{sec:ch5-confusion} Phần lớn lớp có recall cao (NK, CD16+ Mono, pDC, Reticulocyte, CD4+ T naive có F1 $\ge 0{,}95$; Hình~\ref{fig:ch5-confusion}). Nhầm lẫn tập trung ở các nhóm gần nhau về sinh học: các phân nhóm CD8+ T không naive (F1 0,356--0,689; ví dụ 36\% CD8+ T CD69+ CD45RO+ bị gán CD8+ T CD69+ CD45RA+), B1 B bị gán Naive CD20+ B cùng chuỗi nhẹ (49\% với IGKC+, 48\% với IGKC$-$), MK/E prog bị gán HSC (51\%). Lớp kém nhất là Plasma cell IGKC$-$ (F1 0,286; 4/5 tế bào bị gán IGKC+), chỉ có 5 tế bào nên F1 rất bất ổn. Các trạng thái kích hoạt/biệt hóa liên tục này khó tách tuyến tính và có thể chịu ảnh hưởng của khác biệt giữa donor.
+
+\section{Kết quả trên random split}\label{sec:ch5-random}
+
+Ở cả ba tỷ lệ, validation chứa đủ 34/34 lớp và kết quả gần như không đổi theo tỷ lệ (Bảng~\ref{tab:ch5-random}; chi tiết ở Phụ lục~\ref{app:classification}). Khác với donor, PCA-90 nhỉnh hơn $P=2.134$ với Softmax--Logistic ở cả ba tỷ lệ (0,836--0,841 so với 0,819--0,821). Softmax--Logistic và GNB trên PCA-90 đạt điểm random cao hơn donor validation (ví dụ Softmax trên PCA-90: 0,838 so với 0,765); riêng GNB trên $P=2.134$ thấp hơn (0,316--0,322 so với 0,357). Vì random split để cùng donor ở cả train và validation, khoảng cách này phù hợp với dịch chuyển phân bố giữa donor/site, không chỉ do overfitting (§6).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Random split (seed 30): Macro-F1 validation và $G_{F1,\mathrm{obs}}$ theo tỷ lệ train:validation; $^\ast$ = bị gắn cờ overfitting theo §6. PCA-90 có 1.331, 1.323 và 1.313 PC}\label{tab:ch5-random}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{4:1 (13.818 tế bào)} & \multicolumn{2}{c}{7:3 (20.727)} & \multicolumn{2}{c}{6:4 (27.636)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Biểu diễn & Mô hình & Macro-F1 & $G_{F1,\mathrm{obs}}$ & Macro-F1 & $G_{F1,\mathrm{obs}}$ & Macro-F1 & $G_{F1,\mathrm{obs}}$ \\
+\midrule
+-- & Dummy & 0,013 & 0,000 & 0,013 & 0,000 & 0,013 & 0,000 \\
+$P=2.134$ & GNB & 0,322 & 0,114$^\ast$ & 0,316 & 0,129$^\ast$ & 0,322 & 0,145$^\ast$ \\
+$P=2.134$ & Softmax & 0,821 & 0,167$^\ast$ & 0,819 & 0,171$^\ast$ & 0,820 & 0,171$^\ast$ \\
+PCA-90 & GNB & 0,671 & 0,033 & 0,662 & 0,047 & 0,661 & 0,055$^\ast$ \\
+PCA-90 & Softmax & 0,838 & 0,090$^\ast$ & 0,836 & 0,095$^\ast$ & 0,841 & 0,092$^\ast$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Train--validation gap và cờ overfitting}\label{sec:ch5-overfit}
+
+Theo §6, một cấu hình bị gắn cờ khi $G_{F1,\mathrm{obs}}\ge 0{,}05$ trên outer validation \emph{và} Macro-F1 fold-validation thấp hơn fold-train ở ít nhất 2/3 fold. 15/18 cấu hình không phải Dummy bị gắn cờ, tất cả với 3/3 fold có validation thấp hơn train; ba cấu hình không bị gắn cờ đều là GNB trên biểu diễn ít chiều hơn: totalVI donor (gap 0,034), PCA-90 tỷ lệ 4:1 (0,033) và 7:3 (0,047). Gap lớn nhất thuộc Softmax--Logistic trên $P=2.134$ (0,210 ở donor, 0,167--0,171 ở random) với Macro-F1 train 0,986--0,991: mô hình gần như tách hoàn toàn dữ liệu train trong 2.134 chiều. Phản ứng với regularization củng cố nhận định này: trên donor CV (trọng số cân bằng), giảm $C$ từ 10 xuống 0,01 làm Macro-F1 fold-train giảm từ 1,000 xuống 0,989 trong khi CV tăng đều từ 0,611 lên 0,625, và nghiệm ở biên $C=0{,}01$ cho thấy lưới chưa bao phủ mức tối ưu. Với PCA-90 và totalVI, gap nhỏ hơn (0,096 và 0,065 ở donor) và CV gần như phẳng theo $C$. Cả 9/9 Softmax--Logistic được chọn đều dùng trọng số cân bằng; ở PCA-90 và totalVI donor, cấu hình chọn được quyết định bởi quy tắc hòa chứ không phải CV cao nhất (PCA-90: $C=0{,}1$ với 0,632 thay vì $C=1$ với 0,636; totalVI: $C=0{,}01$ cân bằng với 0,571 thay vì $C=1$ không trọng số với 0,579). Ngưỡng 0,05 là ngưỡng vận hành, không phải kiểm định; bảng regularization và biểu đồ gap ở Phụ lục~\ref{app:classification}.
+
+\section{Calibration của Softmax--Logistic}\label{sec:ch5-calibration}
+
+Brier đa lớp và log-loss của Softmax--Logistic đã chọn được tính trên train-CV và outer validation (Bảng~\ref{tab:ch5-calib}, Phụ lục~\ref{app:classification}); đây là đánh giá, không fit bộ hiệu chỉnh xác suất. Trên donor validation, thứ tự calibration trùng thứ tự Macro-F1: $P=2.134$ (Brier 0,228, log-loss 0,521; train-CV 0,240 $\pm$ 0,023), PCA-90 (0,279; 0,588), totalVI (0,343; 0,702). Random split cho Brier 0,134--0,139, train-CV và validation gần như trùng nhau. Reliability diagram từng lớp (one-vs-rest, 10 bin đều; Phụ lục~\ref{app:classification}) phù hợp với lưu ý của §5.3 rằng trọng số cân bằng làm lệch quan hệ giữa xác suất và tần suất lớp: CD8+ T CD69+ CD45RA+ và HSC nằm dưới đường chéo và bị dự đoán thừa (precision 0,222 và 0,653, recall 0,895 và 0,986 trên $P=2.134$), còn lớp lớn CD4+ T activated nằm trên đường chéo và bị dự đoán thiếu (precision 0,944, recall 0,780). Vì vậy xác suất không nên đọc như tần suất lớp tự nhiên.
+
+\section{So sánh trước/sau giảm chiều, giữa hai mô hình và chi phí}\label{sec:ch5-compare}
+
+\textbf{Trước và sau giảm chiều} (yêu cầu học phần). Với Softmax--Logistic, PCA-90 giảm số chiều từ 2.134 xuống 1.345 (donor) mà Macro-F1 donor chỉ giảm 0,011 (0,776 $\to$ 0,765), trên random split còn tăng 0,017--0,021; totalVI 16 chiều giảm Macro-F1 donor còn 0,689 nhưng gap nhỏ hơn. Với GNB, giảm chiều cải thiện mạnh: Macro-F1 donor tăng từ 0,357 ($P=2.134$) lên 0,627 (PCA-90) và 0,712 (totalVI), trên random split từ 0,316--0,322 lên 0,661--0,671. Như vậy giảm chiều gần như không làm mất thông tin phân loại với mô hình tuyến tính phân biệt, nhưng là điều kiện để GNB hoạt động.
+
+\textbf{Vì sao GNB kém Softmax--Logistic trên $P=2.134$ nhưng vượt trên totalVI.} GNB là mô hình sinh, giả định các đặc trưng độc lập có điều kiện theo lớp và có phân phối chuẩn~\cite{Hastie2009,Bishop2006}. Gene đồng biểu hiện và protein bề mặt tương quan mạnh, nên tích của 2.134 mật độ một chiều đếm lặp cùng một bằng chứng, làm hậu nghiệm quá tự tin và bị chi phối bởi các khối gene tương quan; biểu hiện gene sau chuẩn hóa lại thưa và lệch. Softmax--Logistic là mô hình phân biệt: trọng số học đồng thời nên tự bù trừ đặc trưng tương quan, không cần mô hình hóa phân phối của $x$. PCA tạo các trục không tương quan trên train, mỗi PC là tổ hợp nhiều đặc trưng nên gần chuẩn hơn; latent totalVI 16 chiều có tiên nghiệm chuẩn, nên GNB đạt 0,712, cao hơn Softmax--Logistic trên cùng biểu diễn (0,689). Đây là giải thích dựa trên giả định mô hình, chưa được kiểm chứng riêng; chênh lệch 0,023 ở totalVI cũng nhỏ so với SD qua fold.
+
+\textbf{Chi phí tính toán}\label{sec:ch5-cost} (Bảng~\ref{tab:ch5-cost}, Phụ lục~\ref{app:classification}). Khi fit lại trên 69.088 tế bào train donor, GNB fit dưới 0,4 giây ở mọi biểu diễn; Softmax--Logistic tốn 166,25 giây và 1.184 MB bộ nhớ Python đỉnh trên $P=2.134$, 15,63 giây và 760 MB trên PCA-90, 1,82 giây và 46 MB trên totalVI. Toàn bộ khâu chọn và fit lại của giao thức donor (8 tiến trình song song) mất 472, 171 và 19 giây cho ba biểu diễn, chưa tính huấn luyện encoder totalVI.
