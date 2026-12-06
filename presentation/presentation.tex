@@ -102,7 +102,7 @@ Test (khóa) & 28045 & 10.481 \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{EDA: ma trận thưa, đuôi dài; ma trận $X$ xử lý sẵn, không phù hợp}
+\begin{frame}{EDA: ma trận thưa, đuôi dài; $X$ của nhà cung cấp không dùng được}
 \begin{columns}[T]
 \column{0.5\textwidth}
 \small
@@ -439,6 +439,25 @@ totalVI & 0,326 & 0,733 & 0,343 & 0,702 \\
   \item Cả 9 cấu hình Softmax được chọn đều dùng trọng số lớp cân bằng: xác suất bị kéo về lớp ít mẫu.
   \item Chỉ đánh giá calibration, không hiệu chỉnh xác suất.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục A11 — Sai khác so với kế hoạch (quyết định của nhóm)}
+\footnotesize
+\centering
+\begin{tabular}{p{0.42\textwidth}p{0.52\textwidth}}
+\toprule
+Kế hoạch & Giữa kỳ \\
+\midrule
+K-Means (§5.3) & Bỏ khỏi đồ án \\
+4 classifier trước giữa kỳ (§8.4) & Decision Tree đã cài nhưng tắt; LinearSVC để cuối kỳ \\
+Seed 30, 42, 52 & Chỉ seed 30 \\
+Pilot totalVI & Bỏ \\
+Chọn chiều totalVI theo ΔNLL (§5.2) & Dùng toàn bộ chiều latent \\
+totalVI theo từng split & Random split không dùng totalVI \\
+A là baseline (§5.1) & B chỉ cho PCA; P = 2.134 giữ A \\
+Số HVG (§5.1) & Giữ 2.000 \\
+\bottomrule
+\end{tabular}
 \end{frame}
 
 \end{document}
