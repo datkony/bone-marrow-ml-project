@@ -1,102 +1,18 @@
 \chapter{Chi tiết dữ liệu, chia dữ liệu và tiền xử lý}\label{app:data}
 
-\section{Dữ liệu và audit}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.62\textwidth]{ch3_class_distribution.png}
-\caption{Số tế bào mỗi lớp (trục log); xanh: lớp có mặt ở ít nhất 7/9 donor (quy tắc cũ, chỉ để đối chiếu); $n=90.261$}\label{fig:ch3-class-dist}
-\end{figure}
-
-\begin{table}[H]
-\centering\footnotesize
-\caption{Audit donor--site--lớp cho 9 donor (Bảng 2a, §6); ba lớp lớn nhất mỗi donor. TVD: so với tỷ lệ lớp gộp 7 donor train (donor train: so với 6 donor train còn lại)}\label{tab:ch3-donor-audit}
-\begin{tabularx}{\textwidth}{@{}llp{1.9cm}rrrY@{}}
-\toprule
-\textbf{Donor} & \textbf{Vai trò} & \textbf{Site} & \textbf{Số tế bào} & \textbf{Số lớp} & \textbf{TVD} & \textbf{Lớp chính (\%)} \\
-\midrule
-10886 & Train & site1 & 4.978 & 41 & 0,283 & CD4+ T activated 17,0\%; CD14+ Mono 14,6\%; NK 9,2\% \\
-11466 & Train & site3 & 11.473 & 34 & 0,424 & CD14+ Mono 52,8\%; NK 10,8\%; CD4+ T activated 3,3\% \\
-12710 & Train & site2 & 5.584 & 30 & 0,308 & CD14+ Mono 23,2\%; Naive CD20+ B IGKC+ 11,3\%; Reticulocyte 10,4\% \\
-15078 & Train & site1, site2, site3, site4 & 30.669 & 40 & 0,180 & CD14+ Mono 23,6\%; CD4+ T naive 8,9\%; CD4+ T activated 8,0\% \\
-16710 & Train & site2 & 9.122 & 34 & 0,353 & CD14+ Mono 28,1\%; NK 12,4\%; CD4+ T activated 11,1\% \\
-18303 & Train & site1 & 6.106 & 36 & 0,420 & Reticulocyte 15,2\%; CD8+ T naive 14,4\%; CD4+ T naive 13,6\% \\
-19593 & Train & site4 & 3.929 & 33 & 0,453 & CD8+ T CD57+ CD45RO+ 18,9\%; CD14+ Mono 11,9\%; NK 6,8\% \\
-13272 & Validation & site4 & 7.365 & 36 & 0,385 & Naive CD20+ B IGKC+ 9,7\%; CD4+ T activated 9,2\%; NK 8,2\% \\
-28045 & Test & site3 & 11.035 & 36 & 0,236 & CD14+ Mono 26,5\%; CD4+ T activated 4,9\%; Erythroblast 4,7\% \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Số tế bào thuộc 33 lớp của quy tắc cũ ở donor validation và test là 6.767 và 10.481 (tổng của 7 donor train: 68.539): đây là các con số ``trước lọc benchmark'' ở §6 Bảng 2 của đề cương; toàn bộ hai donor có 7.365 và 11.035 tế bào. Mỗi donor vắng 9 lớp có ở train; 7 lớp vắng ở cả hai (CD4+ T CD314+ CD45RA+, CD8+ T naive CD127+ CD26- CD101-, ILC, T prog cycling, cDC1, dnT, gdT TCRVD2+), riêng 13272 vắng thêm Plasmablast IGKC+/IGKC-, riêng 28045 vắng thêm T reg và gdT CD158b+.
-
-\begin{table}[H]
-\centering\small
-\caption{So sánh khối ADT của ma trận xử lý sẵn với các phép biến đổi ứng viên tính từ counts (90.261 tế bào)}\label{tab:ch3-adt-candidates}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-\textbf{Ứng viên} & \textbf{Pearson $r$} & \textbf{Sai số tuyệt đối lớn nhất} \\
-\midrule
-CLR theo tế bào (đề cương) & 0,9521 & 4,333 \\
-CLR theo protein (qua các tế bào) & 0,7170 & 3,504 \\
-$\log(1+x)$ & 0,9068 & 4,563 \\
-$\operatorname{arcsinh}(x/5)$ & 0,9141 & 3,646 \\
-$\log(1+x/g)$, $g$ = trung bình nhân 134 ADT & 0,9999 & 0,113 \\
-$\log(1+x/g)$, $g$ = trung bình nhân 134 ADT + 6 isotype & 1,0000 & $2,4\times10^{-7}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering\footnotesize
-\caption{Thống kê toàn ma trận theo nguồn và modality trên 7 donor train ($n=71.861$)}\label{tab:ch3-matrix-stats}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llrrrrrrrr@{}}
-\toprule
-\textbf{Nguồn} & \textbf{Khối} & \textbf{Tỷ lệ 0} & \textbf{Mean} & \textbf{Median} & \textbf{SD} & \textbf{Max} & \textbf{\#IQR$>$0} & \textbf{\#IQR$=$0} & \textbf{Ngoài Tukey$^{*}$} \\
-\midrule
-Counts & RNA & 89,75\% & 0,400 & 0 & 21,73 & 35.451 & 1.356 & 12.597 & 5,49\% \\
-Counts & ADT & 16,21\% & 23,52 & 4 & 181,3 & 25.412 & 134 & 0 & 9,24\% \\
-Xử lý sẵn & RNA & 89,75\% & 1,674 & 0 & 884 & $2{,}108\times10^{7}$ & 1.356 & 12.597 & 6,49\% \\
-Xử lý sẵn & ADT & 16,21\% & 0,749 & 0,545 & 0,757 & 7,76 & 134 & 0 & 2,82\% \\
-\bottomrule
-\end{tabular}
-
-\raggedright\footnotesize $^{*}$Trung vị theo đặc trưng của tỷ lệ giá trị ngoài hàng rào Tukey (chỉ đặc trưng có $IQR>0$).
-\end{table}
-
-\begin{figure}[H]
-\centering
-\begin{subfigure}{0.42\textwidth}\includegraphics[width=\linewidth]{ch3_x_gex.png}\caption{Khối RNA so với counts/hệ số kích thước}\end{subfigure}\hfill
-\begin{subfigure}{0.56\textwidth}\includegraphics[width=\linewidth]{ch3_x_adt.png}\caption{Khối ADT so với 6 ứng viên}\end{subfigure}
-\caption{Xác minh nguồn gốc ma trận xử lý sẵn: điểm nằm trên $y=x$ khi công thức đúng}\label{fig:ch3-x-provenance}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{ch3_donor_site.png}
-\caption{Số tế bào theo donor và site; $n=90.261$}\label{fig:ch3-donor-site}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{ch3_adt_box.png}
-\caption{Boxplot counts của 134 protein ADT (râu = 1,5 IQR); 7 donor train, $n=71.861$}\label{fig:ch3-adt-box}
-\end{figure}
-
 \section{Chia dữ liệu}\label{app:splits}
 
 \begin{table}[H]
 \centering\small
-\caption{Hai splitter ứng viên cho donor CV (coverage fold-validation thấp nhất, $m_f=2$)}\label{tab:ch3-cv-candidates}
-\begin{tabular}{@{}llr@{}}
+\caption{Hai cách chia fold ứng viên cho CV theo donor (coverage fold-validation thấp nhất, $m_f=2$)}\label{tab:ch3-cv-candidates}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}Yr@{}}
 \toprule
-\textbf{Splitter} & \textbf{Donor validation của fold 0 | 1 | 2} & \textbf{Coverage thấp nhất} \\
+\textbf{Cách chia} & \textbf{Donor validation của fold 0 | 1 | 2} & \textbf{Coverage} \\
 \midrule
-StratifiedGroupKFold & 15078 | 11466, 18303 | 10886, 12710, 16710, 19593 & 92,5\% \\
-GroupKFold & 15078 | 11466, 12710, 19593 | 10886, 16710, 18303 & 92,7\% \\
+Nhóm theo donor, phân tầng & 15078 | 11466, 18303 | 10886, 12710, 16710, 19593 & 92,5\% \\
+Chỉ nhóm theo donor & 15078 | 11466, 12710, 19593 | 10886, 16710, 18303 & 92,7\% \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{table}[H]
