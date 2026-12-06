@@ -126,6 +126,25 @@
 \setcounter{page}{1}
 \pagenumbering{roman}
 
+% ============================ PHÂN CÔNG ============================
+\chapter*{Phân công công việc}
+\addcontentsline{toc}{chapter}{Phân công công việc}
+
+\begin{table}[H]
+\centering\small\renewcommand{\arraystretch}{1.2}
+\caption{Phân công công việc}\label{tab:roles}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}YY@{}}
+\toprule
+\textbf{Thành viên} & \textbf{Phụ trách} & \textbf{Phương pháp thực hiện và giải thích} \\
+\midrule
+Nguyễn Hoàng Đạt (trưởng nhóm) & Thiết kế chia dữ liệu và kiểm định chéo, quy trình đánh giá chung, khoảng cách tổng quát hóa & Softmax--Logistic, mô hình đối chứng Dummy \\
+Nguyễn Hải Yến & Kiểm tra dữ liệu, số đếm và siêu dữ liệu, quy tắc chọn lớp, totalVI, phân tích người hiến/địa điểm & totalVI \\
+Phan Thị Mai Trang & Khảo sát dữ liệu, tiền xử lý (HVG, chuẩn hóa, CLR, z-score), PCA và trực quan hóa & PCA, Gaussian NB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
 \chapter*{Danh mục từ viết tắt}
 \addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
 \begin{table}[h!]
@@ -183,6 +202,5 @@
 \InputIfFileExists{chapters/appendix_theory}{}{}
 \InputIfFileExists{chapters/appendix_reduction}{}{}
 \InputIfFileExists{chapters/appendix_classification}{}{}
-\InputIfFileExists{chapters/appendix_conclusion}{}{}
 
 \end{document}

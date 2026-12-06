@@ -18,5 +18,3 @@
 \item Encoder totalVI được học một lần trên cả 7 donor train, nên đã thấy (không kèm nhãn) tế bào validation của từng fold: điểm kiểm định chéo của totalVI có thể lạc quan, và totalVI không dùng được cho random split. Cả ba mô hình totalVI chạy hết số epoch tối đa mà chưa dừng sớm, và không hiệu chỉnh khác biệt donor/site.
 \item Mới chạy một seed nên chưa có trung bình $\pm$ độ lệch chuẩn theo seed; chênh lệch ELBO dưới 0,7\% giữa các số chiều latent chưa được kiểm tra lại. Năm cấu hình Softmax--Logistic vẫn chọn mức phạt mạnh nhất đã thử ($C=0{,}01$) sau một lần mở rộng lưới.
 \end{itemize}
-
-Các quyết định của nhóm khác với thiết kế ban đầu được tổng hợp ở Bảng~\ref{tab:ch6-deviations} (Phụ lục~\ref{app:conclusion}).
