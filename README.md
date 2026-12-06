@@ -35,6 +35,16 @@ flowchart TD
 
 Mọi bước chọn gene, chuẩn hóa, PCA và totalVI chỉ fit trên train/fold-train rồi áp dụng cho validation/test. Donor test `28045` chỉ được đánh giá sau khi khóa cấu hình. `DonorID`/`Site` không dùng làm đặc trưng.
 
+## Phân công nhiệm vụ
+
+Theo yêu cầu học phần, mỗi thành viên thực hiện và giải thích ít nhất một phương pháp.
+
+| Thành viên | Phụ trách | Phương pháp thực hiện và giải thích |
+|---|---|---|
+| Nguyễn Hoàng Đạt (trưởng nhóm) | Thiết kế chia dữ liệu và kiểm định chéo, quy trình đánh giá chung, khoảng cách tổng quát hóa; Linear SVM và hồi quy (cuối kỳ) | Softmax–Logistic, mô hình đối chứng Dummy |
+| Nguyễn Hải Yến | Kiểm tra dữ liệu, số đếm và siêu dữ liệu, quy tắc chọn lớp, totalVI theo giao thức suy luận cố định, phân tích người hiến/địa điểm | totalVI |
+| Phan Thị Mai Trang | Khảo sát dữ liệu, tiền xử lý (HVG, chuẩn hóa, CLR, z-score), PCA và trực quan hóa; cây quyết định và Gaussian NB | PCA, Gaussian NB |
+
 ## Dữ liệu
 
 Bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122): **90.261 tế bào**, **13.953 gene RNA**, **134 protein**, 45 loại tế bào, 9 người hiến, 4 địa điểm. Dữ liệu và embedding **không đưa lên Git**; tải từ thư mục Drive của nhóm:
