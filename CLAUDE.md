@@ -46,12 +46,12 @@ uv venv --python 3.10 .venv && uv pip install -r requirements.txt
 python -m src.main       # full pipeline: eda -> splits -> reduction (preprocessing, PCA, totalVI) -> classification; all settings in configs/
 python -m src.main -v    # same, then print paths of every generated .png
 python -m src.main --stage splits --stage classification  # only the chosen STAGES (repeatable); errors if a prerequisite output is missing
-streamlit run app.py     # minimal UI: edit configs/*.yaml (validated, atomic, .bak), run stages detached (lock + log in results/logs/ui_run.*, Stop), browse results/
-run.bat [ui | download | pipeline [stage...]]  # Windows one-stop: uv .venv + install, download data (gdown; skipped for ui), then pipeline or UI
+run.bat [download | pipeline [stage...]]  # Windows one-stop: uv .venv + install, download data (gdown), then pipeline; no args = menu (all / one stage / splits+classification / download)
 # python = .venv\Scripts\python (Windows, the default target) or .venv/bin/python (macOS/Linux)
 # outputs: results/eda/<step>/, results/splits/, results/reduction/<step>/ (each: report.md, tables/, figures/,
 # checkpoint.json), results/runs/<timestamp>/run.yaml (configs, methods,
-# package versions, git commit); exit 1 if any check fails. All paths are relative to the repo root.
+# package versions, git commit); exit 1 if any check fails. Every run prints result dirs and opens
+# results/index.html (git-ignored gallery of the run's figures + report links) in the browser. All paths are relative to the repo root.
 ```
 
 No test suite, linter, or build exists. `report/report.tex` and `presentation/presentation.tex` are LaTeX (compiled PDFs are committed).

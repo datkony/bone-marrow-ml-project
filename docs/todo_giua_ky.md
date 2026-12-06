@@ -12,7 +12,7 @@ Yêu cầu giữa kỳ của học phần: giảm chiều + trực quan hóa; ph
 | 5 | PCA theo EVR 90% (báo 80/95), PC1–PC4 sáu cặp | §5.2 | Task 2 | 1 (Preprocessor) | xong; sau khóa B (#18): d90 = 1.347; 80%: 838; 95%: 1.657 (A cũ: 1.586 / 1.251 / 1.789) |
 | 6 | Phân loại Dummy + GaussianNB + Softmax–Logistic (Decision Tree tắt, LinearSVC cuối kỳ), chọn siêu tham số bằng CV | §5.3, §6 | Task 2 | 4, 5 | xong (chạy đầy đủ ở #10/#18; DT tắt) |
 | 7 | Ghi hạn chế: encoder totalVI học trên cả 7 donor train rồi dùng lại trong CV | §6 | Task 2 | — | xong |
-| 8 | UI Streamlit (chọn config, chạy từng giai đoạn, xem kết quả), `run.bat`, `HUONG_DAN.txt` | §7.3, §7.4 | Task 2 | — | xong (Drive ID d16/32/64 = TODO) |
+| 8 | UI Streamlit (chọn config, chạy từng giai đoạn, xem kết quả), `run.bat`, `HUONG_DAN.txt` | §7.3, §7.4 | Task 2 | — | xong (Drive ID d16/32/64 = TODO) (UI đã bỏ) |
 | 9 | Audit: bảng donor–site–class 9 donor, data dictionary, `data_audit_notes.md` | GĐ0, GĐ1 | Task 3 | — | xong (0 check fail; chờ thành viên khác kiểm tra chéo Bảng 2a) |
 | 10 | **Chạy phân loại trên totalVI** (n_latent đã chọn; donor + random split) | §5.3 | điều phối | 1, 6 | xong; chạy lại sau review (#18): donor LR raw 0,776, LR PCA-B 0,765, NB totalVI 0,712; random chỉ raw/PCA |
 | 11 | Điền Drive id d16/32/64 vào `run.bat` | §7.4 | điều phối | 2, 8 | xong (đã kiểm tra tải bằng gdown khớp từng byte) |
@@ -22,7 +22,7 @@ Yêu cầu giữa kỳ của học phần: giảm chiều + trực quan hóa; ph
 | 15 | Chạy lại toàn bộ `python -m src.main`, 0 check fail | GĐ4 | điều phối | tất cả | xong (lần chốt sau review: 94/94 check, `results/runs/20261206_113706/run.yaml`) |
 | 16 | Commit + push | — | điều phối | 15, 18–20 | chờ user chọn nhánh (`main` hay `Yen`) |
 | 17 | Chạy thử `run.bat` trên Windows sạch | GĐ4 | nhóm | 8, 11 | chờ (cần máy Windows) |
-| 21 | Test + review UI/UX (`app.py`, `run.bat`) bằng skill `codex`; sửa theo feedback | §7.3 | điều phối (codex) | 8 | xong (Codex FAIL → đã sửa 6 P1 + P2 rẻ; AppTest đạt; run.bat chưa chạy trên Windows) |
+| 21 | Test + review UI/UX (`app.py`, `run.bat`) bằng skill `codex`; sửa theo feedback | §7.3 | điều phối (codex) | 8 | xong (Codex FAIL → đã sửa 6 P1 + P2 rẻ; AppTest đạt; run.bat chưa chạy trên Windows) (UI đã bỏ) |
 | 18 | Review độc lập toàn bộ kết quả, feedback điều chỉnh mô hình; áp dụng điều chỉnh rồi chạy lại phần bị ảnh hưởng | GĐ4 | Task 5 (review) | 15 | xong (`.agents/review/review.md`; áp dụng B1, I1–I9 + minor; chạy lại `caffeinate -i python -m src.main`, 0 check fail, `results/runs/20261206_113706/run.yaml`). Còn: B2 báo cáo/slide (#19–20), M8 commit trước lần chạy chốt, M10 chốt cấu hình cuối, M11 Macro-F1 m_f = 3 |
 | 19 | Báo cáo LaTeX `report/report.tex` theo template `KLTN_Diabetes_NĐQ.zip` (Times New Roman 13pt theo yêu cầu môn, lề trái 2,5 cm, thân < 30 trang), xuất PDF | §7.1 | 6 agent chương + tích hợp | 18 | xong (61 trang, thân 28; còn: nhóm điền 3 ô Phân công, tên GVHD) |
 | 20 | Slide Beamer `presentation/presentation.tex` bằng skill `latex-slides`, xuất PDF | §7.2 | Task 7 (slide) | 18 | xong (10 phút: 9 slide nội dung + phụ lục A1–A11) |

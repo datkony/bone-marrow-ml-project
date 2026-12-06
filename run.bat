@@ -1,8 +1,8 @@
 @echo off
-rem Chay tron goi tren Windows: (1) tao .venv + cai thu vien (uv), (2) tai du lieu tu Drive (gdown), (3) pipeline hoac UI.
-rem Buoc da xong thi bo qua. Cach dung:
-rem   run.bat                                  menu: pipeline / UI / chi tai du lieu (chua tai gi truoc khi chon)
-rem   run.bat ui                               mo giao dien Streamlit (khong can tai du lieu truoc)
+rem Chay tron goi tren Windows: (1) tao .venv + cai thu vien (uv), (2) tai du lieu tu Drive (gdown), (3) chay pipeline.
+rem Buoc da xong thi bo qua. Chay xong: in thu muc ket qua va mo results\index.html (hinh) trong trinh duyet.
+rem Cach dung:
+rem   run.bat                                  menu chon kich ban thuc nghiem KB1-KB4
 rem   run.bat download                         chi tao moi truong + tai du lieu
 rem   run.bat pipeline                         chay moi giai doan (python -m src.main)
 rem   run.bat pipeline splits classification   chi chay cac giai doan chon (--stage)
@@ -25,28 +25,38 @@ set "DATA=data\raw\GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad"
 set "TV=results\reduction\totalvi"
 
 call :env || goto :fail
-if /i "%~1"=="ui" goto :ui
 if /i "%~1"=="download" goto :download_only
 if /i "%~1"=="pipeline" goto :pipeline
 if not "%~1"=="" (
-    echo Tham so khong hop le: %~1. Dung: run.bat [ui ^| download ^| pipeline [giai doan ...]]
+    echo Tham so khong hop le: %~1. Dung: run.bat [download ^| pipeline [giai doan ...]]
     exit /b 2
 )
 echo.
-echo   1 = tai du lieu (neu thieu) + chay pipeline (moi giai doan)
-echo   2 = mo giao dien (UI)
-echo   3 = chi tai du lieu
-choice /c 123 /m "Chon"
-if errorlevel 3 goto :download_only
-if errorlevel 2 goto :ui
-goto :pipeline
-
-:ui
-"%PY%" -m streamlit run app.py
-exit /b %errorlevel%
+echo   Kich ban thuc nghiem (xem HUONG_DAN.txt Phan 3):
+echo   1 = KB1 Khao sat du lieu (EDA)
+echo   2 = KB2 Chia du lieu (donor 7/1/1, donor CV, random split)
+echo   3 = KB3 Giam chieu: tien xu ly, PCA, totalVI (~2 gio; can KB2)
+echo   4 = KB4 Phan loai + kiem tra do nhay (can KB2; totalVI tu KB3 hoac tai ve)
+echo   5 = tat ca KB1 -^> KB4
+echo   6 = KB2 + KB4 dung embedding totalVI tai ve (khong train lai)
+echo   7 = chi tai du lieu
+choice /c 1234567 /m "Chon"
+set "ARGS="
+set "MENU=1"
+if errorlevel 7 goto :download_only
+if errorlevel 6 (set "ARGS= --stage splits --stage classification" & goto :menu_run)
+if errorlevel 5 goto :menu_run
+if errorlevel 4 (set "ARGS= --stage classification" & goto :menu_run)
+if errorlevel 3 (set "ARGS= --stage reduction" & goto :menu_run)
+if errorlevel 2 (set "ARGS= --stage splits" & goto :menu_run)
+set "ARGS= --stage eda"
+:menu_run
+call :data || goto :fail
+goto :run
 
 :download_only
 call :data || goto :fail
+if defined MENU pause
 exit /b 0
 
 :pipeline
@@ -61,7 +71,9 @@ goto :args
 :run
 echo [3] python -m src.main%ARGS%
 "%PY%" -m src.main%ARGS%
-exit /b %errorlevel%
+set "RC=%errorlevel%"
+if defined MENU pause
+exit /b %RC%
 
 rem ---- (1) moi truong: chi dung uv (tu tai Python 3.10, khong can Python he thong; can Internet) ----
 :env
@@ -120,5 +132,6 @@ if exist "%~2" del "%~2"
 exit /b 1
 
 :fail
-echo LOI: dung lai. Xem thong bao phia tren va HUONG_DAN.txt (muc "Khac phuc loi").
+echo LOI: dung lai. Xem thong bao phia tren va HUONG_DAN.txt (muc "Loi thuong gap").
+if defined MENU pause
 exit /b 1

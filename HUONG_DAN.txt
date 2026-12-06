@@ -1,125 +1,100 @@
-HƯỚNG DẪN CHẠY LẠI ĐỒ ÁN (theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §7.4)
+HƯỚNG DẪN ĐỒ ÁN HỌC MÁY
 Phân loại tế bào tủy xương từ CITE-seq RNA + protein (GEO GSE194122)
-=============================================================================
+====================================================================
 
-LƯU Ý: dữ liệu KHÔNG được gửi kèm repository/gói bàn giao. Người chạy tự tải từ nguồn dưới đây.
+PHẦN 1. THÀNH VIÊN VÀ PHẦN VIỆC
+===============================
+  Nguyễn Hoàng Đạt (trưởng nhóm)
+    Phụ trách: thiết kế chia dữ liệu và kiểm định chéo, quy trình đánh giá chung, khoảng cách tổng quát hóa
+    Phương pháp: Softmax–Logistic, mô hình đối chứng Dummy
+  Nguyễn Hải Yến
+    Phụ trách: kiểm tra dữ liệu, số đếm và siêu dữ liệu, quy tắc chọn lớp, totalVI, phân tích người hiến/địa điểm
+    Phương pháp: totalVI
+  Phan Thị Mai Trang
+    Phụ trách: khảo sát dữ liệu, tiền xử lý (HVG, chuẩn hóa, CLR, z-score), PCA và trực quan hóa
+    Phương pháp: PCA, Gaussian NB
 
-1. TẢI DỮ LIỆU
---------------
-Nguồn chính thức (NCBI GEO, GSE194122):
-  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122
-  Tệp cần tải: GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz (giải nén ra .h5ad, ~596 MB)
 
-Bản sao trên Drive của nhóm (cùng tệp + embedding/mô hình totalVI đã train):
-  https://drive.google.com/drive/folders/1VmWJDDnl1IYjimjw1-NyPYNggig0olac?usp=sharing
-  (bảng tên tệp, kích thước, link từng tệp: README.md, mục "Dữ liệu")
+PHẦN 2. TẢI DỮ LIỆU
+===================
+Dữ liệu KHÔNG gửi kèm repo/gói nộp. Người chạy tự tải từ một trong hai nguồn:
+  NCBI GEO (chính thức): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122
+    tải GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz, giải nén ra .h5ad (~596 MB)
+  Google Drive của nhóm (cùng tệp + embedding/mô hình totalVI đã train):
+    https://drive.google.com/drive/folders/1VmWJDDnl1IYjimjw1-NyPYNggig0olac?usp=sharing
 
 Đặt tệp (tính từ gốc repo):
-  data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad     <- BẮT BUỘC
-  results/reduction/totalvi/embeddings/d<n>.npz                           <- tùy chọn: phân loại trên totalVI mà không cần
-                                                                             train (n = n_latent trong selected.json, đã có sẵn trong git)
-  results/reduction/totalvi/models/d<n>/model.pt                           <- tùy chọn: mã hóa tế bào mới
-Đường dẫn tệp dữ liệu khai báo ở configs/data.yml.
+  data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad   bắt buộc (đường dẫn ở configs/data.yml)
+  results/reduction/totalvi/embeddings/d16.npz, d32.npz, d64.npz        tùy chọn: phân loại trên totalVI không cần train lại
+  results/reduction/totalvi/models/d<n>/model.pt                         tùy chọn: mã hóa tế bào mới
+                                                                         (trên Drive tên totalvi_model_d<n>.pt, đổi tên khi đặt)
+Trên Windows, run.bat tự tải các tệp trên (gdown).
+Dữ liệu: 90.261 tế bào, 13.953 gene RNA + 134 protein ADT, 45 loại tế bào, 9 người hiến, 4 địa điểm.
 
-2. CẤU TRÚC THƯ MỤC
--------------------
-  configs/      mọi tham số, seed, split (YAML) — không có tham số dòng lệnh
+
+PHẦN 3. TỔ CHỨC THƯ MỤC VÀ KỊCH BẢN THỰC NGHIỆM
+===============================================
+3.1. Thư mục
+  run.bat       chạy mọi kịch bản (tạo môi trường + tải dữ liệu + menu KB1–KB4)
+  configs/      tham số, seed, split của mọi kịch bản (YAML)
   data/raw/     dữ liệu tải về (không commit)
-  docs/         lý thuyết + cách thực hiện từng bước (trích § kế hoạch)
-  src/          mã nguồn: main.py (toàn luồng), eda/, data/splits.py, preprocessing/, reduction/, totalvi/, classification/
-  results/      kết quả sinh tự động (xem mục 6)
-  checkpoints/  checkpoint totalVI khi train (không commit)
-  app.py        giao diện Streamlit (sửa cấu hình, chạy từng giai đoạn, xem kết quả)
-  run.bat       Windows trọn gói: môi trường + tải dữ liệu + chạy pipeline/UI
-  notebooks/    notebook cũ, giữ để tham khảo, KHÔNG dùng
+  src/          mã nguồn từng kịch bản (mục 3.3); src/main.py gọi các kịch bản theo thứ tự
+  docs/         lý thuyết + cách thực hiện từng bước
+  results/      kết quả sinh tự động; checkpoints/ = checkpoint totalVI (không commit)
+  report/, presentation/   báo cáo và slide (LaTeX + PDF)
+  Không dùng (giữ tham khảo): notebooks/, src/reduction/03_pca.py, src/models/, scripts/
 
-3. TẠO MÔI TRƯỜNG (Python 3.10)
--------------------------------
-Cách nhanh nhất trên Windows: chạy run.bat (gốc repo). Lần đầu nó tự làm hết, bước nào xong rồi thì bỏ qua:
-  (1) cài uv nếu chưa có (trình cài chính thức của Astral), tạo .venv với Python 3.10 do uv tự tải
-      -> KHÔNG cần cài Python trên máy, chỉ cần Internet; cài thư viện từ requirements.txt;
-  (2) tải dữ liệu .h5ad (và embedding/mô hình totalVI nếu đã có Drive ID trong khối đầu run.bat) bằng gdown;
-  (3) chạy pipeline hoặc mở UI:
-        run.bat                                  menu (pipeline / UI / chỉ tải dữ liệu; chưa tải gì trước khi chọn)
-        run.bat ui                               giao diện (không tải dữ liệu trước)
-        run.bat download                         chỉ tạo môi trường + tải dữ liệu
-        run.bat pipeline                         mọi giai đoạn
-        run.bat pipeline splits classification   chỉ các giai đoạn chọn
+3.2. Cách chạy
+  Yêu cầu: Windows, Internet lần đầu; CPU đa lõi, RAM ≥ 16 GB, ~5 GB đĩa; không cần GPU.
+  Nhấp đúp run.bat. Lần đầu tự cài uv + Python 3.10 + thư viện (requirements.txt) và tải dữ liệu (Phần 2);
+  bước đã xong thì bỏ qua. Sau đó chọn trong menu:
+    1 = KB1 Khảo sát dữ liệu (EDA)
+    2 = KB2 Chia dữ liệu
+    3 = KB3 Giảm chiều: tiền xử lý, PCA, totalVI (~2 giờ)
+    4 = KB4 Phân loại + kiểm tra độ nhạy
+    5 = tất cả KB1 -> KB4
+    6 = KB2 + KB4, dùng embedding totalVI tải về (không train lại totalVI)
+    7 = chỉ tải dữ liệu
+  KB3, KB4 cần KB2 chạy trước. Bước không đổi thì bỏ qua (checkpoint); bị ngắt thì chạy lại cùng lựa chọn.
 
-Cách A — uv thủ công (cũng không cần Python hệ thống: uv tự tải 3.10):
-  Windows (PowerShell):
-    uv venv --python 3.10 .venv
-    uv pip install --python .venv\Scripts\python.exe -r requirements.txt
-  macOS / Linux:
-    uv venv --python 3.10 .venv
-    uv pip install --python .venv/bin/python -r requirements.txt
+3.3. Kịch bản thực nghiệm (seed 30; donor test 28045 chưa mở)
+  KB1. Khảo sát dữ liệu (EDA)
+    Mã:   src/eda/integrity.py, audit.py, labels.py, features.py (khung chung: base.py, runner.py, plots.py)
+    Cách: kiểm tra toàn vẹn tệp, audit số đếm/siêu dữ liệu, phân bố nhãn theo donor/site, thống kê đặc trưng
+    Vào:  tệp .h5ad                      Cấu hình: configs/eda.yaml
+    Ra:   results/eda/<integrity|audit|labels|feature_stats>/
+  KB2. Chia dữ liệu
+    Mã:   src/data/splits.py
+    Cách: donor train 10886, 11466, 12710, 15078, 16710, 18303, 19593 / validation 13272 / test 28045;
+          donor CV 3 fold trên 7 donor train; random 4:1, 7:3, 6:4 trong 7 donor train; 34 lớp C_train
+    Vào:  tệp .h5ad                      Cấu hình: configs/splits.yaml
+    Ra:   results/splits/ (tables/assignments.csv: tế bào thuộc split nào)
+  KB3. Giảm chiều
+    Mã:   src/preprocessing/pipeline.py    2.000 HVG seurat_v3, normalize_total + log1p, ADT CLR, z-score (fit trên train)
+          src/reduction/pca.py             PCA-90 (d chính), báo cáo PCA-80/95, hình PC1–PC4
+          src/totalvi/train.py, step.py, encoder.py   totalVI n_latent 16/32/64, chọn theo ELBO donor validation (16)
+          src/totalvi/evaluate.py          đánh giá tái tạo, scib-metrics PCA vs totalVI
+    Vào:  tệp .h5ad + KB2                Cấu hình: configs/preprocessing.yaml, pca.yaml, totalvi.yaml
+    Ra:   results/reduction/<preprocessing|pca|totalvi|totalvi_eval>/
+  KB4. Phân loại + kiểm tra độ nhạy
+    Mã:   src/classification/data.py, representations.py, models.py, step.py
+          Dummy, Gaussian NB, Softmax–Logistic × đầu vào raw (2.134) / PCA-90 / totalVI (totalVI chỉ giao thức donor)
+          × giao thức donor + random; chọn tham số bằng CV trong train; chỉ số chính Macro-F1
+          src/evaluation/sensitivity.py    độ nhạy: số HVG / chuẩn hóa; trọng số khối A vs B; PCA-80/90/95
+    Vào:  KB2 + embedding totalVI (KB3 hoặc tải về)   Cấu hình: configs/classification.yaml
+    Ra:   results/classification/ (tables/summary.csv, per_class.csv, confusion.csv, ...)
+          results/classification/<preprocessing_sensitivity|modality_weighting|pca_dimension>/
 
-Cách B — conda (mọi hệ điều hành):
-    conda env create -f environment.yml
-    conda activate bone-marrow-ml
+3.4. Sau khi chạy xong
+  Màn hình in thư mục kết quả results/<giai đoạn>/ và tự mở results/index.html trong trình duyệt
+  (mọi hình của lần chạy, kèm link report.md). Mỗi bước có report.md, tables/*.csv, figures/*.png.
+  Cấu hình lần chạy: results/runs/<thời điểm>/run.yaml. Cửa sổ dừng lại; nhấn phím bất kỳ để đóng.
+  Có dòng "KHÔNG ĐẠT": một kiểm chứng tự động thất bại, xem report.md của bước đó.
 
-requirements.txt và environment.yml liệt kê cùng thư viện (scanpy, scikit-misc, scikit-learn, scvi-tools, torch, streamlit...).
-
-4. CÁCH CHẠY
-------------
-Dòng lệnh (từ gốc repo):
-  Windows:       .venv\Scripts\python -m src.main        (thêm -v để in đường dẫn mọi hình)
-  macOS/Linux:   .venv/bin/python -m src.main
-  Chỉ chạy một số giai đoạn: thêm --stage <tên> (lặp lại được), tên: eda, splits, reduction, classification
-    vd: .venv\Scripts\python -m src.main --stage splits --stage classification
-    (giai đoạn reduction/classification cần đầu ra của splits; thiếu thì báo lỗi rõ ràng)
-  Thứ tự: eda -> splits -> reduction (tiền xử lý, PCA, totalVI, đánh giá totalVI) -> classification.
-  Mỗi bước có checkpoint: dữ liệu/tham số/mã/docs không đổi thì bỏ qua; chạy lại sau khi bị ngắt là tiếp tục được.
-  Mã thoát 1 = có kiểm chứng tự động KHÔNG ĐẠT hoặc chương trình lỗi (xem log và report.md của bước đó).
-  Lưu ý: tệp embedding/mô hình tải về KHÔNG làm giai đoạn reduction bỏ qua train totalVI nếu bước đó phải chạy lại
-  (checkpoint đổi); muốn dùng bản tải về thì chỉ chạy --stage splits --stage classification.
-
-Giao diện (UI):
-  Windows:       .venv\Scripts\streamlit run app.py
-  macOS/Linux:   .venv/bin/streamlit run app.py
-  (hoặc run.bat ui). Mở http://localhost:8501, ba tab:
-    Cấu hình  - xem/sửa từng tệp configs/*.yaml, nút Lưu (YAML phải hợp lệ và giữ đủ khóa cấp cao nhất; bản cũ lưu .bak);
-    Chạy      - chọn giai đoạn, bấm Chạy (python -m src.main --stage ... chạy nền, log ở results/logs/ui_run.log tự
-                cập nhật); nút Dừng để dừng; không chạy chồng hai lần (khóa results/logs/ui_run.lock);
-    Kết quả   - chọn giai đoạn/bước để xem hình (kèm chú thích), bảng CSV, report.md.
-
-5. THAM SỐ, SEED, SPLIT
------------------------
-  configs/splits.yaml         donor train 10886, 11466, 12710, 15078, 16710, 18303, 19593; validation 13272; test 28045;
-                              donor CV 3 fold (StratifiedGroupKFold, GroupKFold nếu không khả thi); C_train với m = q_max + 2;
-                              random split 4:1 / 7:3 / 6:4 trong C_train của 7 donor train, CHỈ seed 30 (kế hoạch ghi 30/42/52)
-  configs/preprocessing.yaml  2.000 HVG seurat_v3 trên counts, normalize_total 10.000 + log1p, ADT CLR, z-score (fit train-only)
-  configs/pca.yaml            PCA-90 (d chính), báo cáo 80/95%; PC1–PC4; seed 30
-  configs/totalvi.yaml        totalVI, n_latent chọn trong {16, 32, 64} bằng ELBO validation; seed 30; CPU
-  configs/classification.yaml Dummy + Gaussian NB + Softmax–Logistic (Decision Tree cài sẵn, tắt), lưới; seed 30
-  Donor test 28045 chỉ được đánh giá sau khi khóa toàn bộ cấu hình (chưa mở).
-
-6. NƠI LƯU KẾT QUẢ
-------------------
-  results/<giai đoạn>/<bước>/report.md    lý thuyết, kiểm chứng đạt/không đạt, phát hiện, diễn giải
-  results/<giai đoạn>/<bước>/tables/*.csv bảng số liệu (UTF-8 BOM, mở được bằng Excel)
-  results/<giai đoạn>/<bước>/figures/*.png hình
-  results/splits/tables/assignments.csv  mã tế bào từng split (kèm manifest sha256)
-  results/runs/<thời điểm>/run.yaml      cấu hình, phiên bản thư viện, git commit của mỗi lần chạy
-
-7. PHẦN CỨNG
-------------
-  CPU đa lõi, RAM ≥ 16 GB (đã chạy trên 10 lõi / 32 GB), ~5 GB đĩa trống. Không cần GPU (totalVI train trên CPU).
-  Thời gian tham khảo (10 lõi, máy rảnh): EDA + splits + PCA ~10 phút; totalVI ~2 giờ; phân loại (Dummy, Gaussian NB,
-  Softmax–Logistic; donor + 3 random split; raw / PCA-90 / totalVI) ước tính ~1 giờ.
-
-8. KHẮC PHỤC LỖI THƯỜNG GẶP
----------------------------
-  - "ImportError: Please install skmisc" / lỗi loess khi chọn HVG: cài scikit-misc
-      uv pip install --python <python của .venv> scikit-misc     (hoặc: pip install scikit-misc)
-  - gdown báo "Too many users have viewed or downloaded this file" / tải lỗi: tải tay từ link ở mục 1 và đặt đúng chỗ,
-    rồi chạy lại run.bat (tệp đã có thì bỏ qua).
-  - Không cài được uv (mạng công ty chặn PowerShell): cài uv theo https://docs.astral.sh/uv/ rồi chạy lại.
-  - Thiếu tệp dữ liệu (FileNotFoundError ... .h5ad): kiểm tra tên/vị trí ở mục 1 và configs/data.yml; tệp .gz phải giải nén.
-  - Máy ngủ/tắt khi train totalVI: tắt chế độ ngủ trong lúc chạy (Windows: Settings > Power > Sleep = Never;
-    macOS: caffeinate -i .venv/bin/python -m src.main). Bị ngắt thì chạy lại lệnh: tiếp tục từ checkpoint trong checkpoints/totalvi/.
-  - Lỗi font/ký tự tiếng Việt trên console Windows (UnicodeEncodeError): chạy "chcp 65001" trước, hoặc đặt
-    biến môi trường PYTHONIOENCODING=utf-8 (src/system.py đã tự chuyển stdout sang UTF-8).
-  - "assignments.csv không khớp thứ tự tế bào": dữ liệu khác bản đã dùng -> xóa results/splits/ và chạy lại.
-  - Phân loại báo "BỎ QUA totalVI": thiếu results/reduction/totalvi/selected.json hoặc embedding d<n>.npz tương ứng
-    (chạy giai đoạn reduction hoặc tải embedding từ Drive).
+3.5. Lỗi thường gặp
+  - Lỗi skmisc / loess khi chọn HVG: .venv\Scripts\python -m pip install scikit-misc, rồi chạy lại.
+  - gdown tải lỗi: tải tay từ link Phần 2, đặt đúng chỗ, chạy lại run.bat (chọn 7 để kiểm tra).
+  - FileNotFoundError .h5ad: kiểm tra tên/vị trí ở Phần 2 và configs/data.yml; tệp .gz phải giải nén.
+  - Không cài được uv (mạng chặn PowerShell): cài uv theo https://docs.astral.sh/uv/ rồi chạy lại.
+  - Máy ngủ khi train totalVI: Settings > Power > Sleep = Never; bị ngắt thì chạy lại, tiếp tục từ checkpoint.
+  - "BỎ QUA totalVI" khi phân loại: thiếu embedding d<n>.npz -> chạy KB3 hoặc chọn 7 để tải.

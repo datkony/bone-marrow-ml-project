@@ -47,7 +47,7 @@ Quyết định của nhóm: bỏ K-Means; LinearSVC để cuối kỳ (§8.4 x�
 
 ## 6. Bộ sản phẩm (§7.4, §8.4)
 
-- [x] `HUONG_DAN.txt`, `run.bat` (Windows trọn gói), UI `app.py`, README cập nhật lệnh chạy.
+- [x] `HUONG_DAN.txt`, `run.bat` (Windows trọn gói), UI `app.py`, README cập nhật lệnh chạy. (UI đã bỏ)
 - [x] Báo cáo (`report/report.tex`, thân 28 trang) và slide (`presentation/presentation.tex`, 10 phút) theo bản cuối cùng; còn nhóm điền bảng Phân công + tên GVHD.
 - [ ] Test tự động tối thiểu (a)–(h) của §7 (hiện chỉ có kiểm chứng trong từng bước).
 - [ ] Chạy thử `run.bat` trên máy Windows sạch.

@@ -119,12 +119,10 @@ $RECYCLE.BIN/
 .idea/
 *.sublime-workspace
 
-# Bản sao lưu / tệp tạm do app.py tạo khi Lưu cấu hình
-configs/*.bak
-configs/*.tmp
 
 # LaTeX intermediate
 *.xdv
 
 # Kế hoạch (chỉ giữ local)
 Proposal_do_an_hoc_may_ban_cuoi_cung.md
+results/index.html
