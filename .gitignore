@@ -71,6 +71,7 @@ wheels/
 *.egg
 
 # Kết quả & Logs nặng
+/bone_marrow_notebook_work/
 results/logs/*.log
 results/**/embeddings/
 *.log
