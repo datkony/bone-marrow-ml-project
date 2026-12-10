@@ -5,6 +5,7 @@ datasets/
 # File phụ do agent tạo (bản xem, mẫu trích, file tạm)
 .agents/
 agents-stuff
+/CLAUDE.md
 
 # Các định dạng file dữ liệu single-cell & dữ liệu lớn
 *.h5ad
