@@ -1,0 +1,365 @@
+HƯỚNG DẪN CHẠY NOTEBOOK ĐỒ ÁN HỌC MÁY
+Phân loại tế bào tủy xương từ dữ liệu RNA và protein đơn bào
+
+File thực thi: bone_marrow_ml_complete.ipynb
+Notebook chứa mã của toàn bộ quy trình, kể cả các thí nghiệm dài. Người chạy
+chỉ cần notebook và kết nối Internet; không cần tải repository, src/ hay configs/.
+
+1. THÀNH VIÊN VÀ PHẦN VIỆC
+
+Nguyễn Hoàng Đạt - Trưởng nhóm
+  - Thiết kế chia dữ liệu, kiểm định chéo và quy trình đánh giá chung.
+  - Thực hiện mô hình đối chứng Dummy và Softmax–Logistic Regression;
+    phân tích khoảng cách tổng quát hóa.
+
+Nguyễn Hải Yến
+  - Kiểm tra dữ liệu, counts và metadata; quy tắc chọn tập lớp.
+  - Thực hiện totalVI, kiểm tra suy luận với trọng số cố định;
+    phân tích theo người hiến và địa điểm.
+
+Phan Thị Mai Trang
+  - Khảo sát dữ liệu, chọn HVG, chuẩn hóa RNA, CLR protein và z-score.
+  - Thực hiện PCA, trực quan hóa, Gaussian Naïve Bayes và cây quyết định.
+
+Phân công theo README của nhóm. Cấu hình giữa kỳ chọn Gaussian NB và Logistic Regression làm hai mô hình phân loại chính, kèm Dummy làm mốc đối chứng.
+
+Muốn chạy thêm cây quyết định, sửa giá trị enabled của decision_tree trong CLASSIFICATION_CONFIG ở mục 3 thành True; số lượt tuning/CV sẽ tăng thêm.
+
+Việc chọn mô hình trong CLASSIFICATION_CONFIG chỉ có hiệu lực khi chạy
+mục 11. Ở chế độ nhanh mặc định, mục 11 bị bỏ qua nên cả ba mô hình được
+chọn cũng chưa được huấn luyện trong lượt đó.
+
+2. CHUẨN BỊ VÀ MỞ NOTEBOOK
+
+  1) Đặt bone_marrow_ml_complete.ipynb vào một thư mục làm việc riêng.
+  2) Mở bằng Jupyter Notebook/JupyterLab hoặc VS Code có hỗ trợ notebook.
+  3) Chọn kernel Python 3.10, là phiên bản dùng cho thí nghiệm gốc.
+     Notebook cũng cho phép Python 3.11–3.12.
+  4) Giữ INSTALL_DEPENDENCIES = True ở mục 2 để cài thư viện còn thiếu.
+  5) Kiểm tra cấu hình ở mục 3, sau đó chọn Restart Kernel và Run All.
+  6) Chạy xong, lưu notebook để giữ bảng và hình ngay trong file .ipynb.
+
+Nếu chưa có Jupyter, có thể cài vào môi trường Python 3.10:
+  python -m pip install notebook
+  python -m notebook
+
+Chạy từ thư mục chứa notebook để các đường dẫn tương đối trỏ đúng vị trí.
+Khuyến nghị RAM từ 16 GB; các nhánh CV/huấn luyện song song cần thêm RAM.
+Nếu thiếu bộ nhớ, giảm n_jobs trong CLASSIFICATION_CONFIG,
+SENSITIVITY_CONFIG và TOTALVI_CONFIG xuống 1 trước khi chạy các nhánh đó.
+CPU chạy được toàn bộ quy trình; GPU không bắt buộc.
+
+2.1. Cấu hình máy dùng để đo thời gian tham khảo
+
+  - CPU: Intel Core i5-1245U, 10 nhân, 12 luồng.
+  - RAM: khoảng 32 GB (hệ thống báo 31,7 GiB).
+  - Hệ điều hành: Windows 11 Pro.
+  - Python: 3.10.21.
+  - Các lần đo chạy trên CPU, không sử dụng GPU.
+  - Chạy song song: n_jobs = 8 cho phân loại, n_jobs = 7 cho độ nhạy.
+    Decision Tree tắt; dùng mô hình và embedding totalVI đã huấn luyện.
+
+2.2. Thời gian chạy tham khảo
+
+Số liệu từ các lần chạy notebook đã ghi lại trên cấu hình ở mục 2.1:
+
+  Phần thực hiện                              Thời gian xấp xỉ
+  Chạy nhanh, bỏ qua các phân tích dài          5 phút 18 giây
+  Mục 10: chẩn đoán biểu diễn PCA/totalVI       52 phút 21 giây
+  Mục 11: phân loại và tuning/CV               1 giờ 15 phút 22 giây
+  Mục 12: độ nhạy tiền xử lý                   24 phút 52 giây
+  Mục 12: trọng số RNA/protein                 3 phút 49 giây
+  Mục 12: ngưỡng phương sai PCA                2 phút 42 giây
+
+Tổng thời gian các phân tích dài ở mục 10-12 khoảng 2 giờ 39 phút,
+không bao gồm huấn luyện lại totalVI.
+
+Tham khảo riêng cho huấn luyện totalVI ở mục 9:
+  Khoảng 1 giờ 43 phút cho cả ba mô hình d16/d32/d64, chạy song song
+  bằng 3 tiến trình CPU, mỗi mô hình đủ 400 epoch trên 71.861 tế bào train.
+  Đây là số liệu từ lần huấn luyện cũ của nhóm. Máy i5-1245U ở mục 2.1
+  chưa được đo thời gian huấn luyện totalVI; thời gian thực tế có thể khác.
+
+Lưu ý khi dùng các mốc trên:
+  - Lượt chạy nhanh đã có dữ liệu và thư viện, đồng thời dùng cache cho
+    chia tập, tiền xử lý và PCA; đây không phải thời gian chạy mới hoàn toàn.
+  - Các phần ở mục 10-12 được tính mới. Tổng trên được cộng từ thời gian
+    từng phần, không gồm tải dữ liệu, cài thư viện hoặc thời gian xử lý lỗi.
+  - Chưa đo riêng chia tập, tiền xử lý và PCA từ đầu trên cấu hình này.
+  - Máy khác, số tác vụ song song và tải hệ thống khác có thể cho thời gian
+    khác.
+
+3. DỮ LIỆU VÀ CÁCH TẢI
+
+Dữ liệu Bone Marrow CITE-seq: 90.261 tế bào, 13.953 gene RNA và 134 protein.
+Nguồn công bố GSE194122:
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122
+Thư mục dữ liệu và mô hình của nhóm:
+  https://drive.google.com/drive/folders/1VmWJDDnl1IYjimjw1-NyPYNggig0olac?usp=sharing
+
+3.1. Tải tự động - cách mặc định
+
+Giữ DOWNLOAD_INPUTS = True và LOAD_DATA = True ở mục 3, rồi chạy notebook
+từ trên xuống. Notebook tải tệp khi cần, kiểm tra kích thước và SHA-256,
+đồng thời dùng lại tệp đã có nếu hợp lệ.
+
+Khi dùng totalVI có sẵn, tổng cộng có 7 tệp, khoảng 682 MiB, chưa gồm thư
+viện và đầu ra sinh thêm: 1 tệp dữ liệu gốc, 3 trọng số .pt và 3 embedding .npz.
+Không tải sẵn bảng CSV, hình EDA/PCA hoặc tài liệu. Các bảng và hình được
+tạo tại máy; riêng lịch sử huấn luyện totalVI được đọc từ mô hình đã lưu.
+
+3.2. Tải thủ công - khi tải tự động không thành công
+
+Các đường dẫn dưới đây tính từ thư mục chứa notebook, với cấu hình mặc định.
+
+(1) Dữ liệu gốc .h5ad - khoảng 596 MiB
+  Link: https://drive.google.com/file/d/1nxVIIj7nBDX2US6sYkscOLHIqc2BDOwZ/view
+  Đặt tại:
+  data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad
+
+(2) Embedding totalVI d16 - khoảng 12 MiB
+  Link: https://drive.google.com/file/d/17I2dkBriTJkuNTN-NTwpYrw3j65FPpjC/view
+  Đặt tại:
+  bone_marrow_notebook_work/results/reduction/totalvi/embeddings/d16.npz
+
+(3) Embedding totalVI d32 - khoảng 17 MiB
+  Link: https://drive.google.com/file/d/1i96rtdH7mI0olwk2zEZVHkEz4d_82ZDh/view
+  Đặt tại:
+  bone_marrow_notebook_work/results/reduction/totalvi/embeddings/d32.npz
+
+(4) Embedding totalVI d64 - khoảng 26 MiB
+  Link: https://drive.google.com/file/d/1YCPo5S5kf0fouU6Mw1wSI4bMS3NTuSfp/view
+  Đặt tại:
+  bone_marrow_notebook_work/results/reduction/totalvi/embeddings/d64.npz
+
+(5) Trọng số totalVI d16 - khoảng 10 MiB
+  Link: https://drive.google.com/file/d/1TJL2AalhW6biUHDrCH0zCAm7NkUaKob7/view
+  Đổi tên totalvi_model_d16.pt thành model.pt, đặt tại:
+  bone_marrow_notebook_work/results/reduction/totalvi/models/d16/model.pt
+
+(6) Trọng số totalVI d32 - khoảng 10 MiB
+  Link: https://drive.google.com/file/d/1mVeOEcZuZm6n_XdElDkZ4D_VOdWRwwbV/view
+  Đổi tên totalvi_model_d32.pt thành model.pt, đặt tại:
+  bone_marrow_notebook_work/results/reduction/totalvi/models/d32/model.pt
+
+(7) Trọng số totalVI d64 - khoảng 11 MiB
+  Link: https://drive.google.com/file/d/1VrugsRKyEk5irZZwn1jSAOTc9Se3Q988/view
+  Đổi tên totalvi_model_d64.pt thành model.pt, đặt tại:
+  bone_marrow_notebook_work/results/reduction/totalvi/models/d64/model.pt
+
+Sau khi đặt đủ tệp, có thể chuyển DOWNLOAD_INPUTS = False để ngăn tải thêm.
+Giữ LOAD_DATA = True. Nếu dữ liệu gốc ở nơi khác, sửa DATA_CONFIG["raw_path"].
+Tệp .gz phải giải nén thành .h5ad. Dùng đúng bộ d16/d32/d64; không thay bằng
+các embedding hoặc mô hình cũ có số chiều khác.
+
+4. TỔ CHỨC THƯ MỤC VÀ CẤU TRÚC NOTEBOOK
+
+4.1. Tổ chức thư mục
+
+thư_mục_làm_việc/
+  bone_marrow_ml_complete.ipynb       Notebook chính, chứa toàn bộ mã
+  HUONG_DAN_NOTEBOOK.txt              Hướng dẫn này
+  data/
+    raw/                             Dữ liệu gốc .h5ad
+  bone_marrow_notebook_work/          Thư mục WORK, tự tạo khi chạy
+    results/
+      eda/
+        integrity/                   Kiểm tra toàn vẹn và counts
+        audit/                       Audit metadata, donor/site
+        labels/                      Phân bố nhãn
+        feature_stats/               Thống kê đặc trưng
+      splits/                        Chia tập và phạm vi lớp
+      reduction/
+        preprocessing/               Tiền xử lý
+        pca/                         PCA và trực quan hóa
+        totalvi/
+          models/d16|d32|d64/        Mỗi thư mục chứa model.pt
+          embeddings/                d16.npz, d32.npz, d64.npz
+          selected.json              Số chiều totalVI được chọn
+        totalvi_eval/                Chẩn đoán biểu diễn, khi bật
+      classification/                Phân loại, khi bật
+        preprocessing_sensitivity/   Độ nhạy tiền xử lý
+        modality_weighting/          Trọng số khối RNA/protein
+        pca_dimension/               Độ nhạy số chiều PCA
+    checkpoints/totalvi/             Khi chạy huấn luyện totalVI
+    tmp/joblib/                     Bộ đệm tính song song, tự dọn sau khi chạy
+    exports/
+      run_metadata.json              Cấu hình và trạng thái lần chạy
+      classifier_comparison.csv      Chỉ tạo khi đã chạy phân loại
+
+Mỗi bước phân tích thường có tables/*.csv, figures/*.png, report.md và
+checkpoint.json. Những thư mục của bước chưa chạy có thể chưa tồn tại.
+Cấu hình nằm trực tiếp trong notebook; không cần các file YAML ngoài.
+
+4.2. Cấu trúc notebook
+
+Các số mục dưới đây trong bone_marrow_ml_complete.ipynb:
+
+  1. Bài toán
+     Mô tả đầu vào RNA/protein, nhãn cell_type và chỉ số đánh giá.
+  2. Chuẩn bị môi trường
+     Import thư viện, kiểm tra và cài các thư viện còn thiếu.
+  3. Cấu hình và dữ liệu
+     Khai báo tham số, công tắc chạy; tải và kiểm tra dữ liệu/mô hình.
+  4. Hàm dùng chung
+     Định nghĩa các hàm đọc dữ liệu, kiểm chứng, vẽ hình và lưu kết quả.
+  5. Kiểm tra và khảo sát dữ liệu
+     Kiểm tra counts/metadata, phân bố nhãn, donor/site và đặc trưng.
+  6. Chia dữ liệu và giao thức đánh giá
+     Chia donor 7/1/1, xác định tập lớp, tạo donor CV và random split.
+  7. Tiền xử lý
+     Chọn 2.000 HVG, chuẩn hóa RNA, CLR protein và z-score từ train.
+  8. PCA
+     Giảm chiều theo phương sai giải thích; xuất thống kê và hình PCA.
+  9. totalVI
+     Có mã huấn luyện d16/d32/d64; mặc định nạp mô hình và embedding
+     có sẵn, kiểm tra tính nhất quán và tính lại ELBO validation.
+  10. Đánh giá biểu diễn - chạy lâu
+      Chẩn đoán tái tạo, posterior-predictive và so sánh scIB PCA/totalVI.
+  11. Phân loại và chọn siêu tham số - chạy lâu
+      Chạy Dummy, Gaussian NB, Logistic Regression; tuning bằng CV,
+      đánh giá validation, overfitting và calibration.
+  12. Phân tích độ nhạy - chạy lâu
+      Dùng tham số Logistic từ mục 11, thay từng yếu tố tiền xử lý,
+      trọng số RNA/protein hoặc ngưỡng phương sai PCA để so sánh.
+  13. Tổng hợp và kết luận
+      Hiển thị bảng so sánh, trạng thái các bước và xuất thông tin lần chạy.
+
+Mục 10-12 tắt mặc định bằng RUN_LONG_ANALYSES = False. Huấn luyện lại
+totalVI ở mục 9 có công tắc riêng RETRAIN_TOTALVI = False. Kết quả đã lưu
+vẫn xem được khi mở notebook; không cần chạy lại để đọc bảng và hình.
+Các ô chỉ định nghĩa hàm/lớp không tạo đầu ra; bảng và hình xuất dưới
+các ô thực thi của từng phần.
+
+5. KỊCH BẢN THỰC NGHIỆM
+
+Vì sao có công tắc totalVI?
+  totalVI học biểu diễn chung cho RNA và protein. Huấn luyện ba cấu hình
+  d16/d32/d64 qua nhiều epoch tốn thời gian, nên notebook cho phép chọn:
+  - RETRAIN_TOTALVI = False ở mục 9: tải/dùng trọng số và embedding có sẵn,
+    kiểm tra chúng với dữ liệu hiện tại và tính lại ELBO validation.
+    totalVI vẫn được sử dụng, nhưng trọng số không được cập nhật.
+  - RETRAIN_TOTALVI = True ở mục 9: chạy mã huấn luyện ba cấu hình rồi
+    xuất mô hình và embedding. Checkpoint hợp lệ có thể được tiếp tục
+    hoặc dùng lại.
+  Giảng viên có thể giữ False để kiểm tra các bước sau mà không phải chờ
+  huấn luyện lại; chọn True khi cần kiểm tra cả quá trình huấn luyện.
+
+  RUN_TOTALVI_EVAL ở mục 10 là công tắc khác: nó điều khiển phân tích
+  tái tạo, posterior-predictive và chất lượng biểu diễn sau huấn luyện.
+  Bật công tắc này không huấn luyện lại totalVI. Tương tự,
+  RUN_LONG_ANALYSES chỉ điều khiển các phân tích dài ở mục 10, 11 và 12;
+  không tự đổi RETRAIN_TOTALVI.
+
+KB0 - Chỉ xem kết quả đã lưu
+  Mở notebook bằng trình xem notebook; không cần chạy hoặc tải dữ liệu.
+  Hình EDA bắt đầu tại mục 5, dưới các ô run_eda_step(0) đến run_eda_step(3).
+  Các ô chỉ định nghĩa hàm/lớp không có bảng hoặc hình đầu ra.
+  Nếu tab đang mở chưa cập nhật kết quả, đóng rồi mở lại file.
+
+KB1 - Chạy nhanh, bỏ qua thí nghiệm dài - mặc định
+  Mục 3: RUN_LONG_ANALYSES = False.
+  Mục 9: RETRAIN_TOTALVI = False.
+  Giữ RUN_EDA, RUN_SPLITS, RUN_PREPROCESSING và RUN_PCA = True.
+  Restart Kernel rồi Run All.
+
+  Thực hiện: kiểm tra/EDA → chia tập → tiền xử lý → PCA → nạp ba mô hình
+  totalVI và embedding → đối chiếu embedding, tính lại ELBO validation.
+  Bỏ qua: chẩn đoán biểu diễn dài, phân loại/CV và phân tích độ nhạy.
+  Lần kiểm tra gần đây mất khoảng 5 phút 18 giây, có dùng cache ở một số
+  bước, không gồm tải/cài mới. Lần đầu và máy khác có thể mất lâu hơn.
+
+KB2 - Chạy phân tích đầy đủ, dùng totalVI đã huấn luyện
+  Mục 3: RUN_LONG_ANALYSES = True.
+  Mục 9: RETRAIN_TOTALVI = False.
+  Restart Kernel rồi Run All.
+
+  Ngoài KB1, chạy thêm:
+  - Mục 10: chẩn đoán tái tạo, posterior-predictive và so sánh PCA/totalVI.
+  - Mục 11: Dummy, Gaussian NB, Logistic Regression; tuning bằng CV.
+  - Mục 12: phân tích độ nhạy, dùng tham số Logistic đã chọn ở mục 11.
+  - Mục 13: bảng so sánh và thông tin lần chạy.
+  Không huấn luyện lại totalVI. Các bảng phân tích được tính tại máy,
+  hoặc dùng checkpoint hợp lệ của chính lần chạy trước tại máy đó.
+
+KB3 - Huấn luyện totalVI và chạy toàn bộ thí nghiệm
+  Mục 3: RUN_LONG_ANALYSES = True.
+  Mục 9: RETRAIN_TOTALVI = True.
+  Restart Kernel rồi Run All.
+
+  Huấn luyện d16/d32/d64 từ counts của 2.000 HVG và 134 protein, tối đa
+  400 epoch; chọn số chiều bằng ELBO trên donor validation. Sau đó chạy
+  các phần còn lại như KB2. Đây là nhánh tốn thời gian, có thể mất nhiều giờ
+  trên CPU. Checkpoint huấn luyện hợp lệ có thể được tiếp tục hoặc dùng lại.
+  Muốn một lượt tính mới không dùng cache/checkpoint cũ, đặt WORK ở mục 3
+  sang một thư mục mới trước khi chạy từ đầu; không cần xóa kết quả cũ.
+
+Chỉ bật riêng một phân tích dài
+
+  Mặc định, đầu ô thực thi của mỗi mục có dòng lấy giá trị từ công tắc chung:
+    Mục 10: RUN_TOTALVI_EVAL = RUN_LONG_ANALYSES
+    Mục 11: RUN_CLASSIFICATION = RUN_LONG_ANALYSES
+    Mục 12: RUN_SENSITIVITY = RUN_LONG_ANALYSES
+  Vì vậy, RUN_LONG_ANALYSES = False bỏ qua cả ba mục; True chạy cả ba.
+
+  Để chỉ chạy phần cần kiểm tra:
+  1) Giữ RUN_LONG_ANALYSES = False ở mục 3 và RETRAIN_TOTALVI = False
+     ở mục 9. Các bước EDA, chia tập, tiền xử lý, PCA vẫn giữ True.
+  2) Tại ô thực thi của mục muốn chạy, THAY dòng gán bên trên bằng dòng
+     có True theo một trong ba trường hợp dưới đây. Các mục không chọn
+     giữ nguyên dòng gán từ RUN_LONG_ANALYSES, nên vẫn bị bỏ qua.
+
+     A. Chỉ kiểm tra chất lượng biểu diễn totalVI:
+        Mục 10: thay bằng RUN_TOTALVI_EVAL = True.
+        Giữ nguyên dòng gán của mục 11 và 12 để bỏ qua phân loại/độ nhạy.
+
+     B. Chỉ chạy phân loại và tuning/CV:
+        Mục 11: thay bằng RUN_CLASSIFICATION = True.
+        Giữ nguyên dòng gán của mục 10 và 12. Phân loại dùng embedding
+        totalVI đã nạp ở mục 9, không cần chạy chẩn đoán dài ở mục 10.
+
+     C. Chạy phân tích độ nhạy:
+        Mục 11: thay bằng RUN_CLASSIFICATION = True.
+        Mục 12: thay bằng RUN_SENSITIVITY = True.
+        Giữ nguyên dòng gán của mục 10 để bỏ qua chẩn đoán dài.
+        Phải chạy mục 11 trước để chọn tham số Logistic Regression;
+        mục 12 giữ các tham số đó khi thay từng yếu tố tiền xử lý/PCA.
+        Chỉ bật mục 12 sẽ báo lỗi thiếu kết quả phân loại của lượt hiện tại.
+
+  3) Sau khi sửa, chọn Restart Kernel rồi Run All. Các ô định nghĩa hàm
+     và chuẩn bị dữ liệu phía trước vẫn cần chạy để cung cấp đầu vào.
+     Các phần dài không chọn sẽ được bỏ qua; mục 13 tổng hợp phần đã chạy.
+
+  Lưu ý: phải sửa ngay dòng gán trong ô thực thi tương ứng. Nếu chỉ thêm
+  RUN_CLASSIFICATION = True ở mục 3, dòng gán ở mục 11 sẽ ghi đè nó bằng
+  RUN_LONG_ANALYSES khi chạy đến đó.
+  Muốn quay lại điều khiển cả ba mục bằng công tắc chung, khôi phục các
+  dòng gán về dạng “= RUN_LONG_ANALYSES” trước khi chạy lại.
+
+6. GIAO THỨC VÀ KIỂM TRA KẾT QUẢ
+
+  - Seed mặc định: 30.
+  - Donor train: 10886, 11466, 12710, 15078, 16710, 18303, 19593.
+  - Donor validation: 13272; donor test giữ lại: 28045.
+  - Donor CV: 3 fold. Chia ngẫu nhiên trong 7 donor train theo các tỷ lệ
+    4:1, 7:3 và 6:4; báo cáo riêng với giao thức donor.
+  - Phân loại so sánh 2.134 đặc trưng đã tiền xử lý, PCA-90 và totalVI.
+    totalVI chỉ dùng cho giao thức donor. Chỉ số chính là Macro-F1.
+  - Phân tích độ nhạy thay lần lượt số HVG, mức chuẩn hóa RNA, pseudocount
+    CLR, trọng số RNA/protein và ngưỡng phương sai PCA 80/90/95%.
+  - Xem bảng trạng thái ở mục 13: failed phải bằng 0; cached cho biết
+    bước dùng lại checkpoint. Dòng “chưa chạy trong lượt này” nghĩa là
+    phần đó chưa có kết quả được ghi nhận trong lượt chạy hiện tại.
+  - Hạn chế: encoder totalVI đã thấy cả 7 donor train trước donor CV.
+    Donor test 28045 chưa được đánh giá trong quy trình notebook hiện tại.
+
+Nếu báo tệp không khớp checksum: kiểm tra đúng file, tên và vị trí tải về;
+không bỏ kiểm tra checksum. Nếu thiếu thư viện, kiểm tra đúng kernel và
+INSTALL_DEPENDENCIES. Khi được yêu cầu khởi động lại kernel sau cài đặt,
+khởi động lại rồi chạy từ đầu. Nếu một kiểm chứng không đạt, dừng và xem
+bảng lỗi/report.md của bước tương ứng trước khi diễn giải kết quả.
+
+Nếu báo "No space left on device" khi chạy song song: thư mục WORK cần
+còn đủ dung lượng cho bộ đệm, có thể lên tới vài GB. Notebook đặt bộ đệm
+joblib tại WORK/tmp/joblib thay vì ổ tạm hệ thống; hãy chọn WORK trên ổ
+còn trống. Có thể đặt n_jobs = 1 để chạy tuần tự và tránh bộ đệm chia sẻ.
