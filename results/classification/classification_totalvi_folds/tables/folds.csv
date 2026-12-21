@@ -1,0 +1,4 @@
+﻿protocol,split_name,representation,fold,n_features,n_fit,n_val,n_classes,coverage
+donor,donor_7_1_1,totalvi,fold_0,16,41108,30669,42,0.9523809523809523
+donor,donor_7_1_1,totalvi,fold_1,16,50800,20921,41,0.926829268292683
+donor,donor_7_1_1,totalvi,fold_2,16,51388,19962,39,1.0

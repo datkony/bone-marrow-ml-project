@@ -49,7 +49,20 @@ Lưu ý:
 - Xong: A2, A3, A5 (trong notebook, mục 9.1 và `RepresentationBuilder`); A6 (smoke test 2 epoch, 12/12 check); phần train totalVI của A7 (`scripts/run_totalvi_folds.py`, 12/12 check, `results/reduction/totalvi_folds/`).
 - Kết quả train: cả 3 fold chạy hết 400 epoch, early stopping chưa kích hoạt (best epoch 399 / 381 / 373). ELBO fold-val: fold_0 −1.096,1; fold_1 −1.207,5; fold_2 −1.095,6 (không so giữa fold: khác donor và số tế bào).
 - Lưu ý khi báo cáo: lần chạy bị dừng một lần rồi train tiếp từ checkpoint (fold_0 từ epoch 367, fold_1 từ 292), nên cột `seconds` của hai fold này chỉ tính phần sau khi train tiếp và `loss_history` chỉ có các epoch sau đó; `seconds` của fold_2 tính cả lúc máy ngủ. Tốc độ thực ~7 s/epoch.
-- Còn: chạy lại phân loại donor CV với encoder theo fold (B2); chuyển sang `src/` (A2, A4, A5); A8; A9.
+- A9 (21/12): connector Google Drive chỉ nhận tệp ≤ ~7 MB, 6 tệp fold (9,7–11 MB) không tải lên được; thư mục Drive nhóm thuộc tài khoản khác (không thêm tệp được). Đã thêm `ID_FOLD_EMB_0..2`, `ID_FOLD_MODEL_0..2` = `TODO` vào `run.bat` và dòng tương ứng trong README → **cần tải tay** 6 tệp lên thư mục `TotalVI Folds` của nhóm (chia sẻ "bất kỳ ai có liên kết"), điền ID, kiểm tra bằng gdown.
+- B2 xong (21/12): `scripts/run_classification_totalvi_folds.py` → `results/classification/classification_totalvi_folds/` (7/7 check). Cùng `ClassificationStep`, chỉ thay encoder trong fold CV. So với encoder chung (`results/classification/`):
+
+  | | Encoder chung (cũ) | Encoder theo fold (mới) |
+  |---|---|---|
+  | Gaussian NB: cấu hình chọn | `var_smoothing` 1e-8 | 1e-7 (3 mức bằng điểm nhau, chọn theo quy tắc hòa) |
+  | Gaussian NB: CV Macro-F1 | 0,573 ± 0,039 | 0,561 ± 0,031 (Δ −0,012; giảm ở cả 3 fold: −0,013 / −0,002 / −0,021) |
+  | Gaussian NB: donor validation 13272 | 0,712 | 0,712 |
+  | Softmax–Logistic: cấu hình chọn | `C` 0,01 (mở rộng biên), balanced | `C` 1, balanced |
+  | Softmax–Logistic: CV Macro-F1 | 0,571 ± 0,030 | 0,570 ± 0,037 (Δ theo từng cấu hình lưới −0,011 … +0,007; theo fold −0,023 … +0,022) |
+  | Softmax–Logistic: donor validation 13272 | 0,690 | 0,678 (do đổi `C`; cờ overfitting vẫn bật, gap 0,096) |
+
+  Kết luận: rò rỉ do encoder đã thấy fold-val làm CV Macro-F1 cao hơn tối đa ~0,01 (trung bình); với Softmax–Logistic nó đổi cấu hình được chọn. Encoder theo fold là kết quả chính cho totalVI trong donor CV.
+- Còn: chuyển sang `src/` (A2, A4, A5) để `python -m src.main` dùng encoder theo fold; A8; tải tay A9.
 
 ## B. Tổng hợp ELBO, reconstruction, giới hạn batch/donor (GĐ5)
 
