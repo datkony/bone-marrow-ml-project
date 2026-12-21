@@ -45,6 +45,12 @@ Lưu ý:
 | A8 | Tài liệu | `docs/totalvi_folds.md` (lý thuyết, § trích dẫn); sửa `docs/classification.md`, `docs/totalvi.md`; gỡ hạn chế B1 khỏi `CLAUDE.md` / README | docs | A7 |
 | A9 | Phát hành mô hình | Upload mô hình/embedding mới lên Drive, thêm Drive id vào `run.bat` (§7.4), kiểm tra tải bằng gdown | Drive + `run.bat` | A7 |
 
+**Trạng thái 21/12/2026:**
+- Xong: A2, A3, A5 (trong notebook, mục 9.1 và `RepresentationBuilder`); A6 (smoke test 2 epoch, 12/12 check); phần train totalVI của A7 (`scripts/run_totalvi_folds.py`, 12/12 check, `results/reduction/totalvi_folds/`).
+- Kết quả train: cả 3 fold chạy hết 400 epoch, early stopping chưa kích hoạt (best epoch 399 / 381 / 373). ELBO fold-val: fold_0 −1.096,1; fold_1 −1.207,5; fold_2 −1.095,6 (không so giữa fold: khác donor và số tế bào).
+- Lưu ý khi báo cáo: lần chạy bị dừng một lần rồi train tiếp từ checkpoint (fold_0 từ epoch 367, fold_1 từ 292), nên cột `seconds` của hai fold này chỉ tính phần sau khi train tiếp và `loss_history` chỉ có các epoch sau đó; `seconds` của fold_2 tính cả lúc máy ngủ. Tốc độ thực ~7 s/epoch.
+- Còn: chạy lại phân loại donor CV với encoder theo fold (B2); chuyển sang `src/` (A2, A4, A5); A8; A9.
+
 ## B. Tổng hợp ELBO, reconstruction, giới hạn batch/donor (GĐ5)
 
 | # | Việc | Chi tiết | Đầu ra |
