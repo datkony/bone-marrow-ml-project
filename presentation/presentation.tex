@@ -1,5 +1,5 @@
 % Slide giữa kỳ — biên dịch: xelatex -interaction=nonstopmode presentation.tex (2 lần)
-% Mọi con số lấy từ kết quả pipeline (thư mục results); hình chép sang figures/.
+% Kết quả thực nghiệm lấy từ results. Ví dụ tính tay trong phụ lục dùng dữ liệu giả định.
 \documentclass[aspectratio=169, 11pt]{beamer}
 \usetheme{metropolis}
 \metroset{sectionpage=none, numbering=fraction}
@@ -13,6 +13,14 @@
 
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{tikz}
+% Hai sơ đồ dùng chung màu cho bộ mã hóa, biểu diễn ẩn và bộ giải mã.
+\tikzset{
+  yenModel/.style={font=\footnotesize,align=center,inner sep=3pt,minimum height=1.05cm},
+  yenStage/.style={yenModel,fill=cblue!10,minimum width=2.55cm},
+  yenState/.style={yenModel,fill=cblue!90!black,text=white,minimum width=2.3cm},
+  yenFlow/.style={->,>=stealth,draw=cblue!80!black,line width=0.85pt}
+}
 \usepackage{amsmath, amssymb}
 \usepackage{colortbl}
 \graphicspath{{figures/}}
@@ -87,38 +95,32 @@ Test (khóa) & 28045 & 10.481 \\
 
 \section{Phân tích dữ liệu}
 
-\begin{frame}{EDA: thành phần lớp khác nhau rõ giữa các donor}
-\begin{columns}[T]
+\begin{frame}{Tỷ lệ các loại tế bào thay đổi theo người hiến}
+\begin{columns}[c,onlytextwidth]
 \column{0.47\textwidth}
 \centering
-\includegraphics[height=5.6cm]{eda_heatmap_celltype_donor.png}
-\column{0.51\textwidth}
+\includegraphics[width=\linewidth]{eda_heatmap_celltype_donor.png}
+\column{0.49\textwidth}
 \small
-\begin{itemize}
-  \item 45 lớp; mỗi donor vắng 9 lớp có ở train; 13272 thiếu thêm 2 lớp Plasmablast, 28045 thiếu T reg và gdT CD158b+.
-  \item Khoảng cách phân bố lớp (TVD) của validation tới các donor train: 0,180--0,453 (trung vị 0,353).
-  \item 8/9 donor thuộc đúng một site, 15078 thuộc cả 4 $\Rightarrow$ \hl{donor và site trộn lẫn}.
-\end{itemize}
-\end{columns}
-\end{frame}
+\textbf{Tế bào CD14+ Mono}
+\par\medskip
 
-\begin{frame}{EDA: ma trận thưa, đuôi dài; ma trận $X$ xử lý sẵn, không phù hợp}
-\begin{columns}[T]
-\column{0.5\textwidth}
-\small
-\begin{itemize}
-  \item 19/19 kiểm chứng tự động đạt; counts RNA/ADT nguyên, không âm, không thiếu nhãn.
-  \item RNA có 89,75\% giá trị 0, ADT 16,21\%; counts ADT trung bình gấp \hl{59 lần} RNA.
-  \item 12.597/13.953 gene có $IQR=0$; mỗi protein có 9,24\% counts ngoài hàng rào Tukey (đuôi phải tự nhiên).
-\end{itemize}
-\column{0.47\textwidth}
-\small
-\begin{itemize}
-  \item $X_{GEX}=C/s_i$ chưa log; $\max X_{GEX}=2{,}1\times10^{7}$ (gấp 595 lần counts lớn nhất).
-  \item $X_{ADT}=\log(1+C/g_i)$, khác CLR của kế hoạch ($r=0{,}952$; lệch tới 4,3).
-  \item $\Rightarrow$ bỏ $X$, tính lại từ \texttt{counts} theo §5.1.
-\end{itemize}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Nhóm & Số tế bào & Tỷ lệ \\
+\midrule
+Tập train & 18.656 & 26,0\% \\
+Donor 13272 & 110 & \hl{1,5\%} \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+{\scriptsize Trước khi lọc lớp, tập train có 71.861 tế bào từ 7 người hiến. Donor 13272 có 7.365 tế bào.\par}
+\medskip
+
+8 trong 9 người hiến chỉ có mẫu ở một địa điểm. Vì vậy, khó tách ảnh hưởng của người hiến và nơi lấy mẫu.
 \end{columns}
+\note{Yến, lượt 1, 30 giây. Mỗi cột ứng với một người hiến. Chỉ vào hàng CD14+ Mono và so sánh hai tỷ lệ. Nêu lý do nhóm đánh giá trên người hiến mới. Phân biệt số tế bào trước và sau khi lọc 34 lớp. Mời Trang trình bày cách chọn gene và chuẩn hóa cho PCA.}
 \end{frame}
 
 \section{Tiền xử lý}
@@ -148,14 +150,6 @@ Test (khóa) & 28045 & 10.481 \\
 \small Softmax–Logistic, donor CV 3 fold: $|\Delta\text{Macro-F1}| \le 0{,}008$ ($\approx 1/5$ SD giữa fold); không biến thể nào tăng $\ge 0{,}01$ ở $\ge 2/3$ fold $\Rightarrow$ giữ \hl{2.000 HVG}, pseudocount 1, tổng 10.000.
 \end{frame}
 
-\begin{frame}{Cân bằng hai modality (B) tăng Macro-F1 của PCA ở cả 3 fold}
-\centering
-\includegraphics[height=4.6cm]{modality.png}
-
-\small B: mỗi khối nhân $1/\sqrt{\operatorname{tr}\hat\Sigma_{train}}$ $\Rightarrow$ tỷ trọng phương sai RNA 93,7\% $\to$ 50\%.\\
-B $-$ A: \hl{+0,037} Macro-F1 trung bình, $\ge 0{,}01$ ở 3/3 fold, recall lớp ít mẫu +0,105 $\Rightarrow$ khóa B cho PCA.
-\end{frame}
-
 \section{Giảm chiều và trực quan hóa}
 
 \begin{frame}{PCA: PC1–PC4 tô theo loại tế bào; PCA-90 cần 1.347 thành phần}
@@ -166,27 +160,88 @@ B $-$ A: \hl{+0,037} Macro-F1 trung bình, $\ge 0{,}01$ ở 3/3 fold, recall l�
 PCA-80/95 cho Macro-F1 tương đương PCA-90 (0,629 / 0,632 / 0,633) $\Rightarrow$ giữ PCA-90.
 \end{frame}
 
-\begin{frame}{PCA trộn tín hiệu sinh học với donor/site}
-\begin{columns}[T]
-\column{0.58\textwidth}
-\centering
-\includegraphics[width=\linewidth]{pca_pairs_donor.png}
-\column{0.4\textwidth}
+\begin{frame}{Cách VAE (Variational Autoencoder) tái tạo dữ liệu}
 \small
-\begin{itemize}
-  \item MI với loại tế bào lớn nhất ở PC1 (1,036 nat), nhưng MI với donor/site không nhỏ.
-  \item Donor 10886, 18303 (site1) và 19593 (site4) tách khỏi nhóm ở PC1--PC2; NK của 16710 dồn về PC4.
-  \item Không hiệu chỉnh batch $\Rightarrow$ phải đánh giá trên \hl{donor mới}, không chỉ random split.
-\end{itemize}
-\end{columns}
+Với mỗi tế bào, bộ mã hóa ước lượng trung bình $\mu$ và độ lệch chuẩn $\sigma$ cho từng chiều ẩn.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[yenModel] (x) at (0,0) {Dữ liệu\\đầu vào $x$};
+  \node[yenStage] (enc) at (2.73,0) {\textbf{Bộ mã hóa}\\$\mu,\ \sigma$};
+  \node[yenState] (z) at (5.95,0) {\textbf{Lấy mẫu}\\$z$};
+  \node[yenStage] (dec) at (9.17,0) {\textbf{Bộ giải mã}\\$p(x\mid z)$};
+  \node[yenModel] (out) at (12.02,0) {Dữ liệu\\tái tạo $\hat{x}$};
+  \draw[yenFlow] (x) -- (enc);
+  \draw[yenFlow] (enc) -- (z);
+  \draw[yenFlow] (z) -- (dec);
+  \draw[yenFlow] (dec) -- (out);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Hàm mất mát của VAE gồm hai phần}
+\[
+  \mathcal{L}_{\mathrm{VAE}} =
+  \underbrace{-\mathbb{E}_{q(z\mid x)}\!\left[\log p(x\mid z)\right]}_{\text{Sai số tái tạo}}
+  \;+\;
+  \underbrace{D_{\mathrm{KL}}\!\left(q(z\mid x)\,\|\,p(z)\right)}_{\text{Độ lệch so với phân bố tiên nghiệm}}
+\]
+{\scriptsize\itshape Nguồn: Kingma và Welling, \href{https://arxiv.org/abs/1312.6114}{Auto-Encoding Variational Bayes}, 2013.}
+\note{Yến, lượt 2, 35 giây. VAE là viết tắt của Variational Autoencoder. Với mỗi tế bào, bộ mã hóa ước lượng một phân bố cho trạng thái ẩn. Khi huấn luyện, mô hình lấy mẫu z từ phân bố này. Bộ giải mã dùng z để tái tạo dữ liệu. Trong công thức, phần đầu đo khả năng tái tạo. Phần KL giúp phân bố mà bộ mã hóa học được gần với phân bố tiên nghiệm.}
 \end{frame}
 
-\begin{frame}{totalVI [4]: chọn số chiều latent d = 16 theo ELBO}
-\centering
-\includegraphics[height=4.9cm]{zpc_pairs_d16.png}
+\begin{frame}{totalVI học biểu diễn chung cho RNA và protein}
+\small
+totalVI [4] học từ hai phép đo trên cùng một tế bào mà không cần nhãn.
 
-\small ELBO validation ($\uparrow$): d = 16 \hl{$-1379{,}67$} · d = 32 $-1388{,}76$ · d = 64 $-1383{,}55$.\\
-scIB tổng (d = 16): totalVI 0,538 so với PCA 0,512.
+\begin{center}
+\begin{tikzpicture}
+  \node[yenModel] (r) at (0,0.82) {\textbf{RNA}\\2.000 gene};
+  \node[yenModel] (a) at (0,-0.82) {\textbf{ADT}\\134 protein};
+  \node[yenStage,minimum width=2.1cm] (enc) at (2.65,0) {\textbf{Bộ mã hóa}};
+  \node[yenState] (z) at (5.4,0) {\textbf{Trạng thái}\\\textbf{ẩn chung} $z$};
+  \node[yenStage,minimum width=2.1cm] (dec) at (8.15,0) {\textbf{Bộ giải mã}};
+  \node[yenModel] (rx) at (11.43,0.82) {\textbf{Số đếm RNA}\\Nhị thức âm (NB)};
+  \node[yenModel] (ax) at (11.43,-0.82) {\textbf{Số đếm ADT}\\Hỗn hợp hai\\phân bố NB};
+  \draw[yenFlow] (r.east) -- (1.31,0.82) |- ([yshift=0.16cm]enc.west);
+  \draw[yenFlow] (a.east) -- (1.31,-0.82) |- ([yshift=-0.16cm]enc.west);
+  \draw[yenFlow] (enc) -- (z);
+  \draw[yenFlow] (z) -- (dec);
+  \draw[yenFlow] ([yshift=0.16cm]dec.east) -- (9.57,0.16) |- (rx.west);
+  \draw[yenFlow] ([yshift=-0.16cm]dec.east) -- (9.57,-0.16) |- (ax.west);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Vì sao ADT cần hai thành phần?} Kháng thể có thể bám không đặc hiệu. Mô hình mô tả riêng tín hiệu nền và mức biểu hiện cao hơn.
+
+Khi phân loại, nhóm dùng \hl{trung bình hậu nghiệm của $z$} cho từng tế bào.
+\note{Yến, lượt 2, 40 giây. Ở đây mỗi tế bào có hai nhóm số đếm. Bộ mã hóa đọc cả hai để học chung một véc-tơ. Với RNA, phân bố nhị thức âm cho phép phương sai lớn hơn trung bình. Với protein, kháng thể có thể bám không đặc hiệu và tạo tín hiệu nền. Vì vậy totalVI dùng hai thành phần để mô tả mức nền và mức biểu hiện cao hơn. Khi phân loại, nhóm lấy trung bình hậu nghiệm để mỗi tế bào có một véc-tơ ổn định.}
+\end{frame}
+
+\begin{frame}{totalVI đạt ELBO cao nhất với 16 chiều}
+\small
+Nhóm huấn luyện ba mô hình trên 7 người hiến và giữ nguyên trọng số khi đánh giá trên 7.365 tế bào của người hiến 13272.
+\par\medskip
+
+\begin{columns}[c,onlytextwidth]
+\column{0.41\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{rr}
+\toprule
+Số chiều & ELBO validation \\
+\midrule
+\rowcolor{highlight}\textbf{16} & $\mathbf{-1379{,}67}$ \\
+32 & $-1388{,}76$ \\
+64 & $-1383{,}55$ \\
+\bottomrule
+\end{tabular}
+\column{0.55\textwidth}
+\textbf{ELBO càng cao càng tốt.} ELBO kết hợp khả năng tái tạo và mức phạt KL.
+\par\smallskip
+Nhóm chọn \hl{16~chiều} để biểu diễn mỗi tế bào cho bước phân loại.
+\end{columns}
+
+\note{Yến, lượt 2, 45 giây. Nhóm so sánh ba kích thước trên người hiến 13272. ELBO là cận dưới của log xác suất quan sát dữ liệu. Tối đa hóa ELBO tương ứng với giảm hàm mất mát vừa trình bày. Trong ba giá trị âm, mức âm 1.379,67 cao nhất nên nhóm chọn 16 chiều. Còn trong kiểm định chéo, bộ mã hóa đã học từ cả bảy người hiến, kể cả người mà từng fold giữ lại để đánh giá. Cuối kỳ nhóm dự kiến huấn luyện lại trong từng fold. Mời Đạt trình bày kết quả phân loại.}
 \end{frame}
 
 \section{Phân loại}
@@ -211,8 +266,8 @@ totalVI & 0,001 & 0,712 & 0,689 \\
 \column{0.48\textwidth}
 \begin{itemize}
   \item Mọi mô hình vượt xa baseline Dummy.
-  \item GNB cần giảm chiều: 0,357 $\to$ 0,712 với totalVI.
-  \item Donor CV (trung bình 3 fold) thấp hơn: Softmax 0,625 / 0,632 / 0,571 (P / PCA / totalVI).
+  \item Với totalVI, Macro-F1 của GNB tăng từ 0,357 lên \hl{0,712}.
+  \item Nhóm dùng donor 13272 để chọn số chiều totalVI và đánh giá phân loại. Donor 28045 vẫn dành cho kiểm tra cuối kỳ.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -261,16 +316,6 @@ Dummy & 0,001 & 0,013 \\
 \end{frame}
 
 \section{Kết luận}
-
-\begin{frame}{Hạn chế}
-\small
-\begin{itemize}
-  \item Validation/test mỗi tập một donor; donor và site trộn lẫn nên điểm số phản ánh cả hai.
-  \item Chỉ dùng seed 30; K-Means bỏ; Decision Tree đã cài đặt nhưng chưa bật.
-  \item totalVI chạy hết 400 epoch, chưa xác nhận hội tụ; encoder đã thấy tế bào của fold-validation (chỉ giao thức donor).
-  \item Random split lạc quan hơn donor split; kết quả chỉ đại diện 34 lớp $C_{train}$, không phải toàn bộ 45 lớp.
-\end{itemize}
-\end{frame}
 
 \begin{frame}{Tài liệu tham khảo}
 \scriptsize
@@ -420,7 +465,10 @@ totalVI & Softmax & 0,566 & 0,543 & 0,602 & 0,571 ± 0,030 \\
 \end{tabular}
 
 
-\vspace{0.2cm}\small Fold validation: 30.669 / 20.921 / 19.962 tế bào; 42 / 41 / 39 lớp; coverage 95 / 93 / 100\%.
+\par\smallskip\footnotesize
+Ba fold lần lượt có 30.669, 20.921 và 19.962 tế bào validation. Độ phủ của 42, 41 và 39 lớp tương ứng là 95\%, 93\% và 100\%.
+
+\textbf{Hai hàng totalVI chỉ mang tính thăm dò.} Ba fold dùng chung bộ mã hóa.
 \end{frame}
 
 \begin{frame}{Phụ lục A10 — Calibration Softmax–Logistic (donor split)}
@@ -437,8 +485,455 @@ totalVI & 0,326 & 0,733 & 0,343 & 0,702 \\
 \end{tabular}
 \begin{itemize}
   \item Cả 9 cấu hình Softmax được chọn đều dùng trọng số lớp cân bằng: xác suất bị kéo về lớp ít mẫu.
-  \item Chỉ đánh giá calibration, không hiệu chỉnh xác suất.
+  \item Nhóm chỉ đánh giá độ hiệu chuẩn của xác suất dự đoán.
+  \item Điểm CV của totalVI chỉ mang tính thăm dò vì các fold dùng chung bộ mã hóa.
 \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Phụ lục A11. Bốn trục chính của biểu diễn totalVI}
+\centering
+\includegraphics[width=0.90\linewidth,height=5.2cm,keepaspectratio]{zpc_pairs_d16.png}
+
+\small Bốn trục đầu giải thích 34,9\% phương sai trong không gian 16 chiều của totalVI. Nhóm dùng cả 16 chiều để phân loại tế bào.
+\end{frame}
+
+\begin{frame}{Phụ lục A12. Hạn chế}
+\small
+\begin{itemize}
+  \item Validation/test mỗi tập một donor; donor và site trộn lẫn nên điểm số phản ánh cả hai.
+  \item Chỉ dùng seed 30; K-Means bỏ; Decision Tree đã cài đặt nhưng chưa bật.
+  \item totalVI chạy hết 400 epoch, chưa xác nhận hội tụ; encoder đã thấy tế bào của fold-validation (chỉ giao thức donor).
+  \item Random split lạc quan hơn donor split; kết quả chỉ đại diện 34 lớp $C_{train}$, không phải toàn bộ 45 lớp.
+\end{itemize}
+\end{frame}
+
+
+
+%================= TOÁN HỌC VAE VÀ totalVI · YẾN =================
+% A13–A26 theo thứ tự 14 bước trong docs/TOTALVI_MATH_GUIDE.md.
+\begin{frame}{Phụ lục A13. MLP học quan hệ phi tuyến}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{0.49\textwidth}
+\hl{Một lớp của mạng truyền thẳng}
+\[
+  a=Wh+b,\qquad h'=\max(0,a)
+\]
+Mỗi hàng của $W$ kết hợp các đặc trưng đầu vào. ReLU giữ giá trị dương và đưa giá trị âm về 0.
+\[
+(1;\,-0{,}3;\,0{,}5)\ \longmapsto\ (1;\,0;\,0{,}5)
+\]
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=1.26cm,y=1.1cm,font=\footnotesize]
+\draw[->,>=stealth,cgray] (-2,0)--(2.3,0) node[right] {$a$};
+\draw[->,>=stealth,cgray] (0,-.4)--(0,2.25) node[above] {ReLU$(a)$};
+\draw[cblue,very thick] (-1.85,0)--(0,0)--(1.95,1.95);
+\draw[dashed,cgray] (1,0) node[below] {$1$}--(1,1)--(0,1) node[left] {$1$};
+\fill[cgreen] (1,1) circle (2.3pt);
+\fill[cgreen] (-.3,0) circle (2.3pt) node[below left,text=black] {$-0{,}3$};
+\end{tikzpicture}
+\end{columns}
+\medskip
+\textbf{Trong bộ mã hóa của nhóm}, hai lớp ẩn có 256 nút mỗi lớp. Hai nhánh đầu ra dự đoán 16 trung bình và 16 phương sai.
+\par\smallskip{\footnotesize\color{cgray}Ví dụ A13–A25 dùng một tế bào giả định gồm 3 gene, 2 protein và 2 chiều ẩn.}
+\note{Yến. MLP là mạng perceptron nhiều lớp. Nếu bỏ mọi phép phi tuyến, hai lớp affine gộp lại thành $W_2W_1h+W_2b_1+b_2$. Ví dụ ba số chỉ minh họa ReLU. Mô hình thật dùng 2.134 đầu vào, có chuẩn hóa theo lô và dropout trong bộ mã hóa.}
+\end{frame}
+
+\begin{frame}{Phụ lục A14. Vì sao VAE cần xấp xỉ hậu nghiệm?}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{0.49\textwidth}
+\hl{Từ trạng thái ẩn đến dữ liệu}
+\par\smallskip
+\begin{tikzpicture}[font=\footnotesize]
+\node[yenState,minimum width=1.7cm] (z) at (0,0) {Trạng thái\\ẩn $z$};
+\node[yenStage,minimum width=1.9cm] (x) at (4.65,0) {Số đo\\$x$};
+\draw[yenFlow] (z.north) to[out=53,in=127] node[above] {$p_\theta(x\mid z)$} (x.north);
+\draw[yenFlow,draw=cgreen!80!black] (x.south) to[out=-127,in=-53] node[below,text=cgreen!65!black] {$q_\phi(z\mid x)$} (z.south);
+\end{tikzpicture}
+\par\smallskip
+
+\column{0.46\textwidth}
+\hl{Theo định lý Bayes}
+\[
+p_\theta(z\mid x)=
+\frac{p_\theta(x\mid z)\,p(z)}{p_\theta(x)}
+\]
+Mẫu số là một tích phân với $p(z)=\mathcal N(0,I)$.
+\[
+p_\theta(x)=\int p_\theta(x\mid z)p(z)\,dz
+\]
+\end{columns}
+\medskip
+Tích phân này khó tính trực tiếp. VAE học phân phối \hl{$q_\phi(z\mid x)$} để xấp xỉ hậu nghiệm $p_\theta(z\mid x)$ cho từng tế bào.
+\note{Yến. Ở phần VAE, $x$ chỉ toàn bộ số đo. Từ A16 mới tách RNA và protein. Mẫu số là xác suất biên. Bộ mã hóa dùng chung tham số cho mọi tế bào nhưng trả về phân phối riêng cho từng tế bào. Nguồn là Kingma và Welling, Auto-Encoding Variational Bayes.}
+\end{frame}
+
+\begin{frame}{Phụ lục A15. Bộ mã hóa tạo một mẫu ẩn như thế nào?}
+\small
+\hl{Bước 1. Ước lượng phân phối Gaussian}
+\[
+h=\begin{pmatrix}1\\0{,}5\end{pmatrix},\quad
+\mu=\begin{pmatrix}0{,}6&0{,}4\\-0{,}5&0{,}2\end{pmatrix}h
+=\begin{pmatrix}0{,}8\\-0{,}4\end{pmatrix},\quad
+\sigma^2=\begin{pmatrix}0{,}04\\0{,}25\end{pmatrix}
+\]
+\hl{Bước 2. Tách nhiễu ngẫu nhiên khỏi tham số đã học}
+\[
+\epsilon\sim\mathcal N(0,I),\qquad z=\mu+\sigma\odot\epsilon
+\]
+\begin{center}
+\begin{tabular}{crrrl}
+\toprule
+Chiều & Trung bình $\mu$ & Độ lệch chuẩn $\sigma$ & Nhiễu $\epsilon$ & Mẫu $z$ \\
+\midrule
+1 & 0,8 & 0,2 & $-0{,}5$ & $0{,}8+0{,}2(-0{,}5)=\mathbf{0{,}7}$ \\
+2 & $-0{,}4$ & 0,5 & 1 & $-0{,}4+0{,}5(1)=\mathbf{0{,}1}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bộ giải mã nhận mẫu $z$. Bộ phân loại nhận \hl{trung bình hậu nghiệm} $\mu$.
+\note{Yến. Hai nhánh cùng đọc $h$. Ví dụ đặt bias bằng 0 và giả định đầu ra nhánh phương sai. Lấy căn phương sai để có độ lệch chuẩn. Ký hiệu $\odot$ là nhân từng phần tử. Cách lấy mẫu này gọi là reparameterization trick. Khi phân loại, nhóm đặt \texttt{give\_mean=True}.}
+\end{frame}
+
+\begin{frame}{Phụ lục A16. totalVI dùng chung một trạng thái ẩn}
+\small
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[yenStage,minimum width=3.15cm] (x) at (0,1) {RNA\\$x=(8;\,1;\,1)$};
+\node[yenStage,minimum width=3.15cm] (y) at (0,-1) {Protein\\$y=(2;\,25)$};
+\node[yenStage] (e) at (3.45,0) {Bộ mã hóa\\$q_\phi(z\mid x,y)$};
+\node[yenState,minimum width=2.6cm] (z) at (6.65,0) {Mẫu chung\\$z=(0{,}7;\,0{,}1)$};
+\node[yenStage,minimum width=3.7cm] (r) at (10.55,1) {Nhánh RNA\\$\ell\rho_g,\ \theta_g$};
+\node[yenStage,minimum width=3.7cm] (p) at (10.55,-1) {Nhánh protein\\$b_t,\ \alpha_t,\ \pi_t,\ r_t$};
+\foreach \a/\b in {x/e,y/e,e/z,z/r,z/p} \draw[yenFlow] (\a)--(\b);
+\end{tikzpicture}
+\par\medskip\raggedright
+\hl{RNA.} Mỗi gene có phân phối nhị thức âm (NB) với trung bình $\ell\rho_g$. Ở đây, tổng số đếm $\ell=10$ và $\rho_g$ là tỷ lệ của gene $g$.
+\par\smallskip
+\hl{Protein.} Hai phân phối NB mô tả nền và tín hiệu. Trọng số của nền là $\pi_t$.
+\par\smallskip
+Cả hai nhánh đều truyền gradient về cùng một bộ mã hóa.
+\note{Yến. Sơ đồ mô tả quá trình tái tạo, xem Gayoso và cộng sự [4]. Bộ mã hóa nhận hai nhóm số đo của cùng tế bào, không dùng nhãn. $\theta_g$ và $r_t$ là nghịch đảo độ phân tán được học riêng cho từng gene và protein. Tổng đếm RNA được quan sát. Cường độ nền protein là biến ẩn.}
+\end{frame}
+
+\begin{frame}{Phụ lục A17. Vì sao dùng phân phối nhị thức âm?}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{0.53\textwidth}
+\centering
+% Xác suất tại các số nguyên 0 đến 22, cùng kỳ vọng 7. Đường nối để dễ so sánh.
+\begin{tikzpicture}[x=.287cm,y=.182cm,font=\scriptsize]
+\foreach \v in {5,10,15}{
+  \draw[cgray!27] (0,\v)--(22,\v);
+  \node[anchor=east] at (0,\v) {\v};
+}
+\draw[cgray] (0,16)--(0,0)--(22.5,0);
+\foreach \k in {0,4,8,12,16,20} \draw[cgray] (\k,0)--(\k,-.35) node[below,text=black] {\k};
+\node[anchor=west] at (-1.6,17.4) {$P(X=k)$ (\%)};
+\node[anchor=east] at (22.5,4.6) {Số đếm $k$};
+\draw[cblue,thick] plot coordinates {(0,0.09119) (1,0.63832) (2,2.23411) (3,5.21293) (4,9.12262) (5,12.77167) (6,14.90028) (7,14.90028) (8,13.03774) (9,10.14047) (10,7.09833) (11,4.51712) (12,2.63498) (13,1.41884) (14,0.70942) (15,0.33106) (16,0.14484) (17,0.05964) (18,0.02319) (19,0.00854) (20,0.00299) (21,0.00100) (22,0.00032)};
+\draw[cgreen!78!black,thick,dashed] plot coordinates {(0,0.49603) (1,2.04249) (2,4.62564) (3,7.61870) (4,10.19561) (5,11.75494) (6,12.10067) (7,11.38887) (8,9.96526) (9,8.20669) (10,6.42052) (11,4.80681) (12,3.46373) (13,2.41364) (14,1.63276) (15,1.07570) (16,0.69209) (17,0.43585) (18,0.26920) (19,0.16335) (20,0.09753) (21,0.05737) (22,0.03329)};
+\draw[orange!83!black,thick] plot coordinates {(0,4.93827) (1,7.68176) (2,8.96205) (3,9.29398) (4,9.03581) (5,8.43342) (6,7.65255) (7,6.80227) (8,5.95198) (9,5.14369) (10,4.40071) (11,3.73394) (12,3.14619) (13,2.63527) (14,2.19606) (15,1.82191) (16,1.50561) (17,1.23991) (18,1.01795) (19,0.83341) (20,0.68062) (21,0.55458) (22,0.45095)};
+\fill[orange!83!black] (8,5.952) circle (2.2pt);
+\draw[orange!83!black] (8,5.952)--(13.4,10.7)--(14.3,10.7);
+\node[anchor=west,text=orange!65!black] at (14.2,10.7) {5,95\%};
+\end{tikzpicture}
+\column{0.435\textwidth}
+\hl{Cùng trung bình $\mu=7$}
+\par\smallskip
+{\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Phân phối & Phương sai\\
+\midrule
+\textcolor{cblue}{Poisson} & 7\\
+\textcolor{cgreen!65!black}{NB, $\theta=10$} & 11,9\\
+\textcolor{orange!65!black}{NB, $\theta=2$} & 31,5\\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+$\operatorname{Var}(X)=\mu+\mu^2/\theta$ với NB. Khi $\theta$ giảm, số đếm phân tán hơn.
+\end{columns}
+\[
+P(X=k)=\frac{\Gamma(k+\theta)}{\Gamma(\theta)\,\Gamma(k+1)}
+\left(\frac{\theta}{\theta+\mu}\right)^{\theta}
+\left(\frac{\mu}{\theta+\mu}\right)^k
+\]
+Với $\theta=2$, xác suất thấy đúng 8 là
+$9\left(\frac29\right)^2\left(\frac79\right)^8\approx\mathbf{5{,}95\%}$.
+\note{Yến. NB là Negative Binomial. Mỗi giá trị trên hình ứng với một số đếm nguyên. Phương sai lớn hơn trung bình gọi là overdispersion. Tham số $\theta$ là nghịch đảo độ phân tán. Khi $\theta$ tăng vô hạn với $\mu$ cố định, NB tiến đến Poisson. Có thể lấy $\lambda$ từ Gamma với tham số hình dạng $\theta$ và tốc độ $\theta/\mu$, rồi lấy $X$ từ Poisson có trung bình $\lambda$. Công thức phương sai toàn phần cho $\mathbb{E}[\lambda]+\operatorname{Var}(\lambda)=\mu+\mu^2/\theta$. Hàm Gamma thỏa $\Gamma(n+1)=n!$. Với $k=8$ và $\theta=2$, tỷ số Gamma bằng 9.}
+\end{frame}
+
+\begin{frame}{Phụ lục A18. Bộ giải mã RNA dự đoán số đếm kỳ vọng}
+\small\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\hl{Từ đầu ra của mạng đến ba giá trị kỳ vọng}
+\[
+(\ln7;\,\ln2;\,\ln1)
+\xrightarrow{\ \mathrm{softmax}\ }
+\rho=(0{,}7;\,0{,}2;\,0{,}1)
+\xrightarrow{\ \times\,10\ }
+\mu=(7;\,2;\,1)
+\]
+\begin{columns}[c,onlytextwidth]
+\column{0.51\textwidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{crrr}
+\toprule
+Gene & Thực đo & Kỳ vọng & $P(X_g=x_g)$\\
+\midrule
+\rowcolor{highlight}1 & 8 & 7 & 0,0595\\
+2 & 1 & 2 & 0,2500\\
+3 & 1 & 1 & 0,2963\\
+\bottomrule
+\end{tabular}
+\column{0.46\textwidth}
+\hl{Từ kỳ vọng đến xác suất}
+\par\smallskip
+Áp dụng công thức ở A17 cho số đếm thực đo $x_g$.
+\[
+P(X_g=x_g)=\mathrm{NB}(x_g;\mu_g,\theta_g)
+\]
+Cả ba gene đều có $\theta_g=2$.
+\end{columns}
+\medskip
+\hl{Chi phí tái tạo RNA}
+\[
+C_x=-\ln(0{,}0595)-\ln(0{,}2500)-\ln(0{,}2963)\approx\mathbf{5{,}42}.
+\]
+\note{Yến. Mạng giải mã tạo ba logits minh họa từ $z$. Softmax lấy hàm mũ rồi chia cho tổng. Các kỳ vọng cộng lại bằng 10. Với gene 1, xác suất thấy đúng 8 là $9(2/9)^2(7/9)^8$. Tính âm log sau khi đánh giá số đếm thực tế dưới phân phối dự đoán.}
+\end{frame}
+
+\begin{frame}{Phụ lục A19. Bộ giải mã protein mô tả nền và tín hiệu}
+\small
+Mỗi protein có trung bình nền $b=\eta\beta$ và trung bình tín hiệu $\alpha b$, với $\alpha>1$.
+\[
+p(y\mid z,\beta)=
+\underbrace{\pi\,\mathrm{NB}(y;b,r)}_{\text{Thành phần nền}}
++\underbrace{(1-\pi)\,\mathrm{NB}(y;\alpha b,r)}_{\text{Thành phần tín hiệu}}.
+\]
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Protein & Số đếm & $b$ & $\alpha b$ & $\pi$ & Kỳ vọng & Xác suất quan sát \\
+\midrule
+\rowcolor{highlight}1 & 2 & 2 & 10 & 0,8 & 3,6 & 0,16157 \\
+2 & 25 & 2 & 25 & 0,2 & 20,4 & 0,01666\\
+\bottomrule
+\end{tabular}
+\end{center}
+Với $r=2$, xác suất ghi nhận số đếm 2 cho protein 1 là
+\[
+P(Y_1=2)=0{,}8(0{,}1875)+0{,}2(0{,}05787)\approx0{,}16157.
+\]
+\[
+C_y=-\ln(0{,}16157)-\ln(0{,}01666)\approx\mathbf{5{,}92}.
+\]
+\note{Yến. Lấy mẫu $\beta=4$ rồi nhân hiệu suất $\eta=0{,}5$ để được nền 2. Hệ số tín hiệu lần lượt là 5 và 12,5. Kỳ vọng hỗn hợp bằng $\pi b+(1-\pi)\alpha b$. Sau khi thấy số đếm 2, xác suất thuộc nền là $0{,}8(0{,}1875)/0{,}16157$, khoảng 92,8 phần trăm. Phân biệt xác suất sau quan sát với trọng số nền 80 phần trăm.}
+\end{frame}
+
+\begin{frame}{Phụ lục A20. KL đo độ lệch so với tiên nghiệm}
+\small
+Với $q=\mathcal N(\mu,\operatorname{diag}(\sigma^2))$ và $p=\mathcal N(0,I)$, mỗi chiều đóng góp một phần vào KL.
+\[
+K_z=D_{\mathrm{KL}}(q\Vert p)
+=\frac12\sum_j\left(\mu_j^2+\sigma_j^2-1-\ln\sigma_j^2\right)
+\]
+\begin{columns}[c,onlytextwidth]
+\column{0.51\textwidth}
+\centering
+\begin{tikzpicture}[x=1.06cm,y=1.18cm,font=\scriptsize]
+\draw[->,>=stealth,cgray] (-2.9,0)--(3,0) node[right] {$z_1$};
+\foreach \x in {-2,-1,0,1,2} \draw[cgray] (\x,.04)--(\x,-.04) node[below] {$\x$};
+\draw[cgray,densely dashed] (.8,0)--(.8,1.99);
+\draw[cblue,thick] plot[domain=-2.85:2.85,samples=85] (\x,{.39894*exp(-.5*\x*\x)});
+\draw[cgreen!75!black,very thick] plot[domain=-.15:1.75,samples=75] (\x,{1.9947*exp(-12.5*(\x-.8)*(\x-.8))});
+\node[anchor=east,text=cgreen!55!black] at (.56,1.8) {Hậu nghiệm xấp xỉ};
+\node[text=cblue] at (-1.34,.65) {Tiên nghiệm};
+\node[anchor=west] at (-2.85,2.04) {Mật độ};
+\end{tikzpicture}
+\column{0.46\textwidth}
+\centering
+\begin{tabular}{crrr}
+\toprule
+Chiều & $\mu_j$ & $\sigma_j^2$ & KL \\
+\midrule
+1 & 0,8 & 0,04 & 1,4494 \\
+2 & $-0{,}4$ & 0,25 & 0,3981 \\
+\rowcolor{highlight}\multicolumn{3}{l}{Tổng làm tròn} & \textbf{1,85}\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\medskip
+Chiều 1 đóng góp nhiều hơn vì trung bình xa 0 hơn và phương sai nhỏ hơn nhiều so với 1.
+\note{Yến. KL bằng kỳ vọng dưới $q$ của $\log(q/p)$. Thay hai mật độ Gaussian, dùng $\mathbb E_q[z_j^2]=\mu_j^2+\sigma_j^2$ và $\mathbb E_q[(z_j-\mu_j)^2]=\sigma_j^2$ để ra công thức. Đổi mẫu nhiễu không làm thay đổi KL này. Nếu mọi hậu nghiệm trùng với tiên nghiệm thì biến ẩn không còn phân biệt tế bào.}
+\end{frame}
+
+\begin{frame}{Phụ lục A21. Vì sao ELBO là một cận dưới?}
+\small
+Trong VAE, gọi $x$ là toàn bộ số đo và đặt $q=q_\phi(z\mid x)$. Theo Jensen,
+\[
+\begin{aligned}
+\log p_\theta(x)
+&=\log\mathbb E_q\!\left[\frac{p_\theta(x,z)}{q_\phi(z\mid x)}\right]\\[3pt]
+&\geq \mathbb E_q\!\left[\log\frac{p_\theta(x,z)}{q_\phi(z\mid x)}\right]\\[3pt]
+&=\underbrace{\mathbb E_q[\log p_\theta(x\mid z)]}_{\text{Khả năng tái tạo}}
+-\underbrace{D_{\rm KL}(q\Vert p(z))}_{\text{Điều hòa phân phối ẩn}}
+=\mathrm{ELBO}.
+\end{aligned}
+\]
+\hl{Khi nào cận dưới đạt dấu bằng?}
+\[
+\log p_\theta(x)-\mathrm{ELBO}
+=D_{\rm KL}\!\left(q\Vert p_\theta(z\mid x)\right)\geq 0.
+\]
+Chênh lệch bằng 0 khi $q$ khớp với hậu nghiệm thực. Khi huấn luyện VAE, ta tối thiểu hóa $-\mathrm{ELBO}$.
+\note{Yến. Nhân và chia biểu thức dưới dấu tích phân cho $q$ để có kỳ vọng ở dòng đầu. Sau Jensen, tách xác suất đồng thời thành likelihood nhân với prior. Phân biệt KL so với tiên nghiệm trong ELBO và KL so với hậu nghiệm thực trong khoảng chênh. Cận áp dụng cho kỳ vọng, còn một mẫu chỉ cho ước lượng.}
+\end{frame}
+
+\begin{frame}{Phụ lục A22. Bốn thành phần của hàm mất mát totalVI}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{0.49\textwidth}
+\hl{Một lần lấy mẫu cho tế bào A}
+\par\smallskip
+\begin{tabular}{@{}lr@{}}
+\toprule
+Thành phần & Giá trị\\
+\midrule
+Tái tạo RNA $C_x$ & 5,42\\
+Tái tạo protein $C_y$ & 5,92\\
+KL của trạng thái $K_z$ & 1,85\\
+KL của nền $K_\beta$ (giả định) & 0,60\\
+\rowcolor{highlight}Ước lượng $-\mathrm{ELBO}$ & \textbf{13,79}\\
+\bottomrule
+\end{tabular}
+\column{0.46\textwidth}
+\hl{Vì sao có hai số hạng KL?}
+\par\smallskip
+Mô hình suy luận cả trạng thái ẩn $z$ và cường độ nền protein $\beta$. KL so từng phân phối với tiên nghiệm riêng.
+\par\smallskip
+Tổng số đếm RNA đã biết nên không cần thêm KL cho $\ell$.
+\end{columns}
+\medskip
+Khi huấn luyện, scvi-tools thêm hạng phạt $R$ và tăng dần hệ số $w$.
+\[
+J(w)=C_x+w(C_y+K_z+K_\beta+R)
+\]
+Với $R\approx0{,}934$, ta có $J(0{,}5)\approx10{,}07$ và $J(1)\approx14{,}72$.
+\note{Yến. Các chi phí tái tạo ở A18 và A19 là ước lượng từ một mẫu. KL nền so sánh phân phối cường độ nền suy luận với tiên nghiệm trên thang log. Giá trị 0,60 chỉ là giả định. Trong scvi-tools 1.3.3, hạng phạt hiệu suất và trọng số nền được gộp vào KL nền khi báo cáo. Thay đổi hệ số $w$ làm thay đổi hàm mục tiêu ngay cả khi dự đoán giữ nguyên.}
+\end{frame}
+
+\begin{frame}{Phụ lục A23. Gradient truyền qua bước lấy mẫu}
+\small
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[yenStage] (w) at (0,0) {Trọng số\\$W_{12}=0{,}4$};
+\node[yenStage] (m) at (3.6,0) {Trung bình\\$\mu_1=0{,}8$};
+\node[yenState] (z) at (7.2,0) {Mẫu ẩn\\$z_1=0{,}7$};
+\node[yenStage] (l) at (10.8,0) {Chi phí tái tạo\\$C$};
+\foreach \a/\b in {w/m,m/z,z/l} \draw[yenFlow] (\a)--(\b);
+\draw[yenFlow,draw=cgreen!70!black] (l.south) -- ++(0,-.55) -| (w.south);
+\node[fill=white,text=cgreen!55!black] at (5.4,-1.08) {Lan truyền ngược theo quy tắc đạo hàm hàm hợp};
+\end{tikzpicture}
+\par\medskip
+\raggedright
+Giữ cố định nhiễu $\epsilon_1=-0{,}5$. Với $z_1=\mu_1+\sigma_1\epsilon_1$, ta có
+\[
+\frac{\partial z_1}{\partial\mu_1}=1,\qquad
+\frac{\partial z_1}{\partial\sigma_1}=\epsilon_1=-0{,}5.
+\]
+Ví dụ VAE với $L=C+K_z$. Giả sử $\partial C/\partial z_1=2$.
+\[
+\frac{\partial (C+K_z)}{\partial\mu_1}=2\cdot1+0{,}8=2{,}8,
+\qquad
+\frac{\partial (C+K_z)}{\partial W_{12}}=2{,}8\cdot h_2
+=2{,}8\cdot0{,}5=\mathbf{1{,}4}.
+\]
+\note{Yến. Đây là ví dụ VAE đơn giản. Theo A15, $\mu_1=0{,}6h_1+W_{12}h_2$. Gradient của chi phí tái tạo theo độ lệch chuẩn bằng $2(-0{,}5)=-1$. KL đóng góp thêm $\mu_1$ cho đạo hàm theo trung bình. Gradient đầu vào bằng 2 là giả định để minh họa.}
+\end{frame}
+
+\begin{frame}{Phụ lục A24. Gradient Descent và Adam cập nhật trọng số}
+\small
+Cùng bắt đầu từ $W=0{,}4$, gradient $g=1{,}4$ và tốc độ học $\lambda=0{,}004$.
+\begin{columns}[T,onlytextwidth]
+\column{0.45\textwidth}
+\hl{Gradient Descent}
+\[
+W'=W-\lambda g
+\]
+\[
+0{,}4-0{,}004\cdot1{,}4=\mathbf{0{,}3944}
+\]
+Dấu trừ cho biết ta đi ngược hướng gradient để giảm hàm mất mát khi bước đi đủ nhỏ.
+\column{0.51\textwidth}
+\hl{Adam ở lần cập nhật đầu tiên}
+\[
+W'=W-\lambda\frac{\widehat m}{\sqrt{\widehat v}+\varepsilon}
+\]
+\[
+0{,}4-0{,}004\,\frac{1{,}4}{1{,}4+0{,}01}
+\approx\mathbf{0{,}396028}
+\]
+Adam dùng trung bình trượt của gradient và bình phương gradient, có hiệu chỉnh độ chệch.
+\end{columns}
+\medskip
+\hl{Nhóm dùng Adam} với lô 256 tế bào. Mỗi lô cho một lần cập nhật. Một epoch đi qua toàn bộ phần dữ liệu huấn luyện nội bộ.
+\note{Yến. Giả sử 1,4 là gradient cả lô. Đặt $d=g+10^{-6}W$. Với Adam, $m_t=0{,}9m_{t-1}+0{,}1d$ và $v_t=0{,}999v_{t-1}+0{,}001d^2$. Chia cho $1-\beta_1^t$ và $1-\beta_2^t$ để hiệu chỉnh. Ở bước đầu, $\widehat m=d$ và $\sqrt{\widehat v}=|d|$. Ví dụ làm tròn $d$ thành 1,4. scvi-tools đặt $\varepsilon=0{,}01$. Tốc độ học ban đầu là 0,004, giảm khi validation chững lại. Dừng sớm sau 45 lần kiểm tra không cải thiện, tối đa 400 epoch. Xem Kingma và Ba, Adam, 2014.}
+\end{frame}
+
+\begin{frame}{Phụ lục A25. Từ biểu diễn ẩn đến dự đoán loại tế bào}
+\small
+Khi trích xuất đặc trưng, nhóm giữ cố định bộ mã hóa và dùng \hl{trung bình hậu nghiệm} để mỗi tế bào có một biểu diễn ổn định.
+\begin{center}
+\begin{tikzpicture}
+\node[yenStage] (x) at (0,0) {RNA và protein\\của tế bào A};
+\node[yenState,minimum width=3cm] (m) at (3.8,0) {Đặc trưng\\$\mu=(0{,}8;\,-0{,}4)$};
+\node[yenStage] (c) at (7.5,0) {Bộ phân loại\\Softmax};
+\node[yenStage] (p) at (11,0) {Xác suất\\$(0{,}77;\,0{,}23)$};
+\foreach \a/\b in {x/m,m/c,c/p} \draw[yenFlow] (\a)--(\b);
+\end{tikzpicture}
+\end{center}
+\hl{Ví dụ hai lớp.} Giả sử ma trận trọng số là ma trận đơn vị và độ lệch bằng 0. Hai điểm số khi đó bằng hai tọa độ của $\mu$.
+\[
+P(\text{lớp 1}\mid\mu)=\frac{e^{0{,}8}}{e^{0{,}8}+e^{-0{,}4}}\approx 0{,}77
+\quad\Longrightarrow\quad\text{dự đoán lớp 1}.
+\]
+\textbf{Trong thực nghiệm}, bộ phân loại học từ 16 đặc trưng và nhãn của 34 loại tế bào. Chỉ bước phân loại này dùng nhãn để học.
+\note{Yến. Lúc tái tạo ở A15, bộ giải mã dùng một mẫu $z=(0{,}7;0{,}1)$. Khi trích đặc trưng, nhóm gọi \texttt{get\_latent\_representation} với \texttt{give\_mean=True}. Ví dụ hai lớp dùng trọng số giả định. Trong dự án, bộ phân loại học trọng số trên tập train. Softmax ở A18 chuẩn hóa theo gene, còn ở đây chuẩn hóa theo lớp.}
+\end{frame}
+
+\begin{frame}{Phụ lục A26. Nhóm chọn 16 chiều bằng ELBO}
+\small
+\begin{columns}[c,onlytextwidth]
+\column{0.46\textwidth}
+\hl{Người hiến 13272}
+\par\smallskip
+\begin{tabular}{@{}rr@{}}
+\toprule
+Số chiều & ELBO trên validation\\
+\midrule
+\rowcolor{highlight}\textbf{16} & $\mathbf{-1379{,}67}$\\
+32 & $-1388{,}76$\\
+64 & $-1383{,}55$\\
+\bottomrule
+\end{tabular}
+\column{0.51\textwidth}
+\hl{Vì sao chọn điểm cao nhất?}
+\par\smallskip
+Trên cùng 7.365 tế bào, hàm \texttt{get\_elbo()} đổi dấu trung bình của hàm mất mát ở A22 khi $w=1$.
+\[
+S_d=-\frac{1}{N}\sum_{i=1}^{N} J_{i,d}(1)
+\]
+\end{columns}
+\medskip
+\hl{Macro-F1 đánh giá dự đoán loại tế bào.} Trên 6.827 tế bào thuộc 34 lớp, cùng biểu diễn 16 chiều cho Macro-F1 bằng \textbf{0,712} với Gaussian Naïve Bayes và \textbf{0,689} với Softmax–Logistic.
+\par\smallskip
+Nhóm dành riêng người hiến 28045 cho lần kiểm tra cuối cùng.
+\note{Yến. Nhóm huấn luyện ba cấu hình trên bảy người hiến. Trong từng cấu hình, nhóm chọn trọng số bằng cách giảm loss trên tập validation nội bộ. Sau đó nhóm so sánh ELBO trên người hiến 13272 để chọn số chiều trước khi đánh giá phân loại. ELBO cao nhất không đảm bảo Macro-F1 cao nhất. Dữ liệu kiểm tra cuối cùng chưa dùng để chọn mô hình.}
 \end{frame}
 
 \end{document}
