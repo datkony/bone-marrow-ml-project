@@ -30,7 +30,7 @@ Fold lấy từ `results/splits/tables/donor_cv_folds.csv` (GroupKFold, 3 fold t
 | outer (đã có, giữ nguyên) | cả 7 donor train | 71.861 | 13272 (site4, donor validation) | 7.365 | 34 (C_train) | 100% |
 
 Lưu ý:
-- 3 mô hình mới, d = 16, cùng tham số `configs/totalvi.yaml` (400 epoch, early stopping 45, seed 30). Ước lượng ~60–75 phút/mô hình, 3 tiến trình song song → ~1,2 giờ (tuyến tính theo số tế bào từ lần train 71.861 tế bào ~100 phút; chưa đo).
+- 3 mô hình mới, d = 16, cùng tham số `configs/totalvi.yaml` (400 epoch, early stopping 45, seed 30). Tối đa 2 mô hình song song (`n_jobs: 2`), fold thứ ba chạy sau → 2 lượt, ước lượng ~2–2,5 giờ (tuyến tính theo số tế bào từ lần train 71.861 tế bào ~100 phút; chưa đo).
 - fold_0 đặt donor lớn nhất 15078 (30.669 tế bào, 4 site) vào validation: fold-train chỉ 41.192 tế bào và mất 3 site của 15078 ở các donor còn lại → chênh lệch giữa fold có thể lớn; báo cáo từng fold, không chỉ trung bình.
 - HVG học lại trên donor fold-train (như raw/PCA ở cùng fold), nên mỗi fold có danh sách 2.000 gene riêng.
 
@@ -38,7 +38,7 @@ Lưu ý:
 |---|---|---|---|---|
 | A2 | Bước mới `totalvi_folds` | Làm trước trong `bone_marrow_ml_complete.ipynb` mục 9.1 (đã có, smoke test 2 epoch đạt 12/12 check), sau đó chuyển sang `src/totalvi/step.py`; dùng lại `to_anndata`, `_fit`, `ckpt_dir`, `_state_hash`. Mỗi fold ở bảng trên: `Preprocessor` fit trên đúng tế bào donor fold-train → HVG riêng (`seurat_v3`) → counts HVG + 134 ADT → train d = 16 → encode fold-train + fold-val → `results/reduction/totalvi_folds/embeddings/fold_<k>.npz` (+ `hvg` để kiểm tra) | code + embeddings | A1 |
 | A3 | Check trong bước | counts nguyên ≥ 0; đúng 2.000 HVG + 134 ADT; tế bào phần validation không nằm trong tập fit; không có donor 28045; loss hữu hạn; state hash không đổi sau inference; encode lại cho cùng z; ELBO phần validation hữu hạn | `report.md`, `checkpoint.json` | A2 |
-| A4 | Cấu hình | `configs/totalvi.yaml`: khối `totalvi_folds` (`n_jobs: 3`; fold lấy từ `assignments.csv`, không khai báo lại), tham số train dùng chung khối `train` | config | A1 |
+| A4 | Cấu hình | `configs/totalvi.yaml`: khối `totalvi_folds` (`n_jobs: 2`, tối đa 2 mô hình song song; fold lấy từ `assignments.csv`, không khai báo lại), tham số train dùng chung khối `train` | config | A1 |
 | A5 | Nối vào phân loại | `src/classification/representations.py`: `RepresentationBuilder` chọn embedding theo fold donor CV thay vì một ma trận chung; outer donor split (fit 7 donor, val 13272) giữ mô hình d16 hiện có. `representations_by_protocol.random` giữ nguyên `[raw, pca]` | code | A2 |
 | A6 | Smoke test | Chạy A2 với `max_epochs` nhỏ trên subset 10% (dùng `train_fraction`) để kiểm tra luồng + check trước khi chạy đầy đủ (§8.2 yêu cầu chạy thử nhỏ) | log | A2–A5 |
 | A7 | Chạy đầy đủ | `python -m src.main --stage reduction --stage classification` (chạy qua đêm; `caffeinate -i` trên macOS) | `results/reduction/totalvi_folds/`, `results/classification/` | A6 |
