@@ -1,12 +1,15 @@
 ﻿key,value
 donor_cv_splitter,GroupKFold
 q_max,3
-m,5
+m_reference,5
+m_final,5
 m_f,2
-random_splitter,train_test_split(stratify) + StratifiedKFold
-random_seeds,[30]
+m_selection_criterion,min m with min_cells_per_kept_class >= 200 and cell_fraction_kept >= 0.95 (7 donor train only)
+random_splitter,"train_test_split(stratify), toàn bộ 9 donor, KHÔNG CV"
+random_seeds,"[30, 42, 52]"
+per_seed_save_rule,mỗi seed chạy tuần tự và lưu kết quả ngay sau khi seed đó hoàn tất
 n_classes_C_train,34
 C_train,B1 B IGKC+;B1 B IGKC-;CD14+ Mono;CD16+ Mono;CD4+ T activated;CD4+ T activated integrinB7+;CD4+ T naive;CD8+ T CD49f+;CD8+ T CD57+ CD45RA+;CD8+ T CD57+ CD45RO+;CD8+ T CD69+ CD45RA+;CD8+ T CD69+ CD45RO+;CD8+ T TIGIT+ CD45RA+;CD8+ T TIGIT+ CD45RO+;CD8+ T naive;Erythroblast;G/M prog;HSC;ILC1;Lymph prog;MAIT;MK/E prog;NK;Naive CD20+ B IGKC+;Naive CD20+ B IGKC-;Normoblast;Plasma cell IGKC+;Plasma cell IGKC-;Proerythroblast;Reticulocyte;T reg;Transitional B;cDC2;pDC
-sklearn,1.7.2
-input_obs_sha256,7837d6e168b9f7c2a18f6940c001395588be3f0b4af56b88e941ae7f42f254b4
-assignments_sha256,c7622a64e00969fd8e885877beb35f09ed51c9230c04ce6196128c5026d708e3
+sklearn,1.8.0
+input_obs_sha256,9ad58c40040a6e0980476a6e100ef31982adc2cd35e56583872e6519c7c8371a
+assignments_sha256,123bd78155684d988a2eae0061500bb57c31f953231259b38d3e60b88a98d84c

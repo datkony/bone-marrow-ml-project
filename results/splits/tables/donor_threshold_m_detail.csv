@@ -1,0 +1,316 @@
+﻿m,cell_type,n_donors,n_cells,in_scope
+1,B1 B IGKC+,6,654,True
+1,B1 B IGKC-,6,484,True
+1,CD14+ Mono,7,18656,True
+1,CD16+ Mono,7,2240,True
+1,CD4+ T CD314+ CD45RA+,2,93,True
+1,CD4+ T activated,7,5746,True
+1,CD4+ T activated integrinB7+,6,837,True
+1,CD4+ T naive,7,5078,True
+1,CD8+ T CD49f+,7,599,True
+1,CD8+ T CD57+ CD45RA+,5,797,True
+1,CD8+ T CD57+ CD45RO+,6,1103,True
+1,CD8+ T CD69+ CD45RA+,5,462,True
+1,CD8+ T CD69+ CD45RO+,5,437,True
+1,CD8+ T TIGIT+ CD45RA+,5,698,True
+1,CD8+ T TIGIT+ CD45RO+,5,868,True
+1,CD8+ T naive,7,2547,True
+1,CD8+ T naive CD127+ CD26- CD101-,1,42,True
+1,Erythroblast,7,3361,True
+1,G/M prog,7,1264,True
+1,HSC,7,1093,True
+1,ILC,3,238,True
+1,ILC1,7,371,True
+1,Lymph prog,7,1090,True
+1,MAIT,7,539,True
+1,MK/E prog,7,384,True
+1,NK,7,4414,True
+1,NK CD158e1+,4,1572,True
+1,Naive CD20+ B IGKC+,7,3167,True
+1,Naive CD20+ B IGKC-,6,1521,True
+1,Normoblast,7,1210,True
+1,Plasma cell IGKC+,7,225,True
+1,Plasma cell IGKC-,5,205,True
+1,Plasmablast IGKC+,4,164,True
+1,Plasmablast IGKC-,3,96,True
+1,Proerythroblast,6,912,True
+1,Reticulocyte,7,3901,True
+1,T prog cycling,1,24,True
+1,T reg,5,549,True
+1,Transitional B,7,1022,True
+1,cDC1,1,18,True
+1,cDC2,7,1265,True
+1,dnT,3,56,True
+1,gdT CD158b+,4,279,True
+1,gdT TCRVD2+,4,191,True
+1,pDC,7,1389,True
+2,B1 B IGKC+,6,654,True
+2,B1 B IGKC-,6,484,True
+2,CD14+ Mono,7,18656,True
+2,CD16+ Mono,7,2240,True
+2,CD4+ T CD314+ CD45RA+,2,93,True
+2,CD4+ T activated,7,5746,True
+2,CD4+ T activated integrinB7+,6,837,True
+2,CD4+ T naive,7,5078,True
+2,CD8+ T CD49f+,7,599,True
+2,CD8+ T CD57+ CD45RA+,5,797,True
+2,CD8+ T CD57+ CD45RO+,6,1103,True
+2,CD8+ T CD69+ CD45RA+,5,462,True
+2,CD8+ T CD69+ CD45RO+,5,437,True
+2,CD8+ T TIGIT+ CD45RA+,5,698,True
+2,CD8+ T TIGIT+ CD45RO+,5,868,True
+2,CD8+ T naive,7,2547,True
+2,CD8+ T naive CD127+ CD26- CD101-,1,42,False
+2,Erythroblast,7,3361,True
+2,G/M prog,7,1264,True
+2,HSC,7,1093,True
+2,ILC,3,238,True
+2,ILC1,7,371,True
+2,Lymph prog,7,1090,True
+2,MAIT,7,539,True
+2,MK/E prog,7,384,True
+2,NK,7,4414,True
+2,NK CD158e1+,4,1572,True
+2,Naive CD20+ B IGKC+,7,3167,True
+2,Naive CD20+ B IGKC-,6,1521,True
+2,Normoblast,7,1210,True
+2,Plasma cell IGKC+,7,225,True
+2,Plasma cell IGKC-,5,205,True
+2,Plasmablast IGKC+,4,164,True
+2,Plasmablast IGKC-,3,96,True
+2,Proerythroblast,6,912,True
+2,Reticulocyte,7,3901,True
+2,T prog cycling,1,24,False
+2,T reg,5,549,True
+2,Transitional B,7,1022,True
+2,cDC1,1,18,False
+2,cDC2,7,1265,True
+2,dnT,3,56,True
+2,gdT CD158b+,4,279,True
+2,gdT TCRVD2+,4,191,True
+2,pDC,7,1389,True
+3,B1 B IGKC+,6,654,True
+3,B1 B IGKC-,6,484,True
+3,CD14+ Mono,7,18656,True
+3,CD16+ Mono,7,2240,True
+3,CD4+ T CD314+ CD45RA+,2,93,False
+3,CD4+ T activated,7,5746,True
+3,CD4+ T activated integrinB7+,6,837,True
+3,CD4+ T naive,7,5078,True
+3,CD8+ T CD49f+,7,599,True
+3,CD8+ T CD57+ CD45RA+,5,797,True
+3,CD8+ T CD57+ CD45RO+,6,1103,True
+3,CD8+ T CD69+ CD45RA+,5,462,True
+3,CD8+ T CD69+ CD45RO+,5,437,True
+3,CD8+ T TIGIT+ CD45RA+,5,698,True
+3,CD8+ T TIGIT+ CD45RO+,5,868,True
+3,CD8+ T naive,7,2547,True
+3,CD8+ T naive CD127+ CD26- CD101-,1,42,False
+3,Erythroblast,7,3361,True
+3,G/M prog,7,1264,True
+3,HSC,7,1093,True
+3,ILC,3,238,True
+3,ILC1,7,371,True
+3,Lymph prog,7,1090,True
+3,MAIT,7,539,True
+3,MK/E prog,7,384,True
+3,NK,7,4414,True
+3,NK CD158e1+,4,1572,True
+3,Naive CD20+ B IGKC+,7,3167,True
+3,Naive CD20+ B IGKC-,6,1521,True
+3,Normoblast,7,1210,True
+3,Plasma cell IGKC+,7,225,True
+3,Plasma cell IGKC-,5,205,True
+3,Plasmablast IGKC+,4,164,True
+3,Plasmablast IGKC-,3,96,True
+3,Proerythroblast,6,912,True
+3,Reticulocyte,7,3901,True
+3,T prog cycling,1,24,False
+3,T reg,5,549,True
+3,Transitional B,7,1022,True
+3,cDC1,1,18,False
+3,cDC2,7,1265,True
+3,dnT,3,56,True
+3,gdT CD158b+,4,279,True
+3,gdT TCRVD2+,4,191,True
+3,pDC,7,1389,True
+4,B1 B IGKC+,6,654,True
+4,B1 B IGKC-,6,484,True
+4,CD14+ Mono,7,18656,True
+4,CD16+ Mono,7,2240,True
+4,CD4+ T CD314+ CD45RA+,2,93,False
+4,CD4+ T activated,7,5746,True
+4,CD4+ T activated integrinB7+,6,837,True
+4,CD4+ T naive,7,5078,True
+4,CD8+ T CD49f+,7,599,True
+4,CD8+ T CD57+ CD45RA+,5,797,True
+4,CD8+ T CD57+ CD45RO+,6,1103,True
+4,CD8+ T CD69+ CD45RA+,5,462,True
+4,CD8+ T CD69+ CD45RO+,5,437,True
+4,CD8+ T TIGIT+ CD45RA+,5,698,True
+4,CD8+ T TIGIT+ CD45RO+,5,868,True
+4,CD8+ T naive,7,2547,True
+4,CD8+ T naive CD127+ CD26- CD101-,1,42,False
+4,Erythroblast,7,3361,True
+4,G/M prog,7,1264,True
+4,HSC,7,1093,True
+4,ILC,3,238,False
+4,ILC1,7,371,True
+4,Lymph prog,7,1090,True
+4,MAIT,7,539,True
+4,MK/E prog,7,384,True
+4,NK,7,4414,True
+4,NK CD158e1+,4,1572,True
+4,Naive CD20+ B IGKC+,7,3167,True
+4,Naive CD20+ B IGKC-,6,1521,True
+4,Normoblast,7,1210,True
+4,Plasma cell IGKC+,7,225,True
+4,Plasma cell IGKC-,5,205,True
+4,Plasmablast IGKC+,4,164,True
+4,Plasmablast IGKC-,3,96,False
+4,Proerythroblast,6,912,True
+4,Reticulocyte,7,3901,True
+4,T prog cycling,1,24,False
+4,T reg,5,549,True
+4,Transitional B,7,1022,True
+4,cDC1,1,18,False
+4,cDC2,7,1265,True
+4,dnT,3,56,False
+4,gdT CD158b+,4,279,True
+4,gdT TCRVD2+,4,191,True
+4,pDC,7,1389,True
+5,B1 B IGKC+,6,654,True
+5,B1 B IGKC-,6,484,True
+5,CD14+ Mono,7,18656,True
+5,CD16+ Mono,7,2240,True
+5,CD4+ T CD314+ CD45RA+,2,93,False
+5,CD4+ T activated,7,5746,True
+5,CD4+ T activated integrinB7+,6,837,True
+5,CD4+ T naive,7,5078,True
+5,CD8+ T CD49f+,7,599,True
+5,CD8+ T CD57+ CD45RA+,5,797,True
+5,CD8+ T CD57+ CD45RO+,6,1103,True
+5,CD8+ T CD69+ CD45RA+,5,462,True
+5,CD8+ T CD69+ CD45RO+,5,437,True
+5,CD8+ T TIGIT+ CD45RA+,5,698,True
+5,CD8+ T TIGIT+ CD45RO+,5,868,True
+5,CD8+ T naive,7,2547,True
+5,CD8+ T naive CD127+ CD26- CD101-,1,42,False
+5,Erythroblast,7,3361,True
+5,G/M prog,7,1264,True
+5,HSC,7,1093,True
+5,ILC,3,238,False
+5,ILC1,7,371,True
+5,Lymph prog,7,1090,True
+5,MAIT,7,539,True
+5,MK/E prog,7,384,True
+5,NK,7,4414,True
+5,NK CD158e1+,4,1572,False
+5,Naive CD20+ B IGKC+,7,3167,True
+5,Naive CD20+ B IGKC-,6,1521,True
+5,Normoblast,7,1210,True
+5,Plasma cell IGKC+,7,225,True
+5,Plasma cell IGKC-,5,205,True
+5,Plasmablast IGKC+,4,164,False
+5,Plasmablast IGKC-,3,96,False
+5,Proerythroblast,6,912,True
+5,Reticulocyte,7,3901,True
+5,T prog cycling,1,24,False
+5,T reg,5,549,True
+5,Transitional B,7,1022,True
+5,cDC1,1,18,False
+5,cDC2,7,1265,True
+5,dnT,3,56,False
+5,gdT CD158b+,4,279,False
+5,gdT TCRVD2+,4,191,False
+5,pDC,7,1389,True
+6,B1 B IGKC+,6,654,True
+6,B1 B IGKC-,6,484,True
+6,CD14+ Mono,7,18656,True
+6,CD16+ Mono,7,2240,True
+6,CD4+ T CD314+ CD45RA+,2,93,False
+6,CD4+ T activated,7,5746,True
+6,CD4+ T activated integrinB7+,6,837,True
+6,CD4+ T naive,7,5078,True
+6,CD8+ T CD49f+,7,599,True
+6,CD8+ T CD57+ CD45RA+,5,797,False
+6,CD8+ T CD57+ CD45RO+,6,1103,True
+6,CD8+ T CD69+ CD45RA+,5,462,False
+6,CD8+ T CD69+ CD45RO+,5,437,False
+6,CD8+ T TIGIT+ CD45RA+,5,698,False
+6,CD8+ T TIGIT+ CD45RO+,5,868,False
+6,CD8+ T naive,7,2547,True
+6,CD8+ T naive CD127+ CD26- CD101-,1,42,False
+6,Erythroblast,7,3361,True
+6,G/M prog,7,1264,True
+6,HSC,7,1093,True
+6,ILC,3,238,False
+6,ILC1,7,371,True
+6,Lymph prog,7,1090,True
+6,MAIT,7,539,True
+6,MK/E prog,7,384,True
+6,NK,7,4414,True
+6,NK CD158e1+,4,1572,False
+6,Naive CD20+ B IGKC+,7,3167,True
+6,Naive CD20+ B IGKC-,6,1521,True
+6,Normoblast,7,1210,True
+6,Plasma cell IGKC+,7,225,True
+6,Plasma cell IGKC-,5,205,False
+6,Plasmablast IGKC+,4,164,False
+6,Plasmablast IGKC-,3,96,False
+6,Proerythroblast,6,912,True
+6,Reticulocyte,7,3901,True
+6,T prog cycling,1,24,False
+6,T reg,5,549,False
+6,Transitional B,7,1022,True
+6,cDC1,1,18,False
+6,cDC2,7,1265,True
+6,dnT,3,56,False
+6,gdT CD158b+,4,279,False
+6,gdT TCRVD2+,4,191,False
+6,pDC,7,1389,True
+7,B1 B IGKC+,6,654,False
+7,B1 B IGKC-,6,484,False
+7,CD14+ Mono,7,18656,True
+7,CD16+ Mono,7,2240,True
+7,CD4+ T CD314+ CD45RA+,2,93,False
+7,CD4+ T activated,7,5746,True
+7,CD4+ T activated integrinB7+,6,837,False
+7,CD4+ T naive,7,5078,True
+7,CD8+ T CD49f+,7,599,True
+7,CD8+ T CD57+ CD45RA+,5,797,False
+7,CD8+ T CD57+ CD45RO+,6,1103,False
+7,CD8+ T CD69+ CD45RA+,5,462,False
+7,CD8+ T CD69+ CD45RO+,5,437,False
+7,CD8+ T TIGIT+ CD45RA+,5,698,False
+7,CD8+ T TIGIT+ CD45RO+,5,868,False
+7,CD8+ T naive,7,2547,True
+7,CD8+ T naive CD127+ CD26- CD101-,1,42,False
+7,Erythroblast,7,3361,True
+7,G/M prog,7,1264,True
+7,HSC,7,1093,True
+7,ILC,3,238,False
+7,ILC1,7,371,True
+7,Lymph prog,7,1090,True
+7,MAIT,7,539,True
+7,MK/E prog,7,384,True
+7,NK,7,4414,True
+7,NK CD158e1+,4,1572,False
+7,Naive CD20+ B IGKC+,7,3167,True
+7,Naive CD20+ B IGKC-,6,1521,False
+7,Normoblast,7,1210,True
+7,Plasma cell IGKC+,7,225,True
+7,Plasma cell IGKC-,5,205,False
+7,Plasmablast IGKC+,4,164,False
+7,Plasmablast IGKC-,3,96,False
+7,Proerythroblast,6,912,False
+7,Reticulocyte,7,3901,True
+7,T prog cycling,1,24,False
+7,T reg,5,549,False
+7,Transitional B,7,1022,True
+7,cDC1,1,18,False
+7,cDC2,7,1265,True
+7,dnT,3,56,False
+7,gdT CD158b+,4,279,False
+7,gdT TCRVD2+,4,191,False
+7,pDC,7,1389,True
