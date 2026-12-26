@@ -1,26 +1,32 @@
-# Phân loại theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.3 (dòng 131–143) và §6 (dòng 175–212).
-# Split/tập lớp lấy từ results/splits (configs/splits.yaml): donor 7/1/1 + random 4:1, 7:3, 6:4 (seed 30).
+# Phân loại theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.3 (dòng 142–154) và §6 (dòng 186–225).
+# KHÔNG cross-validation cho classifier (§4 dòng 55, §6 dòng 186/190/223): chọn siêu tham số trên validation
+# của nhánh tương ứng (donor validation 13272; random validation của từng tỷ lệ × seed trên toàn bộ 9 donor).
+# Split/tập lớp lấy từ results/splits (configs/splits.yaml): donor 7/1/1 + random 4:1, 7:3, 6:4 × 3 seed (30, 42, 52).
 classification:
   protocols: ["donor", "random"]
   representations: ["raw", "pca", "totalvi"]   # raw P = 2.134 (A); PCA-90 (pca.evr_target, trọng số khối pca.modality_weighting,
-                                               # fit theo fold/split-train); totalVI n_latent = src.totalvi.encoder.selected_n_latent()
-  representations_by_protocol:                 # ghi đè `representations` theo giao thức
-    random: ["raw", "pca"]                     # B1 (quyết định nhóm): encoder totalVI train trên cả 7 donor train ⊃ tế bào random
-                                               # validation; §5.1 yêu cầu train "chỉ trên donor train hoặc train partition tương ứng"
-  standardize_latent: false   # kế hoạch không yêu cầu z-score điểm PCA/latent (lựa chọn của nhóm: không chuẩn hóa)
-  n_jobs: 8                   # số cấu hình lưới chạy song song mỗi fold (joblib; lựa chọn của nhóm theo số lõi CPU)
-  seed: 30                    # random_state của Decision Tree / Logistic (§5.3)
-  save_predictions_protocols: ["donor"]   # chỉ lưu dự đoán outer validation của donor (random: bảng quá lớn)
-  calibration_models: ["logistic_regression"]   # §5.3/§6: Brier đa lớp, log-loss (train-CV + outer validation), reliability (donor)
-  calibration_bins: 10                          # §6: reliability one-vs-rest, 10 khoảng đều trên [0, 1]
-  overfitting: {gap: 0.05, fold_fraction: 0.66} # §6: cờ khi G_F1,obs ≥ 0,05 và fold-val < fold-train ở ≥ ceil(0,66 × 3) = 2 fold
-  runtime_check: {factor: 5, min_seconds: 10}   # I4 (lựa chọn của nhóm): refit > 5 × median fit fold CV (và > 10 s) = bất thường
+                                                # fit trên split-train); totalVI n_latent = src.totalvi.encoder.selected_n_latent()
+  representations_by_protocol:                 # §6 dòng 190: totalVI KHÔNG triển khai trong nhánh random
+    random: ["raw", "pca"]
+  standardize_latent: false   # không z-score điểm PCA/latent (lựa chọn của nhóm)
+  n_jobs: 4                   # số ô lưới chạy song song mỗi split
+  seed: 30                    # seed cho nhánh donor (DT / Logistic / LinearSVC); nhánh random dùng seed của split (30, 42, 52)
+  save_per_seed: true         # §6 dòng 190 / Task 2: chạy tuần tự theo seed, lưu ngay sau khi mỗi seed hoàn tất
+  per_seed_dir: seeds         # results/classification/seeds/<split_name>/{log.txt,tables/,models/}
+  save_predictions_protocols: ["donor", "random"]   # lưu dự đoán validation của mọi split (artefact theo seed)
+  calibration_models: ["logistic_regression"]   # §5.3/§6: Brier đa lớp, log-loss, reliability one-vs-rest 10 bin
+  calibration_bins: 10
+  selection:                  # §5.3 dòng 152: chọn trên validation của nhánh tương ứng, không CV
+    tolerance: 0.01           # chênh lệch Macro-F1 ≤ 0,01 coi là hòa thực tiễn
+    random_aggregate_seed_sd: true   # nhánh random: chênh hòa → recall lớp ít mẫu → SD Macro-F1 qua 3 seed → thời gian predict → RAM
+  overfitting: {gap: 0.05, seed_fraction: 0.66}  # §6 dòng 208: gap ≥ 0,05 và val < train ở ≥ ceil(0,66×3) = 2/3 seed random
+  sklearn_version_note: "scikit-learn 1.8.0: LogisticRegression bỏ multi_class (lbfgs mặc định multinomial); LinearSVC ở sklearn.svm"
 
-  models:                     # grid = lưới khảo sát (§5.3 bảng mô hình); fixed = tham số khóa ngoài lưới (§5.3)
+  models:                     # grid = lưới khảo sát (§5.3 bảng dòng 144–150); fixed = tham số khóa ngoài lưới
     dummy:                    # baseline không học từ feature; không tuning
       enabled: true
       fixed: {strategy: most_frequent}
-    decision_tree:            # đã cài đặt; tắt ở đợt giữa kỳ (yêu cầu môn học: ≥ 2 mô hình hoàn chỉnh) — quyết định của nhóm
+    decision_tree:            # §5.3 nhóm 1: phi tuyến
       enabled: false
       grid:
         criterion: [gini, entropy]
@@ -28,22 +34,21 @@ classification:
         min_samples_leaf: [5, 20]
         class_weight: [null, balanced]
       fixed: {splitter: best}
-    gaussian_nb:              # không có class_weight (§5.3)
-      enabled: true
+    gaussian_nb:              # §5.3 nhóm 1: sinh; không có class_weight
+      enabled: false
       grid:
         var_smoothing: [1.0e-9, 1.0e-8, 1.0e-7]
-    logistic_regression:      # Softmax–Logistic multinomial, L2, lbfgs
+    logistic_regression:      # §5.3 nhóm 2: Softmax–Logistic multinomial, L2, lbfgs, teacher hồi quy
       enabled: true
       grid:
         C: [0.1, 1.0, 10.0]
         class_weight: [null, balanced]
-      expand_at_edge: {C: 10}   # §5.3: nghiệm ở biên 0,1/10 → mở rộng đúng một lần (0,01 hoặc 100) trong train-CV
-      fixed: {penalty: l2, solver: lbfgs, max_iter: 5000, tol: 1.0e-4, multi_class: multinomial}  # sklearn 1.7 còn multi_class (deprecated)
-    mlp:                      # không có trong bản cuối cùng (§5.3 "không triển khai MLP"): tắt, giữ cấu hình cũ
-      enabled: false
+      expand_at_edge: {C: 10}   # §5.3: nghiệm ở biên 0,1/10 → mở rộng đúng một lần (0,01 hoặc 100) trên cùng validation
+      fixed: {solver: lbfgs, max_iter: 5000, tol: 1.0e-4}   # sklearn 1.8: lbfgs mặc định multinomial, L2; không truyền multi_class
+    linear_svc:               # §5.3 nhóm 3: Linear SVM (sklearn.svm.LinearSVC)
+      enabled: true
       grid:
-        hidden_layer_sizes: [[64], [256]]
-        alpha: [1.0e-4, 1.0e-3]
-      fixed: {batch_size: 512, learning_rate_init: 1.0e-3, max_iter: 100, early_stopping: true, n_iter_no_change: 8,
-              validation_fraction: 0.1}
-    # linear_svc: §5.3 có LinearSVC — để cuối kỳ theo quyết định của nhóm (chưa cài đặt)
+        C: [0.1, 1.0, 10.0]
+        class_weight: [null, balanced]
+      expand_at_edge: {C: 10}
+      fixed: {max_iter: 10000, tol: 1.0e-4, dual: auto}
