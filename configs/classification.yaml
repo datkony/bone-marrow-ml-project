@@ -9,7 +9,7 @@ classification:
   representations_by_protocol:                 # §6 dòng 190: totalVI KHÔNG triển khai trong nhánh random
     random: ["raw", "pca"]
   standardize_latent: false   # không z-score điểm PCA/latent (lựa chọn của nhóm)
-  n_jobs: 4                   # số ô lưới chạy song song mỗi split
+  n_jobs: 1                   # số ô lưới chạy song song mỗi split
   seed: 30                    # seed cho nhánh donor (DT / Logistic / LinearSVC); nhánh random dùng seed của split (30, 42, 52)
   save_per_seed: true         # §6 dòng 190 / Task 2: chạy tuần tự theo seed, lưu ngay sau khi mỗi seed hoàn tất
   per_seed_dir: seeds         # results/classification/seeds/<split_name>/{log.txt,tables/,models/}
@@ -44,11 +44,11 @@ classification:
         C: [0.1, 1.0, 10.0]
         class_weight: [null, balanced]
       expand_at_edge: {C: 10}   # §5.3: nghiệm ở biên 0,1/10 → mở rộng đúng một lần (0,01 hoặc 100) trên cùng validation
-      fixed: {solver: lbfgs, max_iter: 5000, tol: 1.0e-4}   # sklearn 1.8: lbfgs mặc định multinomial, L2; không truyền multi_class
+      fixed: {solver: lbfgs, max_iter: 1000, tol: 1.0e-4}   # sklearn 1.8: lbfgs mặc định multinomial, L2; không truyền multi_class
     linear_svc:               # §5.3 nhóm 3: Linear SVM (sklearn.svm.LinearSVC)
       enabled: true
       grid:
         C: [0.1, 1.0, 10.0]
         class_weight: [null, balanced]
       expand_at_edge: {C: 10}
-      fixed: {max_iter: 10000, tol: 1.0e-4, dual: auto}
+      fixed: {max_iter: 5000, tol: 1.0e-4, dual: false}   # dual=false (primal) bat buoc khi n_samples >> n_features (70k >> 2134), tranh liblinear dual O(n_samples^2) treo.
