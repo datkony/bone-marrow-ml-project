@@ -123,6 +123,9 @@ class ClassificationStep(EDAStep):
             cache, grids = {}, []
             for split in group:  # tuần tự theo seed 30 → 42 → 52
                 for rep in [r for r in self._reps(split.protocol) if r != "totalvi" or n_latent]:
+                    active = self._active_models(models, split, rep)
+                    if not active:
+                        continue
                     key = (split.name, rep)
                     if key not in cache:
                         if not builder.covers(rep, np.concatenate([split.fit, split.val])):
@@ -131,7 +134,7 @@ class ClassificationStep(EDAStep):
                         cache[key] = builder.build(rep, split.fit, split.val)
                     t0 = time.perf_counter()
                     x_fit, x_val, meta = cache[key]
-                    gdf = self._grid_pass(ctx, builder, split, rep, x_fit, x_val, meta, y, models, out, grid)
+                    gdf = self._grid_pass(ctx, builder, split, rep, x_fit, x_val, meta, y, active, out, grid)
                     grids.append(gdf)
                     res.add_finding(f"{split.name} / {rep} ({time.perf_counter() - t0:.0f}s, {len(gdf)} ô lưới, "
                                     "không CV): " + "; ".join(f"{MODEL_NAMES[m]} {param_text(best[m])}" +
@@ -144,16 +147,25 @@ class ClassificationStep(EDAStep):
             all_grid = pd.concat(grids, ignore_index=True)
             chosen = {}
             for rep in pd.unique(all_grid.representation):
-                for m in models:
-                    if m in set(all_grid.model):
-                        chosen[(rep, m)] = select_validation_seeds(
-                            all_grid[(all_grid.representation == rep) & (all_grid.model == m)],
-                            p["selection"]["tolerance"])
-            for split in group:
-                for rep in [r for r in self._reps(split.protocol) if (split.name, r) in cache]:
-                    self._final(ctx, split, rep, *cache[(split.name, rep)], y, models,
-                                {m: chosen[(rep, m)] for m in models}, out)
+                rep_models = sorted(set(all_grid.model))
+                for m in rep_models:
+                    chosen[(rep, m)] = select_validation_seeds(
+                        all_grid[(all_grid.representation == rep) & (all_grid.model == m)],
+                        p["selection"]["tolerance"])
+            # Giai phong ma tran grid truoc khi fit final de tranh giu dong thoi nhieu (split,rep) lon tren RAM Kaggle.
+            built = set(cache)
             del cache
+            gc.collect()
+            for split in group:
+                for rep in [r for r in self._reps(split.protocol) if (split.name, r) in built]:
+                    active = self._active_models(models, split, rep)
+                    if not active:
+                        continue
+                    x_fit, x_val, meta = builder.build(rep, split.fit, split.val)
+                    self._final(ctx, split, rep, x_fit, x_val, meta, y, active,
+                                {m: chosen[(rep, m)] for m in active if (rep, m) in chosen}, out)
+                    del x_fit, x_val
+                    gc.collect()
             gc.collect()
             print(f"[classification] nhóm {group_name}: {len(group)} seed, {time.perf_counter() - t_group:.0f}s", flush=True)
         for k, v in out.items():
@@ -167,6 +179,17 @@ class ClassificationStep(EDAStep):
 
     def _reps(self, protocol) -> list[str]:
         return (self.params.get("representations_by_protocol") or {}).get(protocol, self.params["representations"])
+
+    def _model_protocols(self, model_cfg) -> list[str]:
+        return model_cfg.get("protocols", self.params["protocols"])
+
+    def _model_reps(self, model_cfg, protocol) -> list[str]:
+        by_proto = model_cfg.get("representations_by_protocol") or self.params.get("representations_by_protocol") or {}
+        return by_proto.get(protocol, model_cfg.get("representations", self.params["representations"]))
+
+    def _active_models(self, models: dict, split: SplitSpec, rep: str) -> dict:
+        return {m: c for m, c in models.items()
+                if split.protocol in self._model_protocols(c) and rep in self._model_reps(c, split.protocol)}
 
     def _check_splits(self, res, ctx, splits, a):
         used = set(ctx.donor.iloc[np.concatenate([r for s in splits for r in (s.fit, s.val)])])

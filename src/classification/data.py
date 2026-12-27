@@ -68,7 +68,11 @@ def build_splits(ctx: EDAContext, a: pd.DataFrame, cfg: dict) -> list[SplitSpec]
     c_train = np.sort(np.unique(y[a["in_scope"].to_numpy()]))
     out = [_donor(a, c_train)] if "donor" in cfg["protocols"] else []
     if "random" in cfg["protocols"]:
-        cols = [c for c in a.columns if c.startswith("RATIO_")]
+        allowed_ratios = set(cfg.get("random_ratios") or RATIO_ORDER)
+        allowed_seeds = {int(s) for s in (cfg.get("random_seeds") or SEED_ORDER)}
+        cols = [c for c in a.columns if c.startswith("RATIO_")
+                and c.rsplit("_s", 1)[0] in allowed_ratios
+                and c.rsplit("_s", 1)[1].isdigit() and int(c.rsplit("_s", 1)[1]) in allowed_seeds]
         cols.sort(key=lambda c: (RATIO_ORDER.index(c.rsplit("_s", 1)[0]) if c.rsplit("_s", 1)[0] in RATIO_ORDER else 99,
                                  SEED_ORDER.index(int(c.rsplit("_s", 1)[1])) if c.rsplit("_s", 1)[1].isdigit()
                                  and int(c.rsplit("_s", 1)[1]) in SEED_ORDER else 99))
