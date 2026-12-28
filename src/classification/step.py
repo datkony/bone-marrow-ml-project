@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from src.classification.data import RATIO_ORDER, SplitSpec, build_splits, load_assignments
+from src.classification.data import RATIO_ORDER, SEED_ORDER, SplitSpec, build_splits, load_assignments
 from src.classification.models import (MODEL_NAMES, at_edge, calibration, expansion_validation, fit_model, grid,
                                        minority_classes, param_text, per_class, reliability, scores,
                                        select_validation, select_validation_seeds)
@@ -57,10 +57,10 @@ def selected_latent() -> tuple[int | None, str]:
     return (d, "") if emb_path(d).exists() else (None, f"thiếu {emb_path(d).relative_to(ROOT).as_posix()}")
 
 
-def _eval_score(model, params, cfg, seed, x_fit, y_fit, x_val, y_val, labels, minority, calibrate):
+def _eval_score(model, params, cfg, seed, x_fit, y_fit, x_val, y_val, labels, minority, calibrate, rep=None):
     """Một ô lưới trên training/validation của một split (chạy song song bằng joblib): metric val, metric train +
     G_F1,obs trên C_obs^val (§6), Brier/log-loss khi `calibrate`. Trả (dòng kết quả, xác suất val, dự đoán val)."""
-    est, info = fit_model(model, params, cfg, seed, x_fit, y_fit)
+    est, info = fit_model(model, params, cfg, seed, x_fit, y_fit, rep)
     t0 = time.perf_counter()
     pv = est.predict(x_val)
     predict_s = time.perf_counter() - t0
@@ -137,10 +137,10 @@ class ClassificationStep(EDAStep):
                     gdf = self._grid_pass(ctx, builder, split, rep, x_fit, x_val, meta, y, active, out, grid)
                     grids.append(gdf)
                     res.add_finding(f"{split.name} / {rep} ({time.perf_counter() - t0:.0f}s, {len(gdf)} ô lưới, "
-                                    "không CV): " + "; ".join(f"{MODEL_NAMES[m]} {param_text(best[m])}" +
+                                    "không CV): " + "; ".join(f"{MODEL_NAMES[m]} {param_text(best)}" +
                                     "".join(f" (biên lưới {k} = {v:g}: giới hạn tìm kiếm, §5.3)"
-                                            for k, v in at_edge(gdf[gdf.model == m], best[m]).items())
-                                    for m, best in [select_validation(gdf, p["selection"]["tolerance"])] ) + ".")
+                                            for k, v in at_edge(gdf[gdf.model == m], best).items())
+                                    for m, best in select_validation(gdf, p["selection"]["tolerance"]).items()) + ".")
                     gc.collect()
             if not grids:
                 continue
@@ -151,7 +151,7 @@ class ClassificationStep(EDAStep):
                 for m in rep_models:
                     chosen[(rep, m)] = select_validation_seeds(
                         all_grid[(all_grid.representation == rep) & (all_grid.model == m)],
-                        p["selection"]["tolerance"])
+                        p["selection"]["tolerance"])[m]
             # Giai phong ma tran grid truoc khi fit final de tranh giu dong thoi nhieu (split,rep) lon tren RAM Kaggle.
             built = set(cache)
             del cache
@@ -192,17 +192,25 @@ class ClassificationStep(EDAStep):
                 if split.protocol in self._model_protocols(c) and rep in self._model_reps(c, split.protocol)}
 
     def _check_splits(self, res, ctx, splits, a):
-        used = set(ctx.donor.iloc[np.concatenate([r for s in splits for r in (s.fit, s.val)])])
-        res.add_check("Không dùng tế bào donor test 28045 (§6)", TEST_DONOR not in used, f"donor dùng: {sorted(used)}")
+        donor_rows = np.concatenate([r for s in splits if s.protocol == "donor" for r in (s.fit, s.val)]) if any(
+            s.protocol == "donor" for s in splits) else np.array([], dtype=int)
+        used = set(ctx.donor.iloc[donor_rows])
+        res.add_check("Nhánh donor-held-out không dùng tế bào donor test 28045 (§6; nhánh random dùng cả 9 donor)",
+                      TEST_DONOR not in used, f"donor dùng ở nhánh donor: {sorted(used) or '(không chạy nhánh donor)'}")
         ok = all(not np.intersect1d(s.fit, s.val).size for s in splits)
         res.add_check("Train/validation không giao nhau; không fold CV cho classifier (§6 dòng 186/190/223)", ok,
-                      f"{len(splits)} split (1 donor + 9 random); không có fold")
+                      f"{len(splits)} split; không có fold")
         rnd = [s for s in splits if s.protocol == "random"]
         seeds = sorted({s.seed for s in rnd})
-        donors = set(ctx.donor.iloc[np.concatenate([s.fit for s in rnd] + [s.val for s in rnd])])
-        res.add_check("Random: đúng 3 seed 30/42/52 trên toàn bộ 9 donor (§6 dòng 190)",
-                      seeds == [30, 42, 52] and len(donors) == 9 and len(rnd) == 9,
-                      f"seed {seeds}; {len(donors)} donor; {len(rnd)} split")
+        ratios = sorted({s.ratio for s in rnd})
+        donors = set(ctx.donor.iloc[np.concatenate([s.fit for s in rnd] + [s.val for s in rnd])]) if rnd else set()
+        want_ratios = sorted(set(self.params.get("random_ratios") or RATIO_ORDER))
+        want_seeds = sorted({int(s) for s in (self.params.get("random_seeds") or SEED_ORDER)})
+        want = {(r, s) for r in want_ratios for s in want_seeds} if "random" in self.params["protocols"] else set()
+        got = {(s.ratio, s.seed) for s in rnd}
+        res.add_check("Random: đúng tỷ lệ × seed đã cấu hình trên toàn bộ 9 donor (§6 dòng 190)",
+                      got == want and len(rnd) == len(want) and (not rnd or len(donors) == 9),
+                      f"tỷ lệ {ratios}; seed {seeds}; {len(donors)} donor; {len(rnd)} split")
 
     def _grid_pass(self, ctx, builder, split: SplitSpec, rep, x_fit, x_val, meta, y, models, out, grid):
         """Toàn bộ lưới chấm trên validation của split (không CV); mở rộng biên đúng một lần; lưu ngay artefact seed."""
@@ -233,13 +241,13 @@ class ClassificationStep(EDAStep):
         (d / "tables").mkdir(parents=True, exist_ok=True)
         gdf.to_csv(d / "tables" / f"grid_results_{rep}.csv", index=False, encoding="utf-8-sig")
         prelim = pd.concat([pd.DataFrame({"cell_id": ctx.adata.obs_names[split.val].astype(str),
-                                          "true_cell_type": yv, "pred_cell_type": pred[(m, param_text(best[m]))],
+                                          "true_cell_type": yv, "pred_cell_type": pred[(m, param_text(best))],
                                           "model": m, **{k: tag[k] for k in ("protocol", "split_name", "representation", "ratio", "seed")}})
                             for m, best in after.items()], ignore_index=True)
         prelim.to_csv(d / "tables" / f"predictions_val_{rep}_preliminary.csv", index=False, encoding="utf-8-sig")
         with (d / "log.txt").open("a", encoding="utf-8") as f:
             f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {split.name} / {rep}: {len(gdf)} ô lưới, không CV; "
-                    f"chọn sơ bộ " + "; ".join(f"{m}={param_text(best[m])}" for m, best in after.items()) + "\n")
+                    f"chọn sơ bộ " + "; ".join(f"{m}={param_text(best)}" for m, best in after.items()) + "\n")
         if split.protocol == "donor":
             nb = self.params["calibration_bins"]
             for m in self.params["calibration_models"]:
@@ -256,7 +264,7 @@ class ClassificationStep(EDAStep):
         cal = set(self.params["calibration_models"])
         tasks = [(m, prm) for m, prm in jobs]
         r = joblib.Parallel(n_jobs=self.params["n_jobs"])(
-            joblib.delayed(_eval_score)(m, prm, models[m], seed, x_fit, yf, x_val, yv, labels, minority, m in cal)
+            joblib.delayed(_eval_score)(m, prm, models[m], seed, x_fit, yf, x_val, yv, labels, minority, m in cal, tag["representation"])
             for m, prm in tasks)
         rows = [tag | row for (_, _), (row, _, _) in zip(tasks, r)]
         return (pd.DataFrame(rows),
@@ -279,7 +287,7 @@ class ClassificationStep(EDAStep):
         (d_seed / "models").mkdir(parents=True, exist_ok=True)
         seed_summary, seed_pred = [], []
         for m in models:
-            est, info = fit_model(m, chosen[m], models[m], seed, xf, yf)
+            est, info = fit_model(m, chosen[m], models[m], seed, xf, yf, rep)
             t0 = time.perf_counter()
             pv = est.predict(xv)
             pred_s = time.perf_counter() - t0
@@ -338,9 +346,10 @@ class ClassificationStep(EDAStep):
                **({"val_brier": ("brier", "mean"), "val_log_loss": ("log_loss", "mean")} if "brier" in g else {})}
         res.add_table("regularization", g.groupby(keys, sort=False).agg(**agg).reset_index())
         rnd = res.tables["summary"][res.tables["summary"].protocol == "random"]
-        res.add_table("random_seed_results", rnd[["ratio", "seed", "representation", "model", "params", "val_macro_f1",
-                                                  "train_macro_f1", "gap_f1_obs", "val_coverage", "val_accuracy",
-                                                  "val_brier", "val_log_loss", "overfit_flag"]].sort_values(
+        cols = [c for c in ("ratio", "seed", "representation", "model", "params", "val_macro_f1",
+                            "train_macro_f1", "gap_f1_obs", "val_coverage", "val_accuracy",
+                            "val_brier", "val_log_loss", "overfit_flag") if c in rnd.columns]
+        res.add_table("random_seed_results", rnd[cols].sort_values(
             ["ratio", "seed", "representation", "model"]))
 
     def _checks(self, res):
@@ -482,10 +491,12 @@ class ClassificationStep(EDAStep):
         r = s[s.protocol == "random"]
         if not r.empty:
             for (ratio, rep, m), t in r.groupby(["ratio", "representation", "model"]):
+                sd = t.val_macro_f1.std() if len(t) > 1 else 0.0
+                gap_sd = t.gap_f1_obs.std() if len(t) > 1 else 0.0
                 res.add_finding(f"Random {ratio} / {rep} / {MODEL_NAMES[m]} {param_text(json.loads(t.params.iloc[0]))}: "
-                                f"Macro-F1 validation {t.val_macro_f1.mean():.3f} ± {t.val_macro_f1.std():.3f} "
-                                f"qua 3 seed ({', '.join(f'{int(x)}: {v:.3f}' for x, v in zip(t.seed, t.val_macro_f1))}); "
-                                f"gap {t.gap_f1_obs.mean():.3f} ± {t.gap_f1_obs.std():.3f}.")
+                                f"Macro-F1 validation {t.val_macro_f1.mean():.3f} ± {sd:.3f} "
+                                f"qua {len(t)} seed ({', '.join(f'{int(x)}: {v:.3f}' for x, v in zip(t.seed, t.val_macro_f1))}); "
+                                f"gap {t.gap_f1_obs.mean():.3f} ± {gap_sd:.3f}.")
         ge = res.tables["grid_expansion"]
         for row in ge.itertuples():
             res.add_finding(f"Mở rộng lưới (§5.3) {row.split_name}/{row.representation}/{MODEL_NAMES[row.model]}: "

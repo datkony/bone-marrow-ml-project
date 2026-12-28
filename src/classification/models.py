@@ -41,8 +41,13 @@ def grid(cfg: dict) -> list[dict]:
     return [dict(zip(g, v)) for v in itertools.product(*g.values())]
 
 
-def make_model(model: str, params: dict, cfg: dict, seed: int):
-    est = ESTIMATORS[model](**(cfg.get("fixed") or {}), **params)
+def fixed_for(cfg: dict, rep: str | None = None) -> dict:
+    """Tham số khóa của mô hình; `fixed_by_representation.<rep>` ghi đè cho một biểu diễn (vd raw tốn nhiều iter hơn)."""
+    return {**(cfg.get("fixed") or {}), **((cfg.get("fixed_by_representation") or {}).get(rep) or {})}
+
+
+def make_model(model: str, params: dict, cfg: dict, seed: int, rep: str | None = None):
+    est = ESTIMATORS[model](**fixed_for(cfg, rep), **params)
     if "random_state" in est.get_params():
         est.set_params(random_state=seed)
     return est
@@ -52,9 +57,9 @@ def param_text(params: dict) -> str:
     return json.dumps(params, ensure_ascii=False, sort_keys=True)
 
 
-def fit_model(model: str, params: dict, cfg: dict, seed: int, x, y):
+def fit_model(model: str, params: dict, cfg: dict, seed: int, x, y, rep: str | None = None):
     """Fit một cấu hình; trả (estimator, {fit_seconds, peak_python_mb, converged, max_iter_used})."""
-    est = make_model(model, params, cfg, seed)
+    est = make_model(model, params, cfg, seed, rep)
     for attempt in range(2):
         tracemalloc.start()
         t0 = time.perf_counter()
@@ -104,8 +109,11 @@ def per_class(y_true, y_pred, labels) -> tuple[pd.DataFrame, pd.DataFrame]:
 def _rank(g: pd.DataFrame, tolerance: float, score_col: str, minority_col: str, sd_col: str | None) -> pd.DataFrame:
     """§5.3 dòng 152: score cao nhất; chênh ≤ tolerance coi là hòa → recall nhóm lớp ít mẫu →
     (nếu có nhiều seed) SD Macro-F1 qua seed nhỏ nhất → thời gian predict → peak RAM."""
-    tie = g[g[score_col] >= g[score_col].max() - tolerance].fillna({minority_col: 0, "predict_seconds": 0, "peak_python_mb": 0})
-    keys = [minority_col] + ([sd_col] if sd_col else []) + ["predict_seconds", "peak_python_mb"]
+    tie = g[g[score_col] >= g[score_col].max() - tolerance].copy()
+    # `agg` đặt tên cột thời gian/RAM là `predict`, `ram` (không phải tên gốc `predict_seconds`, `peak_python_mb`).
+    fill = {c: 0 for c in (minority_col, sd_col, "predict", "ram") if c is not None and c in tie.columns}
+    tie = tie.fillna(fill)
+    keys = [minority_col] + ([sd_col] if sd_col else []) + ["predict", "ram"]
     asc = [False] + ([True] if sd_col else []) + [True, True]
     return tie.sort_values(keys, ascending=asc)
 

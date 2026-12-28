@@ -4,6 +4,8 @@
 # Split/tập lớp lấy từ results/splits (configs/splits.yaml): donor 7/1/1 + random 4:1, 7:3, 6:4 × 3 seed (30, 42, 52).
 classification:
   protocols: ["donor", "random"]
+  random_ratios: null          # lọc tỷ lệ random (vd ["RATIO_4_1"]); null = tất cả RATIO_ORDER
+  random_seeds: null           # lọc seed random (vd [30]); null = tất cả SEED_ORDER (30, 42, 52)
   representations: ["raw", "pca", "totalvi"]   # raw P = 2.134 (A); PCA-90 (pca.evr_target, trọng số khối pca.modality_weighting,
                                                 # fit trên split-train); totalVI n_latent = src.totalvi.encoder.selected_n_latent()
   representations_by_protocol:                 # §6 dòng 190: totalVI KHÔNG triển khai trong nhánh random
@@ -51,4 +53,6 @@ classification:
         C: [0.1, 1.0, 10.0]
         class_weight: [null, balanced]
       expand_at_edge: {C: 10}
-      fixed: {max_iter: 5000, tol: 1.0e-4, dual: false}   # dual=false (primal) bat buoc khi n_samples >> n_features (70k >> 2134), tranh liblinear dual O(n_samples^2) treo.
+      fixed: {max_iter: 5000, tol: 1.0e-4, dual: false}   # dual=false (primal) bắt buộc khi n_samples >> n_features
+      fixed_by_representation:                              # raw (2134 chiều, 52k-69k mẫu): liblinear rất chậm ở tol chặt; tol=1.0/max_iter=200 hội tụ và cho ~1h/tập (bench RATIO_6_4_s30). PCA/totalVI giữ mặc định.
+        raw: {max_iter: 200, tol: 1.0, dual: false}
