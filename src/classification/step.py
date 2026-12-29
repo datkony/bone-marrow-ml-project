@@ -328,16 +328,30 @@ class ClassificationStep(EDAStep):
             return
         th = self.params["overfitting"]
         need = math.ceil(th["seed_fraction"] * 3)
-        cols = []
-        for (split, rep, m), t in s.groupby(["split_name", "representation", "model"], sort=False):
+        stat_cols = ["n_seeds", "seed_sd_val_macro_f1", "seed_sd_gap_f1_obs",
+                     "n_seeds_val_lower", "n_seeds_gap_ge_threshold", "overfit_flag"]
+        stats = pd.DataFrame(index=s.index, columns=stat_cols)
+        # Nhóm theo (protocol, ratio, representation, model): với random các seed khác nhau có split_name
+        # khác nhau (RATIO_x_y_s30/s42/s52) nhưng chung ratio nên mới tính được mean/SD/cờ qua 3 seed.
+        for _, t in s.groupby(["protocol", "ratio", "representation", "model"], sort=False, dropna=False):
             n = len(t)
             lower = int((t.gap_f1_obs > 0).sum())
             big = int((t.gap_f1_obs >= th["gap"]).sum())
-            flag = (t.protocol == "random").all() and n == 3 and big >= need
-            cols.append({"n_seeds": n, "seed_sd_val_macro_f1": t.val_macro_f1.std() if n > 1 else 0.0,
-                         "seed_sd_gap_f1_obs": t.gap_f1_obs.std() if n > 1 else 0.0,
-                         "n_seeds_val_lower": lower, "n_seeds_gap_ge_threshold": big, "overfit_flag": flag})
-        res.tables["summary"] = pd.concat([s, pd.DataFrame(cols)], axis=1)
+            flag = bool((t.protocol == "random").all() and n == 3 and big >= need)
+            stats.loc[t.index] = [
+                n,
+                float(t.val_macro_f1.std()) if n > 1 else 0.0,
+                float(t.gap_f1_obs.std()) if n > 1 else 0.0,
+                lower,
+                big,
+                flag,
+            ]
+        for c in ("n_seeds", "n_seeds_val_lower", "n_seeds_gap_ge_threshold"):
+            stats[c] = stats[c].astype(int)
+        for c in ("seed_sd_val_macro_f1", "seed_sd_gap_f1_obs"):
+            stats[c] = stats[c].astype(float)
+        stats["overfit_flag"] = stats["overfit_flag"].astype(bool)
+        res.tables["summary"] = pd.concat([s, stats], axis=1)
         g = res.tables["grid_results"]
         g = g[g.model != "dummy"]
         keys = ["protocol", "ratio", "representation", "model", "params"]
