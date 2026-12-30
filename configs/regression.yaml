@@ -1,0 +1,18 @@
+regression:
+  evaluation: holdout
+  splits_from: configs/splits.yaml
+  representations_by_protocol:
+    donor: [raw, pca_one_third, totalvi]
+    random: [raw, pca_one_third]
+  teacher:
+    model: logistic_regression
+    representation: raw
+    train_target: in_sample
+    min_score_variance: 1.0e-8
+  baseline: train_mean
+  ridge:
+    alpha: [0.1, 1, 10, 100]
+  random_forest:
+    n_estimators: 100
+    max_depth: [10, 20]
+    min_samples_leaf: [5, 10]

@@ -1,4 +1,4 @@
-# PCA theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.2 (dòng 99–111).
+# Giao thức v2 — Proposal_do_an_hoc_may_ban_cuoi_cung-2.md
 pca:
   # --- pipeline (src/reduction/pca.py, python -m src.main) ---
   evr_thresholds: [0.80, 0.90, 0.95]  # §5.2: báo cáo số PC đạt 80/90/95% EVR tích lũy trên train
@@ -7,9 +7,7 @@ pca:
   mi_neighbors: [3, 5, 10]            # §5.2: mutual_info_classif n_neighbors (5 = chính, 3/10 = độ nhạy)
   n_plot_cells: 5000                  # số tế bào train lấy mẫu để vẽ/silhouette, dùng chung mọi biểu diễn (lựa chọn của nhóm)
   seed: 30                            # §5.2: random_state=30
-  modality_weighting: B               # §5.1: A = ghép khối z-score; B = mỗi khối × 1/sqrt(Tr Σ̂_train). Khóa B cho nhánh PCA
-                                      # (bước PCA + PCA fit lại theo fold trong classification): B đạt điều kiện chuyển A → B
-                                      # (modality_weighting: +0,037, 3/3 fold). Raw P = 2.134 giữ A (§5.3, quyết định của nhóm)
+  modality_weighting: A               # §5.1 baseline, kiểm tra B riêng trên hold-out
   n_save: 64                          # số PC lưu vào embeddings/pca.npz cho totalvi_eval (≥ n_latent lớn nhất; lựa chọn của nhóm)
 
   # --- notebooks 03_pca / 04_decisiontree / 05_naivebayes của Trang: KHÔNG DÙNG (giữ để tham khảo) ---

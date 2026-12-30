@@ -1,12 +1,12 @@
 """
-Chia dữ liệu theo Proposal_do_an_hoc_may_ban_cuoi_cung.md; cấu hình: configs/splits.yaml; lý thuyết: docs/splits.md.
+Chia dữ liệu theo Proposal_do_an_hoc_may_ban_cuoi_cung-2.md; cấu hình: configs/splits.yaml; lý thuyết: docs/splits.md.
 
 Thứ tự (§4, §6): donor 7/1/1 (Bảng 2) → donor CV 3 fold trên 7 donor train (StratifiedGroupKFold, GroupKFold nếu
-không khả thi) → q_max, m = q_max + 2, C_train chỉ từ nhãn 7 donor train → random split trong C_train ∩ 7 donor train.
+không khả thi) → C_train theo m_final trên 7 donor train → random hold-out trong C_train trên 9 donor.
 
 Đầu ra (results/splits/tables/assignments.csv), mỗi tế bào một dòng: `in_scope` (nhãn ∈ C_train), `donor_part`,
 `donor_cv_fold` (mọi tế bào donor train), mỗi cột random `<RATIO>_s<seed>`: "" = không thuộc random split,
-"V" = validation, "0/1/2" = fold CV trong train.
+"V" = validation, "T" = train.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
-from sklearn.model_selection import GroupKFold, StratifiedGroupKFold, StratifiedKFold, train_test_split
+from sklearn.model_selection import GroupKFold, StratifiedGroupKFold, train_test_split
 
 from src.eda.base import ROOT, EDAContext, EDAResult, EDAStep
 from src.eda.plots import LINE_C, OKABE, heatmap_text, suptitle
@@ -54,10 +54,10 @@ class SplitStep(EDAStep):
         tr = np.flatnonzero(part == "train")
 
         splitter, q_max = self._donor_cv(res, a, y, donor, tr)
-        scope = self._class_scope(res, y[tr], donor[tr], q_max)
+        scope = self._class_scope(res, y[tr], donor[tr])
         a["in_scope"] = np.isin(y, scope)
         self._donor_partition(res, a, y, donor, scope)
-        rows = [self._random(res, a, y, name, ts, seed)
+        rows = [self._random(res, a, y, donor, name, ts, seed)
                 for name, ts in self.params["random_ratios"].items() for seed in self.params["random_seeds"]]
         res.add_table("random_split_summary", pd.DataFrame(rows))
         self._manifest(res, a, y, donor, scope, splitter, q_max)
@@ -109,9 +109,9 @@ class SplitStep(EDAStep):
             f"{getattr(r, f'n_val_outside_mf{mf}'):,} tế bào fold-val ngoài tập lớp" for r in t.itertuples()) + ".")
         return name, q_max
 
-    # §4: C_train chỉ từ nhãn 7 donor train, m = q_max + 2
-    def _class_scope(self, res, y_tr, d_tr, q_max) -> np.ndarray:
-        m = q_max + self.params["m_offset"]
+    # §4: C_train chỉ từ nhãn 7 donor train, m cố định theo cấu hình
+    def _class_scope(self, res, y_tr, d_tr) -> np.ndarray:
+        m = self.params["m_final"]
         scope = classes_in_donors(y_tr, d_tr, m)
         t = pd.DataFrame({"n_donors_train": donors_per_class(y_tr, d_tr)})
         for c in self.params["min_cells_sensitivity"]:
@@ -121,10 +121,10 @@ class SplitStep(EDAStep):
         res.add_table("class_scope", t.rename_axis("cell_type").reset_index().sort_values(["in_C_train", "n_cells_train"],
                                                                                       ascending=False))
         res.add_check("C_train khác rỗng và m ≤ số donor train", len(scope) > 0 and m <= len(set(d_tr)),
-                      f"m = {q_max} + {self.params['m_offset']} = {m}; |C_train| = {len(scope)}")
+                      f"m = {m}; |C_train| = {len(scope)}")
         sens = ", ".join(f"≥{c} tế bào/donor: {(t[f'n_donors_ge{c}_cells'] >= m).sum()} lớp"
                          for c in self.params["min_cells_sensitivity"])
-        res.add_finding(f"C_train (m = q_max + {self.params['m_offset']} = {m}, chỉ nhãn 7 donor train): {len(scope)} lớp, "
+        res.add_finding(f"C_train (m = {m}, chỉ nhãn 7 donor train): {len(scope)} lớp, "
                         f"{t.n_cells_train[t.in_C_train].sum():,}/{len(y_tr):,} tế bào train. Độ nhạy ngưỡng tế bào: {sens}.")
         return scope
 
@@ -149,10 +149,12 @@ class SplitStep(EDAStep):
             f"{r.donor_part} {r.n_in_C_train:,} tế bào (ngoài C_train {r.n_outside_C_train:,}), coverage {r.coverage:.1%}"
             + (f", vắng: {r.absent_classes.replace(';', ', ')}" if r.absent_classes else "") for r in tab.itertuples()) + ".")
 
-    # §6: random split chỉ trong C_train ∩ 7 donor train, phân tầng + CV trong train
-    def _random(self, res, a, y, name, ts, seed) -> dict:
+    # §6: random hold-out trên C_train, phân tầng theo lớp
+    def _random(self, res, a, y, donor, name, ts, seed) -> dict:
         col = f"{name}_s{seed}"
-        idx = np.flatnonzero(a.in_scope & (a.donor_part == "train"))
+        if self.params["random_population"] != "all_donors" or self.params["random_cv_folds"] != 0:
+            raise ValueError("Expected a nine-donor random hold-out without CV")
+        idx = np.flatnonzero(a.in_scope.to_numpy())
         a[col] = ""
         row = {"config": col, "test_size": ts, "seed": seed}
         try:
@@ -161,15 +163,13 @@ class SplitStep(EDAStep):
             res.add_check(f"{col}: chia phân tầng khả thi", False, str(e))
             return row | {"status": f"lỗi: {e}"}
         a.loc[val, col] = "V"
-        cv = StratifiedKFold(self.params["random_cv_folds"], shuffle=True, random_state=seed)
-        for f, (_, v) in enumerate(cv.split(fit, y[fit])):
-            a.loc[fit[v], col] = str(f)
+        a.loc[fit, col] = "T"
         pt, pv = (pd.Series(y[i]).value_counts(normalize=True) for i in (fit, val))
         diff = pt.sub(pv, fill_value=0).abs().max()
         res.add_check(f"{col}: phân tầng giữ tỷ lệ lớp", diff <= self.params["max_prop_diff"] and pt.size == pv.size,
                       f"max|Δp| = {diff:.4f}; lớp train/val = {pt.size}/{pv.size}")
-        held = set(a.donor_part[a[col] != ""])
-        res.add_check(f"{col}: chỉ chứa tế bào 7 donor train (không 13272/28045)", held == {"train"}, f"donor_part = {sorted(held)}")
+        ctx_donors = len(np.unique(donor[idx]))
+        res.add_check(f"{col}: đủ cả 9 donor", ctx_donors == 9, f"{ctx_donors} donor")
         return row | {"status": "ok", "n_train": len(fit), "n_val": len(val), "max_prop_diff": diff}
 
     # §6: lưu seed, checksum, danh sách lớp, mã tế bào từng split
@@ -177,8 +177,8 @@ class SplitStep(EDAStep):
         import sklearn
 
         obs = pd.DataFrame({"cell_id": a.cell_id, "donor": donor, "cell_type": y})
-        info = {"donor_cv_splitter": splitter, "q_max": q_max, "m": q_max + self.params["m_offset"],
-                "m_f": self.params["fold_min_donors"], "random_splitter": "train_test_split(stratify) + StratifiedKFold",
+        info = {"donor_cv_splitter": splitter, "q_max": q_max, "m": self.params["m_final"],
+                "m_f": self.params["fold_min_donors"], "random_splitter": "train_test_split(stratify), all_donors",
                 "random_seeds": self.params["random_seeds"], "n_classes_C_train": len(scope), "C_train": ";".join(scope),
                 "sklearn": sklearn.__version__, "input_obs_sha256": _sha(obs), "assignments_sha256": _sha(a)}
         res.add_table("assignments", a)
@@ -225,7 +225,7 @@ class SplitStep(EDAStep):
             ax.set(xscale="log", yscale="log", title=name, xlabel="Tỷ lệ lớp ở train")
         axes[0].set(ylabel="Tỷ lệ lớp ở validation")
         axes[0].legend(fontsize=8)
-        n = int((a.in_scope & (a.donor_part == "train")).sum())
-        suptitle(fig, "Random split: tỷ lệ lớp train so với validation", n, "C_train ∩ 7 donor train")
+        n = int(a.in_scope.sum())
+        suptitle(fig, "Random split: tỷ lệ lớp train so với validation", n, "C_train, 9 donor")
         res.add_figure("random_stratification", fig, f"Tỷ lệ từng lớp train vs validation, {len(ratios)} tỷ lệ × "
                                                      f"{len(seeds)} seed, n = {n:,}.")

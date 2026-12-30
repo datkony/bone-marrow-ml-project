@@ -1,0 +1,4 @@
+﻿fold,train_donors,n_train_cells,n_val_cells,n_latent,epochs,resumed_from_epoch,early_stopped,seconds,s_per_epoch,peak_rss_gb,max_epochs,best_epoch,n_jobs,threads_per_job
+fold_0,10886 11466 12710 16710 18303 19593,41192,30669,64,400,0,False,7815.1,19.54,7.010356903076172,400,385,1,4
+fold_1,10886 15078 16710 18303,50875,20986,64,400,0,False,9464.6,23.66,7.010356903076172,400,395,1,4
+fold_2,11466 12710 15078 19593,51655,20206,64,400,363,False,574.1,1.44,7.010356903076172,400,371,1,4

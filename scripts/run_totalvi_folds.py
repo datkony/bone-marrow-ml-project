@@ -11,6 +11,7 @@ Cần results/splits (assignments.csv) và results/reduction/totalvi/selected.js
     caffeinate -i .venv/bin/python scripts/run_totalvi_folds.py > results/logs/totalvi_folds.log 2>&1
 """
 import hashlib, json, os, sys, time
+import argparse
 from pathlib import Path
 import numpy as np, pandas as pd, joblib, anndata as ad
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,18 @@ ns = dict(Path=Path, np=np, pd=pd, joblib=joblib, hashlib=hashlib, os=os, OUT=RO
           TotalVIStep=TotalVIStep, TOTALVI_TRAIN_CONFIG=CFG["train"], TOTALVI_SELECTION_PATH=SELECTED)
 for start in ("TOTALVI_FOLDS_CONFIG", "def _fit(", 'FOLDS_STEP = "totalvi_folds"'):
     exec(next(s for s in src if s.startswith(start)), ns)
-print("config:", ns["TOTALVI_FOLDS_CONFIG"], "| train:", CFG["train"], flush=True)
+parser = argparse.ArgumentParser()
+parser.add_argument("--dimension", type=int, choices=CFG["totalvi"]["n_latent"])
+args = parser.parse_args()
+if args.dimension:
+    # One process per dimension, each walking its own three folds.
+    name = f"totalvi_folds_d{args.dimension}"
+    ns["FOLDS_STEP"] = name
+    ns["selected_n_latent"] = lambda: args.dimension
+    cls = ns["TotalVIFoldsStep"]
+    cls.name = name
+    cls.default_params = {**cls.default_params, "n_jobs": 1, "max_cores": 4}
+print("config:", ns["TotalVIFoldsStep"].default_params, flush=True)
 
 t0 = time.time()
 adata = ad.read_h5ad(ROOT / "data/raw/GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad")
@@ -47,3 +59,5 @@ print(f"checks {len(res.checks) - len(fails)}/{len(res.checks)} pass; fail: {[c.
 for f in res.findings: print(" -", f)
 print(res.tables["training"].to_string())
 print(res.tables["validation_elbo"].to_string())
+if fails:
+    raise SystemExit("Failed validation checks")

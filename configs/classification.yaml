@@ -1,27 +1,28 @@
-# Phân loại theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.3 (dòng 131–143) và §6 (dòng 175–212).
-# Split/tập lớp lấy từ results/splits (configs/splits.yaml): donor 7/1/1 + random 4:1, 7:3, 6:4 (seed 30).
+# Giao thức v2 — Proposal_do_an_hoc_may_ban_cuoi_cung-2.md
+# Tỷ lệ và seed random lấy từ splits.yaml.
 classification:
+  evaluation: holdout
+  random_state_from_split: true
   protocols: ["donor", "random"]
   representations: ["raw", "pca", "totalvi"]   # raw P = 2.134 (A); PCA-90 (pca.evr_target, trọng số khối pca.modality_weighting,
-                                               # fit theo fold/split-train); totalVI n_latent = src.totalvi.encoder.selected_n_latent()
+                                               # fit theo split-train); totalVI n_latent = src.totalvi.encoder.selected_n_latent()
   representations_by_protocol:                 # ghi đè `representations` theo giao thức
-    random: ["raw", "pca"]                     # B1 (quyết định nhóm): encoder totalVI train trên cả 7 donor train ⊃ tế bào random
-                                               # validation; §5.1 yêu cầu train "chỉ trên donor train hoặc train partition tương ứng"
+    random: ["raw", "pca"]
   standardize_latent: false   # kế hoạch không yêu cầu z-score điểm PCA/latent (lựa chọn của nhóm: không chuẩn hóa)
-  n_jobs: 8                   # số cấu hình lưới chạy song song mỗi fold (joblib; lựa chọn của nhóm theo số lõi CPU)
+  n_jobs: 8                   # số cấu hình lưới chạy song song mỗi split (joblib; lựa chọn của nhóm theo số lõi CPU)
   seed: 30                    # random_state của Decision Tree / Logistic (§5.3)
   save_predictions_protocols: ["donor"]   # chỉ lưu dự đoán outer validation của donor (random: bảng quá lớn)
-  calibration_models: ["logistic_regression"]   # §5.3/§6: Brier đa lớp, log-loss (train-CV + outer validation), reliability (donor)
+  calibration_models: ["logistic_regression"]   # §5.3/§6: Brier đa lớp, log-loss (validation), reliability (donor)
   calibration_bins: 10                          # §6: reliability one-vs-rest, 10 khoảng đều trên [0, 1]
-  overfitting: {gap: 0.05, fold_fraction: 0.66} # §6: cờ khi G_F1,obs ≥ 0,05 và fold-val < fold-train ở ≥ ceil(0,66 × 3) = 2 fold
-  runtime_check: {factor: 5, min_seconds: 10}   # I4 (lựa chọn của nhóm): refit > 5 × median fit fold CV (và > 10 s) = bất thường
+  overfitting: {gap: 0.05, min_random_seeds: 2}
+  runtime_check: {factor: 5, min_seconds: 10}   # I4 (lựa chọn của nhóm): refit > 5 × median fit trên cùng split (và > 10 s) = bất thường
 
   models:                     # grid = lưới khảo sát (§5.3 bảng mô hình); fixed = tham số khóa ngoài lưới (§5.3)
     dummy:                    # baseline không học từ feature; không tuning
       enabled: true
       fixed: {strategy: most_frequent}
-    decision_tree:            # đã cài đặt; tắt ở đợt giữa kỳ (yêu cầu môn học: ≥ 2 mô hình hoàn chỉnh) — quyết định của nhóm
-      enabled: false
+    decision_tree:
+      enabled: true
       grid:
         criterion: [gini, entropy]
         max_depth: [10, 20, null]
@@ -37,7 +38,7 @@ classification:
       grid:
         C: [0.1, 1.0, 10.0]
         class_weight: [null, balanced]
-      expand_at_edge: {C: 10}   # §5.3: nghiệm ở biên 0,1/10 → mở rộng đúng một lần (0,01 hoặc 100) trong train-CV
+      expand_at_edge: {C: 10}   # §5.3: nghiệm ở biên 0,1/10 → mở rộng đúng một lần (0,01 hoặc 100) trên validation
       fixed: {penalty: l2, solver: lbfgs, max_iter: 5000, tol: 1.0e-4, multi_class: multinomial}  # sklearn 1.7 còn multi_class (deprecated)
     mlp:                      # không có trong bản cuối cùng (§5.3 "không triển khai MLP"): tắt, giữ cấu hình cũ
       enabled: false
@@ -46,4 +47,10 @@ classification:
         alpha: [1.0e-4, 1.0e-3]
       fixed: {batch_size: 512, learning_rate_init: 1.0e-3, max_iter: 100, early_stopping: true, n_iter_no_change: 8,
               validation_fraction: 0.1}
-    # linear_svc: §5.3 có LinearSVC — để cuối kỳ theo quyết định của nhóm (chưa cài đặt)
+    linear_svc:
+      enabled: true
+      grid:
+        C: [0.1, 1.0, 10.0]
+        class_weight: [null, balanced]
+      expand_at_edge: {C: 10}
+      fixed: {max_iter: 10000, tol: 1.0e-4}

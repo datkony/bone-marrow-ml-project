@@ -1,4 +1,4 @@
-# Tiền xử lý nhánh PCA theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.1. Fit trên toàn bộ tế bào donor train (§6 Bảng 2).
+# Giao thức v2 — Proposal_do_an_hoc_may_ban_cuoi_cung-2.md
 preprocessing:
   target_sum: 10000      # §5.1: normalize_total trên toàn bộ gene về 10.000, rồi log1p, rồi lấy HVG đã khóa
   n_hvg: 2000            # §5.1: 2.000 HVG từ RNA (+ 134 ADT = 2.134 đặc trưng)
