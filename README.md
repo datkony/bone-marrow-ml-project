@@ -60,6 +60,8 @@ Bộ **Bone Marrow CITE-seq** từ [NCBI GEO — GSE194122](https://www.ncbi.nlm
 | [`TotalVI Models/totalvi_model_d16.pt`](https://drive.google.com/file/d/1TJL2AalhW6biUHDrCH0zCAm7NkUaKob7/view) | 11 MB | `results/reduction/totalvi/models/d16/model.pt` (đổi tên) | Khi cần mã hóa tế bào mới (donor test) |
 | [`TotalVI Models/totalvi_model_d32.pt`](https://drive.google.com/file/d/1mVeOEcZuZm6n_XdElDkZ4D_VOdWRwwbV/view) | 11 MB | `results/reduction/totalvi/models/d32/model.pt` (đổi tên) | như trên |
 | [`TotalVI Models/totalvi_model_d64.pt`](https://drive.google.com/file/d/1VrugsRKyEk5irZZwn1jSAOTc9Se3Q988/view) | 12 MB | `results/reduction/totalvi/models/d64/model.pt` (đổi tên) | như trên |
+| `TotalVI Folds/fold_0.npz`, `fold_1.npz`, `fold_2.npz` (chưa tải lên — TODO) | 11 MB mỗi file | `results/reduction/totalvi_folds/embeddings/` | Có, để phân loại totalVI trong donor CV với encoder theo fold mà không train lại (`scripts/run_totalvi_folds.py`, ~1,5 giờ CPU) |
+| `TotalVI Folds/totalvi_fold_<k>_model.pt` (chưa tải lên — TODO) | 10 MB mỗi file | `results/reduction/totalvi_folds/models/fold_<k>/model.pt` (đổi tên) | Khi cần mã hóa lại |
 
 - Đường dẫn file dữ liệu khai báo trong `configs/data.yml`.
 - `n_latent` được chọn theo ELBO trên donor validation (§5.1): **16** (ELBO/tế bào: d16 −1.379,7; d32 −1.388,8; d64 −1.383,5); đọc bằng `src.totalvi.encoder.selected_n_latent()`.

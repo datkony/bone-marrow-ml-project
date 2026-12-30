@@ -1,0 +1,103 @@
+﻿cell_type,precision,recall,f1_score,support,protocol,split_name,representation,model
+B1 B IGKC+,0.0,0.0,0.0,77,donor,donor_7_1_1,totalvi,dummy
+B1 B IGKC-,0.0,0.0,0.0,62,donor,donor_7_1_1,totalvi,dummy
+CD14+ Mono,0.016112494507104145,1.0,0.031713997405218394,110,donor,donor_7_1_1,totalvi,dummy
+CD16+ Mono,0.0,0.0,0.0,147,donor,donor_7_1_1,totalvi,dummy
+CD4+ T activated,0.0,0.0,0.0,676,donor,donor_7_1_1,totalvi,dummy
+CD4+ T activated integrinB7+,0.0,0.0,0.0,91,donor,donor_7_1_1,totalvi,dummy
+CD4+ T naive,0.0,0.0,0.0,470,donor,donor_7_1_1,totalvi,dummy
+CD8+ T CD49f+,0.0,0.0,0.0,87,donor,donor_7_1_1,totalvi,dummy
+CD8+ T CD57+ CD45RA+,0.0,0.0,0.0,49,donor,donor_7_1_1,totalvi,dummy
+CD8+ T CD57+ CD45RO+,0.0,0.0,0.0,257,donor,donor_7_1_1,totalvi,dummy
+CD8+ T CD69+ CD45RA+,0.0,0.0,0.0,38,donor,donor_7_1_1,totalvi,dummy
+CD8+ T CD69+ CD45RO+,0.0,0.0,0.0,175,donor,donor_7_1_1,totalvi,dummy
+CD8+ T TIGIT+ CD45RA+,0.0,0.0,0.0,90,donor,donor_7_1_1,totalvi,dummy
+CD8+ T TIGIT+ CD45RO+,0.0,0.0,0.0,87,donor,donor_7_1_1,totalvi,dummy
+CD8+ T naive,0.0,0.0,0.0,403,donor,donor_7_1_1,totalvi,dummy
+Erythroblast,0.0,0.0,0.0,154,donor,donor_7_1_1,totalvi,dummy
+G/M prog,0.0,0.0,0.0,165,donor,donor_7_1_1,totalvi,dummy
+HSC,0.0,0.0,0.0,210,donor,donor_7_1_1,totalvi,dummy
+ILC1,0.0,0.0,0.0,99,donor,donor_7_1_1,totalvi,dummy
+Lymph prog,0.0,0.0,0.0,355,donor,donor_7_1_1,totalvi,dummy
+MAIT,0.0,0.0,0.0,157,donor,donor_7_1_1,totalvi,dummy
+MK/E prog,0.0,0.0,0.0,138,donor,donor_7_1_1,totalvi,dummy
+NK,0.0,0.0,0.0,605,donor,donor_7_1_1,totalvi,dummy
+Naive CD20+ B IGKC+,0.0,0.0,0.0,718,donor,donor_7_1_1,totalvi,dummy
+Naive CD20+ B IGKC-,0.0,0.0,0.0,372,donor,donor_7_1_1,totalvi,dummy
+Normoblast,0.0,0.0,0.0,61,donor,donor_7_1_1,totalvi,dummy
+Plasma cell IGKC+,0.0,0.0,0.0,20,donor,donor_7_1_1,totalvi,dummy
+Plasma cell IGKC-,0.0,0.0,0.0,5,donor,donor_7_1_1,totalvi,dummy
+Proerythroblast,0.0,0.0,0.0,341,donor,donor_7_1_1,totalvi,dummy
+Reticulocyte,0.0,0.0,0.0,127,donor,donor_7_1_1,totalvi,dummy
+T reg,0.0,0.0,0.0,60,donor,donor_7_1_1,totalvi,dummy
+Transitional B,0.0,0.0,0.0,348,donor,donor_7_1_1,totalvi,dummy
+cDC2,0.0,0.0,0.0,41,donor,donor_7_1_1,totalvi,dummy
+pDC,0.0,0.0,0.0,32,donor,donor_7_1_1,totalvi,dummy
+B1 B IGKC+,0.5769230769230769,0.38961038961038963,0.46511627906976744,77,donor,donor_7_1_1,totalvi,gaussian_nb
+B1 B IGKC-,0.4666666666666667,0.3387096774193548,0.3925233644859813,62,donor,donor_7_1_1,totalvi,gaussian_nb
+CD14+ Mono,0.9801980198019802,0.9,0.9383886255924171,110,donor,donor_7_1_1,totalvi,gaussian_nb
+CD16+ Mono,0.9864864864864865,0.9931972789115646,0.9898305084745763,147,donor,donor_7_1_1,totalvi,gaussian_nb
+CD4+ T activated,0.9094202898550725,0.742603550295858,0.8175895765472313,676,donor,donor_7_1_1,totalvi,gaussian_nb
+CD4+ T activated integrinB7+,0.4745762711864407,0.6153846153846154,0.5358851674641149,91,donor,donor_7_1_1,totalvi,gaussian_nb
+CD4+ T naive,0.9316770186335404,0.9574468085106383,0.944386149003148,470,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T CD49f+,0.5238095238095238,0.7586206896551724,0.6197183098591549,87,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T CD57+ CD45RA+,0.358974358974359,0.8571428571428571,0.5060240963855421,49,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T CD57+ CD45RO+,0.8012048192771084,0.5175097276264592,0.6288416075650118,257,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T CD69+ CD45RA+,0.21568627450980393,0.868421052631579,0.34554973821989526,38,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T CD69+ CD45RO+,0.5965909090909091,0.6,0.5982905982905983,175,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T TIGIT+ CD45RA+,0.8181818181818182,0.4,0.5373134328358209,90,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T TIGIT+ CD45RO+,0.11290322580645161,0.08045977011494253,0.09395973154362416,87,donor,donor_7_1_1,totalvi,gaussian_nb
+CD8+ T naive,0.981081081081081,0.9007444168734491,0.9391979301423027,403,donor,donor_7_1_1,totalvi,gaussian_nb
+Erythroblast,0.99,0.6428571428571429,0.7795275590551181,154,donor,donor_7_1_1,totalvi,gaussian_nb
+G/M prog,0.8607594936708861,0.8242424242424242,0.8421052631578947,165,donor,donor_7_1_1,totalvi,gaussian_nb
+HSC,0.6490683229813664,0.9952380952380953,0.7857142857142857,210,donor,donor_7_1_1,totalvi,gaussian_nb
+ILC1,0.9733333333333334,0.7373737373737373,0.8390804597701149,99,donor,donor_7_1_1,totalvi,gaussian_nb
+Lymph prog,0.9136125654450262,0.9830985915492958,0.9470827679782904,355,donor,donor_7_1_1,totalvi,gaussian_nb
+MAIT,0.8974358974358975,0.89171974522293,0.8945686900958466,157,donor,donor_7_1_1,totalvi,gaussian_nb
+MK/E prog,0.8026315789473685,0.4420289855072464,0.5700934579439252,138,donor,donor_7_1_1,totalvi,gaussian_nb
+NK,0.9915540540540541,0.9702479338842975,0.9807852965747702,605,donor,donor_7_1_1,totalvi,gaussian_nb
+Naive CD20+ B IGKC+,0.6078224101479915,0.8008356545961003,0.6911057692307693,718,donor,donor_7_1_1,totalvi,gaussian_nb
+Naive CD20+ B IGKC-,0.14285714285714285,0.008064516129032258,0.015267175572519083,372,donor,donor_7_1_1,totalvi,gaussian_nb
+Normoblast,0.9464285714285714,0.8688524590163934,0.905982905982906,61,donor,donor_7_1_1,totalvi,gaussian_nb
+Plasma cell IGKC+,0.6923076923076923,0.9,0.782608695652174,20,donor,donor_7_1_1,totalvi,gaussian_nb
+Plasma cell IGKC-,0.6,0.6,0.6,5,donor,donor_7_1_1,totalvi,gaussian_nb
+Proerythroblast,0.8459530026109661,0.9501466275659824,0.8950276243093923,341,donor,donor_7_1_1,totalvi,gaussian_nb
+Reticulocyte,0.9328358208955224,0.984251968503937,0.9578544061302682,127,donor,donor_7_1_1,totalvi,gaussian_nb
+T reg,0.5321100917431193,0.9666666666666667,0.6863905325443787,60,donor,donor_7_1_1,totalvi,gaussian_nb
+Transitional B,0.6779324055666004,0.9798850574712644,0.8014101057579318,348,donor,donor_7_1_1,totalvi,gaussian_nb
+cDC2,0.9210526315789473,0.8536585365853658,0.8860759493670886,41,donor,donor_7_1_1,totalvi,gaussian_nb
+pDC,1.0,1.0,1.0,32,donor,donor_7_1_1,totalvi,gaussian_nb
+B1 B IGKC+,0.5714285714285714,0.1038961038961039,0.17582417582417584,77,donor,donor_7_1_1,totalvi,logistic_regression
+B1 B IGKC-,0.36752136752136755,0.6935483870967742,0.48044692737430167,62,donor,donor_7_1_1,totalvi,logistic_regression
+CD14+ Mono,1.0,0.7909090909090909,0.883248730964467,110,donor,donor_7_1_1,totalvi,logistic_regression
+CD16+ Mono,0.9671052631578947,1.0,0.9832775919732442,147,donor,donor_7_1_1,totalvi,logistic_regression
+CD4+ T activated,0.9557291666666666,0.5428994082840237,0.6924528301886792,676,donor,donor_7_1_1,totalvi,logistic_regression
+CD4+ T activated integrinB7+,0.2924901185770751,0.8131868131868132,0.43023255813953487,91,donor,donor_7_1_1,totalvi,logistic_regression
+CD4+ T naive,0.9823008849557522,0.9446808510638298,0.9631236442516269,470,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T CD49f+,0.5789473684210527,0.8850574712643678,0.7,87,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T CD57+ CD45RA+,0.3262411347517731,0.9387755102040817,0.4842105263157895,49,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T CD57+ CD45RO+,0.7861635220125787,0.48638132295719844,0.6009615384615384,257,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T CD69+ CD45RA+,0.19473684210526315,0.9736842105263158,0.32456140350877194,38,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T CD69+ CD45RO+,0.6440677966101694,0.6514285714285715,0.6477272727272727,175,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T TIGIT+ CD45RA+,0.6857142857142857,0.26666666666666666,0.384,90,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T TIGIT+ CD45RO+,0.23728813559322035,0.16091954022988506,0.1917808219178082,87,donor,donor_7_1_1,totalvi,logistic_regression
+CD8+ T naive,0.9709762532981531,0.913151364764268,0.9411764705882353,403,donor,donor_7_1_1,totalvi,logistic_regression
+Erythroblast,1.0,0.2987012987012987,0.46,154,donor,donor_7_1_1,totalvi,logistic_regression
+G/M prog,0.8271604938271605,0.8121212121212121,0.8195718654434251,165,donor,donor_7_1_1,totalvi,logistic_regression
+HSC,0.6864686468646864,0.9904761904761905,0.8109161793372319,210,donor,donor_7_1_1,totalvi,logistic_regression
+ILC1,0.935064935064935,0.7272727272727273,0.8181818181818182,99,donor,donor_7_1_1,totalvi,logistic_regression
+Lymph prog,0.9554317548746518,0.9661971830985916,0.9607843137254902,355,donor,donor_7_1_1,totalvi,logistic_regression
+MAIT,0.9,0.9171974522292994,0.9085173501577287,157,donor,donor_7_1_1,totalvi,logistic_regression
+MK/E prog,0.7010309278350515,0.4927536231884058,0.5787234042553191,138,donor,donor_7_1_1,totalvi,logistic_regression
+NK,0.9914236706689536,0.9553719008264463,0.9730639730639731,605,donor,donor_7_1_1,totalvi,logistic_regression
+Naive CD20+ B IGKC+,0.6244019138755981,0.7270194986072424,0.6718146718146718,718,donor,donor_7_1_1,totalvi,logistic_regression
+Naive CD20+ B IGKC-,0.33620689655172414,0.10483870967741936,0.1598360655737705,372,donor,donor_7_1_1,totalvi,logistic_regression
+Normoblast,0.8656716417910447,0.9508196721311475,0.90625,61,donor,donor_7_1_1,totalvi,logistic_regression
+Plasma cell IGKC+,0.5862068965517241,0.85,0.6938775510204082,20,donor,donor_7_1_1,totalvi,logistic_regression
+Plasma cell IGKC-,0.4,0.4,0.4,5,donor,donor_7_1_1,totalvi,logistic_regression
+Proerythroblast,0.7548543689320388,0.9120234604105572,0.8260292164674635,341,donor,donor_7_1_1,totalvi,logistic_regression
+Reticulocyte,0.9615384615384616,0.984251968503937,0.9727626459143969,127,donor,donor_7_1_1,totalvi,logistic_regression
+T reg,0.3841059602649007,0.9666666666666667,0.5497630331753555,60,donor,donor_7_1_1,totalvi,logistic_regression
+Transitional B,0.6927710843373494,0.9913793103448276,0.8156028368794326,348,donor,donor_7_1_1,totalvi,logistic_regression
+cDC2,1.0,0.8048780487804879,0.8918918918918919,41,donor,donor_7_1_1,totalvi,logistic_regression
+pDC,0.967741935483871,0.9375,0.9523809523809523,32,donor,donor_7_1_1,totalvi,logistic_regression

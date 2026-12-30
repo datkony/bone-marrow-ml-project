@@ -18,11 +18,19 @@ set "ID_EMB_D64=1YCPo5S5kf0fouU6Mw1wSI4bMS3NTuSfp"
 set "ID_MODEL_D16=1TJL2AalhW6biUHDrCH0zCAm7NkUaKob7"
 set "ID_MODEL_D32=1mVeOEcZuZm6n_XdElDkZ4D_VOdWRwwbV"
 set "ID_MODEL_D64=1VrugsRKyEk5irZZwn1jSAOTc9Se3Q988"
+rem totalVI theo fold donor CV (scripts/run_totalvi_folds.py; §5.1, §6)
+set "ID_FOLD_EMB_0=TODO"
+set "ID_FOLD_EMB_1=TODO"
+set "ID_FOLD_EMB_2=TODO"
+set "ID_FOLD_MODEL_0=TODO"
+set "ID_FOLD_MODEL_1=TODO"
+set "ID_FOLD_MODEL_2=TODO"
 rem ========================================================
 
 set "PY=.venv\Scripts\python.exe"
 set "DATA=data\raw\GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad"
 set "TV=results\reduction\totalvi"
+set "TVF=results\reduction\totalvi_folds"
 
 call :env || goto :fail
 if /i "%~1"=="download" goto :download_only
@@ -104,6 +112,12 @@ call :get "%ID_EMB_D64%" "%TV%\embeddings\d64.npz" || set "DL_FAIL=1"
 call :get "%ID_MODEL_D16%" "%TV%\models\d16\model.pt" || set "DL_FAIL=1"
 call :get "%ID_MODEL_D32%" "%TV%\models\d32\model.pt" || set "DL_FAIL=1"
 call :get "%ID_MODEL_D64%" "%TV%\models\d64\model.pt" || set "DL_FAIL=1"
+call :get "%ID_FOLD_EMB_0%" "%TVF%\embeddings\fold_0.npz" || set "DL_FAIL=1"
+call :get "%ID_FOLD_EMB_1%" "%TVF%\embeddings\fold_1.npz" || set "DL_FAIL=1"
+call :get "%ID_FOLD_EMB_2%" "%TVF%\embeddings\fold_2.npz" || set "DL_FAIL=1"
+call :get "%ID_FOLD_MODEL_0%" "%TVF%\models\fold_0\model.pt" || set "DL_FAIL=1"
+call :get "%ID_FOLD_MODEL_1%" "%TVF%\models\fold_1\model.pt" || set "DL_FAIL=1"
+call :get "%ID_FOLD_MODEL_2%" "%TVF%\models\fold_2\model.pt" || set "DL_FAIL=1"
 exit /b %DL_FAIL%
 
 rem ---- tai mot tep: %1 = Drive ID, %2 = duong dan dich; tep 0 byte coi nhu chua co ----

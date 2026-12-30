@@ -1,0 +1,722 @@
+﻿cell_type,mean_predicted,fraction_positive,n,n_positive,protocol,split_name,representation,model,source
+B1 B IGKC+,0.0032244230842500853,0.0009006304413089162,6662,77,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC+,0.14526213743049818,0.2641509433962264,53,77,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC+,0.260264591615667,0.40540540540540543,37,77,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC+,0.3469665597938885,0.4864864864864865,37,77,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC+,0.45179096852793005,0.6363636363636364,33,77,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC+,0.5083284856174775,0.6,5,77,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.0053466399715108295,0.0003083564600678384,6486,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.1412504320037407,0.012738853503184714,157,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.2495463243131906,0.2,50,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.3478179470959018,0.1935483870967742,31,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.4538665631827777,0.42592592592592593,54,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.5444777846405324,0.4,45,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC-,0.6272687537850454,0.25,4,62,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.0001186354548456384,0.0004464950141390088,6719,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.15966153958730328,0.875,8,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.2551753813360023,1.0,5,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.3304784604925388,1.0,4,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.44289082065677243,1.0,5,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.5436328747742618,1.0,2,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.6638789012448068,1.0,1,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.7495400471843486,1.0,7,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.8564672112131404,1.0,11,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD14+ Mono,0.9833069674261966,1.0,65,110,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD16+ Mono,4.6801885456749055e-05,0.0,6669,147,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD16+ Mono,0.12601726298400806,0.0,6,147,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD16+ Mono,0.5063865082756879,0.0,1,147,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD16+ Mono,0.7184229664774314,0.0,3,147,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD16+ Mono,0.9991854899594212,0.9932432432432432,148,147,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.0022959295341977754,0.02167282067747632,6229,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.1501545283411527,0.75,88,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.25170392081997106,0.8,65,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.35340180763364876,0.9333333333333333,60,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.4543879116973813,0.875,56,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.5474790754505175,0.90625,64,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.6449981741987304,0.9523809523809523,63,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.7589673286378292,1.0,65,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.8510856140530505,0.9761904761904762,84,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated,0.9432333292967335,1.0,53,676,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.0035408324274503553,0.0006389776357827476,6260,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.14073145853741442,0.02702702702702703,148,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.24740399795098345,0.013333333333333334,75,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.3475093337467464,0.06329113924050633,79,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.44936071848174736,0.1346153846153846,52,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.5495860454929801,0.024390243902439025,41,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.6439553179097616,0.24242424242424243,33,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.7572118822151805,0.1724137931034483,29,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.85404406954153,0.2826086956521739,46,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T activated integrinB7+,0.9459921965259188,0.671875,64,91,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.0008252151253694307,0.0018972332015810276,6325,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.14944361551209745,0.18518518518518517,27,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.23422223417179566,0.18181818181818182,11,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.3514981163910229,0.5714285714285714,14,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.4565714252231113,0.9090909090909091,11,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.5490878612207967,0.5714285714285714,7,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.6456534214188956,0.9333333333333333,15,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.7560428799023811,0.9655172413793104,29,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.8578661288469468,0.9841269841269841,63,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD4+ T naive,0.9722524131120791,1.0,325,470,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.005138170194737112,0.00046282011724776306,6482,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.1369580713486436,0.0,127,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.24369341883945903,0.07017543859649122,57,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.3386327432488689,0.125,32,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.4378035953360199,0.21428571428571427,14,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.5451970795741572,0.23076923076923078,13,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.657857638598411,0.375,16,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.761567214904045,0.375,16,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.8616829792755706,0.6086956521739131,23,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD49f+,0.9463879225607273,0.9361702127659575,47,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.0014874381927484947,0.00030543677458766036,6548,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.1454808299546357,0.0,59,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.25077496258951154,0.0,44,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.3422234509505982,0.02631578947368421,38,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.45072927808269925,0.06666666666666667,30,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.5506148713196852,0.10526315789473684,19,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.6487104542182577,0.15789473684210525,19,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.747872152654754,0.4074074074074074,27,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.8487948601834546,0.6666666666666666,24,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RA+,0.9384659199099451,0.631578947368421,19,49,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.0008804426203934304,0.009724965810667072,6581,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.14811793983521337,0.6551724137931034,29,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.2557066734226596,0.8484848484848485,33,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.3445340228568787,0.8214285714285714,28,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.45461509210530615,0.9230769230769231,26,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.5534741130684869,0.9583333333333334,24,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.646699408063065,0.68,25,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.7452964504212687,0.8461538461538461,26,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.8585139329882556,0.7419354838709677,31,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD57+ CD45RO+,0.9369304838707962,0.5833333333333334,24,257,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.001348951318572442,0.0,6494,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.1440034536065996,0.0,58,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.2439342069166203,0.0,40,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.35352232962702235,0.024390243902439025,41,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.4450578542490484,0.038461538461538464,26,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.5463912186636144,0.0,29,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.6486423252348976,0.045454545454545456,22,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.751912921562188,0.07692307692307693,26,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.8552687592256906,0.23684210526315788,38,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RA+,0.9548584764789053,0.4528301886792453,53,38,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.0015335898089653272,0.003513596089214788,6546,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.14191231205387994,0.2631578947368421,38,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.2497870618053511,0.3,30,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.34930686467891675,0.29411764705882354,34,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.4520810351609158,0.36666666666666664,30,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.5566787826554548,0.6666666666666666,27,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.6399929755400622,0.65625,32,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.7503532802690135,0.7567567567567568,37,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.849337877305641,0.8235294117647058,34,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T CD69+ CD45RO+,0.9286652282746616,0.8947368421052632,19,175,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.0032708829385466646,0.0030120481927710845,6640,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.1433114688768529,0.125,88,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.24662676572966993,0.46808510638297873,47,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.3471454904348481,0.72,25,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.4484577606668111,0.6666666666666666,15,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.5428984167499391,0.8,10,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.6767059750741253,0.0,1,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RA+,0.7544501467613043,1.0,1,90,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.0024120814225549146,0.005296610169491525,6608,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.14201288202683218,0.21649484536082475,97,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.25246880858828463,0.21568627450980393,51,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.34452923372665495,0.2571428571428571,35,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.45043078831099037,0.25,16,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.5502107673126999,0.45454545454545453,11,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.6614064758417516,0.16666666666666666,6,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T TIGIT+ CD45RO+,0.7379008465727322,0.3333333333333333,3,87,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.0008573091760583105,0.0035853468433359316,6415,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.1500174775638599,0.2,20,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.23077966169853215,0.625,8,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.33919190978698127,0.6,5,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.4679304580574376,0.4,5,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.5603441763738686,0.5,4,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.641998792120968,0.7777777777777778,9,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.75649210088723,0.9230769230769231,13,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.8674048342749113,0.896551724137931,29,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+CD8+ T naive,0.9701282456035013,1.0,319,403,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.0003664729649570935,0.009798099762470308,6736,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.13698920454524466,0.8333333333333334,18,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.23902917737586893,1.0,15,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.3575348459756218,1.0,8,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.43683599905159465,1.0,8,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.5662096337398584,1.0,4,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.6520558168905409,1.0,6,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.7476118528124628,1.0,6,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.8669974275436526,1.0,12,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Erythroblast,0.9337804074959354,1.0,14,154,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.0008301167541292423,0.0021141649048625794,6622,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.14919357510568898,0.3076923076923077,26,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.26184524222658145,0.5,10,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.3562932146771428,0.4,5,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.4574923966579785,0.5,6,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.54919439431209,0.4444444444444444,9,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.6501029771358066,0.375,8,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.7441755735220223,0.5,16,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.8498243765678873,0.75,16,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+G/M prog,0.9730424403760765,0.9724770642201835,109,165,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.0010893909943942139,0.0,6458,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.14891027850991154,0.0,31,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.23419562534245505,0.0,15,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.349571727507217,0.08333333333333333,12,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.4574279821094145,0.10526315789473684,19,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.548892819492772,0.0,16,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.6475247053311999,0.0,11,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.7323987510244528,0.06666666666666667,15,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.8614833153877803,0.2222222222222222,27,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+HSC,0.9782749361567599,0.8968609865470852,223,210,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.0008132689203884328,0.002080856123662307,6728,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.14393724519747103,0.3333333333333333,12,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.256963432059511,0.7777777777777778,9,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.3598678806465241,0.75,4,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.49830653868646047,0.0,1,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.564186752142658,1.0,6,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.6648909104251289,0.0,1,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.7280092824177472,1.0,3,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.8700452247303713,0.8333333333333334,6,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+ILC1,0.9793263614149509,1.0,57,99,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.0014693982459935415,0.0003117206982543641,6416,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.1440574245288704,0.13793103448275862,29,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.2450495287390555,0.16666666666666666,12,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.35430177319774603,0.3333333333333333,9,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.43299410517160647,0.3333333333333333,6,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.5633885696166132,0.875,8,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.6540774165085441,0.6,10,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.7580533008400032,0.8125,16,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.8627742334933074,0.96875,32,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Lymph prog,0.9771122190240576,0.986159169550173,289,355,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.0005752267171060254,0.0009037505648441031,6639,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.14064852050887883,0.35714285714285715,14,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.2584617943042105,0.16666666666666666,12,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.35826708538135305,0.0,2,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.40699742601744887,0.0,1,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.5353264592533377,0.8,5,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.642126002950696,0.16666666666666666,6,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.7390566784670588,0.875,8,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.8432680739785092,0.6666666666666666,12,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MAIT,0.975360106319585,0.96875,128,157,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.0018044038493207327,0.006034092623321768,6629,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.13931360469545834,0.3,40,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.2529620458112141,0.37037037037037035,27,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.34249422600433244,0.18181818181818182,22,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.4502501605870209,0.42857142857142855,14,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.5391495494570969,0.3125,16,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.6610198749248614,0.4166666666666667,12,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.7456380601149916,0.5,14,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.8559079257571588,0.9375,16,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+MK/E prog,0.9468285752225525,0.918918918918919,37,138,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.00018700463108188686,0.0017676361883336013,6223,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.1504262240094553,0.6,10,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.24161127434936594,0.8333333333333334,6,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.3616856246212531,1.0,4,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.4228025393145582,1.0,2,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.5342404357809596,0.5,2,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.6336872795790269,0.0,1,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.7528848181803323,1.0,3,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.8609015673776508,0.9090909090909091,11,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+NK,0.9955076741384736,0.9964601769911504,565,605,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.0016911102166373524,0.01097752221641401,5739,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.14803751819594624,0.44155844155844154,77,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.24987970909621612,0.4909090909090909,55,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.3603668338612479,0.5392156862745098,102,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.45875996077370046,0.6546184738955824,249,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.5476987565921896,0.6371308016877637,474,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.6296402678982875,0.5669291338582677,127,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC+,0.724805395930094,0.5,4,718,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.0014890322971164397,0.0029498525073746312,5763,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.14990014545993643,0.18478260869565216,92,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.2602612599423759,0.3111111111111111,180,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.3561450201582334,0.3681917211328976,459,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.4352416838244327,0.3333333333333333,291,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.5362767183589481,0.375,40,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Naive CD20+ B IGKC-,0.6214707112504301,0.5,2,372,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.0004592079781693266,0.00014841199168892847,6738,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.15427097942321455,0.0,11,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.25031724355453683,0.25,8,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.3258556065905638,0.0,5,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.4058959762241845,0.0,1,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.5448464409826569,0.6,5,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.6399879259755288,0.75,4,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.7913040920017488,0.5,2,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.8678085898021538,1.0,1,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Normoblast,0.9845465312974657,0.9615384615384616,52,61,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.0002935481018256415,0.0,6788,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.16059676664415373,0.0,2,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.2509576184338291,0.0,3,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.4530657724800026,0.5,6,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.5375769180866896,1.0,1,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.6502453500379568,0.0,5,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.7696051220458596,0.8,10,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.8494895940429432,0.625,8,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC+,0.9258442543650799,0.75,4,20,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,5.2373206807741276e-05,0.0,6802,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,0.1452927245868917,0.2222222222222222,9,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,0.232690313635114,0.0,8,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,0.3483057424521887,0.5,2,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,0.4772187053584871,0.0,2,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,0.5269376087741285,0.3333333333333333,3,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Plasma cell IGKC-,0.6932350650249144,1.0,1,5,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.000861286665394301,0.000787897888433659,6346,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.1404079235832261,0.08695652173913043,23,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.2681975033698359,0.45454545454545453,22,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.35307637342559306,0.3125,16,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.45194340119203097,0.5,18,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.5454522040460176,0.7857142857142857,14,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.6502665140439952,0.6818181818181818,22,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.756326990686928,0.4827586206896552,29,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.849944120909537,0.5686274509803921,51,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Proerythroblast,0.9712112003482413,0.8426573426573427,286,341,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,9.835482296643782e-05,0.0,6688,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.12626247122566303,0.0,1,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.2258926693558162,0.5,2,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.34585473805046035,0.0,3,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.43267343423454313,0.4,5,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.548116064097676,1.0,3,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.6460601824307287,1.0,2,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.7614914853760597,0.5714285714285714,7,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.8370044084395144,1.0,6,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Reticulocyte,0.978862336587861,0.990909090909091,110,127,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.0031932093301736304,0.0,6486,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.1397911571425719,0.0,111,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.25201260872382275,0.04,50,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.34470673748219893,0.0,32,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.4442640853146411,0.0,26,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.55142761435381,0.0,15,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.6673747471288627,0.0,17,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.7607269584946076,0.3076923076923077,13,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.8469279127062741,0.2857142857142857,14,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+T reg,0.9636935757986669,0.7936507936507936,63,60,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.00127398984556682,0.00016020506247997436,6242,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.1384761460413865,0.0,45,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.25134522975309026,0.09090909090909091,22,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.3489206132547495,0.0,24,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.45239641790951507,0.10526315789473684,19,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.5476548728339485,0.0,12,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.6463258855903145,0.05263157894736842,19,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.7577219737440141,0.10344827586206896,29,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.8620605905226293,0.4418604651162791,43,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+Transitional B,0.9718502091968457,0.8602150537634409,372,348,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.0002252424839994441,0.0001474708745022858,6781,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.17294820203034672,0.25,4,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.2532475709124779,0.6666666666666666,3,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.35793389900215195,0.6666666666666666,6,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.6338602784898157,1.0,1,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.7960615624104698,1.0,1,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.8685930742757421,1.0,3,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+cDC2,0.9817726301606525,1.0,28,41,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+pDC,6.37279816255476e-05,0.00014725371815638345,6791,32,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+pDC,0.14151473208354534,0.25,4,32,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+pDC,0.356515759198061,0.0,1,32,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+pDC,0.7349255500211274,0.0,1,32,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+pDC,0.8840269570642756,1.0,1,32,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+pDC,0.9925426585408799,1.0,29,32,donor,donor_7_1_1,totalvi,logistic_regression,donor validation
+B1 B IGKC+,0.0007884080470015195,0.0005860743027859971,69957,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.14446710523905107,0.1553398058252427,206,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.25313058253472226,0.2182741116751269,197,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.35289284597512244,0.3416370106761566,281,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.4514468022129115,0.39705882352941174,340,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.5487009862314384,0.515850144092219,347,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.6385029423236847,0.54,200,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC+,0.727494532863299,0.8333333333333334,24,654,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.001169310649145742,0.0006168146543686256,69713,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.14463656002448666,0.09490740740740741,432,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.24859638531238604,0.17307692307692307,312,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.3519538520571154,0.28939828080229224,349,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.44758933402122336,0.2579787234042553,376,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.5422728030681611,0.356,250,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.6403158755585698,0.4752475247524752,101,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.7284876141283247,0.5555555555555556,18,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+B1 B IGKC-,0.817114531993866,1.0,1,484,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.0008844791588648884,0.012066820015837702,53038,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.14637757767724174,0.6467236467236467,351,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.2505883305723017,0.7090909090909091,275,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.3490919168332252,0.7732342007434945,269,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.4511140206467516,0.7832699619771863,263,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.5505054924014239,0.8201892744479495,317,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.6517761479253354,0.9188405797101449,345,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.7547246983909972,0.9425287356321839,522,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.8580299779623581,0.9610678531701891,899,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD14+ Mono,0.9875450358989938,0.998297649446736,15273,18656,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.0009365024928030325,0.0007160078906992036,68435,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.14289865797569215,0.07394366197183098,284,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.2503742813650105,0.11805555555555555,144,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.3518384509964993,0.15789473684210525,95,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.45342411258641413,0.1411764705882353,85,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.552075339158376,0.29333333333333333,75,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.655153074493147,0.2876712328767123,73,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.7521467526237686,0.33766233766233766,77,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.8569549991160023,0.5510204081632653,98,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD16+ Mono,0.9926222930342804,0.9162854528819762,2186,2240,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.0003233159619583811,0.0,51512,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.1352212533354759,0.0,40,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.23405368626117706,0.0,14,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.3321482105688615,0.0,11,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.45601463814576465,0.0,6,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.5498043298721313,0.0,1,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.645158052444458,0.0,3,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.7184618413448334,0.0,2,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T CD314+ CD45RA+,0.9199663996696472,0.0,1,0,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.0019350297080426477,0.014324599686744424,65761,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.14542523391272685,0.581441263573544,1013,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.24746008046011236,0.7098930481283422,748,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.34979625342105036,0.7923497267759563,549,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.4494229843539576,0.844758064516129,496,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.5501650204752931,0.8871287128712871,505,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.6507703731092309,0.9168278529980658,517,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.7530243798508507,0.9456706281833617,589,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.8530347899751831,0.972936400541272,739,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated,0.9420223604037067,0.9952755905511811,635,5746,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.0034236851070324355,0.0012696350537380419,67736,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.141909162061114,0.06560773480662983,1448,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.2465568145686406,0.09818731117824774,662,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.34436935440699257,0.12,375,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.4476078642644916,0.20284697508896798,281,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.5492311104347831,0.2556390977443609,266,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.646602858679955,0.323943661971831,213,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.7508635929276272,0.49171270718232046,181,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.8489005036946744,0.5875706214689266,177,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T activated integrinB7+,0.9450647290883489,0.7464788732394366,213,837,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.0009951247238119915,0.0037852405898918936,66046,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.14777917966587853,0.4122137404580153,393,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.25019211327003327,0.5728476821192053,302,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.34970713241232765,0.7063492063492064,252,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.4480899989026264,0.7669902912621359,206,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.550152906022229,0.7692307692307693,182,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.6493610384002808,0.8225806451612904,248,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.7548416432542113,0.8683385579937304,319,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.8585592315609294,0.9368421052631579,665,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD4+ T naive,0.9647323169364294,0.9911534535556311,2939,5078,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.0034778251991850607,0.0022237303799113395,69253,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.14202407124714975,0.048205128205128206,975,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.24409765785471757,0.08478802992518704,401,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.3454187967912938,0.15040650406504066,246,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.4480638886943008,0.2545454545454545,165,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.5472870817998561,0.3170731707317073,123,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.6504090360232762,0.42857142857142855,105,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.7465813750202216,0.5728155339805825,103,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.8529840835024801,0.6966292134831461,89,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD49f+,0.9440670304972193,0.8695652173913043,92,599,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.0012737839308111416,0.0014728816496274476,69252,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.14494553380440647,0.10013351134846461,749,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.2456107280562433,0.16179775280898875,445,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.34934316315885744,0.2727272727272727,264,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.4454227285138492,0.2857142857142857,203,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.5438099004604199,0.42962962962962964,135,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.6511027943598081,0.547945205479452,146,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.7496654199341596,0.6610169491525424,118,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.8492307204136745,0.8201438848920863,139,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RA+,0.9338278670122128,0.8712871287128713,101,797,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.0009309847250784065,0.0016076708868027446,69666,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.14210961337872188,0.13069908814589665,329,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.25046978288828725,0.18686868686868688,198,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.34930840099966803,0.3372093023255814,172,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.45039392993001653,0.5297029702970297,202,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.548876961665367,0.7064676616915423,201,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.6520748794318203,0.7108433734939759,249,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.7491359614408933,0.7730769230769231,260,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.8453937631611731,0.7990196078431373,204,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD57+ CD45RO+,0.9447061763682836,0.8873239436619719,71,1103,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.0007922156574154671,0.0014628396131286304,70411,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.1446867168690107,0.10248447204968944,322,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.24853963015431707,0.20454545454545456,176,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.34502937780679577,0.24087591240875914,137,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.44787870248158773,0.2111111111111111,90,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.5559563754420531,0.40789473684210525,76,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.6500302038409493,0.4090909090909091,66,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.7522474442209516,0.6285714285714286,70,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.8486693650484085,0.7,80,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RA+,0.9542760060679528,0.6451612903225806,124,462,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.0008043997683345225,0.0011371712864250178,70350,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.1456116841397655,0.12323943661971831,284,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.24478075255013113,0.16981132075471697,159,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.3449161759917698,0.24603174603174602,126,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.4496147493156818,0.28440366972477066,109,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.5517967964561892,0.323943661971831,71,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.6521178637075862,0.3944954128440367,109,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.7482483902325233,0.3229166666666667,96,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.8539166649182638,0.4878048780487805,123,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T CD69+ CD45RO+,0.940550922870636,0.608,125,437,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.0019769485060533217,0.002584538970227266,69258,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.1455355789784978,0.1378048780487805,820,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.24727050397068934,0.21804511278195488,532,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.34750335565288004,0.2997601918465228,417,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.44369841919958797,0.3693379790940767,287,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.5405906214230303,0.34057971014492755,138,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.6427909510476248,0.17142857142857143,70,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.7412740853097703,0.0,18,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.8440930843353271,0.0,7,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RA+,0.9272308588027954,0.0,5,698,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.0016295440104772269,0.005988023952095809,70307,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.1429035228042715,0.3242753623188406,552,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.24178772403838786,0.3617021276595745,235,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.350111535217008,0.38461538461538464,117,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.4472831386972118,0.32432432432432434,74,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.549336218670623,0.3698630136986301,73,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.6489015095509015,0.38461538461538464,52,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.752755941176901,0.3469387755102041,49,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.85067010546724,0.4583333333333333,48,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T TIGIT+ CD45RO+,0.9393726348876953,0.6222222222222222,45,868,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.0015701220827978985,0.0016139444803098773,68156,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.14245452505750714,0.059063136456211814,491,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.24596087464458866,0.1689497716894977,219,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.3493424074649811,0.264,125,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.4468278859097224,0.3557692307692308,104,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.5513100840349113,0.5752212389380531,113,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.652128757238388,0.82,100,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.7558334558396727,0.75,148,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.8556053102726028,0.9077380952380952,336,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+CD8+ T naive,0.9738924657756632,0.9875,1760,2547,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.0003094120326781484,0.002411374630574466,68011,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.14463843445520144,0.46846846846846846,111,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.24698393925642356,0.6538461538461539,78,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.3552829069151005,0.5633802816901409,71,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.4457888140128209,0.6461538461538462,65,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.552019609026162,0.7710843373493976,83,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.6471636099250693,0.6842105263157895,76,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.7523362021746598,0.8110236220472441,127,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.8536152578414755,0.7446808510638298,235,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Erythroblast,0.9867713404719153,0.9714285714285714,2695,3361,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.0019283104752951968,0.001461112491050686,68441,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.14413627952674016,0.096045197740113,531,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.2458441728821694,0.09365558912386707,331,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.3472527599494372,0.15178571428571427,224,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.44811962834045066,0.21890547263681592,201,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.5508088197026934,0.32571428571428573,175,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.6511146056346404,0.3487179487179487,195,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.7478720530867576,0.405,200,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.8537486419931564,0.45627376425855515,263,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+G/M prog,0.9672997586060725,0.6841574167507568,991,1264,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.0007142007914113764,0.001983532400074204,70077,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.14417539801432458,0.24675324675324675,231,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.24663869354953158,0.34574468085106386,188,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.3541746526383437,0.5,104,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.4495417535851855,0.5504587155963303,109,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.5489764030774434,0.56,75,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.6530283195631844,0.7238095238095238,105,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.7543048178306734,0.7878787878787878,99,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.8556006135611699,0.8068965517241379,145,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+HSC,0.9659891226695659,0.9713603818615751,419,1093,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.0008488790371559969,0.001746844884099786,50949,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.14035370298327274,0.07172995780590717,237,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.24332677097547623,0.047619047619047616,105,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.34960156584542895,0.07936507936507936,63,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.45754980221390723,0.15,40,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.5513737201690674,0.2,35,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.6462022733688354,0.24,25,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.7603317429037655,0.29411764705882354,17,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.8446141230432611,0.21052631578947367,19,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC,0.9732823759317398,0.07,100,151,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.001289016014947148,0.0006245918859835903,70446,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.14068889731025122,0.03614457831325301,415,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.2439206722927721,0.06578947368421052,152,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.345289437360661,0.11827956989247312,93,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.44639597626196015,0.1111111111111111,72,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.5518038426126752,0.22857142857142856,35,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.6477898117658254,0.32432432432432434,37,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.7498373250166576,0.36666666666666664,30,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.852421155997685,0.7428571428571429,35,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+ILC1,0.9754325767609641,0.9535864978902954,237,371,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.0005196836425696798,0.0009541712951095161,70218,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.14237410515280707,0.15178571428571427,112,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.24731349069920797,0.36507936507936506,63,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.34829873964190483,0.5,48,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.4506897281956028,0.4594594594594595,37,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.5579869889694712,0.5869565217391305,46,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.6498236093256209,0.6481481481481481,54,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.7529335584439022,0.5633802816901409,71,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.8523369531715865,0.7610619469026548,113,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Lymph prog,0.9803257618523851,0.9544303797468354,790,1090,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.0006417449579060504,0.00045236715249013983,70739,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.142193755161935,0.09420289855072464,138,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.24764573245079485,0.2077922077922078,77,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.34219541028141975,0.375,32,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.45403071641922,0.4888888888888889,45,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.5561812456165042,0.5714285714285714,28,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.6504731032583448,0.6444444444444445,45,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.7540062665939331,0.7333333333333333,60,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.859333263354355,0.8202247191011236,89,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MAIT,0.9650050252177643,0.9431438127090301,299,539,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.000528265658301881,0.000594429347826087,70656,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.13993532905256115,0.09178743961352658,207,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.24450611548041398,0.14150943396226415,106,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.3396456349034642,0.22093023255813954,86,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.4478994397016672,0.27692307692307694,65,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.5439502120018005,0.35,40,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.6527640223503113,0.43636363636363634,55,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.7529795865217844,0.3939393939393939,66,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.8563432013287263,0.6,85,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+MK/E prog,0.9566459828807462,0.8387096774193549,186,384,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.0005449339469426957,0.003888914306629455,65571,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.151721848112292,0.5646017699115045,565,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.2505871920907584,0.6627737226277373,685,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.34818905714569215,0.6550632911392406,632,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.44888231229700454,0.672945205479452,584,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.551532725313473,0.6491862567811935,553,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.6504819403175547,0.7025210084033613,595,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.7511849739735533,0.7138263665594855,622,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.850330731511424,0.7403100775193798,774,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK,0.9480394726555821,0.8084449021627188,971,4414,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.0010769532162455547,0.00381525203106064,66837,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.14897430048926297,0.2058165548098434,894,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.25031170577141054,0.19390581717451524,722,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.34965729472522966,0.2215568862275449,668,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.44679664015578613,0.23113964686998395,623,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.5496062344332603,0.2608695652173913,598,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.6496362920318332,0.38839285714285715,448,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.7486821800624769,0.4378238341968912,386,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.8489608043738505,0.541501976284585,253,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+NK CD158e1+,0.9360079464873647,0.5284552845528455,123,1572,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.0006496975437393043,0.0035793982417516588,66771,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.14807315296002602,0.358974358974359,351,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.2542951849251632,0.4679334916864608,421,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.3549195349355238,0.5681024447031432,859,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.45059307868080384,0.698339483394834,1084,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.5457736955370222,0.7057142857142857,700,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.6496324271284124,0.6387096774193548,465,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.7508490252039598,0.6276849642004774,419,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.8452771273898143,0.6372549019607843,408,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC+,0.9191335649103731,0.6216216216216216,74,3167,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.0008385619499723742,0.0021513729942928854,66934,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.15102205663621798,0.27965043695380776,801,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.24959611686087457,0.2773109243697479,714,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.3503687869136532,0.2337962962962963,864,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.4485533169854563,0.26091586794462196,939,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.547531241863533,0.3725231175693527,757,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.639074154371439,0.4116279069767442,430,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.7319325858896429,0.43636363636363634,110,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Naive CD20+ B IGKC-,0.832106868426005,0.3333333333333333,3,1521,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.0009107312931198006,0.00032968293102459724,69764,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.14203903779514834,0.05555555555555555,234,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.2485697421185467,0.11009174311926606,109,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.3481472012324211,0.16666666666666666,78,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.4437598464163867,0.19696969696969696,66,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.5505461284092494,0.34285714285714286,35,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.6488728132404264,0.4098360655737705,61,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.7596623158454895,0.62,50,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.8562455243534512,0.6851851851851852,108,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Normoblast,0.9853524855465238,0.9493791786055397,1047,1210,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.00044451455192707253,0.0004242741376628152,70709,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.15043995630096746,0.16756756756756758,185,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.2535556684551614,0.2247191011235955,178,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.34756429503295594,0.304635761589404,151,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.45060515254735944,0.2,100,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.5473658268371325,0.16853932584269662,89,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.6496362366538116,0.3188405797101449,69,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.743625511441912,0.2857142857142857,35,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.8379522297117445,0.25925925925925924,27,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC+,0.950726760758294,0.4444444444444444,9,225,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.00019003271546733718,0.0008167863681171666,71010,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.14654951574186148,0.288135593220339,118,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.2494564454595582,0.2773109243697479,119,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.3510941612593671,0.2127659574468085,94,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.4520053771825937,0.21794871794871795,78,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.5509632510297439,0.36764705882352944,68,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.6491494405837286,0.19047619047619047,42,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.7382279224693775,0.5,16,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasma cell IGKC-,0.8370650070054191,0.2857142857142857,7,205,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.00022474692590894994,0.0008300389696262011,71081,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.14813391082357652,0.18811881188118812,202,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.24217629574076102,0.23357664233576642,137,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.3424240513704717,0.1875,64,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.45014752976356015,0.4838709677419355,31,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.5354983417884164,0.21739130434782608,23,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.6504272354973687,0.2222222222222222,9,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC+,0.7493240475654602,0.2,5,164,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.0001922687277166156,0.001168429047146112,51351,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.1432946759556967,0.047619047619047616,63,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.2445592087778178,0.045454545454545456,44,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.34781239613106374,0.07894736842105263,38,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.4481923580169678,0.05,20,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.5469061666064792,0.07407407407407407,27,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.6553839445114136,0.047619047619047616,21,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.7563777327537536,0.06666666666666667,15,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.8306463956832886,0.14285714285714285,7,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Plasmablast IGKC-,0.9487224072217941,0.0,4,74,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.0007973115633129705,0.0021302147370828926,69946,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.14493410141296584,0.1952054794520548,292,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.24476881610586287,0.18439716312056736,141,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.350621151868428,0.2616822429906542,107,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.45206289327874477,0.24489795918367346,98,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.5541400889104063,0.375,88,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.6505949276216915,0.449438202247191,89,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.7534766865939628,0.4268292682926829,82,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.8524986639618873,0.5833333333333334,120,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Proerythroblast,0.9707709470912435,0.7640067911714771,589,912,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.0001982198380325041,0.00044436544614290794,67512,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.14009117284281689,0.29545454545454547,88,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.2362831366913659,0.4857142857142857,35,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.35004065771188053,0.5892857142857143,56,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.4526891958328985,0.8064516129032258,31,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.5538035757266558,0.8076923076923077,52,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.6534061734356097,0.8208955223880597,67,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.7532523274421692,0.8875,80,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.8570399381612477,0.9473684210526315,190,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Reticulocyte,0.9874535006030082,0.994478349317059,3441,3901,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.0022217499108433797,0.0008520390175108709,68072,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.14438045939221184,0.022485207100591716,845,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.24823335659555432,0.04535637149028078,463,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.34880756338437396,0.04885057471264368,348,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.45102356301163726,0.09811320754716982,265,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.5529031693071559,0.09057971014492754,276,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.6505214277253275,0.09665427509293681,269,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.7497475502667603,0.1259259259259259,270,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.849812246414653,0.22105263157894736,285,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+T reg,0.9600577686866644,0.5664488017429193,459,549,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.0005072926737478248,0.0007846046305938744,70099,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.14407643888004218,0.17721518987341772,158,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.24629048132277154,0.2597402597402597,77,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.34936378747224806,0.26666666666666666,60,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.45042931341699194,0.2857142857142857,56,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.5501116590296968,0.3191489361702128,47,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.6501197187524093,0.3684210526315789,57,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.753628182901095,0.4520547945205479,73,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.8565251881877581,0.6583333333333333,120,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+Transitional B,0.9730593565087882,0.9180124223602485,805,1022,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.001646546684257938,0.0006226650062266501,69058,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.14187793084753558,0.03885480572597137,489,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.24607884364504043,0.04564315352697095,241,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.3489539678215135,0.14893617021276595,141,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.44561540254023896,0.15966386554621848,119,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.5516299357016882,0.22916666666666666,96,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.6472316619961761,0.2441860465116279,86,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.7481833583116532,0.39,100,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.8506416840553284,0.528,125,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+cDC2,0.9858981940348581,0.9152233363719234,1097,1265,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.0021860160984617893,0.0006740884485752221,48955,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.14485046976282226,0.0,616,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.24699108341578827,0.0,344,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.34787614074387774,0.0,233,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.4487982002455135,0.0,172,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.5460587919242983,0.0,123,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.6496478515128566,0.0,73,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.7426108011492977,0.0,54,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.8480447343417576,0.0,35,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+dnT,0.9430259947593396,0.0,26,33,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.0009105308549526932,0.003704434052622683,70996,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.14093068707734346,0.03787878787878788,264,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.24813481307390964,0.010101010101010102,99,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.34153978764146997,0.043478260869565216,69,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.4480750553664707,0.023809523809523808,42,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.5503900689738137,0.03571428571428571,28,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.6493703411973041,0.0,23,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.7491565602166312,0.0,14,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.8490066594547696,0.0,9,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT CD158b+,0.9526965096592903,0.0,8,279,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.0007325096422013918,0.00029607906720994825,70927,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.14186193396198263,0.07692307692307693,221,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.24594997213437006,0.09615384615384616,104,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.35180085003376005,0.14,50,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.4539176856770235,0.2647058823529412,34,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.5465765141922495,0.2826086956521739,46,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.6357165396213531,0.35,20,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.7534929148612484,0.4838709677419355,31,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.85537602858884,0.6785714285714286,28,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+gdT TCRVD2+,0.9678128040753878,0.8021978021978022,91,191,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,7.190054530077311e-05,0.000684296813742961,70145,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.1497918110002171,0.2727272727272727,22,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.2550930298036999,0.2777777777777778,18,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.3486935645341873,0.4,10,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.4459610308210055,0.5,12,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.5611099600791931,0.5,4,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.6559988558292389,0.5714285714285714,14,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.7464128801455865,0.7692307692307693,26,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.8604173745427813,0.9523809523809523,42,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
+pDC,0.9862217523447572,0.9928514694201748,1259,1389,donor,donor_7_1_1,totalvi,logistic_regression,"train-CV (OOF, donor CV)"
