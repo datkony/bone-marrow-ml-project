@@ -26,4 +26,11 @@ def peak_rss_gb() -> float:
 
 def utf8_stdout() -> None:
     for s in (sys.stdout, sys.stderr):
-        s.reconfigure(encoding="utf-8")
+        reconfigure = getattr(s, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8")
+        except Exception:
+            # Jupyter/Kaggle dùng ipykernel OutStream (đã UTF-8) hoặc stream không hỗ trợ reconfigure.
+            pass

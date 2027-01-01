@@ -186,3 +186,23 @@ Sau khi mở test, chỉ thực hiện đánh giá cuối theo cấu hình đã 
 - **G5 — Reproducibility:** chạy lại được từ config/manifest; lưu package versions, logs, output artifacts và reviewer check.
 
 Một hạng mục chỉ được đánh dấu hoàn thành khi có artifact/commit, người thực hiện đã kiểm tra và ít nhất một thành viên khác rà soát. Hạng mục chưa chạy hoặc chưa có bằng chứng phải được ghi là pending, không trình bày như kết quả đã nghiệm thu.
+
+
+## 12. Giai đoạn 0–4: phân công và cổng nghiệm thu (§8.4)
+
+| GĐ | Đạt (thực hiện lại) | Thành viên khác (báo để thực hiện lại) |
+|---|---|---|
+| 0 | `project_protocol.md` v2.0 (hai nhánh độc lập, 3 seed, chỉ totalVI CV, chỉ số chính) | Yến: audit AnnData/`data_audit_notes.md`; Trang: repo/hướng dẫn/Colab |
+| 1 | Bảng ngưỡng $m=1..7$ train-only + từng fold; khóa `m_final`, `C_train`; cấu hình/mã/kết quả `splits` cho 9 split random | Yến: Bảng 2a donor–site–class; Trang: HVG sensitivity, pipeline tiền xử lý; Cả nhóm: pilot 10%/25% + DT–K-NN |
+| 2 | Pipeline đánh giá chung; bốn classifier + Dummy; multinomial API; chọn siêu tham số trên validation của từng nhánh, không CV | Yến: totalVI donor CV + cell-fold trong `13272`, tiêu chí ELBO; Trang: EVR/PCA, DT & GaussianNB |
+| 3 | Rà soát EVR, công thức metric, không dùng nhãn fit/chọn cụm, kiểm soát rò rỉ | Trang: trực quan hóa, K-Means trên raw/PCA/totalVI; Yến: latent totalVI PCA-EVR/trực quan hóa |
+| 4 | Phần bài toán/lý thuyết Softmax–Logistic & Linear SVM/thiết kế split/chỉ số/baseline; tích hợp mã bốn classifier + config + lệnh chạy | Trang: `HUONG_DAN.txt`, hình/bảng, LaTeX & slide; Yến: kiểm tra notebook totalVI; Cả nhóm: môi trường sạch, review chéo |
+
+Cổng nghiệm thu G0–G4 theo §8.4 dòng 422: không khóa split khi Bảng 2a/audit 36 feature trùng/fold coverage chưa đủ; không khóa tiền xử lý khi chưa có sensitivity; không khóa PCA/totalVI khi chưa có log hội tụ, ELBO fold-validation, reconstruction score, frozen inference và state hash; không khóa $k$ khi chưa có elbow + ba internal metrics + stability; không khóa classifier khi chưa chọn trên validation của nhánh tương ứng và không điều chỉnh theo donor test. Một nhiệm vụ chỉ hoàn thành khi có artifact/commit, người thực hiện kiểm tra và ít nhất một thành viên khác rà soát.
+
+## 13. Giai đoạn 5–7 và lệnh chạy
+
+- `configs/splits.yaml` khóa `random_seeds: [30, 42, 52]`; `src/data/splits.py` tạo 9 cột random trên toàn bộ 9 donor, không CV.
+- `python -m src.main --stage splits` → `results/splits/`; `python -m src.main --stage classification` → `results/classification/` (mỗi seed lưu riêng ngay sau khi xong).
+- `run.bat` / `run.bat pipeline splits classification` trên Windows; dữ liệu & embedding totalVI tải theo `HUONG_DAN.txt` / `HUONG_DAN_NOTEBOOK.txt` / `README.md`.
+- Không đưa dữ liệu gốc, checkpoint, embedding lớn hay cache vào Git/gói nộp; mỗi lần chạy lưu `results/runs/<thời điểm>/run.yaml` (cấu hình, phiên bản, git commit).

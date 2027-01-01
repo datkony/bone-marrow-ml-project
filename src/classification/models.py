@@ -1,9 +1,12 @@
 """Bộ ước lượng, lưới siêu tham số và metric (Proposal_do_an_hoc_may_ban_cuoi_cung.md §5.3, §6).
 
-Lưới và tham số cố định đọc từ configs/classification.yaml (`models.<tên>.grid`, `.fixed`, `.expand_at_edge`). Mọi fit
-chỉ nhận train/fold-train. ConvergenceWarning: tăng `max_iter` gấp đôi đúng một lần; vẫn không hội tụ thì đánh dấu (§5.3).
-Nghiệm ở biên lưới: mở rộng đúng một lần theo hướng biên (§5.3). Calibration Softmax: Brier đa lớp, log-loss, reliability
-one-vs-rest 10 bin (§5.3, §6).
+Lưới và tham số cố định đọc từ configs/classification.yaml (`models.<tên>.grid`, `.fixed`, `.expand_at_edge`).
+KHÔNG cross-validation cho classifier (§4/§5.3/§6): mọi ô lưới fit trên training partition của split, chấm trên
+validation của chính nhánh đó (donor validation `13272` hoặc random validation của từng tỷ lệ × seed); với nhánh
+random, SD Macro-F1 qua đúng 3 seed được dùng ở bước hòa tiêu chí.
+ConvergenceWarning: tăng `max_iter` gấp đôi đúng một lần; vẫn không hội tụ thì đánh dấu (§5.3).
+Nghiệm ở biên lưới: mở rộng đúng một lần theo hướng biên (§5.3). Calibration Softmax: Brier đa lớp, log-loss,
+reliability one-vs-rest 10 bin (§5.3, §6).
 """
 
 from __future__ import annotations
@@ -16,20 +19,20 @@ import warnings
 
 import numpy as np
 import pandas as pd
+from sklearn.calibration import calibration_curve
 from sklearn.dummy import DummyClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
-from sklearn.calibration import calibration_curve
 from sklearn.metrics import (accuracy_score, brier_score_loss, confusion_matrix, f1_score, log_loss,
                              precision_recall_fscore_support, recall_score)
 from sklearn.naive_bayes import GaussianNB
-from sklearn.neural_network import MLPClassifier
+from sklearn.svm import LinearSVC
 from sklearn.tree import DecisionTreeClassifier
 
 ESTIMATORS = {"dummy": DummyClassifier, "decision_tree": DecisionTreeClassifier, "gaussian_nb": GaussianNB,
-              "logistic_regression": LogisticRegression, "mlp": MLPClassifier}
+              "logistic_regression": LogisticRegression, "linear_svc": LinearSVC}
 MODEL_NAMES = {"dummy": "Dummy (most_frequent)", "decision_tree": "Decision Tree", "gaussian_nb": "Gaussian NB",
-               "logistic_regression": "Softmax–Logistic", "mlp": "MLP"}
+               "logistic_regression": "Softmax–Logistic", "linear_svc": "Linear SVM"}
 
 
 def grid(cfg: dict) -> list[dict]:
@@ -38,8 +41,13 @@ def grid(cfg: dict) -> list[dict]:
     return [dict(zip(g, v)) for v in itertools.product(*g.values())]
 
 
-def make_model(model: str, params: dict, cfg: dict, seed: int):
-    est = ESTIMATORS[model](**(cfg.get("fixed") or {}), **params)
+def fixed_for(cfg: dict, rep: str | None = None) -> dict:
+    """Tham số khóa của mô hình; `fixed_by_representation.<rep>` ghi đè cho một biểu diễn (vd raw tốn nhiều iter hơn)."""
+    return {**(cfg.get("fixed") or {}), **((cfg.get("fixed_by_representation") or {}).get(rep) or {})}
+
+
+def make_model(model: str, params: dict, cfg: dict, seed: int, rep: str | None = None):
+    est = ESTIMATORS[model](**fixed_for(cfg, rep), **params)
     if "random_state" in est.get_params():
         est.set_params(random_state=seed)
     return est
@@ -49,9 +57,9 @@ def param_text(params: dict) -> str:
     return json.dumps(params, ensure_ascii=False, sort_keys=True)
 
 
-def fit_model(model: str, params: dict, cfg: dict, seed: int, x, y):
+def fit_model(model: str, params: dict, cfg: dict, seed: int, x, y, rep: str | None = None):
     """Fit một cấu hình; trả (estimator, {fit_seconds, peak_python_mb, converged, max_iter_used})."""
-    est = make_model(model, params, cfg, seed)
+    est = make_model(model, params, cfg, seed, rep)
     for attempt in range(2):
         tracemalloc.start()
         t0 = time.perf_counter()
@@ -98,35 +106,59 @@ def per_class(y_true, y_pred, labels) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pc, long
 
 
-def select(cv: pd.DataFrame) -> dict[str, dict]:
-    """§5.3 quy tắc chọn: Macro-F1 CV trung bình cao nhất; chênh ≤ 0,01 coi là hòa → recall nhóm lớp ít mẫu cao hơn
-    → SD qua fold nhỏ hơn → thời gian predict thấp hơn. Cấu hình không hội tụ bị loại nếu còn cấu hình khác."""
+def _rank(g: pd.DataFrame, tolerance: float, score_col: str, minority_col: str, sd_col: str | None) -> pd.DataFrame:
+    """§5.3 dòng 152: score cao nhất; chênh ≤ tolerance coi là hòa → recall nhóm lớp ít mẫu →
+    (nếu có nhiều seed) SD Macro-F1 qua seed nhỏ nhất → thời gian predict → peak RAM."""
+    tie = g[g[score_col] >= g[score_col].max() - tolerance].copy()
+    # `agg` đặt tên cột thời gian/RAM là `predict`, `ram` (không phải tên gốc `predict_seconds`, `peak_python_mb`).
+    fill = {c: 0 for c in (minority_col, sd_col, "predict", "ram") if c is not None and c in tie.columns}
+    tie = tie.fillna(fill)
+    keys = [minority_col] + ([sd_col] if sd_col else []) + ["predict", "ram"]
+    asc = [False] + ([True] if sd_col else []) + [True, True]
+    return tie.sort_values(keys, ascending=asc)
+
+
+def select_validation(g: pd.DataFrame, tolerance: float = 0.01) -> dict[str, dict]:
+    """Chọn cấu hình cho một split (không CV): chấm trực tiếp trên validation của nhánh đó (§5.3, §6)."""
     best = {}
-    for m, t in cv.groupby("model"):
-        g = t.groupby("params").agg(mean=("macro_f1", "mean"), sd=("macro_f1", "std"), minority=("minority_recall", "mean"),
-                                    predict=("predict_seconds", "mean"), converged=("converged", "all")).reset_index()
-        g = g[g.converged] if g.converged.any() else g
-        tie = g[g["mean"] >= g["mean"].max() - 0.01].fillna({"sd": 0, "minority": 0})
-        best[m] = json.loads(tie.sort_values(["minority", "sd", "predict"], ascending=[False, True, True]).iloc[0]["params"])
+    for m, t in g.groupby("model"):
+        agg = t.groupby("params").agg(score=("macro_f1", "mean"), minority=("minority_recall", "mean"),
+                                      predict=("predict_seconds", "mean"), ram=("peak_python_mb", "mean"),
+                                      converged=("converged", "all")).reset_index()
+        agg = agg[agg.converged] if agg.converged.any() else agg
+        best[m] = json.loads(_rank(agg, tolerance, "score", "minority", None).iloc[0]["params"])
     return best
 
 
-def expansion(cv: pd.DataFrame, models: dict) -> list[tuple[str, dict]]:
-    """§5.3: nghiệm tốt nhất ở biên lưới của tham số k trong `expand_at_edge: {k: hệ số}` → thêm đúng một mức theo hướng
-    biên (min / hệ số hoặc max × hệ số; C: 0,1 → 0,01, 10 → 100), giữ nguyên các tham số còn lại của lưới. Gọi một lần."""
-    best, extra = select(cv), []
+def select_validation_seeds(g: pd.DataFrame, tolerance: float = 0.01) -> dict[str, dict]:
+    """Chọn cấu hình dùng chung cho cả 3 seed của một tỷ lệ random (không CV): mean Macro-F1 validation qua 3 seed;
+    hòa ≤ 0,01 → mean recall nhóm lớp ít mẫu → SD Macro-F1 qua 3 seed → thời gian predict → peak RAM (§5.3)."""
+    best = {}
+    for m, t in g.groupby("model"):
+        agg = t.groupby("params").agg(score=("macro_f1", "mean"), seed_sd=("macro_f1", "std"),
+                                      minority=("minority_recall", "mean"), predict=("predict_seconds", "mean"),
+                                      ram=("peak_python_mb", "mean"), converged=("converged", "all")).reset_index()
+        agg = agg[agg.converged] if agg.converged.any() else agg
+        best[m] = json.loads(_rank(agg.fillna({"seed_sd": 0}), tolerance, "score", "minority", "seed_sd").iloc[0]["params"])
+    return best
+
+
+def expansion_validation(g: pd.DataFrame, models: dict, tolerance: float = 0.01) -> list[tuple[str, dict]]:
+    """§5.3: nghiệm tốt nhất trên validation ở biên lưới của tham số k trong `expand_at_edge` →
+    thêm đúng một mức theo hướng biên (C: 0,1 → 0,01, 10 → 100), giữ nguyên các tham số còn lại. Gọi một lần."""
+    best, extra = select_validation(g, tolerance), []
     for m, c in models.items():
-        for k, f in (c.get("expand_at_edge") or {}).items():
-            g, v = c["grid"][k], best[m][k]
-            new = v / f if v == min(g) else v * f if v == max(g) else None
+        for k, _ in (c.get("expand_at_edge") or {}).items():
+            gk, v = c["grid"][k], best[m][k]
+            new = v / 10 if v == min(gk) else v * 10 if v == max(gk) else None
             if new is not None:
                 extra += [(m, prm | {k: new}) for prm in grid(c) if prm[k] == v]
     return extra
 
 
-def at_edge(cv_model: pd.DataFrame, best: dict) -> dict:
+def at_edge(g: pd.DataFrame, best: dict) -> dict:
     """{tham số số: giá trị} khi nghiệm chọn nằm ở biên các mức đã thử (≥ 2 mức) — "giới hạn tìm kiếm" (§5.3)."""
-    tried = [json.loads(p) for p in cv_model.params.unique()]
+    tried = [json.loads(p) for p in g.params.unique()]
     out = {}
     for k, v in best.items():
         vals = {q[k] for q in tried if isinstance(q.get(k), (int, float)) and not isinstance(q.get(k), bool)}
@@ -143,7 +175,7 @@ def calibration(y, proba, classes) -> dict:
 
 def reliability(parts, n_bins: int) -> pd.DataFrame:
     """§6: reliability one-vs-rest từng lớp, `n_bins` khoảng đều trên [0, 1] (`calibration_curve`, strategy uniform);
-    parts = [(y, proba, classes)] (vd các fold CV, gộp theo lớp ở các phần mô hình có lớp đó). Chỉ giữ bin có mẫu + số mẫu."""
+    parts = [(y, proba, classes)] (vd từng validation split); chỉ giữ bin có mẫu + số mẫu."""
     by_class: dict = {}
     for y, p, classes in parts:
         for j, c in enumerate(classes):

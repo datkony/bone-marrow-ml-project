@@ -48,11 +48,10 @@ STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền
     ("reduction", lambda load, key: run_steps("reduction", [PreprocessStep(), PCAStep(), TotalVIStep(),
                                                           TotalVIEvalStep()], ROOT / "results" / "reduction",
                                               load, key, DOCS)),
-    ("classification", lambda load, key: {  # kiểm tra độ nhạy §5.1 ghi vào results/classification/<bước>/
-        **run_steps("classification", [ClassificationStep()], ROOT / "results", load, key, DOCS),
-        **run_steps("classification_sensitivity", [PreprocessingSensitivityStep(), ModalityWeightingStep(),
-                                                       PCADimensionStep()],
-                    ROOT / "results" / "classification", load, key, DOCS)}),
+    ("classification", lambda load, key: run_steps("classification", [ClassificationStep()], ROOT / "results", load, key, DOCS)),
+    ("classification_sensitivity", lambda load, key: run_steps(
+        "classification_sensitivity", [PreprocessingSensitivityStep(), ModalityWeightingStep(), PCADimensionStep()],
+        ROOT / "results" / "classification", load, key, DOCS)),
 ]
 ASSIGNMENTS = ROOT / "results" / "splits" / "tables" / "assignments.csv"
 REQUIRES = {"reduction": [ASSIGNMENTS], "classification": [ASSIGNMENTS]}  # đầu ra giai đoạn trước cần có khi chạy riêng
