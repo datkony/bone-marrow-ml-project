@@ -125,7 +125,7 @@ class AuditStep(EDAStep):
                 "batch": mix(g.batch.astype(str), total=False), "DonorNumber": mix(g.DonorNumber.astype(str), total=False),
                 "so_te_bao": int(c.sum()), "pct_te_bao": 100 * c.sum() / ct.values.sum(),
                 "so_lop_quan_sat": int((c > 0).sum()),
-                "so_te_bao_pham_vi_cu": int(c[old_scope].sum()),  # 33 lớp quy tắc cũ — đối chiếu số 6.767/10.481 của §6 Bảng 2
+                "so_te_bao_pham_vi_cu": int(c[old_scope].sum()),  # 33 lớp quy tắc cũ — giải thích số liệu cũ 68.539/6.767/10.481 của §6 Bảng 2
                 "lop_chinh_pct": "; ".join(f"{k} {v:.1f}%" for k, v in pct.head(self.params["n_top"]).items()),
                 "tvd_so_voi_train": tvd(c, ref),
                 "so_lop_train_vang": int(((ref > 0) & (c == 0)).sum()),
@@ -139,7 +139,10 @@ class AuditStep(EDAStep):
     def _dictionary(ctx: EDAContext) -> pd.DataFrame:
         a = ctx.adata
         fields = [("X", "X", f"{type(a.X).__name__} {a.X.dtype} {a.X.shape}", matrix_range(a.X))]
-        fields += [("layers", k, f"{type(v).__name__} {v.dtype} {v.shape}", matrix_range(v)) for k, v in a.layers.items()]
+        # anndata 0.13 tạo thêm khóa None trong a.layers (bản sao của X, không có trong tệp h5ad:
+        # h5py chỉ thấy 'layers/counts'); bỏ qua để dictionary phản ánh đúng trường của dữ liệu gốc.
+        fields += [("layers", str(k), f"{type(v).__name__} {v.dtype} {v.shape}", matrix_range(v))
+                   for k, v in a.layers.items() if k is not None]
         fields += [("obsm", k, f"{type(v).__name__} {v.shape}", matrix_range(v)) for k, v in a.obsm.items()]
         fields += [("uns", k, type(v).__name__, str(v)) for k, v in a.uns.items()]
         fields += [(grp, c, str(df[c].dtype), value_range(df[c])) for grp, df in (("obs", a.obs), ("var", a.var)) for c in df]
@@ -168,7 +171,8 @@ class AuditStep(EDAStep):
         res.add_check("Bảng 2a: không trường bắt buộc nào trống/'Chờ audit'", empty == 0, f"{empty} ô thiếu trên {req}")
         pend = dd[(dd.y_nghia == PENDING) | (dd.predictor == PENDING)]
         res.add_check("Data dictionary: mọi trường AnnData có ý nghĩa và vai trò predictor", pend.empty,
-                      f"{len(dd)} trường; chờ audit: {', '.join(pend.nhom + '.' + pend.truong) or 'không'}")
+                      f"{len(dd)} trường; chờ audit: "
+                      + (", ".join(f"{r.nhom}.{r.truong}" for r in pend.itertuples()) or "không"))
         per_donor = ctx.obs[DONOR_FIELDS].astype(str).groupby(ctx.donor).nunique()
         bad = per_donor.columns[(per_donor > 1).any()].tolist()
         res.add_check("Trường cấp donor hằng trong mỗi donor", not bad, f"{DONOR_FIELDS}; không hằng: {bad or 'không'}")
@@ -188,5 +192,5 @@ class AuditStep(EDAStep):
                                "⇒ thang đối chiếu mức dịch chuyển phân bố lớp của validation/test; chỉ là mô tả trước huấn luyện, "
                                "không chứng minh hai donor đại diện cho donor mới (§6).")
         res.add_interpretation(f"Số tế bào trong phạm vi 33 lớp quy tắc cũ: validation {v.so_te_bao_pham_vi_cu:,}, test "
-                               f"{t.so_te_bao_pham_vi_cu:,} (tổng donor: {v.so_te_bao:,} / {t.so_te_bao:,}) — đối chiếu cột "
-                               "'6.767 / 10.481 trước lọc benchmark' của §6 Bảng 2.")
+                               f"{t.so_te_bao_pham_vi_cu:,} (tổng donor: {v.so_te_bao:,} / {t.so_te_bao:,}) — giải thích "
+                               "số liệu cũ của §6 Bảng 2, nay đã hiệu đính về tổng tế bào 71.861 / 7.365 / 11.035.")

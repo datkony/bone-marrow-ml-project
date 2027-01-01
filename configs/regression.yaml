@@ -1,0 +1,48 @@
+# Hồi quy từ xác suất teacher theo Proposal_do_an_hoc_may_ban_cuoi_cung.md §6 dòng 227–243 và GĐ6 (dòng 402–410).
+# Không cross-validation / không OOF cho cả teacher lẫn student; chọn siêu tham số trên validation của nhánh tương ứng.
+# Split/tập lớp lấy từ results/splits/tables/assignments.csv (configs/splits.yaml); donor test 28045 chưa mở.
+regression:
+  protocols: ["donor", "random"]
+  random_ratios: null          # null = tất cả RATIO_4_1, RATIO_7_3, RATIO_6_4
+  random_seeds: null           # null = tất cả seed 30, 42, 52
+  save_per_split: true         # lưu kết quả ngay sau mỗi split (results/regression/splits/<split>/)
+  per_split_dir: splits
+
+  teacher:                     # Softmax–Logistic fit MỘT LẦN trên raw P của training partition
+    representation: raw        # P = 2.134 (chấu A); cùng hàm teacher cho mọi bộ đặc trưng student
+    fixed: {solver: lbfgs, max_iter: 1000, tol: 1.0e-4}
+    params_by_protocol:        # khóa từ kết quả validation của raw/Softmax–Logistic (results/classification/tables/summary.csv)
+      donor: {C: 10.0, class_weight: balanced}      # Macro-F1 val 0,7529
+      random: {C: 0.01, class_weight: balanced}     # Macro-F1 val 0,8025 ± 0,0034 (9 split)
+    min_target_variance: 1.0e-8   # §6 dòng 227/239: chuyển sang lớp kế tiếp nếu phương sai target train < 1e-8
+    audit_dir: teacher_audit   # lưu cell_id train/val + target + hash để truy nguyên
+
+  student:
+    representations: ["raw", "pca_one_third", "totalvi"]   # totalVI chỉ ở nhánh donor
+    pca_one_third:
+      d_divisor: 3             # d = floor(P/3) = 711 khi P = 2.134; KHÔNG phải PCA-90
+      modality_weighting: B    # cùng trọng số khối B như PCA của dự án
+      compare_scaling: [false, true]
+      equivalence_tol: 0.01   # chênh RMSE ≤ 1% → ưu tiên PCA scores không chuẩn hóa lại
+    ridge:
+      alphas: [0.1, 1.0, 10.0, 100.0]
+      fit_intercept: true
+      scaler: {raw: true, pca_one_third: compare, totalvi: true}
+      solver: cholesky
+    random_forest:
+      n_estimators_pilot: [50, 100, 200]
+      n_estimators_reference: 100
+      rmse_tol: 0.01           # giữ 100 nếu RMSE(200) không giảm ≥ 1% ở cả hai nhánh
+      max_depth: [10, 20]
+      min_samples_leaf: [5, 10]
+      max_features: sqrt       # khóa trước chạy (46 feature/raw, 27/PCA-1/3) để giới hạn chi phí; ghi rõ trong docs/regression.md
+      max_samples: 0.8         # bootstrap 80% mẫu mỗi cây, cố định để giới hạn thời gian trên ~69k tế bào
+      n_jobs: 8
+      random_state: 30
+    grid_splits:               # lưới đầy đủ chạy trên các split đại diện để chọn cấu hình theo validation nhánh
+      donor: ["donor_7_1_1"]
+      random: ["RATIO_4_1_s30", "RATIO_7_3_s30", "RATIO_6_4_s30"]
+    naive_baseline: train_mean # y_hat = mean(teacher target in-sample trên train), báo cáo cùng metric
+
+  metrics: ["mae", "rmse", "r2", "pearson", "spearman"]
+  n_latent_source: results/reduction/totalvi/selected.json   # n_latent = 16 từ ELBO donor validation hiện có

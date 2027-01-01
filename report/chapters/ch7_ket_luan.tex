@@ -1,0 +1,23 @@
+\chapter{Kết luận}\label{ch:conclusion}
+
+\section{Kết luận}\label{sec:ch7-conclusions}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Mô hình tốt nhất trên donor mới.} Trên donor validation \texttt{13272} (6.827 tế bào $\Ctrain$, đủ 34/34 lớp), Softmax--Logistic trên PCA-90 đạt Macro-F1 \textbf{0,781}, sát sau là Linear SVM trên PCA-90 (0,775) và Softmax trên $P=2.134$ (0,753); Dummy chỉ 0,001. totalVI ($d=16$) cho gap nhỏ nhất (0,062--0,064) nhưng Macro-F1 thấp hơn (0,696--0,714).
+\item \textbf{Ba seed random.} Trên 9 random split (4:1/7:3/6:4 $\times$ seed 30/42/52, toàn bộ 9 donor), Softmax--Logistic trên PCA-90 đạt \textbf{0,8199 $\pm$ 0,0047}, Linear SVM trên PCA-90 đạt 0,8173 $\pm$ 0,0048; raw $P=2.134$ thấp hơn (0,8025 và 0,7911). Điểm gần như không đổi theo tỷ lệ và theo seed (SD $\le 0{,}010$).
+\item \textbf{Tác dụng của giảm chiều.} PCA (EVR $\ge 0{,}90$, thực tế 1.328--1.345 chiều) không làm mất thông tin mà còn nhỉnh hơn raw ở cả hai nhánh: Softmax donor tăng 0,753 $\to$ 0,781, random tăng 0,8025 $\to$ 0,8199; gap thu hẹp rõ (donor 0,247 $\to$ 0,124; random 0,185 $\to$ 0,088). totalVI nén xuống 16 chiều, giảm gap nhưng đánh đổi hiệu quả phân loại trên donor mới.
+\item \textbf{Donor mới khó hơn random split.} Cùng cấu hình Softmax--Logistic trên PCA-90 đạt 0,820 ở random split nhưng 0,781 trên donor validation, dù donor validation có đủ 34 lớp. Do random split để cùng donor ở hai phía, điểm random mang tính lạc quan; hai nhánh phải báo cáo riêng và không trộn để chọn cấu hình.
+\item \textbf{Overfitting và dịch chuyển.} Gap $G_{F1,\text{obs}}$ vượt ngưỡng vận hành 0,05 ở mọi cấu hình random của hai bộ phân loại tuyến tính, nhưng phần lớn không phải quá khớp thuần túy: PCA thu hẹp gap từ 0,155--0,185 xuống 0,068--0,088, trong khi donor site/donor mới làm gap tăng. Phân tích TVD/PSI và learning curve ở Chương~\ref{ch:gen-reg} xác nhận donor \texttt{13272} chịu dịch chuyển nhãn lớn (TVD 0,3778, PSI 1,1719) và covariate (RNA 0,2760, ADT 0,5145), đồng thời gap giảm khi tăng dữ liệu (0,159 $\to$ 0,124 ở donor; 0,143 $\to$ 0,094 ở random), nên không thể quy toàn bộ gap cho quá khớp.
+\item \textbf{Calibration.} Trên donor validation, PCA-90 có cả Brier (0,202) lẫn log-loss (0,404) thấp nhất trong các cấu hình Softmax--Logistic, trùng với cấu hình có Macro-F1 cao nhất; \texttt{LinearSVC} trả decision score nên không so sánh trực tiếp như xác suất.
+\item \textbf{Hồi quy teacher--student (Giai đoạn 6).} Với target in-sample của teacher (donor $C=10$, random $C=0{,}01$, \texttt{class\_weight="balanced"}) và PCA-1/3 $d=711$ (EVR 0,772--0,776), RandomForest vượt baseline hằng số rõ rệt: donor totalVI RMSE 0,0543 vs 0,0676 ($-20{,}4\%$), random raw RMSE 0,0603 vs 0,0908 ($-33{,}6\%$); Ridge kém hơn và có $R^2=-0{,}097$ trên totalVI donor. Target train không phải OOF và không được hiểu là xác suất đã hiệu chỉnh.
+\item \textbf{Phạm vi hoàn thiện.} Báo cáo đã khớp giao thức v2.0 cho phần thiết kế split, đánh giá, ba mô hình phân loại đã bật (\texttt{dummy}, \texttt{logistic\_regression}, \texttt{linear\_svc}), tổng quát hóa (GĐ5) và hồi quy teacher--student (GĐ6), với 12/12 kiểm chứng tự động đạt của các bước Đạt phụ trách. Decision Tree, Gaussian NB, tổng hợp totalVI donor CV, K-Means và độ nhạy tiền xử lý v2.0 của các thành viên khác vẫn đang bổ sung theo §8.4; bảng và kết luận sẽ được cập nhật khi có đầu ra chính thức.
+\end{itemize}
+
+\section{Hạn chế}\label{sec:ch7-limitations}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Lưới siêu tham số được chấm trực tiếp trên validation của nhánh tương ứng (không cross-validation cho classifier), nên điểm validation có thể lạc quan hơn quy trình có tuning lồng nhau; donor test \texttt{28045} vẫn chưa được mở.
+\item Nhánh donor chỉ có một donor validation (\texttt{13272}, site4), nên chênh lệch giữa các biểu diễn là mô tả trên một trường hợp, không phải kiểm định thống kê.
+\item Random split giữ cùng donor ở train và validation nên lạc quan hơn donor-held-out và chịu ảnh hưởng dịch chuyển donor/site chứ không chỉ quá khớp; encoder totalVI cũng chỉ dùng ở nhánh donor.
+\item Kết quả chỉ đại diện 34 lớp của $\Ctrain$; các lớp vắng hoặc có rất ít tế bào ở donor đánh giá (ví dụ Plasma cell IGKC- có 5 tế bào) không được diễn giải như đã kiểm chứng.
+\end{itemize}

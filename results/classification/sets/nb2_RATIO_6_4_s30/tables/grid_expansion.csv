@@ -1,0 +1,2 @@
+﻿protocol,split_name,representation,ratio,seed,n_features,n_train,n_val,evr_cumulative,modality_weighting,model,param,grid,edge,added,best_before,best_after,still_at_edge
+random,RATIO_6_4_s30,pca,RATIO_6_4,30,1329,51837,34559,0.900111198425293,B,linear_svc,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.1, ""class_weight"": ""balanced""}",False

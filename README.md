@@ -95,6 +95,7 @@ python -m src.main --stage classification  # chỉ chạy giai đoạn chọn (l
 - `python` là `.venv\Scripts\...` trên Windows (môi trường mặc định) hoặc `.venv/bin/...` trên macOS/Linux.
 - Mọi thiết lập nằm trong `configs/`; tham số dòng lệnh chỉ có `-v` và `--stage`.
 - Mỗi bước có checkpoint: dữ liệu, tham số, mã nguồn và docs không đổi thì bỏ qua. totalVI train trên CPU, checkpoint ở `checkpoints/totalvi/` (không commit).
+- **Notebook duy nhất theo Proposal §8.3 / GĐ7:** `bone_narrow_ml_complete.nb` gộp toàn bộ mã thực nghiệm, gọi các giai đoạn `src.main` theo thứ tự và kiểm chứng mọi bảng/hình của báo cáo & slide, gồm cả 12 notebook Kaggle (22 set / 63 cấu hình trong `results/classification/`). Để chạy trong Jupyter/VS Code, copy/đổi tên sang `bone_narrow_ml_complete.ipynb` rồi **Run All** từ gốc repository.
 - Notebook và script Colab của Trang (`notebooks/`, `src/reduction/03_pca.py`, `src/models/04_decisiontree.py`, `src/models/05_naivebayes.py`) giữ để tham khảo, không dùng.
 
 ## Kết quả và tài liệu

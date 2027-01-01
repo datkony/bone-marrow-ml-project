@@ -7,9 +7,9 @@
 \usepackage{appendixnumberbeamer}
 
 \usepackage{fontspec}
-\setsansfont{DejaVuSans}[Extension=.ttf, BoldFont=DejaVuSans-Bold, ItalicFont=DejaVuSans-Oblique, BoldItalicFont=DejaVuSans-BoldOblique]
-\setmainfont{DejaVuSerif}[Extension=.ttf, BoldFont=DejaVuSerif-Bold, ItalicFont=DejaVuSerif-Italic, BoldItalicFont=DejaVuSerif-BoldItalic]
-\setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=DejaVuSansMono-Bold]
+\setsansfont{Arial}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
 
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -78,9 +78,9 @@ Test (khóa) & 28045 & 10.481 \\
 \end{tabular}
 \column{0.48\textwidth}
 \begin{itemize}
-  \item $C_{train}$: lớp có ở $\ge m = 5$ donor train $\Rightarrow$ \hl{34 lớp}.
-  \item Chọn siêu tham số: donor CV 3 fold.
-  \item Đối chứng: random split 4:1, 7:3, 6:4 trong 7 donor train.
+  \item $C_{train}$: bảng ngưỡng $m=1..7$ train-only $\Rightarrow$ \hl{$m_{\text{final}}=5$, 34 lớp}.
+  \item \hl{Không CV cho classifier}: chọn trên validation của từng nhánh; donor CV 3 fold \emph{chỉ dùng cho totalVI}.
+  \item Nhánh random: 4:1, 7:3, 6:4 $\times$ \hl{3 seed 30, 42, 52} trên \hl{toàn bộ 9 donor}.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -145,15 +145,14 @@ Test (khóa) & 28045 & 10.481 \\
 \centering
 \includegraphics[height=4.7cm]{sensitivity.png}
 
-\small Softmax–Logistic, donor CV 3 fold: $|\Delta\text{Macro-F1}| \le 0{,}008$ ($\approx 1/5$ SD giữa fold); không biến thể nào tăng $\ge 0{,}01$ ở $\ge 2/3$ fold $\Rightarrow$ giữ \hl{2.000 HVG}, pseudocount 1, tổng 10.000.
+\pending{Số liệu v1 (3 fold CV) — chạy lại độ nhạy tiền xử lý trên validation v2.0, không CV (Trang)}
 \end{frame}
 
 \begin{frame}{Cân bằng hai modality (B) tăng Macro-F1 của PCA ở cả 3 fold}
 \centering
 \includegraphics[height=4.6cm]{modality.png}
 
-\small B: mỗi khối nhân $1/\sqrt{\operatorname{tr}\hat\Sigma_{train}}$ $\Rightarrow$ tỷ trọng phương sai RNA 93,7\% $\to$ 50\%.\\
-B $-$ A: \hl{+0,037} Macro-F1 trung bình, $\ge 0{,}01$ ở 3/3 fold, recall lớp ít mẫu +0,105 $\Rightarrow$ khóa B cho PCA.
+\pending{Thử nghiệm A/B v1 (3 fold CV) — chạy lại trên validation v2.0, không CV (Trang)}
 \end{frame}
 
 \section{Giảm chiều và trực quan hóa}
@@ -185,13 +184,12 @@ PCA-80/95 cho Macro-F1 tương đương PCA-90 (0,629 / 0,632 / 0,633) $\Rightar
 \centering
 \includegraphics[height=4.9cm]{zpc_pairs_d16.png}
 
-\small ELBO validation ($\uparrow$): d = 16 \hl{$-1379{,}67$} · d = 32 $-1388{,}76$ · d = 64 $-1383{,}55$.\\
-scIB tổng (d = 16): totalVI 0,538 so với PCA 0,512.
+\pending{Chạy lại totalVI theo donor CV 3 fold + cell-fold, ELBO fold-validation, frozen state hash (Yến)}
 \end{frame}
 
 \section{Phân loại}
 
-\begin{frame}{Donor mới: Softmax–Logistic trên 2.134 đặc trưng tốt nhất}
+\begin{frame}{Donor mới: Softmax–Logistic trên PCA tốt nhất (v2.0, không CV)}
 \begin{columns}[T]
 \column{0.5\textwidth}
 \centering
@@ -199,20 +197,20 @@ scIB tổng (d = 16): totalVI 0,538 so với PCA 0,512.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \toprule
-Biểu diễn & Dummy & GNB & Softmax \\
+Biểu diễn & Dummy & Softmax & Linear SVM \\
 \midrule
-P = 2.134 & 0,001 & 0,357 & \cellcolor{highlight}\textbf{0,776} \\
-PCA-90 & 0,001 & 0,627 & 0,765 \\
-totalVI & 0,001 & 0,712 & 0,689 \\
+P = 2.134 & 0,001 & 0,753 & 0,729 \\
+PCA-90 & 0,001 & \cellcolor{highlight}\textbf{0,781} & 0,775 \\
+totalVI (d=16) & 0,001 & 0,714 & 0,696 \\
 \bottomrule
 \end{tabular}
 
 \vspace{0.2cm}{\scriptsize Macro-F1 trên 34 lớp, donor 13272 (6.827 tế bào, coverage 100\%)}
 \column{0.48\textwidth}
 \begin{itemize}
-  \item Mọi mô hình vượt xa baseline Dummy.
-  \item GNB cần giảm chiều: 0,357 $\to$ 0,712 với totalVI.
-  \item Donor CV (trung bình 3 fold) thấp hơn: Softmax 0,625 / 0,632 / 0,571 (P / PCA / totalVI).
+  \item Chọn trực tiếp trên donor validation (không CV); mọi mô hình vượt xa Dummy.
+  \item PCA-90: Softmax 0,781 / Linear SVM 0,775; totalVI gap nhỏ nhất (0,062--0,064).
+  \item Decision Tree, Gaussian NB đang bổ sung kết quả v2.0 (Trang).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -221,43 +219,71 @@ totalVI & 0,001 & 0,712 & 0,689 \\
 \begin{columns}[T]
 \column{0.45\textwidth}
 \centering
-\includegraphics[height=5.5cm]{confusion_best_donor.png}
+\includegraphics[height=5.5cm]{cls_v2_confusion_donor.png}
 \column{0.53\textwidth}
 \small
 \begin{itemize}
-  \item Cấu hình tốt nhất: Softmax trên $P=2.134$ (Macro-F1 0,776; accuracy 0,850).
-  \item Nhầm trong cùng dòng: MK/E prog $\to$ HSC (51,4\%), B1 B IGKC+ $\to$ Naive B (49,4\%), CD8+ T CD69+ CD45RO+ $\to$ CD45RA+ (36,0\%).
-  \item Lớp hiếm: Plasma cell IGKC- recall 0,20 (5 tế bào); MK/E prog 0,41; CD8+ T TIGIT+ 0,41--0,44.
+  \item Cấu hình tốt nhất: Softmax trên PCA-90 (Macro-F1 0,781; accuracy 0,859).
+  \item Nhầm trong cùng dòng: B1 B IGKC+ $\to$ Naive B IGKC+ (67,5\%), MK/E prog $\to$ HSC (52,9\%), CD8+ T TIGIT+ CD45RA+ $\to$ CD69+ CD45RA+ (47,8\%).
+  \item Lớp hiếm: Plasma cell IGKC- recall 0,20 (5 tế bào); B1 B IGKC- 0,29; MK/E prog 0,38.
   \item $\Rightarrow$ Macro-F1 bị kéo bởi các lớp nhỏ; cần đọc kèm recall từng lớp.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Random split cho điểm cao hơn donor split}
+\begin{frame}{Random split (3 seed) cho điểm cao hơn donor split}
 \begin{columns}[T]
 \column{0.52\textwidth}
 \centering
 \small
 \begin{tabular}{lrr}
 \toprule
-Mô hình & Donor & Random \\
+Mô hình & Donor & Random (mean±SD) \\
 \midrule
-Softmax, P = 2.134 & 0,776 & 0,820 \\
-Softmax, PCA-90 & 0,765 & \textbf{0,838} \\
-GNB, P = 2.134 & 0,357 & 0,320 \\
-GNB, PCA-90 & 0,627 & 0,665 \\
-Dummy & 0,001 & 0,013 \\
+Softmax, P = 2.134 & 0,753 & 0,8025 ± 0,0027 \\
+Softmax, PCA-90 & 0,781 & \textbf{0,8199 ± 0,0047} \\
+Linear SVM, P = 2.134 & 0,729 & 0,7911 ± 0,0100 \\
+Linear SVM, PCA-90 & 0,775 & 0,8173 ± 0,0048 \\
+Dummy & 0,001 & 0,0118 ± 0,0000 \\
 \bottomrule
 \end{tabular}
 
-\vspace{0.2cm}{\scriptsize Macro-F1 validation; random = trung bình 4:1, 7:3, 6:4 (seed 30)}
+\vspace{0.2cm}{\scriptsize Random = 4:1, 7:3, 6:4 $\times$ seed 30/42/52, toàn bộ 9 donor}
 \column{0.46\textwidth}
 \begin{itemize}
-  \item Random để cùng donor ở cả train và validation $\Rightarrow$ Softmax cao hơn 0,04–0,07.
-  \item Softmax trên 2.134 đặc trưng: train 0,986 so với donor 0,776 (gap 0,21).
-  \item 15/18 cấu hình bị gắn cờ overfitting.
+  \item Cùng donor ở hai phía $\Rightarrow$ Softmax PCA cao hơn 0,039.
+  \item Softmax trên $P=2.134$: gap 0,185 (random), 0,247 (donor); PCA thu về 0,088 / 0,124.
+  \item Gap $\ge 0{,}05$ ở mọi cấu hình random của hai mô hình tuyến tính.
 \end{itemize}
 \end{columns}
+\end{frame}
+
+\begin{frame}{Generalization gap và calibration (v2.0)}
+\centering
+\includegraphics[width=0.82\textwidth,trim={0 0 0 55},clip]{cls_v2_gap_donor.png}\\
+\small Trên donor validation, PCA-90 có cả Macro-F1 cao nhất lẫn Brier/log-loss thấp nhất (0,202 / 0,404).\\
+{\scriptsize Nguồn: results/classification/report.md (22 set, 63 cấu hình, 12 notebook Kaggle)}
+\end{frame}
+
+\section{Tổng quát hóa và hồi quy teacher--student}
+
+\begin{frame}{GĐ5: dịch chuyển phân bố không chỉ là quá khớp}
+\centering
+\includegraphics[width=0.62\textwidth]{gen_shift_label.png}\quad
+\includegraphics[width=0.33\textwidth]{gen_learning_curve.png}\\
+\small
+Donor \texttt{13272}: TVD nhãn 0,3778 / PSI 1,1719; RNA 0,2760; ADT 0,5145; prediction shift TVD 0,0763.\\
+Random 9 split: TVD nhãn $\le 0{,}00030$ nhưng covariate vẫn lệch 0,006--0,014.\\
+{\scriptsize Gap giảm khi thêm train: donor 0,159$\to$0,124; random \texttt{RATIO\_7\_3\_s30} 0,143$\to$0,094. Nguồn: \texttt{results/generalization/report.md} (5/5 check)}
+\end{frame}
+
+\begin{frame}{GĐ6: hồi quy score teacher (in-sample) bằng Ridge / RandomForest}
+\centering
+\includegraphics[width=0.55\textwidth]{reg_student_rmse.png}\quad
+\includegraphics[width=0.4\textwidth]{reg_ridge_alpha.png}\\
+\small
+Teacher fit 1 lần trên train (donor $C=10$, random $C=0{,}01$, balanced), $c^*=$\texttt{B1 B IGKC+}; $d=\lfloor P/3\rfloor=711$ (EVR 0,772--0,776).\\
+{\scriptsize RMSE val: donor RF+totalVI 0,0543 vs baseline 0,0676 ($-20{,}4\%$); random RF+raw 0,0603 vs 0,0908 ($-33{,}6\%$). Target train in-sample, không OOF / không calibrated. Nguồn: \texttt{results/evaluation/regression/report.md} (5/5 check)}
 \end{frame}
 
 \section{Kết luận}
@@ -266,9 +292,9 @@ Dummy & 0,001 & 0,013 \\
 \small
 \begin{itemize}
   \item Validation/test mỗi tập một donor; donor và site trộn lẫn nên điểm số phản ánh cả hai.
-  \item Chỉ dùng seed 30; K-Means bỏ; Decision Tree đã cài đặt nhưng chưa bật.
-  \item totalVI chạy hết 400 epoch, chưa xác nhận hội tụ; encoder đã thấy tế bào của fold-validation (chỉ giao thức donor).
-  \item Random split lạc quan hơn donor split; kết quả chỉ đại diện 34 lớp $C_{train}$, không phải toàn bộ 45 lớp.
+  \item Không CV cho classifier/regressor; chọn trực tiếp trên validation nên điểm validation có thể lạc quan; donor test 28045 vẫn khóa.
+  \item Chưa hoàn tất theo v2.0: donor CV + cell-fold của totalVI (Yến), K-Means, DT/GNB, độ nhạy tiền xử lý, pilot tài nguyên (Trang / cả nhóm).
+  \item Random split (3 seed) lạc quan hơn donor split; kết quả chỉ đại diện 34 lớp $C_{train}$, không phải toàn bộ 45 lớp; target teacher in-sample không phải xác suất đã hiệu chỉnh.
 \end{itemize}
 \end{frame}
 
@@ -387,57 +413,47 @@ PCA & 0,626 & 0,342 & 0,512 \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Phụ lục A8 — Thiết lập phân loại (scikit-learn [6])}
+\begin{frame}{Phụ lục A8 — Thiết lập phân loại v2.0 (scikit-learn [6])}
 \footnotesize
 \begin{tabular}{p{0.36\textwidth}p{0.58\textwidth}}
 \toprule
 Mô hình & Lưới siêu tham số (§5.3) \\
 \midrule
 Dummy (luôn đoán lớp phổ biến nhất) & baseline \\
-Gaussian NB & làm trơn phương sai $10^{-9}, 10^{-8}, 10^{-7}$ \\
+Decision Tree & criterion, \texttt{max\_depth}, \texttt{min\_samples\_leaf}, \texttt{class\_weight} (chưa có kết quả v2.0) \\
+Gaussian NB & làm trơn phương sai $10^{-9}, 10^{-8}, 10^{-7}$ (chưa có kết quả v2.0) \\
 Softmax–Logistic (L2, L-BFGS) & $C$ 0,1 / 1 / 10 (+0,01 nếu nghiệm ở biên); trọng số lớp: không / cân bằng \\
+Linear SVM & $C$ 0,1 / 1 / 10 (+0,01 nếu nghiệm ở biên); trọng số lớp: không / cân bằng \\
 \bottomrule
 \end{tabular}
 \begin{itemize}
-  \item Biểu diễn: P = 2.134 (A), PCA-90 (B, fit lại mỗi fold), totalVI d = 16.
-  \item Random split không dùng totalVI vì encoder đã thấy tế bào validation.
+  \item Biểu diễn: P = 2.134 (A), PCA-EVR90 (B, fit trên train từng split), totalVI d = 16.
+  \item Không CV cho classifier; random split không dùng totalVI vì encoder đã thấy tế bào validation.
+  \item 12 notebook Kaggle $\to$ 22 set / 63 cấu hình trong \texttt{results/classification/}.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Phụ lục A9 — Donor CV từng fold (Macro-F1)}
+\begin{frame}{Phụ lục A9 — Phản ứng regularization (không CV)}
 \centering
-\begin{tabular}{llrrrr}
-\toprule
-Biểu diễn & Mô hình & Fold 0 & Fold 1 & Fold 2 & TB ± SD \\
-\midrule
-P = 2.134 & GNB & 0,244 & 0,233 & 0,275 & 0,250 ± 0,022 \\
-P = 2.134 & Softmax & 0,598 & 0,606 & 0,671 & 0,625 ± 0,040 \\
-PCA-90 & GNB & 0,473 & 0,481 & 0,545 & 0,500 ± 0,039 \\
-PCA-90 & Softmax & 0,583 & 0,623 & 0,690 & 0,632 ± 0,054 \\
-totalVI & GNB & 0,553 & 0,548 & 0,617 & 0,573 ± 0,039 \\
-totalVI & Softmax & 0,566 & 0,543 & 0,602 & 0,571 ± 0,030 \\
-\bottomrule
-\end{tabular}
-
-
-\vspace{0.2cm}\small Fold validation: 30.669 / 20.921 / 19.962 tế bào; 42 / 41 / 39 lớp; coverage 95 / 93 / 100\%.
+\includegraphics[width=0.82\textwidth,trim={0 0 0 55},clip]{cls_v2_gap_random.png}\\
+\small Softmax–Logistic trên PCA: $C=0{,}1$ cho train/val 0,842/0,809; $C=1$ cho 0,906/0,819;
+PCA thu hẹp gap của Softmax từ 0,185 (raw) xuống 0,088 ở nhánh random.
 \end{frame}
 
-\begin{frame}{Phụ lục A10 — Calibration Softmax–Logistic (donor split)}
+\begin{frame}{Phụ lục A10 — Calibration Softmax–Logistic (donor validation v2.0)}
 \centering
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrr}
 \toprule
-& \multicolumn{2}{c}{Train-CV} & \multicolumn{2}{c}{Donor validation} \\
-Biểu diễn & Brier & Log-loss & Brier & Log-loss \\
+Biểu diễn & Cấu hình chọn & Brier & Log-loss \\
 \midrule
-P = 2.134 & 0,240 & 0,549 & 0,228 & 0,521 \\
-PCA-90 & 0,301 & 0,693 & 0,279 & 0,588 \\
-totalVI & 0,326 & 0,733 & 0,343 & 0,702 \\
+P = 2.134 & $C=10$, cân bằng & 0,299 & 1,893 \\
+PCA-90 & $C=1$ & \cellcolor{highlight}\textbf{0,202} & \cellcolor{highlight}\textbf{0,404} \\
+totalVI (d=16) & $C=1$ & 0,285 & 0,548 \\
 \bottomrule
 \end{tabular}
 \begin{itemize}
-  \item Cả 9 cấu hình Softmax được chọn đều dùng trọng số lớp cân bằng: xác suất bị kéo về lớp ít mẫu.
-  \item Chỉ đánh giá calibration, không hiệu chỉnh xác suất.
+  \item Chỉ đánh giá calibration của \texttt{predict\_proba} (tổng xác suất bằng 1), không fit calibrator.
+  \item \texttt{LinearSVC} trả điểm quyết định nên không so sánh như xác suất.
 \end{itemize}
 \end{frame}
 

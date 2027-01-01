@@ -1,0 +1,6 @@
+[2026-12-29 07:54:34] donor_7_1_1 / raw: 9 ô lưới, không CV; chọn sơ bộ dummy={}; logistic_regression={"C": 10.0, "class_weight": "balanced"}
+[2026-12-29 08:01:00] donor_7_1_1 / pca: 7 ô lưới, không CV; chọn sơ bộ dummy={}; logistic_regression={"C": 1.0, "class_weight": null}
+[2026-12-29 08:02:51] donor_7_1_1 / totalvi: 7 ô lưới, không CV; chọn sơ bộ dummy={}; logistic_regression={"C": 1.0, "class_weight": null}
+[2026-12-29 08:04:10] donor_7_1_1 / raw: cấu hình chọn dummy={}; logistic_regression={"C": 10.0, "class_weight": "balanced"}
+[2026-12-29 08:05:27] donor_7_1_1 / pca: cấu hình chọn dummy={}; logistic_regression={"C": 1.0, "class_weight": null}
+[2026-12-29 08:05:44] donor_7_1_1 / totalvi: cấu hình chọn dummy={}; logistic_regression={"C": 1.0, "class_weight": null}

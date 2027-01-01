@@ -1,5 +1,5 @@
 {
- "key": "33eb740041dc46d68b791a9903cfad0c19b4abbd48b9e7f0ce141891823b1937",
+ "key": "54f6c3733a89c70a3516b592d0390f28a5bd5396b9f7dabb749f57e5e34d4c3d",
  "checks": [
   {
    "name": "Mỗi donor train nằm ở fold-validation của đúng một fold (donor không giao nhau)",

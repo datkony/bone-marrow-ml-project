@@ -1,0 +1,9 @@
+﻿protocol,ratio,representation,model,params,train_macro_f1,val_macro_f1,gap_f1_obs,n_seeds
+donor,,pca,linear_svc,"{""C"": 0.1, ""class_weight"": null}",0.884227298912695,0.7815615991586868,0.10266569975400819,1
+donor,,pca,linear_svc,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.9033861614450591,0.774627121030556,0.12875904041450315,1
+donor,,pca,linear_svc,"{""C"": 1.0, ""class_weight"": null}",0.9508672064176593,0.7575214205547501,0.19334578586290918,1
+donor,,pca,linear_svc,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.9600740045347981,0.7607835340084536,0.19929047052634452,1
+donor,,pca,linear_svc,"{""C"": 10.0, ""class_weight"": null}",0.9860145514330507,0.7347094774684286,0.2513050739646221,1
+donor,,pca,linear_svc,"{""C"": 10.0, ""class_weight"": ""balanced""}",0.9875612321247693,0.7358877901317539,0.25167344199301545,1
+donor,,pca,linear_svc,"{""C"": 0.01, ""class_weight"": null}",0.7704191786369332,0.7085307715009568,0.06188840713597643,1
+donor,,pca,linear_svc,"{""C"": 0.01, ""class_weight"": ""balanced""}",0.8428889925477374,0.7710935448747109,0.07179544767302648,1

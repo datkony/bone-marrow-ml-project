@@ -1,0 +1,113 @@
+{
+  "key": "8c5decc6c409d43dd32d7943ebdefc5b7ced52cde158aeff36886d3f6b1ad01a",
+  "source": "12 Kaggle notebooks relocated from results/results/sets/<set>/classification",
+  "n_sets": 22,
+  "n_configs": 63,
+  "checks": [
+    {
+      "name": "Nhánh donor-held-out không dùng tế bào donor test 28045 (§6; nhánh random dùng cả 9 donor)",
+      "passed": true,
+      "detail": "donor dùng ở nhánh donor: ['10886', '11466', '12710', '13272', '15078', '16710', '18303', '19593']"
+    },
+    {
+      "name": "Train/validation không giao nhau; không fold CV cho classifier (§6 dòng 186/190/223)",
+      "passed": true,
+      "detail": "10 split; không có fold"
+    },
+    {
+      "name": "Random: đúng tỷ lệ × seed đã cấu hình trên toàn bộ 9 donor (§6 dòng 190)",
+      "passed": true,
+      "detail": "tỷ lệ ['RATIO_4_1', 'RATIO_6_4', 'RATIO_7_3']; seed [30, 42, 52]; 9 donor; 9 split"
+    },
+    {
+      "name": "Metric hữu hạn, Macro-F1 ∈ [0, 1]",
+      "passed": true,
+      "detail": "42 cấu hình"
+    },
+    {
+      "name": "Mô hình cuối hội tụ (sau tối đa 1 lần nhân đôi max_iter, §5.3)",
+      "passed": true,
+      "detail": "tất cả hội tụ"
+    },
+    {
+      "name": "Không dùng cross-validation/fold cho classifier (§6 dòng 186/190/223)",
+      "passed": true,
+      "detail": "167 ô lưới trên validation trực tiếp, 0 fold"
+    },
+    {
+      "name": "Thời gian fit cấu hình chọn không bất thường so với lưới cùng split (I4)",
+      "passed": true,
+      "detail": "mọi cấu hình chọn nằm trong phân phối thời gian ô lưới"
+    },
+    {
+      "name": "Softmax–Logistic: predict_proba mỗi mẫu tổng = 1 (§5.3)",
+      "passed": true,
+      "detail": "21 mô hình"
+    },
+    {
+      "name": "Calibration Softmax: Brier/log-loss hữu hạn trên validation (§5.3, §6)",
+      "passed": true,
+      "detail": "21 mô hình; Brier validation 0.153–0.299"
+    }
+  ],
+  "figures": [
+    "figures/nb10_raw_RATIO_6_4_s30__macro_f1_gap_random.png",
+    "figures/nb10_raw_RATIO_6_4_s30__random_seed_curves.png",
+    "figures/nb11_raw_RATIO_6_4_s42__macro_f1_gap_random.png",
+    "figures/nb11_raw_RATIO_6_4_s42__random_seed_curves.png",
+    "figures/nb12_raw_RATIO_6_4_s52__macro_f1_gap_random.png",
+    "figures/nb12_raw_RATIO_6_4_s52__random_seed_curves.png",
+    "figures/nb1_dummy_logistic__confusion_best_donor.png",
+    "figures/nb1_dummy_logistic__macro_f1_gap_donor.png",
+    "figures/nb1_dummy_logistic__macro_f1_gap_random.png",
+    "figures/nb1_dummy_logistic__random_seed_curves.png",
+    "figures/nb1_dummy_logistic__reliability_donor_val.png",
+    "figures/nb2_RATIO_4_1_s30__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_4_1_s30__random_seed_curves.png",
+    "figures/nb2_RATIO_4_1_s42__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_4_1_s42__random_seed_curves.png",
+    "figures/nb2_RATIO_4_1_s52__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_4_1_s52__random_seed_curves.png",
+    "figures/nb2_RATIO_6_4_s30__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_6_4_s30__random_seed_curves.png",
+    "figures/nb2_RATIO_6_4_s42__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_6_4_s42__random_seed_curves.png",
+    "figures/nb2_RATIO_6_4_s52__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_6_4_s52__random_seed_curves.png",
+    "figures/nb2_RATIO_7_3_s30__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_7_3_s30__random_seed_curves.png",
+    "figures/nb2_RATIO_7_3_s42__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_7_3_s42__random_seed_curves.png",
+    "figures/nb2_RATIO_7_3_s52__macro_f1_gap_random.png",
+    "figures/nb2_RATIO_7_3_s52__random_seed_curves.png",
+    "figures/nb2_donor_pca__confusion_best_donor.png",
+    "figures/nb2_donor_pca__macro_f1_gap_donor.png",
+    "figures/nb2_donor_totalvi__confusion_best_donor.png",
+    "figures/nb2_donor_totalvi__macro_f1_gap_donor.png",
+    "figures/nb3_donor_raw__confusion_best_donor.png",
+    "figures/nb3_donor_raw__macro_f1_gap_donor.png",
+    "figures/nb4_raw_RATIO_4_1_s30__macro_f1_gap_random.png",
+    "figures/nb4_raw_RATIO_4_1_s30__random_seed_curves.png",
+    "figures/nb5_raw_RATIO_4_1_s42__macro_f1_gap_random.png",
+    "figures/nb5_raw_RATIO_4_1_s42__random_seed_curves.png",
+    "figures/nb6_raw_RATIO_4_1_s52__macro_f1_gap_random.png",
+    "figures/nb6_raw_RATIO_4_1_s52__random_seed_curves.png",
+    "figures/nb7_raw_RATIO_7_3_s30__macro_f1_gap_random.png",
+    "figures/nb7_raw_RATIO_7_3_s30__random_seed_curves.png",
+    "figures/nb8_raw_RATIO_7_3_s42__macro_f1_gap_random.png",
+    "figures/nb8_raw_RATIO_7_3_s42__random_seed_curves.png",
+    "figures/nb9_raw_RATIO_7_3_s52__macro_f1_gap_random.png",
+    "figures/nb9_raw_RATIO_7_3_s52__random_seed_curves.png"
+  ],
+  "files": [
+    "tables/confusion.csv",
+    "tables/grid_expansion.csv",
+    "tables/grid_results.csv",
+    "tables/per_class.csv",
+    "tables/predictions_val.csv",
+    "tables/random_seed_results.csv",
+    "tables/regularization.csv",
+    "tables/reliability.csv",
+    "tables/summary.csv"
+  ]
+}

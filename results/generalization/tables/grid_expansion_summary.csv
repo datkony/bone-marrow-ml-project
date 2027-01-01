@@ -1,0 +1,5 @@
+﻿protocol,model,param,n_expansions,still_at_edge,delta_best,mean_delta_best
+random,linear_svc,C,17,8,17,-0.04235294117647059
+donor,logistic_regression,C,1,0,1,
+random,logistic_regression,C,9,9,9,-0.09000000000000001
+donor,linear_svc,C,2,0,2,

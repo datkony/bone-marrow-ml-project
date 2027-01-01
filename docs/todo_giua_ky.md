@@ -1,4 +1,8 @@
-# Todo giữa kỳ (hạn 14/12/2026)
+# Todo giữa kỳ (hạn 14/12/2026) — LƯU TRỮ LỊCH SỬ, ĐÃ BỊ THAY THẾ
+
+> Tài liệu này phản ánh kế hoạch v1 (06/12/2026: seed 30, CV classifier, 7 donor random, bỏ K-Means).
+> Mọi quy tắc hiện hành lấy từ `project_protocol.md` v2.0 (25/12/2026) và
+> [`docs/verify_checklist.md`](verify_checklist.md) (30/12/2026). Không dùng số liệu/trạng thái ở file này để báo cáo.
 
 Đối chiếu `Proposal_do_an_hoc_may_ban_cuoi_cung.md` §8.4, giai đoạn 0–4. Cập nhật 06/12/2026.
 Yêu cầu giữa kỳ của học phần: giảm chiều + trực quan hóa; phân loại hoặc hồi quy xong ít nhất 2 mô hình. Quyết định của nhóm: bỏ K-Means; giữa kỳ chạy GaussianNB + Softmax–Logistic (+ Dummy); Decision Tree có code nhưng tắt trong config; LinearSVC để cuối kỳ (đề cương §8.4 GĐ2, GĐ4 ghi bốn classifier trước giữa kỳ: ghi rõ lệch kế hoạch); random split chỉ dùng seed 30; notebook giữ lại nhưng không dùng; bỏ pilot 10%/25% và đối chứng K-NN (GĐ1); độ nhạy + A/B làm cho giữa kỳ; báo cáo và slide làm sau bước review (#18–20).

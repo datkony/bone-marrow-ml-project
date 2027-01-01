@@ -49,8 +49,9 @@ checksum sha256 của tệp ghi trong `results/runs/<thời điểm>/run.yaml`.
 
 - Không donor nào giao nhau giữa ba vai trò; tổng 90.261 tế bào. 8/9 donor ở đúng một site; 15078 có mặt ở cả 4 site
   (batch s1d1, s2d1, s3d1, s4d1) nên site3/site4 của donor test/validation đều có trong train.
-- Cột "6.767 / 10.481 trước lọc benchmark" của §6 Bảng 2 thực ra là số tế bào thuộc 33 lớp của quy tắc cũ ≥7/9 donor
-  (cột `so_te_bao_pham_vi_cu`); toàn bộ donor 13272 / 28045 có 7.365 / 11.035 tế bào.
+- Số liệu cũ "68.539 / 6.767 / 10.481" từng ghi ở §6 Bảng 2 thực ra là số tế bào thuộc 33 lớp của quy tắc cũ ≥7/9 donor
+  (cột `so_te_bao_pham_vi_cu`); Bảng 2 đã được hiệu đính thành tổng tế bào toàn donor 71.861 / 7.365 / 11.035
+  (và cột riêng sau lọc $C_{train}$: 69.088 / 6.827 / 10.481).
 - Benchmark chính thức $C_{train}$ (train-only) và số tế bào/lớp sau lọc: bước `splits` (`results/splits/`).
 
 ## 4. Căn cứ giữ 13272 làm validation, 28045 làm test
