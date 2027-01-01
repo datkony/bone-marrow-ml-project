@@ -90,6 +90,18 @@ def _row(split: str, protocol: str, rep: str, model: str, params: str, part: str
             "params": params, "partition": part, "n_features": n_features, "n_cells": len(y_true), **_metrics(y_true, y_pred)}
 
 
+def teacher_candidates(labels, donors, classes, protocol):
+    """Rank by training support, requiring all seven donors for donor transfer."""
+    support = pd.Series(labels).value_counts()
+    if protocol == "donor" and len(np.unique(donors)) != 7:
+        raise ValueError("Expected seven training donors")
+    return sorted(
+        (c for c in classes if support.get(c, 0) > 0
+         and (protocol != "donor" or len(np.unique(donors[labels == c])) == 7)),
+        key=lambda c: (-int(support[c]), str(c)),
+    )
+
+
 @register
 class RegressionStep(EDAStep):
     name = "regression"
@@ -125,7 +137,8 @@ class RegressionStep(EDAStep):
         rf_n_est = {"donor": 100, "random": 100}
         selection_rows, pilot_rows, sel_done = [], [], set()
 
-        cfg_hash = hashlib.sha256(json.dumps({"teacher": tc, "student": sc, "prep": prep_cfg},
+        cfg_hash = hashlib.sha256(json.dumps({"teacher": tc, "student": sc, "prep": prep_cfg,
+                                             "target_rule": "train_frequency_all_seven_v2"},
                                              sort_keys=True, default=str).encode()).hexdigest()
         for s in splits:
             t0 = time.perf_counter()
@@ -233,7 +246,8 @@ class RegressionStep(EDAStep):
                       f"{len(audit_df)} split; donor test 28045 không xuất hiện")
         res.add_check("Class-support preflight và phương sai target train ≥ 1e-8",
                       (audit_df.var_target_train >= tc["min_target_variance"]).all()
-                      and (audit_df.n_train_target_class > 0).all(),
+                      and (audit_df.n_train_target_class > 0).all()
+                      and audit_df.loc[audit_df.protocol == "donor", "n_donors_train_target_class"].eq(7).all(),
                       f"min var(target train) = {audit_df.var_target_train.min():.4g}")
         res.add_check("PCA-1/3 đúng d = floor(P/3) và báo cáo EVR tích lũy",
                       (evr_df.n_components == evr_df.P // 3).all() and evr_df.evr_cumulative.notna().all(),
@@ -290,9 +304,11 @@ class RegressionStep(EDAStep):
         P = x_fit_raw.shape[1]
 
         # ---- Teacher fit một lần trên raw P của split-train ----
+        candidates = teacher_candidates(y[s.fit], donor[s.fit], s.labels, s.protocol)
+        if not candidates:
+            raise ValueError(f"{s.name}: no class satisfies training support")
         teacher = LogisticRegression(**tc["fixed"], **params).fit(x_fit_raw, y[s.fit])
         support = pd.Series(y[s.fit]).value_counts()
-        candidates = [c for c in s.labels if c in support.index]
         p_fit_all = teacher.predict_proba(x_fit_raw)
         c_idx = {c: i for i, c in enumerate(teacher.classes_)}
         c_star, y_fit, y_val = None, None, None

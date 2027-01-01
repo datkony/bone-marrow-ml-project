@@ -13,24 +13,27 @@ Bốn bộ phân loại chính (Decision Tree, Gaussian Na\"ive Bayes, Softmax--
 
 Có ba biểu diễn: $P=2.134$ đặc trưng thô đã tiền xử lý (khối A), PCA-90 trên dữ liệu cân bằng hai khối (khối B, fit trên train của từng split), latent totalVI $d=16$ (chỉ nhánh donor-held-out; không triển khai totalVI ở nhánh random). Mọi bước học tham số (HVG \texttt{seurat\_v3}, normalize/log1p, CLR, z-score, trọng số khối, PCA, bộ phân loại) chỉ fit trên phần train của split đang chạy rồi áp dụng nguyên cho validation. \textbf{Không dùng cross-validation cho classifier}: lưới siêu tham số được chấm trực tiếp trên validation của nhánh tương ứng (donor \texttt{13272}; random validation của từng tỷ lệ--seed) theo quy tắc Mục~\ref{sec:ch2-eval}. Tập nhãn cố định $\Ctrain$ gồm 34 lớp ($m_{\text{final}}=5$ từ bảng train-only); donor validation có 6.827 tế bào thuộc $\Ctrain$, đủ 34/34 lớp.
 
-Bộ kết quả hiện có gồm 22 set / 63 cấu hình tổng hợp từ 12 notebook Kaggle (\texttt{results/classification/report.md}), tương ứng với các mô hình đã bật trong \texttt{configs/classification.yaml}: \texttt{dummy}, \texttt{logistic\_regression} (Softmax--Logistic) và \texttt{linear\_svc} (Linear SVM). Decision Tree và Gaussian Na\"ive Bayes đã cài đầy đủ trong \texttt{src/classification/models.py} nhưng bị tắt trong cấu hình thay thế bằng 12 notebook đã chạy; kết quả của hai mô hình này trên giao thức v2.0 đang được bổ sung (§8.4 GĐ5, trách nhiệm của Trang), nên mọi bảng dưới đây chỉ báo cáo ba mô hình đã có kết quả kiểm chứng.
+Chế độ Short tổng hợp 63 kết quả đã đo trên toàn bộ dữ liệu của Dummy, Softmax--Logistic và Linear SVM. Các bảng trong chương chỉ so sánh ba mô hình này. Chế độ Long chạy thêm Gaussian NB và Decision Tree. Lưới Decision Tree có 24 cấu hình từ hai tiêu chí, ba mức độ sâu, hai mức số mẫu tối thiểu ở lá và hai cách đặt trọng số lớp. Nhóm đã kiểm tra quy trình năm mô hình trên mẫu nhỏ, chưa có điểm toàn bộ dữ liệu cho hai mô hình bổ sung.
 
 \section{Lưới siêu tham số và quy tắc chọn}\label{sec:ch5-grid}
 
 \begin{table}[!htb]
 \centering\small
 \caption{Lưới siêu tham số của bốn classifier chính và baseline (§5.3); $^\dagger$ mở rộng đúng một mức 0,01 hoặc 100 khi nghiệm nằm ở biên 0,1/10 trên cùng validation}\label{tab:ch5-grid}
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
 \toprule
 \textbf{Mô hình} & \textbf{Siêu tham số} & \textbf{Giá trị} \\
 \midrule
 Dummy & -- & không tinh chỉnh \\
-Decision Tree & \texttt{criterion}, \texttt{max\_depth}, \texttt{min\_samples\_leaf}, \texttt{class\_weight} & gini/entropy; 10/20/None; 5/20; None/balanced \\
+Decision Tree & Tiêu chí chia & Gini hoặc entropy \\
+ & Độ sâu tối đa & 10, 20 hoặc không giới hạn \\
+ & Số mẫu tối thiểu ở lá & 5 hoặc 20 \\
+ & Trọng số lớp & Đồng đều hoặc cân bằng \\
 Gaussian NB & \texttt{var\_smoothing} & $10^{-9}$; $10^{-8}$; $10^{-7}$ \\
-Softmax--Logistic (L2, \texttt{lbfgs}) & $C$, \texttt{class\_weight} & 0,1; 1; 10$^\dagger$ $\times$ không/cân bằng \\
-Linear SVM (\texttt{LinearSVC}) & $C$, \texttt{class\_weight} & 0,1; 1; 10$^\dagger$ $\times$ không/cân bằng \\
+Softmax--Logistic & $C$, trọng số lớp & 0,1 hoặc 1 hoặc 10$^\dagger$, đồng đều hoặc cân bằng \\
+Linear SVM & $C$, trọng số lớp & 0,1 hoặc 1 hoặc 10$^\dagger$, đồng đều hoặc cân bằng \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \textbf{Quy tắc chọn (không CV).} Trên validation của nhánh tương ứng, ưu tiên Macro-F1 cao nhất; hai cấu hình chênh không quá 0,01 được coi là hòa về hiệu quả thực tiễn, xét tiếp recall trung bình của nhóm lớp có số mẫu train thấp hơn trung vị, rồi SD Macro-F1 qua 3 seed random (nhánh donor chỉ có một donor validation, công bố giới hạn này), rồi thời gian predict và peak RAM. Nếu $C$ được chọn ở biên 0,1 hoặc 10, mở rộng \emph{đúng một lần} theo hướng biên tới 0,01 hoặc 100 trên cùng validation; nếu vẫn ở biên thì ghi giới hạn tìm kiếm. \texttt{ConvergenceWarning} dẫn đến nhân đôi \texttt{max\_iter} đúng một lần; tất cả cấu hình được báo cáo đều hội tụ.
@@ -143,3 +146,23 @@ Với hai bộ phân loại tuyến tính đã chạy, PCA-90 (số PC nhỏ nh�
 \item Random split để cùng donor ở train và validation nên lạc quan hơn donor-held-out, đồng thời chịu ảnh hưởng dịch chuyển donor/site chứ không chỉ quá khớp.
 \item Kết quả chỉ đại diện 34/45 lớp của $\Ctrain$; lớp vắng ở donor đánh giá không được diễn giải như đã kiểm chứng.
 \end{itemize}
+
+\section{Phân cụm không giám sát}
+K-Means++ học tâm cụm trên train. Nhóm chọn số cụm dựa trên các tiêu chí nội tại của tập train rồi gán tế bào validation theo tâm gần nhất. Nhãn loại tế bào chỉ dùng khi tính ARI và NMI. Bảng dưới sử dụng kết quả donor lưu trong notebook.
+
+\begin{table}[H]
+\centering\small
+\caption{Mức phù hợp của cụm với nhãn trên donor 13272, seed 30}
+\begin{tabular}{lrrr}
+\toprule
+Biểu diễn & $k$ & ARI & NMI \\
+\midrule
+Raw & 10 & 0,315 & 0,639 \\
+PCA & 5 & 0,064 & 0,360 \\
+PCA cân bằng hai khối & 5 & 0,209 & 0,489 \\
+totalVI & 15 & 0,465 & 0,717 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+totalVI có ARI và NMI cao nhất trong bốn kết quả đã lưu. Số cụm được chọn khác nhau giữa các biểu diễn nên chênh lệch phản ánh cả cấu trúc đặc trưng và độ chi tiết của phân cụm. Không thể suy ra thứ hạng Macro-F1 từ hai chỉ số này.

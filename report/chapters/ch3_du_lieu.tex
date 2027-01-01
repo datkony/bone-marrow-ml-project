@@ -52,7 +52,7 @@ Tổng & 4 site & 90.261 & 45 & & \\
 
 \textbf{Donor-held-out 7/1/1}. Train gồm 7 donor 10886, 11466, 12710, 15078, 16710, 18303, 19593 (71.861 tế bào); donor 13272 làm validation; donor 28045 làm test. Donor test được giữ kín cho tới khi benchmark, tiền xử lý, siêu tham số và mô hình đã khóa; báo cáo này chưa dùng tới donor test.
 
-\textbf{CV theo donor (chỉ dùng cho totalVI).} Giao thức cuối cùng (v2.0) giới hạn cross-validation ở đúng một mục đích: chọn số chiều latent $d\in\{16,32,64\}$ của totalVI bằng ELBO trung bình trên 3 fold theo người hiến của 7 donor train (mỗi donor nằm ở fold-validation của đúng một fold), bổ sung đánh giá bằng reconstruction score và cell-fold trong donor validation \texttt{13272}. Hai cách chia fold (có phân tầng nhãn và chỉ nhóm theo donor) đều cho fold không giao donor; coverage lớp thấp nhất ở fold-validation lần lượt là 92,5\% và 92,7\%, nên chọn cách chỉ nhóm theo donor (Bảng~\ref{tab:ch3-cv-folds}). Trong mỗi fold, tập lớp $C^{(f)}_{\mathrm{train}}$ chỉ dùng donor fold-train với $m_f=2$ (độ nhạy $m_f=3,\dots,7$). \emph{Không dùng CV này cho classifier, regressor, PCA hay K-Means}: mọi mô hình đó chọn siêu tham số trực tiếp trên validation của nhánh tương ứng (Mục~\ref{sec:ch5-protocol}).
+\textbf{Chọn số chiều totalVI.} Mỗi donor train lần lượt thuộc một trong ba tập giữ lại D0--D2 (Bảng~\ref{tab:ch3-cv-folds}). Nhóm chọn lại HVG và huấn luyện encoder trên các donor còn lại ở từng fold. Ba nhóm C0--C2 chia ngẫu nhiên 7.365 tế bào của donor 13272 thành ba phần rời nhau, mỗi phần 2.455 tế bào (seed 30). Cả ba dùng chung encoder học trên bảy donor train. Mỗi fold đóng góp $1/6$ điểm chọn chiều. Do đó riêng donor 13272 chiếm một nửa trọng số. Nhóm không dùng sáu điểm này như sáu quan sát độc lập. Các ngưỡng $m_f$ trong bảng mô tả độ phủ nhãn. Encoder học không giám sát trên toàn bộ tế bào của các donor fit.
 
 \begin{table}[H]
 \centering\small
@@ -117,30 +117,8 @@ Sau tiền xử lý, mỗi đặc trưng có trung bình 0 và độ lệch chu�
 
 \subsection{Phân tích độ nhạy tiền xử lý}\label{sec:sensitivity}
 
-\textbf{Ghi chú v2.0 (cần làm lại):} Bảng~\ref{tab:ch3-sens} và kết luận bên dưới là số liệu \emph{lịch sử v1} (3 fold donor CV cho classifier, seed 30, 7 donor random). Theo giao thức cuối cùng, độ nhạy HVG/target\_sum/pseudocount và thử nghiệm A/B phải chạy lại trên validation của nhánh tương ứng, \emph{không CV}, nên chưa được dùng để khóa GĐ1 hay kết luận v2.0. Phần việc này thuộc thành viên phụ trách tiền xử lý.
+Chế độ Long giữ cố định Logistic Regression ($C=1$), thay từng yếu tố và đánh giá trên donor 13272. Nhóm xét 1.000, 2.000 hoặc 3.000 HVG, mức chuẩn hóa RNA 5.000, 10.000 hoặc 20.000 và pseudocount CLR 0,5, 1 hoặc 2. Cấu hình gốc dùng 2.000 HVG, mức 10.000 và pseudocount 1. Nhóm cũng so sánh các ngưỡng EVR 80\%, 90\%, 95\% và cách cân bằng RNA với ADT ở ngưỡng 90\%. Hai chỉ số là Macro-F1 và recall trung bình của nhóm lớp ít mẫu. Quy trình đã chạy thử trên 4.800 tế bào. Chưa có kết quả toàn bộ dữ liệu để kết luận về độ nhạy.
 
-Mỗi lần đổi một yếu tố quanh cấu hình gốc: số HVG 1.000/\textbf{2.000}/3.000, pseudocount CLR 0,5/\textbf{1}/2, target sum 5.000/\textbf{10.000}/20.000 (in đậm là cấu hình gốc), với Softmax--Logistic cố định trên 3 fold donor CV. Biến thể được coi là \emph{tương đương} khi $|\Delta\text{Macro-F1}|\le0{,}01$ ở ít nhất 2/3 fold và recall lớp ít mẫu không giảm quá 0,02.
-
-\begin{table}[H]
-\centering\small
-\caption{Độ nhạy tiền xử lý (3 fold donor CV). $\Delta$: so với cấu hình gốc cùng fold; F$\geq$: số fold tăng ít nhất 0,01; L: số lớp (trên 41) đổi recall quá 0,05}\label{tab:ch3-sens}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-\textbf{Biến thể} & \textbf{Macro-F1} & \textbf{$\Delta$ TB} & \textbf{$\Delta$ theo fold} & \textbf{F$\geq$} & \textbf{$\Delta$ recall ít mẫu} & \textbf{L} \\
-\midrule
-Baseline & $0{,}625\pm0{,}040$ & -- & -- & -- & -- & -- \\
-1.000 HVG & $0{,}633\pm0{,}038$ & $+0{,}008$ & $[+0{,}005;\,+0{,}010]$ & 1/3 & $+0{,}021$ & 4 \\
-3.000 HVG & $0{,}622\pm0{,}036$ & $-0{,}003$ & $[-0{,}009;\,+0{,}001]$ & 0/3 & $-0{,}013$ & 1 \\
-Pseudocount 0,5 & $0{,}625\pm0{,}042$ & $+0{,}000$ & $[-0{,}003;\,+0{,}002]$ & 0/3 & $+0{,}005$ & 1 \\
-Pseudocount 2 & $0{,}623\pm0{,}038$ & $-0{,}002$ & $[-0{,}005;\,+0{,}001]$ & 0/3 & $-0{,}005$ & 1 \\
-Target sum 5.000 & $0{,}623\pm0{,}035$ & $-0{,}002$ & $[-0{,}008;\,+0{,}001]$ & 0/3 & $-0{,}003$ & 1 \\
-Target sum 20.000 & $0{,}627\pm0{,}043$ & $+0{,}001$ & $[0{,}000;\,+0{,}005]$ & 0/3 & $+0{,}005$ & 1 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Mọi biến thể đều tương đương cấu hình gốc (Bảng~\ref{tab:ch3-sens}): $|\Delta|$ trung bình lớn nhất là 0,008, nhỏ hơn nhiều so với độ lệch chuẩn giữa fold (0,040). Recall từng lớp gần như không đổi; ngoại lệ chủ yếu là Plasma cell IGKC-, lớp chỉ có 5 tế bào ở một fold nên mỗi tế bào đúng hay sai làm recall đổi 0,2. Khi các cấu hình tương đương, quy tắc đặt trước ưu tiên 1.000 HVG; nhóm vẫn giữ 2.000 HVG vì chênh lệch nằm trong dao động giữa fold và đổi sẽ phải huấn luyện lại totalVI. Kết luận: các lựa chọn tiền xử lý không làm thay đổi kết luận của báo cáo.
 
 \section{Phân tích dữ liệu}\label{sec:ch3-eda}
 

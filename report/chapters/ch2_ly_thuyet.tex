@@ -39,7 +39,7 @@ Hai mạng được học cùng lúc bằng cách tối đa hóa ELBO, một ch�
 \begin{equation}
 \mathrm{ELBO}=\underbrace{\mathbb E\bigl[\log p(\text{counts}\mid z)\bigr]}_{\text{độ khớp tái tạo}}-\underbrace{\mathrm{KL}\bigl(q(z\mid\text{counts})\,\|\,p(z)\bigr)}_{\text{độ phức tạp của }z}.
 \end{equation}
-ELBO càng cao càng tốt. Theo giao thức cuối cùng, $d\in\{16,32,64\}$ được chọn theo ELBO trung bình trên các fold-validation của donor cross-validation (3 fold theo người hiến trên 7 donor train), đồng thời đánh giá thêm bằng reconstruction score và cell-fold trong donor validation \texttt{13272}; đây là **cv duy nhất** của đề tài. Sau khi huấn luyện, trung bình của $z_i$ được dùng làm biểu diễn của tế bào. Khác PCA, totalVI làm việc trực tiếp trên counts thô và nắm được quan hệ phi tuyến, nhưng tốn thời gian huấn luyện hơn nhiều.
+ELBO càng cao càng tốt. Nhóm chọn $d\in\{16,32,64\}$ theo trung bình của sáu điểm ELBO mỗi tế bào, gồm ba fold theo donor và ba nhóm tế bào của donor 13272. Chỉ totalVI sử dụng kiểm định chéo. Sau huấn luyện, nhóm lấy trung bình hậu nghiệm của $z_i$ làm biểu diễn tế bào.
 
 \section{Các mô hình phân loại}\label{sec:ch2-cls}
 

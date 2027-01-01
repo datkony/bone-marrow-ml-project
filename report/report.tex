@@ -1,9 +1,10 @@
-% Báo cáo giữa kỳ Học máy — biên dịch bằng XeLaTeX:  latexmk -xelatex report.tex
+% Báo cáo cuối kỳ Học máy — biên dịch bằng XeLaTeX:  latexmk -xelatex report.tex
 \NeedsTeXFormat{LaTeX2e}
 \documentclass[12pt, a4paper, oneside]{book}
 % ---- Công tắc cỡ chữ thân bài (yêu cầu học phần: Times New Roman 13) ----
 \newcommand{\BodyFontSize}{13}      % đổi thành 12 để về cỡ 12pt
 \usepackage{fontspec}
+\usepackage{xfp}
 \setmainfont{Times New Roman}
 \usepackage{graphicx}
 \usepackage{amsmath}
@@ -61,7 +62,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\bf\emph{Báo cáo giữa kỳ Học máy}}
+\lhead{\small\bf\emph{Báo cáo cuối kỳ Học máy}}
 \rhead{\small\bf\emph{Phân loại tế bào tủy xương từ CITE-seq}}
 \cfoot{\thepage}
 \setlength{\headheight}{16pt}
@@ -109,7 +110,7 @@
 \end{center}
 \vspace{2.5cm}
 \begin{center}
-{\fontsize{14pt}{18pt}\selectfont Báo cáo giữa kỳ\\ Học phần: Học máy}
+{\fontsize{14pt}{18pt}\selectfont Báo cáo cuối kỳ\\ Học phần: Học máy}
 \end{center}
 \vspace{1.5cm}
 \begin{center}

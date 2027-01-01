@@ -62,50 +62,53 @@ Gap giảm khi tăng dữ liệu ở cả hai nhánh, ủng hộ nhận định 
 
 \subsection{Teacher target và preflight}
 
-Chọn lớp đích $c^*$ theo class-support preflight trên training partition của từng split (chỉ các lớp trong $\Ctrain$ có mặt ở train, xếp theo số tế bào giảm dần). Fit teacher \texttt{LogisticRegression} multinomial \textbf{một lần} trên $P=2\,134$ đặc trưng raw của đúng training partition, với cấu hình đã khóa từ validation: donor $C=10$, random $C=0{,}01$, đều \texttt{class\_weight="balanced"}. Target train là \emph{in-sample} trên train $y_T(x)=P_{\text{teacher}}(Y=c^*\mid x)$ (không phải OOF); cùng teacher đó tạo score cho validation. Không dùng donor test để chọn teacher hay student. Trên split donor, $c^*=$ \texttt{B1 B IGKC+} (654 tế bào train, var train $=0{,}0094$, var val $=0{,}0045$, Brier val $=0{,}0071$). Cả 10 split đều thỏa preflight (min var target train $=0{,}008841$) và $c^*\in\texttt{teacher.classes\_}$; cell ID fit/score và hash được lưu trong \texttt{results/regression/teacher\_audit/}.
+Trên từng split, nhóm xếp các lớp của $\Ctrain$ theo số tế bào train giảm dần. Ở nhánh donor, lớp đích phải xuất hiện ở cả bảy donor train. Đây là điều kiện riêng cho hồi quy, chặt hơn ngưỡng $m=5$ của phân loại. Nhóm huấn luyện Logistic đa lớp một lần trên 2.134 đặc trưng raw với trọng số lớp cân bằng, $C=10$ ở nhánh donor và $C=0{,}01$ ở nhánh random. Nếu phương sai điểm train dưới $10^{-8}$, nhóm xét lớp kế tiếp. Cùng một teacher cung cấp điểm $P(Y=c^*\mid x)$ cho train và validation của mọi biểu diễn trong split.
+
+Cả 10 split đều chọn CD14+ Mono. Ở nhánh donor, lớp này có 18.656 tế bào train trên đủ bảy donor. Phương sai điểm là 0,1963 trên train và 0,0160 trên validation. Brier trên validation là 0,00181. Điểm train được tạo trên dữ liệu đã dùng để fit teacher nên có thể lạc quan. Sai số hồi quy đo mức mô phỏng teacher, không đo độ chính xác của một xác suất sinh học đã hiệu chỉnh.
 
 \subsection{Student, lưới và lựa chọn}
 
 Student gồm Ridge ($\alpha\in\{0{,}1;1;10;100\}$, \texttt{solver="cholesky"}) và RandomForestRegressor (lưới $4$ tổ hợp \texttt{max\_depth}$\in\{10,20\}\times$\texttt{min\_samples\_leaf}$\in\{5,10\}$, \texttt{n\_estimators} $=100$ sau pilot 50/100/200, \texttt{max\_features="sqrt"}, \texttt{max\_samples=0{,}8} khóa trước để giới hạn chi phí, \texttt{n\_jobs=8}). Biểu diễn: raw $P=2\,134$; PCA-1/3 với $d=\lfloor P/3\rfloor=711$ thành phần (EVR tích lũy $0{,}7722$--$0{,}7761$, so sánh có/không \texttt{StandardScaler}); totalVI $d=16$ chỉ ở nhánh donor. Chọn cấu hình trên validation của từng nhánh rồi áp dụng cho toàn bộ 10 split (donor $7/1/1$ và $3$ tỷ lệ $\times\,3$ seed); không cross-validation cho regressor. Báo cáo đủ 5 metric MAE, RMSE, $R^2$, Pearson, Spearman trên cả train lẫn validation cùng baseline hằng số $\hat y=\bar y_{\text{train}}$; $364$ dòng kết quả, $24$ dòng pilot, $5/5$ kiểm chứng tự động đạt.
 
-\begin{table}[H]
+Cả hai nhánh chọn Ridge $\alpha=100$, chuẩn hóa lại PCA-1/3 và dùng 100 cây với độ sâu tối đa 20, tối thiểu 5 mẫu mỗi lá. So với 100 cây, 200 cây làm RMSE pilot tăng 4,22\% ở nhánh donor và giảm 2,81\% ở nhánh random. Mức cải thiện không đạt 1\% trên cả hai nhánh. Một số lần giải hệ của Ridge cảnh báo ma trận có điều kiện kém, nên cần thận trọng với chênh lệch nhỏ giữa các mức $\alpha$.
+
+\begin{table}[!htbp]
 \centering\small
-\caption{RMSE/MAE trên validation theo cấu hình đã chọn (donor: $\alpha=100$, RF $(20,10)$, PCA không scale; random: $\alpha=100$, RF $(20,5)$, PCA scale). Nguồn: \texttt{results/evaluation/regression/tables/}.}\label{tab:ch6-reg}
+\caption{Hồi quy điểm CD14+ Mono trên validation. Mỗi tỷ lệ random lấy trung bình ba seed 30, 42 và 52. RF là Random Forest. Dấu gạch chỉ chỉ số không được báo cáo.}\label{tab:ch6-reg}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrrrrr@{}}
+\begin{tabular}{@{}lllrrrrr@{}}
 \toprule
-Nhánh & Biểu diễn & Model & RMSE & MAE & $R^2$ & Pearson & Spearman \\
+Nhánh & Đầu vào & Mô hình & RMSE & MAE & $R^2$ & Pearson & Spearman \\
 \midrule
-donor & raw & Ridge & 0,0641 & 0,0337 & 0,097 & 0,467 & 0,303 \\
-donor & raw & RandomForest & 0,0556 & 0,0126 & 0,321 & 0,600 & 0,404 \\
-donor & PCA-1/3 & Ridge & 0,0616 & 0,0252 & 0,167 & 0,426 & 0,397 \\
-donor & PCA-1/3 & RandomForest & 0,0623 & 0,0161 & 0,146 & 0,421 & 0,121 \\
-donor & totalVI ($d=16$) & RandomForest & 0,0543 & 0,0080 & 0,353 & 0,595 & 0,353 \\
-random & raw & Ridge & 0,0633 & 0,0298 & 0,513 & 0,717 & 0,361 \\
-random & raw & RandomForest & 0,0603 & 0,0117 & 0,559 & 0,805 & 0,441 \\
-random & PCA-1/3 & Ridge & 0,0656 & 0,0287 & 0,477 & 0,691 & 0,335 \\
-random & PCA-1/3 & RandomForest & 0,0729 & 0,0151 & 0,355 & 0,694 & 0,055 \\
+Donor & Hằng số & -- & 0,2828 & 0,2768 & -- & -- & -- \\
+ & PCA-1/3 & RF & 0,1258 & 0,1070 & 0,010 & 0,770 & 0,301 \\
+ & Raw & RF & 0,0391 & 0,0065 & 0,904 & 0,951 & 0,267 \\
+ & totalVI & RF & 0,0340 & 0,0054 & 0,927 & 0,963 & 0,208 \\
+ & PCA-1/3 & Ridge & 0,0788 & 0,0548 & 0,612 & 0,841 & 0,146 \\
+ & Raw & Ridge & 0,0669 & 0,0427 & 0,720 & 0,883 & 0,120 \\
+ & totalVI & Ridge & 0,1791 & 0,1382 & -1,007 & 0,609 & 0,131 \\
 \midrule
-donor & -- & naive mean ($\bar y_{\text{train}}$) & 0,0676 & -- & -- & -- & -- \\
-random & -- & naive mean ($\bar y_{\text{train}}$) & 0,0908 & -- & -- & -- & -- \\
+4:1 & Hằng số & -- & 0,4190 & 0,3591 & -- & -- & -- \\
+ & PCA-1/3 & RF & 0,1440 & 0,1058 & 0,882 & 0,968 & 0,709 \\
+ & Raw & RF & 0,0711 & 0,0268 & 0,971 & 0,986 & 0,780 \\
+ & PCA-1/3 & Ridge & 0,1021 & 0,0689 & 0,941 & 0,970 & 0,724 \\
+ & Raw & Ridge & 0,0882 & 0,0569 & 0,956 & 0,978 & 0,691 \\
+\midrule
+7:3 & Hằng số & -- & 0,4188 & 0,3590 & -- & -- & -- \\
+ & PCA-1/3 & RF & 0,1415 & 0,1032 & 0,886 & 0,969 & 0,703 \\
+ & Raw & RF & 0,0717 & 0,0274 & 0,971 & 0,986 & 0,774 \\
+ & PCA-1/3 & Ridge & 0,1018 & 0,0689 & 0,941 & 0,970 & 0,724 \\
+ & Raw & Ridge & 0,0878 & 0,0568 & 0,956 & 0,978 & 0,688 \\
+\midrule
+6:4 & Hằng số & -- & 0,4183 & 0,3587 & -- & -- & -- \\
+ & PCA-1/3 & RF & 0,1462 & 0,1079 & 0,878 & 0,968 & 0,686 \\
+ & Raw & RF & 0,0707 & 0,0270 & 0,971 & 0,986 & 0,782 \\
+ & PCA-1/3 & Ridge & 0,1011 & 0,0686 & 0,942 & 0,970 & 0,725 \\
+ & Raw & Ridge & 0,0876 & 0,0571 & 0,956 & 0,978 & 0,691 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-RandomForest vượt baseline rõ ở cả hai nhánh: donor totalVI RMSE $0{,}0543$ so với $0{,}0676$ (thấp hơn $20{,}4\%$), random raw $0{,}0603$--$0{,}0589$ so với $0{,}0908$ (thấp hơn $33{,}6\%$--$35{,}1\%$). Ridge cải thiện ít hơn và có $R^2$ âm trên totalVI donor ($-0{,}097$), cho thấy target teacher khó mô phỏng bằng mô hình tuyến tính trên latent $16$ chiều. Vì target train là in-sample, RMSE train lạc quan và chỉ dùng hold-out để so sánh; \texttt{class\_weight="balanced"} khiến score teacher không đảm bảo calibration, nên không diễn giải target là xác suất hậu nghiệm sinh học độc lập.
+Trên donor 13272, Random Forest với totalVI có RMSE thấp nhất (0,0340), tiếp theo là Random Forest trên raw (0,0391). Tuy nhiên, Spearman của totalVI chỉ đạt 0,208, thấp hơn raw (0,267). Sai số truy hồi điểm nhỏ vẫn có thể đi cùng khả năng xếp hạng hạn chế. Ridge trên totalVI có $R^2=-1{,}007$ dù RMSE thấp hơn baseline. Mẫu số của $R^2$ dùng trung bình validation, còn baseline dự đoán trung bình train. Hai giá trị này khác nhau khi phân bố điểm dịch chuyển.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth]{reg_student_rmse.png}
-\caption{RMSE validation nhỏ nhất của Ridge/RandomForest theo biểu diễn và nhánh (không CV).}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth]{reg_ridge_alpha.png}
-\caption{RMSE validation theo $\alpha$ Ridge trên raw và PCA-1/3, hai nhánh.}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth]{reg_rf_pilot.png}
-\caption{Pilot số cây 50/100/200 trên hai nhánh; giữ \texttt{n\_estimators=100}.}
-\end{figure}
+Ở cả ba tỷ lệ random, Random Forest trên raw có RMSE thấp nhất, từ 0,0707 đến 0,0717. Các nhánh dùng teacher và phân bố điểm khác nhau, vì vậy RMSE donor thấp hơn không chứng minh donor mới dễ dự đoán hơn.
