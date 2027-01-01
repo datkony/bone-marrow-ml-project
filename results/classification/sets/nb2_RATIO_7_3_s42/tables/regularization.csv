@@ -1,0 +1,9 @@
+﻿protocol,ratio,representation,model,params,train_macro_f1,val_macro_f1,gap_f1_obs,n_seeds
+random,RATIO_7_3,pca,linear_svc,"{""C"": 0.1, ""class_weight"": null}",0.8637528220924482,0.8131275191454664,0.050625302946981754,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.8842839396059995,0.8208802064158097,0.06340373319018977,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 1.0, ""class_weight"": null}",0.9396229800475913,0.8125785058502626,0.12704447419732867,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.9473957931662085,0.8074900527088633,0.13990574045734516,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 10.0, ""class_weight"": null}",0.9819026161621347,0.7809193555999163,0.20098326056221838,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 10.0, ""class_weight"": ""balanced""}",0.9829299031298807,0.7761416198252978,0.20678828330458288,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 0.01, ""class_weight"": null}",0.7451541084886979,0.7204865649754979,0.024667543513199996,1
+random,RATIO_7_3,pca,linear_svc,"{""C"": 0.01, ""class_weight"": ""balanced""}",0.8241002381925429,0.7981003331907552,0.025999905001787615,1

@@ -1,0 +1,111 @@
+\chapter{Tổng quát hóa và hồi quy từ xác suất teacher}\label{ch:gen-reg}
+
+\section{Đánh giá tổng quát hóa (Giai đoạn 5)}\label{sec:ch6-generalization}
+
+Mục tiêu của Giai đoạn 5 là phân biệt \emph{quá khớp} với \emph{dịch chuyển phân bố} giữa hai nhánh đánh giá, không dùng donor test \texttt{28045} để chọn cấu hình. Mọi số liệu phân loại lấy từ \texttt{results/classification/} (12 notebook Kaggle, 22 set, 63 cấu hình, đã rà soát ở Chương~\ref{ch:classification}).
+
+\subsection{Dịch chuyển nhãn và covariate}
+
+Với phân bố $p$ trên train và $q$ trên validation, báo cáo đồng thời TVD $=\tfrac12\sum_k|p_k-q_k|$ và PSI $=\sum_k(q_k-p_k)\ln(q_k/p_k)$ (khoảng tần số 0 dùng $\varepsilon=10^{-6}$) cho nhãn $\Ctrain$, cho nhãn dự đoán của mô hình tốt nhất trong từng split (prediction shift), và cho hai covariate kỹ thuật \texttt{GEX\_size\_factors}/\texttt{ADT\_total\_counts} chia 10 bins theo phân vị train.
+
+\begin{table}[H]
+\centering\small
+\caption{Dịch chuyển train $\to$ validation: nhánh donor-held-out và random split (nguồn: \texttt{results/generalization/tables/shift.csv})}\label{tab:ch6-shift}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Split & TVD nhãn & PSI nhãn & TVD RNA depth & TVD ADT total \\
+\midrule
+donor \texttt{7/1/1} (13272) & 0,3778 & 1,1719 & 0,2760 & 0,5145 \\
+9 random split (max) & 0,00030 & --- & 0,0125 & 0,0142 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Donor validation \texttt{13272} (site4) chịu cả dịch chuyển nhãn lẫn dịch chuyển kỹ thuật, còn random split phân tầng theo nhãn gần như không lệch nhãn nhưng vẫn lệch nhẹ covariate do trộn donor/site. Prediction shift TVD của donor là 0,0763, nhỏ hơn nhiều so với TVD nhãn thật 0,3778: mô hình không tái tạo được hoàn toàn tỷ lệ lớp của donor mới. Vì vậy gap lớn ở raw không đồng nghĩa với quá khớp thuần túy.
+
+\subsection{Regularization và learning curve}
+
+Nhóm 132 tổ hợp lưới (mở rộng biên 29 lần) theo $(C,\texttt{class\_weight})$ trên hai mô hình tuyến tính cho thấy PCA-90 thu hẹp gap ở mọi nhánh, còn \texttt{class\_weight="balanced"} chủ yếu cải thiện lớp hiếm. Để tách nguyên nhân, huấn luyện lại Softmax--Logistic trên PCA ($C=1$) trên các tỷ lệ $f\in\{0{,}2,0{,}4,0{,}6,0{,}8,1{,}0\}$ của train, fit lại tiền xử lý/PCA trên đúng tập con và chấm trên cùng validation:
+
+\begin{table}[H]
+\centering\small
+\caption{Learning curve của mô hình đại diện (Macro-F1 $f=0{,}2\to1{,}0$; nguồn: \texttt{results/generalization/tables/learning\_curve.csv})}\label{tab:ch6-curve}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Split & $G_{F1}(0{,}2)$ & $G_{F1}(1{,}0)$ & Val$(0{,}2)$ & Val$(1{,}0)$ & Train$(0{,}2)$ & Train$(1{,}0)$ \\
+\midrule
+donor \texttt{7/1/1} & 0,159 & 0,124 & 0,758 & 0,781 & 0,917 & 0,905 \\
+random \texttt{RATIO\_7\_3\_s30} & 0,143 & 0,094 & 0,789 & 0,815 & 0,932 & 0,909 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gap giảm khi tăng dữ liệu ở cả hai nhánh, ủng hộ nhận định phần lớn gap là hạn chế năng lực/dịch chuyển phân bố hơn là quá khớp nặng; tuy nhiên gap còn 0,124 ở donor vẫn phản ánh dịch chuyển donor/site không thể xóa bằng thêm tế bào train.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{gen_shift_label.png}
+\caption{TVD/PSI nhãn trên từng split; donor-held-out lệch mạnh nhất.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{gen_regularization.png}
+\caption{Macro-F1 validation và generalization gap theo $C$ và \texttt{class\_weight} trên PCA.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{gen_learning_curve.png}
+\caption{Train/validation Macro-F1 khi tăng dần số tế bào train; vùng xám là gap.}
+\end{figure}
+
+\section{Hồi quy từ xác suất teacher (Giai đoạn 6)}\label{sec:ch6-regression}
+
+\subsection{Teacher target và preflight}
+
+Chọn lớp đích $c^*$ theo class-support preflight trên training partition của từng split (chỉ các lớp trong $\Ctrain$ có mặt ở train, xếp theo số tế bào giảm dần). Fit teacher \texttt{LogisticRegression} multinomial \textbf{một lần} trên $P=2\,134$ đặc trưng raw của đúng training partition, với cấu hình đã khóa từ validation: donor $C=10$, random $C=0{,}01$, đều \texttt{class\_weight="balanced"}. Target train là \emph{in-sample} trên train $y_T(x)=P_{\text{teacher}}(Y=c^*\mid x)$ (không phải OOF); cùng teacher đó tạo score cho validation. Không dùng donor test để chọn teacher hay student. Trên split donor, $c^*=$ \texttt{B1 B IGKC+} (654 tế bào train, var train $=0{,}0094$, var val $=0{,}0045$, Brier val $=0{,}0071$). Cả 10 split đều thỏa preflight (min var target train $=0{,}008841$) và $c^*\in\texttt{teacher.classes\_}$; cell ID fit/score và hash được lưu trong \texttt{results/regression/teacher\_audit/}.
+
+\subsection{Student, lưới và lựa chọn}
+
+Student gồm Ridge ($\alpha\in\{0{,}1;1;10;100\}$, \texttt{solver="cholesky"}) và RandomForestRegressor (lưới $4$ tổ hợp \texttt{max\_depth}$\in\{10,20\}\times$\texttt{min\_samples\_leaf}$\in\{5,10\}$, \texttt{n\_estimators} $=100$ sau pilot 50/100/200, \texttt{max\_features="sqrt"}, \texttt{max\_samples=0{,}8} khóa trước để giới hạn chi phí, \texttt{n\_jobs=8}). Biểu diễn: raw $P=2\,134$; PCA-1/3 với $d=\lfloor P/3\rfloor=711$ thành phần (EVR tích lũy $0{,}7722$--$0{,}7761$, so sánh có/không \texttt{StandardScaler}); totalVI $d=16$ chỉ ở nhánh donor. Chọn cấu hình trên validation của từng nhánh rồi áp dụng cho toàn bộ 10 split (donor $7/1/1$ và $3$ tỷ lệ $\times\,3$ seed); không cross-validation cho regressor. Báo cáo đủ 5 metric MAE, RMSE, $R^2$, Pearson, Spearman trên cả train lẫn validation cùng baseline hằng số $\hat y=\bar y_{\text{train}}$; $364$ dòng kết quả, $24$ dòng pilot, $5/5$ kiểm chứng tự động đạt.
+
+\begin{table}[H]
+\centering\small
+\caption{RMSE/MAE trên validation theo cấu hình đã chọn (donor: $\alpha=100$, RF $(20,10)$, PCA không scale; random: $\alpha=100$, RF $(20,5)$, PCA scale). Nguồn: \texttt{results/evaluation/regression/tables/}.}\label{tab:ch6-reg}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Nhánh & Biểu diễn & Model & RMSE & MAE & $R^2$ & Pearson & Spearman \\
+\midrule
+donor & raw & Ridge & 0,0641 & 0,0337 & 0,097 & 0,467 & 0,303 \\
+donor & raw & RandomForest & 0,0556 & 0,0126 & 0,321 & 0,600 & 0,404 \\
+donor & PCA-1/3 & Ridge & 0,0616 & 0,0252 & 0,167 & 0,426 & 0,397 \\
+donor & PCA-1/3 & RandomForest & 0,0623 & 0,0161 & 0,146 & 0,421 & 0,121 \\
+donor & totalVI ($d=16$) & RandomForest & 0,0543 & 0,0080 & 0,353 & 0,595 & 0,353 \\
+random & raw & Ridge & 0,0633 & 0,0298 & 0,513 & 0,717 & 0,361 \\
+random & raw & RandomForest & 0,0603 & 0,0117 & 0,559 & 0,805 & 0,441 \\
+random & PCA-1/3 & Ridge & 0,0656 & 0,0287 & 0,477 & 0,691 & 0,335 \\
+random & PCA-1/3 & RandomForest & 0,0729 & 0,0151 & 0,355 & 0,694 & 0,055 \\
+\midrule
+donor & -- & naive mean ($\bar y_{\text{train}}$) & 0,0676 & -- & -- & -- & -- \\
+random & -- & naive mean ($\bar y_{\text{train}}$) & 0,0908 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+RandomForest vượt baseline rõ ở cả hai nhánh: donor totalVI RMSE $0{,}0543$ so với $0{,}0676$ (thấp hơn $20{,}4\%$), random raw $0{,}0603$--$0{,}0589$ so với $0{,}0908$ (thấp hơn $33{,}6\%$--$35{,}1\%$). Ridge cải thiện ít hơn và có $R^2$ âm trên totalVI donor ($-0{,}097$), cho thấy target teacher khó mô phỏng bằng mô hình tuyến tính trên latent $16$ chiều. Vì target train là in-sample, RMSE train lạc quan và chỉ dùng hold-out để so sánh; \texttt{class\_weight="balanced"} khiến score teacher không đảm bảo calibration, nên không diễn giải target là xác suất hậu nghiệm sinh học độc lập.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{reg_student_rmse.png}
+\caption{RMSE validation nhỏ nhất của Ridge/RandomForest theo biểu diễn và nhánh (không CV).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{reg_ridge_alpha.png}
+\caption{RMSE validation theo $\alpha$ Ridge trên raw và PCA-1/3, hai nhánh.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{reg_rf_pilot.png}
+\caption{Pilot số cây 50/100/200 trên hai nhánh; giữ \texttt{n\_estimators=100}.}
+\end{figure}

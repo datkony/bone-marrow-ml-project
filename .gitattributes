@@ -4,3 +4,5 @@
 *.pdf binary
 # cmd.exe cần CRLF cho .bat (goto/label lỗi với LF)
 *.bat text eol=crlf
+results/classification/tables/predictions_val.csv filter=lfs diff=lfs merge=lfs -text
+results/classification/sets/nb1_dummy_logistic/tables/predictions_val.csv filter=lfs diff=lfs merge=lfs -text

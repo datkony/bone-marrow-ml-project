@@ -1,0 +1,2 @@
+[2026-12-29 21:30:02] RATIO_6_4_s52 / raw: 8 ô lưới, không CV; chọn sơ bộ linear_svc={"C": 0.01, "class_weight": "balanced"}
+[2026-12-29 21:37:53] RATIO_6_4_s52 / raw: cấu hình chọn linear_svc={"C": 0.01, "class_weight": "balanced"}

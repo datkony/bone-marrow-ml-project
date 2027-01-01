@@ -1,0 +1,45 @@
+{
+ "key": "8ad7e3c24690570cbe7132f98be8a1d6ed2edfe00dc96516290673700192f705",
+ "checks": [
+  {
+   "name": "Đủ 10 split (donor + 9 random), mỗi split có TVD/PSI nhãn và covariate",
+   "passed": true,
+   "detail": "10 split"
+  },
+  {
+   "name": "Random split phân tầng nên TVD nhãn gần 0 (≤ 0,01)",
+   "passed": true,
+   "detail": "max TVD nhãn random = 0.00030"
+  },
+  {
+   "name": "Donor validation khác donor train và TVD nhãn vượt ngưỡng PSI 0,1",
+   "passed": true,
+   "detail": "donors 7→1, TVD 0.3778, PSI 1.1719"
+  },
+  {
+   "name": "Bảng regularization đầy đủ C và class_weight cho hai mô hình tuyến tính",
+   "passed": true,
+   "detail": "132 tổ hợp; mở rộng biên 29 lần"
+  },
+  {
+   "name": "Learning curve 5 mức × 2 split hội tụ (val Macro-F1 > 0)",
+   "passed": true,
+   "detail": "10 điểm; val cuối = RATIO_7_3_s30: 0.815, donor_7_1_1: 0.781"
+  }
+ ],
+ "figures": [
+  "results/generalization/figures/learning_curve.png",
+  "results/generalization/figures/regularization.png",
+  "results/generalization/figures/shift_label.png"
+ ],
+ "files": [
+  "results/generalization/figures/learning_curve.png",
+  "results/generalization/figures/regularization.png",
+  "results/generalization/figures/shift_label.png",
+  "results/generalization/report.md",
+  "results/generalization/tables/grid_expansion_summary.csv",
+  "results/generalization/tables/learning_curve.csv",
+  "results/generalization/tables/regularization_summary.csv",
+  "results/generalization/tables/shift.csv"
+ ]
+}

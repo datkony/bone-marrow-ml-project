@@ -1,0 +1,2 @@
+﻿protocol,split_name,representation,ratio,seed,n_features,n_train,n_val,model,param,grid,edge,added,best_before,best_after,still_at_edge
+random,RATIO_6_4_s42,raw,RATIO_6_4,42,2134,51837,34559,linear_svc,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": null}","{""C"": 0.01, ""class_weight"": null}",True

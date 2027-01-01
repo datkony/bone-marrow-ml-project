@@ -1,0 +1,2 @@
+[2026-12-29 15:06:03] RATIO_6_4_s42 / pca: 8 ô lưới, không CV; chọn sơ bộ linear_svc={"C": 0.1, "class_weight": "balanced"}
+[2026-12-29 15:10:13] RATIO_6_4_s42 / pca: cấu hình chọn linear_svc={"C": 0.1, "class_weight": "balanced"}

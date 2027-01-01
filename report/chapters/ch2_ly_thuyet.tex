@@ -39,7 +39,7 @@ Hai mạng được học cùng lúc bằng cách tối đa hóa ELBO, một ch�
 \begin{equation}
 \mathrm{ELBO}=\underbrace{\mathbb E\bigl[\log p(\text{counts}\mid z)\bigr]}_{\text{độ khớp tái tạo}}-\underbrace{\mathrm{KL}\bigl(q(z\mid\text{counts})\,\|\,p(z)\bigr)}_{\text{độ phức tạp của }z}.
 \end{equation}
-ELBO càng cao càng tốt. Số chiều $d$ được chọn theo ELBO trên donor validation. Sau khi huấn luyện, trung bình của $z_i$ được dùng làm biểu diễn của tế bào. Khác PCA, totalVI làm việc trực tiếp trên counts thô và nắm được quan hệ phi tuyến, nhưng tốn thời gian huấn luyện hơn nhiều.
+ELBO càng cao càng tốt. Theo giao thức cuối cùng, $d\in\{16,32,64\}$ được chọn theo ELBO trung bình trên các fold-validation của donor cross-validation (3 fold theo người hiến trên 7 donor train), đồng thời đánh giá thêm bằng reconstruction score và cell-fold trong donor validation \texttt{13272}; đây là **cv duy nhất** của đề tài. Sau khi huấn luyện, trung bình của $z_i$ được dùng làm biểu diễn của tế bào. Khác PCA, totalVI làm việc trực tiếp trên counts thô và nắm được quan hệ phi tuyến, nhưng tốn thời gian huấn luyện hơn nhiều.
 
 \section{Các mô hình phân loại}\label{sec:ch2-cls}
 
@@ -61,12 +61,20 @@ Mỗi lớp $c$ có một vectơ trọng số $w_c$; điểm $w_c^\top x+b_c$ đ
 \begin{equation}
 P(y=c\mid x)=\frac{\exp(w_c^\top x+b_c)}{\sum_{k}\exp(w_k^\top x+b_k)}.
 \end{equation}
-Trọng số được học bằng cách tối đa hóa xác suất đúng trên dữ liệu huấn luyện, có thêm phạt L2 để tránh overfitting; tham số $C$ càng nhỏ thì phạt càng mạnh. Tùy chọn \emph{cân bằng lớp} tăng trọng số cho lớp hiếm để mô hình không bỏ qua chúng~\cite{King2001,Pedregosa2011}.
+Trọng số được học bằng cách tối đa hóa xác suất đúng trên dữ liệu huấn luyện, có thêm phạt L2 để tránh overfitting; tham số $C$ càng nhỏ thì phạt càng mạnh. Tùy chọn \emph{cân bằng lớp} tăng trọng số cho lớp hiếm để mô hình không bỏ qua chúng~\cite{King2001,Pedregosa2011}. Với \texttt{solver="lbfgs"} (scikit-learn 1.8.0), mặc định là đa lớp multinomial, được kiểm chứng bằng $\sum_c P(y=c\mid x)=1$; mô hình này đồng thời là teacher xác suất cho nhánh hồi quy.
+
+\subsection{Linear SVM}\label{sec:ch2-linearsvm}
+
+Linear SVM tuyến tính tìm siêu phẳng phân tách biên lớn nhất bằng hàm mất mát squared hinge; trong cài đặt \texttt{LinearSVC} đa lớp dùng chiến lược một-vs-phần-còn-lại (one-vs-rest)~\cite{Fan2008,Pedregosa2011}:
+\begin{equation}
+\min_{w_c,b_c}\ \frac{1}{2}\sum_c\|w_c\|_2^2 + C\sum_i\sum_c \max\bigl(0,\,1-y_{ic}(w_c^\top x_i+b_c)\bigr)^2 .
+\end{equation}
+Tham số $C$ điều tiết độ phạt biên; \emph{cân bằng lớp} lại được dùng cho lớp hiếm. \texttt{LinearSVC} trả \emph{điểm quyết định}, không phải xác suất hậu nghiệm, nên không đưa vào so sánh calibration như Softmax--Logistic. Cùng với Softmax--Logistic, đây là hai bộ phân loại tuyến tính chính của đề tài.~
 
 \section{Đánh giá}\label{sec:ch2-eval}
 
-\paragraph{Macro-F1.} Với mỗi lớp, F1 là trung bình điều hòa của precision (trong các tế bào đoán là lớp đó, bao nhiêu đúng) và recall (trong các tế bào thật sự thuộc lớp đó, bao nhiêu được tìm ra). Macro-F1 là trung bình F1 của các lớp trong $\Ctrain$, nên lớp hiếm có trọng số ngang lớp đông~\cite{Sokolova2009}; đây là chỉ số chính vì phân bố lớp lệch mạnh. \emph{Coverage} là tỷ lệ lớp của $\Ctrain$ thật sự có mặt trong tập kiểm tra.
+\paragraph{Macro-F1.} Với mỗi lớp, F1 là trung bình điều hòa của precision (trong các tế bào đoán là lớp đó, bao nhiêu đúng) và recall (trong các tế bào thật sự thuộc lớp đó, bao nhiêu được tìm ra). Macro-F1 là trung bình F1 của các lớp trong $\Ctrain$ (tính với \texttt{labels=C\_train}, \texttt{zero\_division=0}), nên lớp hiếm có trọng số ngang lớp đông~\cite{Sokolova2009}; đây là chỉ số chính vì phân bố lớp lệch mạnh. \emph{Coverage} là tỷ lệ lớp của $\Ctrain$ thật sự có mặt trong tập kiểm tra; bổ sung Accuracy, Weighted-F1, confusion chuẩn hóa theo nhãn thật, Macro-F1 trên các lớp có mặt và chỉ số $G_{F1,\text{obs}}$ (xem dưới).
 
-\paragraph{Kiểm định chéo theo donor.} Tế bào của cùng một người giống nhau hơn tế bào của người khác. Vì vậy dữ liệu huấn luyện được chia thành 3 fold \emph{theo người hiến}: mỗi lần, mô hình học trên các donor còn lại và được đánh giá trên donor chưa thấy~\cite{Roberts2017}. Siêu tham số được chọn theo Macro-F1 trung bình qua 3 fold. Chênh lệch giữa điểm trên tập huấn luyện và tập kiểm tra được dùng làm dấu hiệu overfitting.
+\paragraph{Hai nhánh đánh giá độc lập, không cross-validation cho classifier.} Tế bào của cùng một người hiến giống nhau hơn tế bào của người khác~\cite{Roberts2017}. Nhánh \emph{donor-held-out} dùng 7 donor train / donor validation \texttt{13272} / donor test \texttt{28045} (7/1/1); nhánh \emph{random cell split} phân tầng theo nhãn trên \textbf{toàn bộ 9 donor} với ba tỷ lệ 4:1, 7:3, 6:4 và \textbf{ba seed cố định 30, 42, 52}. Theo giao thức v2.0, \emph{không dùng cross-validation cho bất kỳ classifier, regressor, PCA hay K-Means nào}: lưới siêu tham số được chấm trực tiếp trên validation của nhánh tương ứng, ưu tiên Macro-F1 cao nhất (chênh $\le 0{,}01$ coi là hòa, xét tiếp recall nhóm lớp ít mẫu, SD qua 3 seed, thời gian predict và peak RAM). Generalization gap $G_{F1,\text{obs}}=\text{MacroF1}_{train}(C^{val}_{obs})-\text{MacroF1}_{val}(C^{val}_{obs})$; ở nhánh random, cờ overfitting chỉ bật khi gap $\ge 0{,}05$ \emph{và} validation thấp hơn train ở ít nhất 2/3 seed. Donor test \texttt{28045} chỉ mở sau khi khóa toàn bộ cấu hình.
 
 \paragraph{Calibration.} Một mô hình hiệu chỉnh tốt khi trong các tế bào được gán xác suất 80\%, khoảng 80\% thật sự đúng. Độ hiệu chỉnh được đo bằng Brier score và log-loss (càng nhỏ càng tốt) và biểu đồ reliability~\cite{Brier1950,NiculescuMizil2005}.

@@ -34,6 +34,8 @@ from src.classification.step import ClassificationStep  # noqa: E402
 from src.data.splits import SplitStep  # noqa: E402
 from src.eda.base import file_sha256  # noqa: E402
 from src.eda.runner import run_eda, run_steps  # noqa: E402
+from src.evaluation.generalization import GeneralizationStep  # noqa: E402
+from src.evaluation.regression import RegressionStep  # noqa: E402
 from src.evaluation.sensitivity import ModalityWeightingStep, PCADimensionStep, PreprocessingSensitivityStep  # noqa: E402
 from src.preprocessing.pipeline import PreprocessStep  # noqa: E402
 from src.reduction.pca import PCAStep  # noqa: E402
@@ -52,9 +54,16 @@ STAGES = [  # thứ tự theo đề cương: EDA → chia dữ liệu → tiền
     ("classification_sensitivity", lambda load, key: run_steps(
         "classification_sensitivity", [PreprocessingSensitivityStep(), ModalityWeightingStep(), PCADimensionStep()],
         ROOT / "results" / "classification", load, key, DOCS)),
+    ("generalization", lambda load, key: run_steps("generalization", [GeneralizationStep()], ROOT / "results",
+                                                  load, key, DOCS)),
+    ("regression", lambda load, key: run_steps("regression", [RegressionStep()], ROOT / "results" / "evaluation",
+                                              load, key, DOCS)),
 ]
 ASSIGNMENTS = ROOT / "results" / "splits" / "tables" / "assignments.csv"
-REQUIRES = {"reduction": [ASSIGNMENTS], "classification": [ASSIGNMENTS]}  # đầu ra giai đoạn trước cần có khi chạy riêng
+REQUIRES = {"reduction": [ASSIGNMENTS], "classification": [ASSIGNMENTS],
+            "generalization": [ASSIGNMENTS, ROOT / "results" / "classification" / "tables" / "summary.csv"],
+            "regression": [ASSIGNMENTS, ROOT / "results" / "reduction" / "totalvi" / "selected.json",
+                           ROOT / "results" / "classification" / "tables" / "summary.csv"]}  # đầu ra giai đoạn trước cần có khi chạy riêng
 PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "joblib", "scanpy", "anndata", "matplotlib", "torch", "scvi-tools"]
 
 
@@ -101,7 +110,8 @@ def save_run(started: datetime, data_key: str, results: dict) -> Path:
         "methods": {"eda": {s: f"{REGISTRY[s].__module__}:{REGISTRY[s].__name__}" for s in eda_steps},
                     **{c.name: f"{c.__module__}:{c.__name__}" for c in (SplitStep, PreprocessStep, PCAStep,
                                                                        TotalVIStep, TotalVIEvalStep, ClassificationStep,
-                                                                       PreprocessingSensitivityStep, ModalityWeightingStep)}},
+                                                                       PreprocessingSensitivityStep, ModalityWeightingStep,
+                                                                       GeneralizationStep, RegressionStep)}},
         "results": results,
         "configs": configs,
     }

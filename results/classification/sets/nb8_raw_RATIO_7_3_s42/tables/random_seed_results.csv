@@ -1,0 +1,2 @@
+﻿ratio,seed,representation,model,params,val_macro_f1,train_macro_f1,gap_f1_obs,val_coverage,val_accuracy,overfit_flag
+RATIO_7_3,42,raw,linear_svc,"{""C"": 0.01, ""class_weight"": null}",0.8046847545566882,0.9362002627011455,0.13151550814445734,1.0,0.8961379682858135,False

@@ -1,0 +1,1157 @@
+﻿true_cell_type,pred_cell_type,count,row_normalized,protocol,split_name,representation,ratio,seed,model
+B1 B IGKC+,B1 B IGKC+,245,0.7469512195121951,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,B1 B IGKC-,8,0.024390243902439025,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD14+ Mono,1,0.003048780487804878,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T CD57+ CD45RA+,1,0.003048780487804878,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T TIGIT+ CD45RA+,1,0.003048780487804878,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,ILC1,1,0.003048780487804878,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Naive CD20+ B IGKC+,68,0.2073170731707317,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Plasma cell IGKC+,3,0.009146341463414634,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,B1 B IGKC+,10,0.04081632653061224,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,B1 B IGKC-,183,0.746938775510204,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T CD49f+,1,0.004081632653061225,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T CD57+ CD45RA+,1,0.004081632653061225,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T CD69+ CD45RO+,1,0.004081632653061225,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,CD8+ T naive,1,0.004081632653061225,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,NK,1,0.004081632653061225,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Naive CD20+ B IGKC+,4,0.0163265306122449,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Naive CD20+ B IGKC-,43,0.17551020408163265,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+B1 B IGKC-,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,B1 B IGKC+,2,0.00023049441051054513,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD14+ Mono,8561,0.9866313241903883,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD16+ Mono,33,0.0038031577734239943,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD4+ T activated integrinB7+,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T CD49f+,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T CD69+ CD45RA+,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,G/M prog,57,0.006569090699550536,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,HSC,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,MK/E prog,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,NK,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Naive CD20+ B IGKC+,1,0.00011524720525527257,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,cDC2,17,0.0019592024893396336,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD14+ Mono,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD14+ Mono,92,0.0872865275142315,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD16+ Mono,958,0.9089184060721063,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD4+ T activated,3,0.0028462998102466793,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,cDC2,1,0.0009487666034155598,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD16+ Mono,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,B1 B IGKC+,2,0.0007178750897343862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD14+ Mono,2,0.0007178750897343862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD4+ T activated,2445,0.8776022972002872,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD4+ T activated integrinB7+,49,0.017587939698492462,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD4+ T naive,173,0.06209619526202441,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T CD49f+,13,0.00466618808327351,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T CD57+ CD45RA+,2,0.0007178750897343862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T CD57+ CD45RO+,19,0.0068198133524766695,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T CD69+ CD45RO+,4,0.0014357501794687725,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T TIGIT+ CD45RA+,2,0.0007178750897343862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T TIGIT+ CD45RO+,9,0.003230437903804738,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,CD8+ T naive,5,0.0017946877243359654,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,G/M prog,5,0.0017946877243359654,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,HSC,5,0.0017946877243359654,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,ILC1,3,0.0010768126346015793,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,MAIT,4,0.0014357501794687725,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,MK/E prog,1,0.0003589375448671931,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Plasma cell IGKC+,2,0.0007178750897343862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Proerythroblast,1,0.0003589375448671931,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,T reg,38,0.013639626704953339,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,cDC2,2,0.0007178750897343862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD4+ T activated,106,0.25118483412322273,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD4+ T activated integrinB7+,271,0.6421800947867299,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD4+ T naive,31,0.07345971563981042,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T TIGIT+ CD45RO+,3,0.0071090047393364926,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T naive,1,0.002369668246445498,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,ILC1,3,0.0071090047393364926,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,MAIT,3,0.0071090047393364926,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,T reg,4,0.009478672985781991,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T activated integrinB7+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD4+ T activated,78,0.03306485799067401,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD4+ T activated integrinB7+,12,0.005086901229334464,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD4+ T naive,2231,0.9457397202204324,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T CD49f+,2,0.000847816871555744,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T TIGIT+ CD45RA+,1,0.000423908435777872,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,CD8+ T naive,18,0.007630351844001695,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,G/M prog,1,0.000423908435777872,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,HSC,6,0.002543450614667232,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Lymph prog,2,0.000847816871555744,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,MAIT,1,0.000423908435777872,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,NK,3,0.001271725307333616,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Plasma cell IGKC+,1,0.000423908435777872,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,T reg,2,0.000847816871555744,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,cDC2,1,0.000423908435777872,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD4+ T naive,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD4+ T activated,71,0.19452054794520549,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD4+ T activated integrinB7+,1,0.0027397260273972603,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD4+ T naive,24,0.06575342465753424,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD49f+,130,0.3561643835616438,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD57+ CD45RA+,14,0.038356164383561646,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD57+ CD45RO+,6,0.01643835616438356,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD69+ CD45RA+,4,0.010958904109589041,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD69+ CD45RO+,8,0.021917808219178082,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T TIGIT+ CD45RA+,18,0.049315068493150684,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T TIGIT+ CD45RO+,16,0.043835616438356165,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,CD8+ T naive,45,0.1232876712328767,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,ILC1,8,0.021917808219178082,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Lymph prog,1,0.0027397260273972603,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,MAIT,8,0.021917808219178082,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,NK,9,0.024657534246575342,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Plasma cell IGKC+,1,0.0027397260273972603,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,T reg,1,0.0027397260273972603,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD49f+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD4+ T activated,5,0.009596928982725527,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD4+ T naive,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD49f+,9,0.01727447216890595,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD57+ CD45RA+,342,0.6564299424184261,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD57+ CD45RO+,55,0.10556621880998081,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD69+ CD45RA+,7,0.013435700575815739,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD69+ CD45RO+,9,0.01727447216890595,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T TIGIT+ CD45RA+,31,0.05950095969289827,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T TIGIT+ CD45RO+,24,0.046065259117082535,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T naive,5,0.009596928982725527,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,ILC1,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Lymph prog,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,MAIT,2,0.003838771593090211,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,NK,25,0.04798464491362764,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Naive CD20+ B IGKC-,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Normoblast,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,T reg,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,cDC2,1,0.0019193857965451055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RA+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD4+ T activated,32,0.05442176870748299,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD4+ T activated integrinB7+,3,0.00510204081632653,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD4+ T naive,1,0.0017006802721088435,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD49f+,8,0.013605442176870748,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD57+ CD45RA+,39,0.0663265306122449,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD57+ CD45RO+,439,0.7465986394557823,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD69+ CD45RA+,1,0.0017006802721088435,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD69+ CD45RO+,6,0.01020408163265306,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T TIGIT+ CD45RA+,9,0.015306122448979591,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T TIGIT+ CD45RO+,32,0.05442176870748299,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T naive,1,0.0017006802721088435,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,G/M prog,1,0.0017006802721088435,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,HSC,2,0.003401360544217687,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,ILC1,2,0.003401360544217687,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,MAIT,2,0.003401360544217687,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,MK/E prog,1,0.0017006802721088435,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,NK,8,0.013605442176870748,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Naive CD20+ B IGKC+,1,0.0017006802721088435,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD57+ CD45RO+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD4+ T activated,2,0.006756756756756757,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD4+ T activated integrinB7+,1,0.0033783783783783786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD4+ T naive,3,0.010135135135135136,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD49f+,6,0.02027027027027027,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD57+ CD45RA+,1,0.0033783783783783786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD57+ CD45RO+,1,0.0033783783783783786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD69+ CD45RA+,136,0.4594594594594595,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD69+ CD45RO+,99,0.3344594594594595,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T TIGIT+ CD45RA+,20,0.06756756756756757,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T TIGIT+ CD45RO+,11,0.037162162162162164,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T naive,4,0.013513513513513514,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,HSC,1,0.0033783783783783786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,ILC1,4,0.013513513513513514,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,MAIT,3,0.010135135135135136,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,NK,3,0.010135135135135136,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,T reg,1,0.0033783783783783786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RA+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,B1 B IGKC-,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD4+ T activated,3,0.008356545961002786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD4+ T activated integrinB7+,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD4+ T naive,2,0.005571030640668524,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD49f+,11,0.03064066852367688,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD57+ CD45RA+,3,0.008356545961002786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD57+ CD45RO+,9,0.025069637883008356,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD69+ CD45RA+,90,0.25069637883008355,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD69+ CD45RO+,163,0.45403899721448465,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T TIGIT+ CD45RA+,29,0.0807799442896936,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T TIGIT+ CD45RO+,28,0.07799442896935933,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T naive,2,0.005571030640668524,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,HSC,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,ILC1,3,0.008356545961002786,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Lymph prog,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,NK,9,0.025069637883008356,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Naive CD20+ B IGKC+,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Plasma cell IGKC-,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,T reg,1,0.002785515320334262,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T CD69+ CD45RO+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD4+ T activated,4,0.009685230024213076,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD4+ T naive,8,0.01937046004842615,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD49f+,14,0.03389830508474576,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD57+ CD45RA+,53,0.12832929782082325,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD57+ CD45RO+,6,0.014527845036319613,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD69+ CD45RA+,14,0.03389830508474576,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD69+ CD45RO+,18,0.043583535108958835,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T TIGIT+ CD45RA+,219,0.5302663438256658,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T TIGIT+ CD45RO+,42,0.1016949152542373,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T naive,13,0.031476997578692496,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,HSC,1,0.002421307506053269,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,ILC1,3,0.007263922518159807,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,MAIT,1,0.002421307506053269,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,NK,13,0.031476997578692496,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Naive CD20+ B IGKC+,1,0.002421307506053269,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Plasma cell IGKC+,1,0.002421307506053269,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Proerythroblast,1,0.002421307506053269,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,cDC2,1,0.002421307506053269,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD4+ T activated,8,0.017241379310344827,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD4+ T activated integrinB7+,6,0.01293103448275862,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD4+ T naive,3,0.00646551724137931,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD49f+,10,0.021551724137931036,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD57+ CD45RA+,28,0.0603448275862069,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD57+ CD45RO+,32,0.06896551724137931,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD69+ CD45RA+,9,0.01939655172413793,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD69+ CD45RO+,37,0.07974137931034483,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T TIGIT+ CD45RA+,26,0.05603448275862069,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T TIGIT+ CD45RO+,281,0.6056034482758621,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T naive,5,0.010775862068965518,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,G/M prog,1,0.0021551724137931034,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,HSC,2,0.004310344827586207,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,ILC1,7,0.015086206896551725,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Lymph prog,1,0.0021551724137931034,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,MAIT,1,0.0021551724137931034,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,MK/E prog,1,0.0021551724137931034,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,NK,4,0.008620689655172414,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Naive CD20+ B IGKC+,1,0.0021551724137931034,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Plasma cell IGKC-,1,0.0021551724137931034,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,B1 B IGKC+,1,0.0008045052292839903,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD4+ T activated,5,0.004022526146419952,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD4+ T naive,21,0.016894609814963796,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T CD49f+,17,0.013676588897827836,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T CD69+ CD45RA+,4,0.003218020917135961,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T CD69+ CD45RO+,3,0.002413515687851971,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T TIGIT+ CD45RA+,4,0.003218020917135961,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T TIGIT+ CD45RO+,7,0.0056315366049879325,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,CD8+ T naive,1164,0.9364440868865648,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,G/M prog,1,0.0008045052292839903,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,HSC,3,0.002413515687851971,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,ILC1,2,0.0016090104585679806,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,MAIT,1,0.0008045052292839903,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,NK,4,0.003218020917135961,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Naive CD20+ B IGKC-,1,0.0008045052292839903,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Proerythroblast,4,0.003218020917135961,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+CD8+ T naive,pDC,1,0.0008045052292839903,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,B1 B IGKC+,1,0.0006188118811881188,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T CD49f+,2,0.0012376237623762376,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T CD69+ CD45RA+,2,0.0012376237623762376,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T CD69+ CD45RO+,2,0.0012376237623762376,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T TIGIT+ CD45RA+,1,0.0006188118811881188,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T TIGIT+ CD45RO+,2,0.0012376237623762376,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Erythroblast,1524,0.943069306930693,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Lymph prog,1,0.0006188118811881188,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,MK/E prog,3,0.0018564356435643563,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Normoblast,20,0.012376237623762377,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Proerythroblast,43,0.026608910891089108,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Reticulocyte,14,0.008663366336633664,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,T reg,1,0.0006188118811881188,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Erythroblast,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,B1 B IGKC-,1,0.0013297872340425532,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD14+ Mono,107,0.1422872340425532,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T CD69+ CD45RA+,1,0.0013297872340425532,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T TIGIT+ CD45RO+,1,0.0013297872340425532,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,G/M prog,589,0.7832446808510638,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,HSC,23,0.030585106382978722,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Lymph prog,4,0.005319148936170213,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,MK/E prog,8,0.010638297872340425,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Plasma cell IGKC+,1,0.0013297872340425532,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Proerythroblast,2,0.0026595744680851063,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,T reg,2,0.0026595744680851063,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,cDC2,8,0.010638297872340425,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+G/M prog,pDC,5,0.006648936170212766,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,B1 B IGKC-,2,0.002936857562408223,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD16+ Mono,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD4+ T activated,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD4+ T activated integrinB7+,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T CD49f+,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,G/M prog,22,0.032305433186490456,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,HSC,587,0.8619676945668135,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Lymph prog,14,0.020558002936857563,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,MAIT,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,MK/E prog,37,0.05433186490455213,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Naive CD20+ B IGKC+,2,0.002936857562408223,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Plasma cell IGKC-,2,0.002936857562408223,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Proerythroblast,3,0.004405286343612335,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,Transitional B,2,0.002936857562408223,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+HSC,pDC,5,0.007342143906020558,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD4+ T activated,2,0.00904977375565611,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD4+ T activated integrinB7+,3,0.013574660633484163,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T CD49f+,5,0.02262443438914027,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T CD57+ CD45RO+,1,0.004524886877828055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T CD69+ CD45RA+,1,0.004524886877828055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T CD69+ CD45RO+,3,0.013574660633484163,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T TIGIT+ CD45RA+,2,0.00904977375565611,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T TIGIT+ CD45RO+,8,0.03619909502262444,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,CD8+ T naive,10,0.04524886877828054,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,G/M prog,1,0.004524886877828055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,ILC1,184,0.832579185520362,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,NK,1,0.004524886877828055,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+ILC1,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD14+ Mono,1,0.001488095238095238,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD4+ T activated integrinB7+,1,0.001488095238095238,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T CD69+ CD45RO+,2,0.002976190476190476,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T TIGIT+ CD45RA+,2,0.002976190476190476,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,G/M prog,1,0.001488095238095238,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,HSC,22,0.03273809523809524,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Lymph prog,617,0.9181547619047619,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,MK/E prog,5,0.00744047619047619,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,NK,1,0.001488095238095238,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Naive CD20+ B IGKC-,2,0.002976190476190476,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Plasma cell IGKC+,1,0.001488095238095238,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,Transitional B,11,0.01636904761904762,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Lymph prog,pDC,6,0.008928571428571428,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD4+ T activated,26,0.08609271523178808,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD4+ T activated integrinB7+,1,0.0033112582781456954,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD4+ T naive,4,0.013245033112582781,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T CD49f+,3,0.009933774834437087,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T CD57+ CD45RA+,1,0.0033112582781456954,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T CD57+ CD45RO+,1,0.0033112582781456954,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,MAIT,264,0.8741721854304636,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,NK,2,0.006622516556291391,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MAIT,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD14+ Mono,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD16+ Mono,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD4+ T activated integrinB7+,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T CD49f+,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T TIGIT+ CD45RA+,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Erythroblast,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,G/M prog,5,0.018115942028985508,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,HSC,73,0.2644927536231884,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,MAIT,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,MK/E prog,171,0.6195652173913043,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,NK,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Proerythroblast,18,0.06521739130434782,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,cDC2,1,0.0036231884057971015,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+MK/E prog,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD14+ Mono,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD4+ T activated,4,0.0018399264029438822,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T CD57+ CD45RA+,9,0.004139834406623735,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T CD57+ CD45RO+,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T CD69+ CD45RA+,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T TIGIT+ CD45RA+,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,G/M prog,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,HSC,8,0.0036798528058877645,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,ILC1,2,0.0009199632014719411,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,MAIT,2,0.0009199632014719411,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,NK,2141,0.984820607175713,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Plasma cell IGKC+,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Plasma cell IGKC-,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+NK,pDC,1,0.00045998160073597056,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,B1 B IGKC+,56,0.03508771929824561,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,B1 B IGKC-,9,0.005639097744360902,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD14+ Mono,1,0.0006265664160401002,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD49f+,1,0.0006265664160401002,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD57+ CD45RA+,1,0.0006265664160401002,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD69+ CD45RA+,2,0.0012531328320802004,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,ILC1,1,0.0006265664160401002,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Lymph prog,2,0.0012531328320802004,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,NK,8,0.005012531328320802,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Naive CD20+ B IGKC+,1422,0.8909774436090225,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Naive CD20+ B IGKC-,42,0.02631578947368421,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Plasma cell IGKC+,1,0.0006265664160401002,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Plasma cell IGKC-,1,0.0006265664160401002,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,Transitional B,49,0.03070175438596491,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC+,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,B1 B IGKC+,2,0.0025252525252525255,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,B1 B IGKC-,46,0.05808080808080808,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD4+ T activated integrinB7+,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD4+ T naive,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD49f+,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T TIGIT+ CD45RO+,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,G/M prog,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,HSC,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,ILC1,1,0.0012626262626262627,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Naive CD20+ B IGKC+,54,0.06818181818181818,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Naive CD20+ B IGKC-,667,0.8421717171717171,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,Transitional B,16,0.020202020202020204,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Naive CD20+ B IGKC-,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Erythroblast,15,0.02613240418118467,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Normoblast,500,0.8710801393728222,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Reticulocyte,59,0.10278745644599303,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Normoblast,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,B1 B IGKC+,1,0.008695652173913044,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Lymph prog,1,0.008695652173913044,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Naive CD20+ B IGKC+,3,0.02608695652173913,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Plasma cell IGKC+,85,0.7391304347826086,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Plasma cell IGKC-,21,0.1826086956521739,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC+,pDC,4,0.034782608695652174,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,B1 B IGKC-,2,0.020833333333333332,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD16+ Mono,1,0.010416666666666666,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD57+ CD45RA+,1,0.010416666666666666,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,HSC,1,0.010416666666666666,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Plasma cell IGKC+,29,0.3020833333333333,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Plasma cell IGKC-,61,0.6354166666666666,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,cDC2,1,0.010416666666666666,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Plasma cell IGKC-,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,B1 B IGKC-,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD14+ Mono,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD4+ T naive,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T CD57+ CD45RO+,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T CD69+ CD45RA+,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T CD69+ CD45RO+,3,0.0049586776859504135,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Erythroblast,81,0.13388429752066117,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,G/M prog,7,0.011570247933884297,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,HSC,4,0.006611570247933884,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Lymph prog,5,0.008264462809917356,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,MK/E prog,19,0.03140495867768595,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Naive CD20+ B IGKC-,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Plasma cell IGKC+,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Proerythroblast,471,0.7785123966942149,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Reticulocyte,2,0.003305785123966942,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,cDC2,1,0.001652892561983471,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Proerythroblast,pDC,5,0.008264462809917356,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Normoblast,4,0.0023405500292568754,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Reticulocyte,1705,0.9976594499707431,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Reticulocyte,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD4+ T activated,79,0.3237704918032787,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD4+ T activated integrinB7+,5,0.020491803278688523,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD4+ T naive,5,0.020491803278688523,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T CD69+ CD45RO+,3,0.012295081967213115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,G/M prog,1,0.004098360655737705,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Lymph prog,1,0.004098360655737705,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,MK/E prog,1,0.004098360655737705,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,T reg,149,0.610655737704918,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+T reg,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,B1 B IGKC-,1,0.0015873015873015873,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T CD57+ CD45RA+,1,0.0015873015873015873,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T TIGIT+ CD45RA+,1,0.0015873015873015873,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,HSC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Lymph prog,24,0.0380952380952381,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,NK,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Naive CD20+ B IGKC+,40,0.06349206349206349,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Naive CD20+ B IGKC-,16,0.025396825396825397,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,Transitional B,547,0.8682539682539683,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,cDC2,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+Transitional B,pDC,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,B1 B IGKC-,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD14+ Mono,63,0.09251101321585903,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD16+ Mono,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD4+ T activated integrinB7+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T CD69+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T TIGIT+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,G/M prog,14,0.020558002936857563,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,HSC,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,MK/E prog,2,0.002936857562408223,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,NK,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Normoblast,1,0.0014684287812041115,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Plasma cell IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Plasma cell IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,cDC2,590,0.8663729809104258,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+cDC2,pDC,7,0.010279001468428781,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,B1 B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,B1 B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD14+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD16+ Mono,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD4+ T activated,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD4+ T activated integrinB7+,1,0.001422475106685633,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD4+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T CD49f+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T CD57+ CD45RA+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T CD57+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T CD69+ CD45RA+,1,0.001422475106685633,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T CD69+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T TIGIT+ CD45RA+,1,0.001422475106685633,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T TIGIT+ CD45RO+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,CD8+ T naive,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Erythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,G/M prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,HSC,4,0.005689900426742532,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,ILC1,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Lymph prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,MAIT,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,MK/E prog,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,NK,1,0.001422475106685633,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Naive CD20+ B IGKC+,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Naive CD20+ B IGKC-,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Normoblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Plasma cell IGKC+,1,0.001422475106685633,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Plasma cell IGKC-,1,0.001422475106685633,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Proerythroblast,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Reticulocyte,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,T reg,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,Transitional B,0,0.0,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,cDC2,5,0.007112375533428165,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc
+pDC,pDC,688,0.9786628733997155,random,RATIO_6_4_s30,raw,RATIO_6_4,30,linear_svc

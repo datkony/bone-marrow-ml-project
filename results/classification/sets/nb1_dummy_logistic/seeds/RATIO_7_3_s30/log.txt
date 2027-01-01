@@ -1,0 +1,4 @@
+[2026-12-29 09:43:07] RATIO_7_3_s30 / raw: 9 ô lưới, không CV; chọn sơ bộ dummy={}; logistic_regression={"C": 0.01, "class_weight": "balanced"}
+[2026-12-29 09:49:19] RATIO_7_3_s30 / pca: 7 ô lưới, không CV; chọn sơ bộ dummy={}; logistic_regression={"C": 1.0, "class_weight": "balanced"}
+[2026-12-29 10:31:40] RATIO_7_3_s30 / raw: cấu hình chọn dummy={}; logistic_regression={"C": 0.01, "class_weight": "balanced"}
+[2026-12-29 10:32:57] RATIO_7_3_s30 / pca: cấu hình chọn dummy={}; logistic_regression={"C": 1.0, "class_weight": "balanced"}

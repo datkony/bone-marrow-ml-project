@@ -1,0 +1,1157 @@
+﻿true_cell_type,pred_cell_type,count,row_normalized,protocol,split_name,representation,ratio,seed,model
+B1 B IGKC+,B1 B IGKC+,23,0.2987012987012987,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,B1 B IGKC-,33,0.42857142857142855,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Naive CD20+ B IGKC+,18,0.23376623376623376,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Naive CD20+ B IGKC-,1,0.012987012987012988,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Plasma cell IGKC+,2,0.025974025974025976,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,B1 B IGKC+,17,0.27419354838709675,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,B1 B IGKC-,29,0.46774193548387094,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Naive CD20+ B IGKC+,16,0.25806451612903225,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+B1 B IGKC-,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD14+ Mono,105,0.9545454545454546,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD16+ Mono,1,0.00909090909090909,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,G/M prog,2,0.01818181818181818,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Naive CD20+ B IGKC-,1,0.00909090909090909,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,cDC2,1,0.00909090909090909,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD14+ Mono,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD16+ Mono,147,1.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD16+ Mono,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD4+ T activated,466,0.6893491124260355,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD4+ T activated integrinB7+,85,0.1257396449704142,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD4+ T naive,18,0.026627218934911243,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T CD49f+,8,0.011834319526627219,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T CD57+ CD45RO+,32,0.047337278106508875,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T CD69+ CD45RO+,4,0.005917159763313609,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T TIGIT+ CD45RO+,2,0.0029585798816568047,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,HSC,6,0.008875739644970414,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,MAIT,4,0.005917159763313609,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Proerythroblast,2,0.0029585798816568047,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,T reg,49,0.07248520710059171,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD4+ T activated,22,0.24175824175824176,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD4+ T activated integrinB7+,58,0.6373626373626373,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD49f+,1,0.01098901098901099,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,MAIT,10,0.10989010989010989,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T activated integrinB7+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD4+ T activated,6,0.01276595744680851,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD4+ T naive,445,0.9468085106382979,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T TIGIT+ CD45RA+,1,0.002127659574468085,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,CD8+ T naive,7,0.014893617021276596,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,HSC,2,0.00425531914893617,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,T reg,9,0.019148936170212766,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD4+ T naive,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD4+ T activated,2,0.022988505747126436,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD49f+,74,0.8505747126436781,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD57+ CD45RO+,1,0.011494252873563218,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T CD69+ CD45RO+,2,0.022988505747126436,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T TIGIT+ CD45RO+,1,0.011494252873563218,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,CD8+ T naive,1,0.011494252873563218,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,HSC,1,0.011494252873563218,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,ILC1,1,0.011494252873563218,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,T reg,4,0.04597701149425287,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD49f+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD57+ CD45RA+,43,0.8775510204081632,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD57+ CD45RO+,3,0.061224489795918366,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,HSC,1,0.02040816326530612,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,MAIT,2,0.04081632653061224,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RA+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD49f+,11,0.042801556420233464,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD57+ CD45RA+,53,0.20622568093385213,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD57+ CD45RO+,156,0.6070038910505836,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T CD69+ CD45RO+,14,0.054474708171206226,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T TIGIT+ CD45RA+,1,0.0038910505836575876,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T TIGIT+ CD45RO+,21,0.08171206225680934,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,T reg,1,0.0038910505836575876,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD57+ CD45RO+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD69+ CD45RA+,37,0.9736842105263158,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,NK,1,0.02631578947368421,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RA+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD57+ CD45RO+,1,0.005714285714285714,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD69+ CD45RA+,71,0.4057142857142857,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T CD69+ CD45RO+,99,0.5657142857142857,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T TIGIT+ CD45RO+,1,0.005714285714285714,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,G/M prog,1,0.005714285714285714,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,HSC,1,0.005714285714285714,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Lymph prog,1,0.005714285714285714,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T CD69+ CD45RO+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD57+ CD45RA+,14,0.15555555555555556,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD69+ CD45RA+,48,0.5333333333333333,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T CD69+ CD45RO+,2,0.022222222222222223,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T TIGIT+ CD45RA+,9,0.1,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T TIGIT+ CD45RO+,17,0.18888888888888888,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RA+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD49f+,9,0.10344827586206896,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD57+ CD45RO+,1,0.011494252873563218,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD69+ CD45RA+,26,0.2988505747126437,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T CD69+ CD45RO+,34,0.39080459770114945,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T TIGIT+ CD45RO+,17,0.19540229885057472,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T TIGIT+ CD45RO+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD4+ T naive,2,0.004962779156327543,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T CD49f+,12,0.02977667493796526,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T CD57+ CD45RA+,2,0.004962779156327543,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T CD69+ CD45RA+,1,0.0024813895781637717,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T TIGIT+ CD45RO+,2,0.004962779156327543,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,CD8+ T naive,369,0.9156327543424317,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,G/M prog,1,0.0024813895781637717,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,HSC,5,0.01240694789081886,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,ILC1,1,0.0024813895781637717,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,NK,1,0.0024813895781637717,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Proerythroblast,5,0.01240694789081886,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,T reg,2,0.004962779156327543,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+CD8+ T naive,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Erythroblast,84,0.5454545454545454,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Normoblast,4,0.025974025974025976,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Proerythroblast,64,0.4155844155844156,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Reticulocyte,2,0.012987012987012988,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Erythroblast,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD14+ Mono,1,0.006060606060606061,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD16+ Mono,1,0.006060606060606061,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,G/M prog,138,0.8363636363636363,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,HSC,12,0.07272727272727272,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Lymph prog,5,0.030303030303030304,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,MK/E prog,1,0.006060606060606061,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Plasma cell IGKC+,5,0.030303030303030304,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+G/M prog,pDC,2,0.012121212121212121,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,HSC,209,0.9952380952380953,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,MK/E prog,1,0.004761904761904762,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+HSC,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T CD49f+,14,0.1414141414141414,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T CD57+ CD45RA+,2,0.020202020202020204,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T CD69+ CD45RA+,3,0.030303030303030304,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T TIGIT+ CD45RA+,2,0.020202020202020204,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T TIGIT+ CD45RO+,1,0.010101010101010102,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,CD8+ T naive,4,0.04040404040404041,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,G/M prog,1,0.010101010101010102,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,ILC1,71,0.7171717171717171,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,MAIT,1,0.010101010101010102,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+ILC1,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,HSC,1,0.0028169014084507044,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Lymph prog,348,0.9802816901408451,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,Transitional B,6,0.016901408450704224,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Lymph prog,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD4+ T activated,3,0.01910828025477707,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD4+ T activated integrinB7+,1,0.006369426751592357,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T CD57+ CD45RA+,1,0.006369426751592357,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T TIGIT+ CD45RO+,3,0.01910828025477707,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,CD8+ T naive,1,0.006369426751592357,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,HSC,3,0.01910828025477707,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,MAIT,144,0.9171974522292994,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,NK,1,0.006369426751592357,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MAIT,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD16+ Mono,1,0.007246376811594203,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,G/M prog,2,0.014492753623188406,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,HSC,62,0.4492753623188406,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Lymph prog,7,0.050724637681159424,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,MK/E prog,62,0.4492753623188406,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Proerythroblast,4,0.028985507246376812,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+MK/E prog,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T CD69+ CD45RA+,7,0.011570247933884297,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,G/M prog,1,0.001652892561983471,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,HSC,5,0.008264462809917356,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,MK/E prog,1,0.001652892561983471,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,NK,590,0.9752066115702479,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Plasma cell IGKC+,1,0.001652892561983471,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+NK,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,B1 B IGKC+,1,0.001392757660167131,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,B1 B IGKC-,2,0.002785515320334262,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Lymph prog,7,0.009749303621169917,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Naive CD20+ B IGKC+,571,0.7952646239554317,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Naive CD20+ B IGKC-,6,0.008356545961002786,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Plasma cell IGKC+,1,0.001392757660167131,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,Transitional B,130,0.181058495821727,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,B1 B IGKC-,3,0.008064516129032258,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD16+ Mono,1,0.002688172043010753,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Naive CD20+ B IGKC+,332,0.8924731182795699,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Naive CD20+ B IGKC-,4,0.010752688172043012,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Plasma cell IGKC+,1,0.002688172043010753,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,Transitional B,31,0.08333333333333333,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Naive CD20+ B IGKC-,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Erythroblast,1,0.01639344262295082,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Normoblast,54,0.8852459016393442,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Reticulocyte,6,0.09836065573770492,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Normoblast,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Plasma cell IGKC+,20,1.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC+,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Plasma cell IGKC+,4,0.8,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Plasma cell IGKC-,1,0.2,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Plasma cell IGKC-,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,G/M prog,1,0.002932551319648094,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Lymph prog,2,0.005865102639296188,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,MK/E prog,7,0.020527859237536656,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Proerythroblast,331,0.9706744868035191,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Proerythroblast,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Reticulocyte,127,1.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Reticulocyte,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD4+ T activated,1,0.016666666666666666,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T CD49f+,1,0.016666666666666666,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,T reg,58,0.9666666666666667,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+T reg,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Lymph prog,6,0.017241379310344827,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Naive CD20+ B IGKC+,1,0.0028735632183908046,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,Transitional B,340,0.9770114942528736,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+Transitional B,pDC,1,0.0028735632183908046,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD14+ Mono,1,0.024390243902439025,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T CD57+ CD45RA+,1,0.024390243902439025,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,G/M prog,3,0.07317073170731707,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Proerythroblast,1,0.024390243902439025,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,cDC2,35,0.8536585365853658,donor,donor_7_1_1,totalvi,,30,linear_svc
+cDC2,pDC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,B1 B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,B1 B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD14+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD16+ Mono,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD4+ T activated,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD4+ T activated integrinB7+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD4+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T CD49f+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T CD57+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T CD57+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T CD69+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T CD69+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T TIGIT+ CD45RA+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T TIGIT+ CD45RO+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,CD8+ T naive,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Erythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,G/M prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,HSC,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,ILC1,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Lymph prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,MAIT,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,MK/E prog,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,NK,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Naive CD20+ B IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Naive CD20+ B IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Normoblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Plasma cell IGKC+,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Plasma cell IGKC-,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Proerythroblast,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Reticulocyte,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,T reg,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,Transitional B,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,cDC2,0,0.0,donor,donor_7_1_1,totalvi,,30,linear_svc
+pDC,pDC,32,1.0,donor,donor_7_1_1,totalvi,,30,linear_svc

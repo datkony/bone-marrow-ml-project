@@ -1,0 +1,7 @@
+﻿protocol,ratio,representation,model,params,train_macro_f1,val_macro_f1,gap_f1_obs,n_seeds
+donor,,raw,linear_svc,"{""C"": 0.1, ""class_weight"": null}",0.9635167939346497,0.728666624748911,0.23485016918573876,1
+donor,,raw,linear_svc,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.9730349230615488,0.7156678403986843,0.25736708266286457,1
+donor,,raw,linear_svc,"{""C"": 1.0, ""class_weight"": null}",0.9676316775675491,0.7292102203581714,0.23842145720937769,1
+donor,,raw,linear_svc,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.9733725116985689,0.7126804923938831,0.2606920193046858,1
+donor,,raw,linear_svc,"{""C"": 10.0, ""class_weight"": null}",0.9677607973461672,0.7231507336421714,0.24461006370399574,1
+donor,,raw,linear_svc,"{""C"": 10.0, ""class_weight"": ""balanced""}",0.9738266265526735,0.7106559523729299,0.2631706741797436,1

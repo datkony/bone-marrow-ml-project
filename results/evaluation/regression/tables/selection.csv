@@ -1,0 +1,7 @@
+﻿protocol,item,chosen,rmse_unscaled,rmse_scaled,relative_diff,equivalent_within_1pct,rmse_min,rmse_max
+donor,pca_one_third_scaling,scaler=False,0.06285423121032555,0.0637344380309965,0.014003939014472552,False,,
+donor,ridge_alpha,alpha=100.0,,,,,0.06543460008577627,0.0661705768680629
+donor,random_forest_params,"max_depth=20, min_samples_leaf=10",,,,,0.05739844151361214,0.057984316916667396
+random,pca_one_third_scaling,scaler=True,0.06648595268784906,0.06549097786374171,0.014965188643362685,False,,
+random,ridge_alpha,alpha=100.0,,,,,0.064298871993054,0.064304182786141
+random,random_forest_params,"max_depth=20, min_samples_leaf=5",,,,,0.06587584264907236,0.06799625192117395

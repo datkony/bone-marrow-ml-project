@@ -57,7 +57,7 @@ Lựa chọn của nhóm: mẫu vẽ/silhouette 5.000 tế bào train, seed 30, 
 | Kiểm tra | Kết quả | Chi tiết |
 |---|---|---|
 | EVR giảm dần, tổng = 1 khi giữ mọi thành phần | ĐẠT | 2134 thành phần, EVR tích lũy = 1.0000 |
-| Điểm chiếu train có mean ≈ 0 (§5.2) | ĐẠT | max|mean|/SD = 1.0e-06 |
+| Điểm chiếu train có mean ≈ 0 (§5.2) | ĐẠT | max|mean|/SD = 1.1e-06 |
 
 ## Phát hiện
 

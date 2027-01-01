@@ -52,7 +52,7 @@ Tổng & 4 site & 90.261 & 45 & & \\
 
 \textbf{Donor-held-out 7/1/1}. Train gồm 7 donor 10886, 11466, 12710, 15078, 16710, 18303, 19593 (71.861 tế bào); donor 13272 làm validation; donor 28045 làm test. Donor test được giữ kín cho tới khi benchmark, tiền xử lý, siêu tham số và mô hình đã khóa; báo cáo này chưa dùng tới donor test.
 
-\textbf{CV theo donor.} Siêu tham số được chọn bằng CV 3 fold trên 7 donor train, mỗi donor nằm ở fold-validation của đúng một fold. Hai cách chia fold được so sánh: nhóm theo donor có phân tầng theo nhãn, và chỉ nhóm theo donor. Cả hai đều cho fold không giao donor; coverage lớp thấp nhất ở fold-validation lần lượt là 92,5\% và 92,7\%, nên chọn cách chỉ nhóm theo donor. Fold lớn nhất chỉ gồm donor 15078 (30.669 tế bào), gấp khoảng 1,5 lần fold nhỏ nhất, nên điểm từng fold có độ tin cậy khác nhau và được báo cáo riêng. Trong mỗi fold, tập lớp $C^{(f)}_{\mathrm{train}}$ chỉ dùng donor fold-train với $m_f=2$ (Bảng~\ref{tab:ch3-cv-folds}).
+\textbf{CV theo donor (chỉ dùng cho totalVI).} Giao thức cuối cùng (v2.0) giới hạn cross-validation ở đúng một mục đích: chọn số chiều latent $d\in\{16,32,64\}$ của totalVI bằng ELBO trung bình trên 3 fold theo người hiến của 7 donor train (mỗi donor nằm ở fold-validation của đúng một fold), bổ sung đánh giá bằng reconstruction score và cell-fold trong donor validation \texttt{13272}. Hai cách chia fold (có phân tầng nhãn và chỉ nhóm theo donor) đều cho fold không giao donor; coverage lớp thấp nhất ở fold-validation lần lượt là 92,5\% và 92,7\%, nên chọn cách chỉ nhóm theo donor (Bảng~\ref{tab:ch3-cv-folds}). Trong mỗi fold, tập lớp $C^{(f)}_{\mathrm{train}}$ chỉ dùng donor fold-train với $m_f=2$ (độ nhạy $m_f=3,\dots,7$). \emph{Không dùng CV này cho classifier, regressor, PCA hay K-Means}: mọi mô hình đó chọn siêu tham số trực tiếp trên validation của nhánh tương ứng (Mục~\ref{sec:ch5-protocol}).
 
 \begin{table}[H]
 \centering\small
@@ -71,7 +71,7 @@ Tổng & 4 site & 90.261 & 45 & & \\
 \end{tabular}
 \end{table}
 
-\textbf{Benchmark $\Ctrain$}. Lớp $c$ vào benchmark khi số donor train chứa $c$ đạt $m=q_{\max}+2$, với $q_{\max}$ là số donor validation lớn nhất trong một fold. Ở đây $q_{\max}=3$ nên $m=5$, cho 34 lớp chiếm 69.088/71.861 tế bào train; nhãn của donor 13272 và 28045 không tham gia định nghĩa lớp. 11 lớp bị loại (2.773 tế bào, 3,9\% train; Bảng~\ref{tab:ch3-excluded}); đáng chú ý NK CD158e1+ có 1.572 tế bào train nhưng chỉ ở 4 donor nên vẫn bị loại. Trong $\Ctrain$, lớp lớn nhất (CD14+ Mono, 18.656 tế bào train) gấp khoảng 91 lần lớp nhỏ nhất (Plasma cell IGKC-, 205 tế bào): mất cân bằng cao, nên Macro-F1 là chỉ số chính.
+\textbf{Benchmark $\Ctrain$}. Từ bảng ngưỡng $m=1,\dots,7$ chỉ dùng nhãn 7 donor train, chọn $m_{\text{final}}$ nhỏ nhất sao cho mỗi lớp giữ có ít nhất 200 tế bào và tổng số giữ được ít nhất 95\% tế bào train; được $m_{\text{final}}=5$ (trùng mốc tham chiếu $q_{\max}+2=5$, với $q_{\max}=3$ là số donor validation lớn nhất trong một fold), cho 34 lớp chiếm 69.088/71.861 tế bào train; nhãn của donor 13272 và 28045 không tham gia định nghĩa lớp. 11 lớp bị loại (2.773 tế bào, 3,9\% train; Bảng~\ref{tab:ch3-excluded}); đáng chú ý NK CD158e1+ có 1.572 tế bào train nhưng chỉ ở 4 donor nên vẫn bị loại. Trong $\Ctrain$, lớp lớn nhất (CD14+ Mono, 18.656 tế bào train) gấp khoảng 91 lần lớp nhỏ nhất (Plasma cell IGKC-, 205 tế bào): mất cân bằng cao, nên Macro-F1 là chỉ số chính.
 
 \begin{table}[H]
 \centering\small
@@ -107,7 +107,7 @@ Test (28045) & 11.035 & 10.481 & 554 & 33 & 97,1\% & T reg \\
 \end{tabular}
 \end{table}
 
-\textbf{Random cell split}. Chỉ dùng tế bào thuộc $\Ctrain$ của 7 donor train (không bao giờ dùng 13272/28045), phân tầng theo nhãn, ba tỷ lệ train:validation 4:1 (55.270/13.818 tế bào), 7:3 (48.361/20.727) và 6:4 (41.452/27.636); chênh lệch tỷ lệ lớp lớn nhất giữa hai phía không quá $5{,}3\times10^{-5}$. Siêu tham số được chọn bằng kiểm định chéo phân tầng 3 fold trong phần train. Kết quả hiện dùng seed 30. totalVI không được dùng trong random split vì encoder đã học trên chính các tế bào này. Do cùng một donor nằm ở cả hai phía, kết quả random split lạc quan hơn và được báo cáo tách riêng khỏi donor split.
+\textbf{Random cell split}. Dùng \textbf{toàn bộ 9 donor} (kể cả 13272/28045) giới hạn ở tế bào thuộc $\Ctrain$, phân tầng theo nhãn, ba tỷ lệ train:validation 4:1, 7:3, 6:4 \textbf{và đúng 3 seed cố định 30, 42, 52} ($3\times3=9$ split; Bảng~\ref{tab:ch3-partition} chỉ nêu quy mô của donor split). Chênh lệch tỷ lệ lớp lớn nhất giữa hai phía không quá $5{,}3\times10^{-5}$ trên mọi split. \textbf{Không dùng CV trong phần train}: siêu tham số được chọn trực tiếp trên validation của từng split (Mục~\ref{sec:ch5-protocol}), kết quả báo mean $\pm$ SD qua 3 seed. totalVI không được dùng trong random split vì encoder được học trên các tế bào này. Do cùng một donor nằm ở cả hai phía, kết quả random split lạc quan hơn và được báo cáo tách riêng khỏi donor split.
 
 \section{Tiền xử lý}\label{sec:ch3-prep}
 
@@ -116,6 +116,8 @@ Quy trình theo Mục~\ref{sec:ch2-prep}, mọi tham số học trên 71.861 t�
 Sau tiền xử lý, mỗi đặc trưng có trung bình 0 và độ lệch chuẩn 1 trên tập train. Donor validation, khi biến đổi bằng đúng thống kê của train, lệch khỏi phân bố này: 28\% đặc trưng có trung bình lệch hơn 0,2 SD (RNA 25\%, ADT 69\%). Vì chuẩn hóa chỉ học trên train, đây là khác biệt thật giữa các donor; điểm trên donor validation vì thế phản ánh cả dịch chuyển phân bố chứ không chỉ overfitting.
 
 \subsection{Phân tích độ nhạy tiền xử lý}\label{sec:sensitivity}
+
+\textbf{Ghi chú v2.0 (cần làm lại):} Bảng~\ref{tab:ch3-sens} và kết luận bên dưới là số liệu \emph{lịch sử v1} (3 fold donor CV cho classifier, seed 30, 7 donor random). Theo giao thức cuối cùng, độ nhạy HVG/target\_sum/pseudocount và thử nghiệm A/B phải chạy lại trên validation của nhánh tương ứng, \emph{không CV}, nên chưa được dùng để khóa GĐ1 hay kết luận v2.0. Phần việc này thuộc thành viên phụ trách tiền xử lý.
 
 Mỗi lần đổi một yếu tố quanh cấu hình gốc: số HVG 1.000/\textbf{2.000}/3.000, pseudocount CLR 0,5/\textbf{1}/2, target sum 5.000/\textbf{10.000}/20.000 (in đậm là cấu hình gốc), với Softmax--Logistic cố định trên 3 fold donor CV. Biến thể được coi là \emph{tương đương} khi $|\Delta\text{Macro-F1}|\le0{,}01$ ở ít nhất 2/3 fold và recall lớp ít mẫu không giảm quá 0,02.
 

@@ -1,0 +1,11 @@
+﻿protocol,split_name,representation,ratio,seed,n_features,n_train,n_val,model,param,grid,edge,added,best_before,best_after,still_at_edge
+donor,donor_7_1_1,raw,,30,2134,69088,6827,logistic_regression,C,"[0.1, 1.0, 10.0]",10.0,100.0,"{""C"": 10.0, ""class_weight"": ""balanced""}","{""C"": 10.0, ""class_weight"": ""balanced""}",False
+random,RATIO_4_1_s30,raw,RATIO_4_1,30,2134,69116,17280,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_4_1_s42,raw,RATIO_4_1,42,2134,69116,17280,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_4_1_s52,raw,RATIO_4_1,52,2134,69116,17280,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_7_3_s30,raw,RATIO_7_3,30,2134,60477,25919,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_7_3_s42,raw,RATIO_7_3,42,2134,60477,25919,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_7_3_s52,raw,RATIO_7_3,52,2134,60477,25919,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_6_4_s30,raw,RATIO_6_4,30,2134,51837,34559,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_6_4_s42,raw,RATIO_6_4,42,2134,51837,34559,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True
+random,RATIO_6_4_s52,raw,RATIO_6_4,52,2134,51837,34559,logistic_regression,C,"[0.1, 1.0, 10.0]",0.1,0.01,"{""C"": 0.1, ""class_weight"": ""balanced""}","{""C"": 0.01, ""class_weight"": ""balanced""}",True

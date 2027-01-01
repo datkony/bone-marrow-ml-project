@@ -1,0 +1,46 @@
+{
+ "key": "ea6b1a3bfc8b668b339d99ceaaadc602c1eec9bd8c43ea55693442d29cb8ba67",
+ "checks": [
+  {
+   "name": "Đủ 10 split, teacher fit đúng training partition và không đọc donor test",
+   "passed": true,
+   "detail": "10 split; donor test 28045 không xuất hiện"
+  },
+  {
+   "name": "Class-support preflight và phương sai target train ≥ 1e-8",
+   "passed": true,
+   "detail": "min var(target train) = 0.008841"
+  },
+  {
+   "name": "PCA-1/3 đúng d = floor(P/3) và báo cáo EVR tích lũy",
+   "passed": true,
+   "detail": "d = 711; EVR = 0.7722–0.7761"
+  },
+  {
+   "name": "Đủ Ridge (4 alpha), RandomForest (4 tổ hợp), naive baseline và 5 metric",
+   "passed": true,
+   "detail": "364 dòng; 10 split × 4 biểu diễn; 4 alpha, 4 tổ hợp RF trên split đại diện"
+  },
+  {
+   "name": "Pilot 50/100/200 cây hoàn tất trên cả hai nhánh",
+   "passed": true,
+   "detail": "24 dòng pilot"
+  }
+ ],
+ "figures": [
+  "results/evaluation/regression/figures/rf_pilot.png",
+  "results/evaluation/regression/figures/ridge_alpha.png",
+  "results/evaluation/regression/figures/student_rmse.png"
+ ],
+ "files": [
+  "results/evaluation/regression/figures/rf_pilot.png",
+  "results/evaluation/regression/figures/ridge_alpha.png",
+  "results/evaluation/regression/figures/student_rmse.png",
+  "results/evaluation/regression/report.md",
+  "results/evaluation/regression/tables/metrics.csv",
+  "results/evaluation/regression/tables/pca_evr.csv",
+  "results/evaluation/regression/tables/rf_pilot.csv",
+  "results/evaluation/regression/tables/selection.csv",
+  "results/evaluation/regression/tables/teacher_audit.csv"
+ ]
+}

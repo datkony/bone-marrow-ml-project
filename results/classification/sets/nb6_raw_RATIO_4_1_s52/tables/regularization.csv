@@ -1,0 +1,7 @@
+﻿protocol,ratio,representation,model,params,train_macro_f1,val_macro_f1,gap_f1_obs,n_seeds
+random,RATIO_4_1,raw,linear_svc,"{""C"": 0.1, ""class_weight"": null}",0.9556627075058527,0.7729051010408851,0.18275760646496764,1
+random,RATIO_4_1,raw,linear_svc,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.965559830850879,0.75990662266107,0.20565320818980903,1
+random,RATIO_4_1,raw,linear_svc,"{""C"": 1.0, ""class_weight"": null}",0.9565995265185234,0.7718830720891091,0.1847164544294143,1
+random,RATIO_4_1,raw,linear_svc,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.9665355715889312,0.7537879620606919,0.21274760952823935,1
+random,RATIO_4_1,raw,linear_svc,"{""C"": 10.0, ""class_weight"": null}",0.9569457001424105,0.7704972925881163,0.18644840755429426,1
+random,RATIO_4_1,raw,linear_svc,"{""C"": 10.0, ""class_weight"": ""balanced""}",0.9662371303646949,0.7585343959099747,0.2077027344547202,1

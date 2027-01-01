@@ -1,0 +1,434 @@
+{
+ "timestamp": "20261231_225425",
+ "python": "3.13.5",
+ "platform": "Windows-11-10.0.22631-SP0",
+ "packages": {
+  "numpy": "2.4.1",
+  "pandas": "3.0.0",
+  "scikit-learn": "1.8.0",
+  "scanpy": "1.13.0",
+  "anndata": "0.13.4",
+  "matplotlib": "3.10.8"
+ },
+ "configs": {
+  "classification.yaml": {
+   "classification": {
+    "protocols": [
+     "donor",
+     "random"
+    ],
+    "random_ratios": null,
+    "random_seeds": null,
+    "representations": [
+     "raw",
+     "pca",
+     "totalvi"
+    ],
+    "representations_by_protocol": {
+     "random": [
+      "raw",
+      "pca"
+     ]
+    },
+    "standardize_latent": false,
+    "n_jobs": 1,
+    "seed": 30,
+    "save_per_seed": true,
+    "per_seed_dir": "seeds",
+    "save_predictions_protocols": [
+     "donor",
+     "random"
+    ],
+    "calibration_models": [
+     "logistic_regression"
+    ],
+    "calibration_bins": 10,
+    "selection": {
+     "tolerance": 0.01,
+     "random_aggregate_seed_sd": true
+    },
+    "overfitting": {
+     "gap": 0.05,
+     "seed_fraction": 0.66
+    },
+    "sklearn_version_note": "scikit-learn 1.8.0: LogisticRegression bỏ multi_class (lbfgs mặc định multinomial); LinearSVC ở sklearn.svm",
+    "models": {
+     "dummy": {
+      "enabled": true,
+      "fixed": {
+       "strategy": "most_frequent"
+      }
+     },
+     "decision_tree": {
+      "enabled": false,
+      "grid": {
+       "criterion": [
+        "gini",
+        "entropy"
+       ],
+       "max_depth": [
+        10,
+        20,
+        null
+       ],
+       "min_samples_leaf": [
+        5,
+        20
+       ],
+       "class_weight": [
+        null,
+        "balanced"
+       ]
+      },
+      "fixed": {
+       "splitter": "best"
+      }
+     },
+     "gaussian_nb": {
+      "enabled": false,
+      "grid": {
+       "var_smoothing": [
+        1e-09,
+        1e-08,
+        1e-07
+       ]
+      }
+     },
+     "logistic_regression": {
+      "enabled": true,
+      "grid": {
+       "C": [
+        0.1,
+        1.0,
+        10.0
+       ],
+       "class_weight": [
+        null,
+        "balanced"
+       ]
+      },
+      "expand_at_edge": {
+       "C": 10
+      },
+      "fixed": {
+       "solver": "lbfgs",
+       "max_iter": 1000,
+       "tol": 0.0001
+      }
+     },
+     "linear_svc": {
+      "enabled": true,
+      "grid": {
+       "C": [
+        0.1,
+        1.0,
+        10.0
+       ],
+       "class_weight": [
+        null,
+        "balanced"
+       ]
+      },
+      "expand_at_edge": {
+       "C": 10
+      },
+      "fixed": {
+       "max_iter": 5000,
+       "tol": 0.0001,
+       "dual": false
+      },
+      "fixed_by_representation": {
+       "raw": {
+        "max_iter": 200,
+        "tol": 1.0,
+        "dual": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "eda.yaml": {
+   "eda": {
+    "out_dir": "results/eda",
+    "seed": 30,
+    "steps": [
+     "integrity",
+     "audit",
+     "labels",
+     "feature_stats"
+    ],
+    "params": {
+     "feature_stats": {
+      "scope": "train"
+     }
+    }
+   }
+  },
+  "pca.yaml": {
+   "pca": {
+    "evr_thresholds": [
+     0.8,
+     0.9,
+     0.95
+    ],
+    "evr_target": 0.9,
+    "n_show": 4,
+    "mi_neighbors": [
+     3,
+     5,
+     10
+    ],
+    "n_plot_cells": 5000,
+    "seed": 30,
+    "modality_weighting": "B",
+    "n_save": 64,
+    "n_hvg": 2000,
+    "use_adt": true,
+    "rna_layer": "counts",
+    "normalize_target_sum": 10000,
+    "log1p": true,
+    "adt_transform": "clr",
+    "pseudocount": 1.0,
+    "n_components": null,
+    "fit_on": "train",
+    "train_donors": [
+     10886,
+     11466,
+     12710,
+     15078,
+     16710,
+     18303,
+     19593
+    ],
+    "val_donor": 13272,
+    "test_donor": 28045,
+    "figures_dir": "results/figures",
+    "tables_dir": "results/tables",
+    "model_dir": "results/models/pca"
+   }
+  },
+  "preprocessing.yaml": {
+   "preprocessing": {
+    "target_sum": 10000,
+    "n_hvg": 2000,
+    "hvg_flavor": "seurat_v3"
+   }
+  },
+  "regression.yaml": {
+   "regression": {
+    "protocols": [
+     "donor",
+     "random"
+    ],
+    "random_ratios": null,
+    "random_seeds": null,
+    "save_per_split": true,
+    "per_split_dir": "splits",
+    "teacher": {
+     "representation": "raw",
+     "fixed": {
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 0.0001
+     },
+     "params_by_protocol": {
+      "donor": {
+       "C": 10.0,
+       "class_weight": "balanced"
+      },
+      "random": {
+       "C": 0.01,
+       "class_weight": "balanced"
+      }
+     },
+     "min_target_variance": 1e-08,
+     "audit_dir": "teacher_audit"
+    },
+    "student": {
+     "representations": [
+      "raw",
+      "pca_one_third",
+      "totalvi"
+     ],
+     "pca_one_third": {
+      "d_divisor": 3,
+      "modality_weighting": "B",
+      "compare_scaling": [
+       false,
+       true
+      ],
+      "equivalence_tol": 0.01
+     },
+     "ridge": {
+      "alphas": [
+       0.1,
+       1.0,
+       10.0,
+       100.0
+      ],
+      "fit_intercept": true,
+      "scaler": {
+       "raw": true,
+       "pca_one_third": "compare",
+       "totalvi": true
+      },
+      "solver": "cholesky"
+     },
+     "random_forest": {
+      "n_estimators_pilot": [
+       50,
+       100,
+       200
+      ],
+      "n_estimators_reference": 100,
+      "rmse_tol": 0.01,
+      "max_depth": [
+       10,
+       20
+      ],
+      "min_samples_leaf": [
+       5,
+       10
+      ],
+      "max_features": "sqrt",
+      "max_samples": 0.8,
+      "n_jobs": 8,
+      "random_state": 30
+     },
+     "grid_splits": {
+      "donor": [
+       "donor_7_1_1"
+      ],
+      "random": [
+       "RATIO_4_1_s30",
+       "RATIO_7_3_s30",
+       "RATIO_6_4_s30"
+      ]
+     },
+     "naive_baseline": "train_mean"
+    },
+    "metrics": [
+     "mae",
+     "rmse",
+     "r2",
+     "pearson",
+     "spearman"
+    ],
+    "n_latent_source": "results/reduction/totalvi/selected.json"
+   }
+  },
+  "sensitivity.yaml": {
+   "sensitivity": {
+    "model": "logistic_regression",
+    "fallback_params": {
+     "C": 1.0,
+     "class_weight": null
+    },
+    "seed": 30,
+    "n_jobs": 1,
+    "thresholds": {
+     "macro_f1": 0.01,
+     "minority_recall": 0.02,
+     "fold_fraction": 0.66
+    },
+    "preprocessing": {
+     "pseudocount": 1.0,
+     "levels": {
+      "n_hvg": [
+       1000,
+       3000
+      ],
+      "pseudocount": [
+       0.5,
+       2.0
+      ],
+      "target_sum": [
+       5000,
+       20000
+      ]
+     }
+    }
+   }
+  },
+  "splits.yaml": {
+   "splits": {
+    "donors": {
+     "train": [
+      "10886",
+      "11466",
+      "12710",
+      "15078",
+      "16710",
+      "18303",
+      "19593"
+     ],
+     "val": "13272",
+     "test": "28045"
+    },
+    "donor_cv_folds": 3,
+    "m_offset": 2,
+    "fold_min_donors": 2,
+    "fold_min_donors_sensitivity": 3,
+    "min_cells_sensitivity": [
+     10,
+     25,
+     50
+    ],
+    "m_select_min_class_cells": 200,
+    "m_select_min_cell_fraction": 0.95,
+    "random_ratios": {
+     "RATIO_4_1": 0.2,
+     "RATIO_7_3": 0.3,
+     "RATIO_6_4": 0.4
+    },
+    "random_seeds": [
+     30,
+     42,
+     52
+    ],
+    "max_prop_diff": 0.005
+   }
+  },
+  "totalvi.yaml": {
+   "totalvi_pilot": {
+    "n_latent": [
+     16,
+     32,
+     64
+    ],
+    "train_fraction": 0.1,
+    "n_jobs": 3
+   },
+   "totalvi": {
+    "n_latent": [
+     16,
+     32,
+     64
+    ],
+    "train_fraction": null,
+    "n_jobs": 3
+   },
+   "totalvi_eval": {
+    "n_ppc_samples": 150
+   },
+   "train": {
+    "seed": 30,
+    "accelerator": "cpu",
+    "batch_key": null,
+    "max_epochs": 400,
+    "lr": 0.004,
+    "batch_size": 256,
+    "train_size": 0.9,
+    "early_stopping": true,
+    "early_stopping_monitor": "elbo_validation",
+    "early_stopping_mode": "min",
+    "early_stopping_patience": 45,
+    "early_stopping_min_delta": 0.0,
+    "check_val_every_n_epoch": 1,
+    "reduce_lr_on_plateau": true,
+    "checkpoint_dir": "checkpoints/totalvi"
+   }
+  }
+ }
+}

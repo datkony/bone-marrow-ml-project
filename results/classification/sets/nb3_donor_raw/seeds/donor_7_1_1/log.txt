@@ -1,0 +1,2 @@
+[2026-12-29 08:46:34] donor_7_1_1 / raw: 6 ô lưới, không CV; chọn sơ bộ linear_svc={"C": 1.0, "class_weight": null}
+[2026-12-29 08:56:09] donor_7_1_1 / raw: cấu hình chọn linear_svc={"C": 1.0, "class_weight": null}

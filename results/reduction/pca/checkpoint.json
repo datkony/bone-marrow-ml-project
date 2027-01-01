@@ -1,5 +1,5 @@
 {
- "key": "732ca62cc26a7aa63067db4d530318c4f24617687bb08780d448c4c24c75418d",
+ "key": "dead5ca0f41684e6a89629ddcea1cf37e1441827dec102d44898a81fd387eaf9",
  "checks": [
   {
    "name": "EVR giảm dần, tổng = 1 khi giữ mọi thành phần",
@@ -9,22 +9,22 @@
   {
    "name": "Điểm chiếu train có mean ≈ 0 (§5.2)",
    "passed": true,
-   "detail": "max|mean|/SD = 1.0e-06"
+   "detail": "max|mean|/SD = 1.1e-06"
   }
  ],
  "figures": [
   "results/reduction/pca/figures/pca_box_by_celltype.png",
+  "results/reduction/pca/figures/pca_pairs_cell_type.png",
   "results/reduction/pca/figures/pca_pairs_DonorID.png",
   "results/reduction/pca/figures/pca_pairs_Site.png",
-  "results/reduction/pca/figures/pca_pairs_cell_type.png",
   "results/reduction/pca/figures/pca_scree_cumulative.png"
  ],
  "files": [
   "results/reduction/pca/embeddings/pca.npz",
   "results/reduction/pca/figures/pca_box_by_celltype.png",
+  "results/reduction/pca/figures/pca_pairs_cell_type.png",
   "results/reduction/pca/figures/pca_pairs_DonorID.png",
   "results/reduction/pca/figures/pca_pairs_Site.png",
-  "results/reduction/pca/figures/pca_pairs_cell_type.png",
   "results/reduction/pca/figures/pca_scree_cumulative.png",
   "results/reduction/pca/report.md",
   "results/reduction/pca/tables/components.csv",
